@@ -37,11 +37,11 @@ export default function App() {
     {
       id: '1',
       qNo: '#C-04',
-      name: 'Alexander Mercer',
+      name: 'Aarav Sharma',
       patId: 'PAT-9041',
       gender: 'Male',
       age: 34,
-      clinician: 'Dr. Sarah Jenkins',
+      clinician: 'Dr. Priya Nair',
       specialty: 'Cardiology',
       time: '10:30 AM',
       status: 'Checked In',
@@ -67,7 +67,7 @@ export default function App() {
       patId: 'PAT-1204',
       gender: 'Male',
       age: 45,
-      clinician: 'Dr. Sarah Jenkins',
+      clinician: 'Dr. Priya Nair',
       specialty: 'Cardiology',
       time: '11:30 AM',
       status: 'In 45 Mins',
@@ -80,6 +80,7 @@ export default function App() {
 
   // Form State
   const [formName, setFormName] = useState('');
+  const [formError, setFormError] = useState('');
   const [formDob, setFormDob] = useState('');
   const [formGender, setFormGender] = useState('Select');
   const [formPhone, setFormPhone] = useState('');
@@ -112,7 +113,7 @@ export default function App() {
   const handleRegisterWalkIn = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formName || formClinician === 'Select Clinician') {
-      alert('Please fill in the patient name and assign a clinician.');
+      setFormError('Please fill in the patient name and assign a clinician.');
       return;
     }
 
@@ -177,7 +178,7 @@ export default function App() {
               <Icon icon="lucide:activity" className="text-xl" />
             </div>
             <div>
-              <h2 className="font-heading font-bold text-sm leading-tight text-foreground">CareFlow Staff</h2>
+              <h2 className="font-heading font-bold text-sm leading-tight text-foreground">ClinicCare Staff</h2>
               <p className="text-[10px] text-muted-foreground">Reception &amp; Support Portal</p>
             </div>
           </div>
@@ -240,7 +241,7 @@ export default function App() {
               className="w-9 h-9 rounded-full object-cover"
             />
             <div className="flex-1 min-w-0">
-              <h4 className="text-xs font-bold text-foreground truncate">Sarah Jenkins</h4>
+              <h4 className="text-xs font-bold text-foreground truncate">Sneha Kulkarni</h4>
               <p className="text-[10px] text-muted-foreground truncate">Lead Receptionist</p>
             </div>
           </div>
@@ -409,6 +410,7 @@ export default function App() {
             </div>
 
             <form onSubmit={handleRegisterWalkIn} className="space-y-3">
+              {formError && <p className="rounded-lg bg-destructive/10 px-3 py-2 text-xs font-semibold text-destructive">{formError}</p>}
               <div>
                 <label className="block text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">Patient Name</label>
                 <input
@@ -452,7 +454,7 @@ export default function App() {
                   type="tel"
                   value={formPhone}
                   onChange={(e) => setFormPhone(e.target.value)}
-                  placeholder="+1 (555) 000-0000"
+                  placeholder="+91 00000 00000"
                   className="w-full bg-muted text-xs px-3 py-2 rounded-lg border border-transparent focus:border-primary focus:bg-card focus:outline-none transition-all placeholder:text-muted-foreground"
                 />
               </div>
@@ -466,7 +468,7 @@ export default function App() {
                   required
                 >
                   <option value="Select Clinician">Select Clinician</option>
-                  <option value="Dr. Sarah Jenkins (Cardiology)">Dr. Sarah Jenkins (Cardiology)</option>
+                  <option value="Dr. Priya Nair (Cardiology)">Dr. Priya Nair (Cardiology)</option>
                   <option value="Dr. Marcus Vance (Pediatrics)">Dr. Marcus Vance (Pediatrics)</option>
                   <option value="Dr. Jane Doe (General Medicine)">Dr. Jane Doe (General Medicine)</option>
                 </select>

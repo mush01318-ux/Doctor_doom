@@ -72,8 +72,8 @@ export default function App() {
   const [queueData] = useState<PatientQueueItem[]>([
     {
       id: "1",
-      name: "Alexander Mercer",
-      doctor: "Dr. Sarah Jenkins",
+      name: "Aarav Sharma",
+      doctor: "Dr. Priya Nair",
       specialty: "Cardiology",
       timeSlot: "Tomorrow, 10:30 AM",
       paymentStatus: "Paid",
@@ -93,7 +93,7 @@ export default function App() {
     {
       id: "3",
       name: "Marcus Sterling",
-      doctor: "Dr. Sarah Jenkins",
+      doctor: "Dr. Priya Nair",
       specialty: "Cardiology",
       timeSlot: "Today, 09:00 AM",
       paymentStatus: "Paid",
@@ -122,7 +122,7 @@ export default function App() {
       id: "3",
       type: "info",
       title: "Server Backup Successful",
-      description: "All patient clinical records securely archived to HIPAA cloud vault.",
+      description: "All patient clinical records securely archived to DPDP-compliant cloud vault.",
     },
   ]);
 
@@ -204,7 +204,7 @@ export default function App() {
               <Icon icon="lucide:activity" className="text-xl" />
             </div>
             <div>
-              <h2 className="font-heading font-bold text-sm leading-tight text-foreground">CareFlow Pro</h2>
+              <h2 className="font-heading font-bold text-sm leading-tight text-foreground">ClinicCare Pro</h2>
               <p className="text-[10px] text-muted-foreground">Clinic Admin Portal</p>
             </div>
           </div>
@@ -271,7 +271,7 @@ export default function App() {
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2 bg-muted px-3 py-1.5 rounded-lg border border-border">
               <Icon icon="lucide:calendar" className="text-muted-foreground text-sm" />
-              <span className="text-xs font-medium text-foreground">Today, Oct 12, 2024</span>
+              <span className="text-xs font-medium text-foreground">Today, 15 Dec 2026</span>
             </div>
             <button className="px-3.5 py-1.5 bg-primary text-primary-foreground text-xs font-semibold rounded-lg hover:bg-primary/90 flex items-center gap-2 transition-all shadow-sm">
               <Icon icon="lucide:plus" className="text-sm" />

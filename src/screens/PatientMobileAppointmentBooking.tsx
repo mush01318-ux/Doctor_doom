@@ -36,12 +36,13 @@ export default function App() {
   const [selectedSlot, setSelectedSlot] = useState<string>("10:30 AM");
 
   // State for Patient Form
-  const [patientName, setPatientName] = useState<string>("Alexander Mercer");
+  const [patientName, setPatientName] = useState<string>("Aarav Sharma");
   const [reason, setReason] = useState<string>("Routine Cardiovascular Checkup");
-  const [phone, setPhone] = useState<string>("+1 (555) 234-5678");
+  const [phone, setPhone] = useState<string>("+91 98765 43210");
 
   // State for Confirmation Modal
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
+  const [statusMessage, setStatusMessage] = useState<string>("");
 
   const dates: DatePill[] = [
     { day: "Mon", date: "11" },
@@ -71,10 +72,11 @@ export default function App() {
 
   return (
     <div className="min-h-screen w-full bg-background flex flex-col relative text-foreground font-sans overflow-x-hidden pb-24">
+      {statusMessage && (<div className="mx-4 mt-3 rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-accent-foreground">{statusMessage}</div>)}
       {/* Header */}
       <header className="bg-card px-4 py-3 border-b border-border sticky top-0 z-10 shadow-sm flex items-center gap-3">
         <button 
-          onClick={() => alert("Back to Dashboard")}
+          onClick={() => setStatusMessage("Use the top navigation to return to the dashboard.")}
           className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-accent transition-colors"
         >
           <Icon icon="lucide:arrow-left" className="text-base" />
@@ -93,14 +95,14 @@ export default function App() {
           <div className="bg-card rounded-xl border border-border p-3 flex items-center gap-3.5 shadow-sm">
             <img 
               src="https://uxmagic.blob.core.windows.net/public/agent-images/doctor-avatar-1-1797289775640-n8aqbrfnu2e.png" 
-              alt="Dr. Sarah Jenkins" 
+              alt="Dr. Priya Nair" 
               className="w-14 h-14 rounded-lg object-cover border border-border" 
               width="1024" 
               height="1024" 
             />
             <div className="flex-1">
               <div className="flex items-center justify-between">
-                <h5 className="font-heading font-bold text-xs text-foreground">Dr. Sarah Jenkins</h5>
+                <h5 className="font-heading font-bold text-xs text-foreground">Dr. Priya Nair</h5>
                 <span className="bg-accent text-accent-foreground text-[9px] font-bold px-2 py-0.5 rounded-full">Cardiology</span>
               </div>
               <p className="text-[11px] text-muted-foreground mt-0.5">MD, FACC · 12 Years Experience</p>
@@ -120,7 +122,7 @@ export default function App() {
           {/* Calendar Row */}
           <div className="bg-card rounded-xl border border-border p-3 shadow-sm">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-bold text-foreground">October 2024</span>
+              <span className="text-xs font-bold text-foreground">December 2026</span>
               <div className="flex gap-1">
                 <button className="w-6 h-6 rounded bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors">
                   <Icon icon="lucide:arrow-left" className="text-xs" />
@@ -256,7 +258,7 @@ export default function App() {
       {/* Booking Actions Footer */}
       <div className="absolute bottom-0 left-0 right-0 bg-card border-t border-border p-4 flex gap-3 z-10 shadow-lg">
         <button 
-          onClick={() => alert("Booking cancelled")}
+          onClick={() => setStatusMessage("Booking cancelled. No slot was reserved.")}
           className="flex-1 py-3 bg-muted text-foreground text-xs font-bold rounded-xl hover:bg-accent text-center transition-all cursor-pointer"
         >
           Cancel
@@ -284,11 +286,11 @@ export default function App() {
             <div className="bg-muted rounded-xl p-3 text-left space-y-2 text-xs">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Doctor:</span>
-                <span className="font-semibold text-foreground">Dr. Sarah Jenkins</span>
+                <span className="font-semibold text-foreground">Dr. Priya Nair</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Date &amp; Time:</span>
-                <span className="font-semibold text-foreground">Oct {selectedDate}, 2024 at {selectedSlot}</span>
+                <span className="font-semibold text-foreground">Dec {selectedDate}, 2026 at {selectedSlot}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Patient:</span>
