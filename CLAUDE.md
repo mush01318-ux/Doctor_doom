@@ -324,6 +324,14 @@ Record every cost the project carries — one-time and recurring — so the real
 monthly/yearly spend is always known. Update a row whenever a plan changes;
 never delete history, mark it `Cancelled` instead.
 
+Costs are tracked in three tables: **Initial estimate** (as quoted in the
+deck, never edited), **Current** (the live figures — starts identical to the
+initial estimate), and **Revision 1** (blank, for the first repricing; copy
+it for later revisions and promote the agreed revision into Current).
+
+#### Initial estimate (from deck)
+
+
 | Item | Category | One-time / Recurring | Cost (₹) | Billing cycle | Renewal date | Status | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | UI/UX prototype + React Native apps + web portals + backend | Build | One-time | 3,65,000 | — | — | Quoted | Deck: "raw internal engineering outlay" (Hybrid); margin/GST treatment unclear |
@@ -332,7 +340,30 @@ never delete history, mark it `Cancelled` instead.
 | Deployment setup (DLT SMS + SSL + server) | Setup | One-time | 17,100 | — | — | Quoted | Pre-launch |
 | Cloud, DB, SMS/OTP & maintenance allocation | Hosting/Ops | Recurring | ~12,200 | Monthly | | Quoted | Deck claims 15k–50k MAU; YouTube Live free. Tight at 15k MAU with SMS OTP/reminders, likely insufficient at 50k — see HANDOFF.md |
 
-Cost summary (keep updated):
+#### Current
+
+| Item | Category | One-time / Recurring | Cost (₹) | Billing cycle | Renewal date | Status | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| UI/UX prototype + React Native apps + web portals + backend | Build | One-time | 3,65,000 | — | — | Quoted | Same as initial estimate until revised |
+| Google Play Console | Store | One-time | ~2,300 | Lifetime | — | Quoted | $25 |
+| Apple Developer Program | Store | Recurring | ~8,700 | Yearly | | Quoted | $99/yr |
+| Deployment setup (DLT SMS + SSL + server) | Setup | One-time | 17,100 | — | — | Quoted | Pre-launch |
+| Cloud, DB, SMS/OTP & maintenance allocation | Hosting/Ops | Recurring | ~12,200 | Monthly | | Quoted | 15k–50k MAU claimed |
+
+#### Revision 1
+
+| Item | Category | One-time / Recurring | Cost (₹) | Billing cycle | Renewal date | Status | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| UI/UX prototype + React Native apps + web portals + backend | Build | One-time | | | | | |
+| Google Play Console | Store | One-time | | | | | |
+| Apple Developer Program | Store | Recurring | | | | | |
+| Deployment setup (DLT SMS + SSL + server) | Setup | One-time | | | | | |
+| Cloud, DB, SMS/OTP & maintenance allocation | Hosting/Ops | Recurring | | | | | |
+| | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |
+
+Cost summary (keep updated, from Current):
 
 | Total | Amount (₹) |
 | --- | --- |
