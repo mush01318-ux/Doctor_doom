@@ -38,7 +38,7 @@ How a piece of work moves from idea to done:
    feature code.
 2. **Plan** — note what "done" means for it (acceptance criteria) before
    writing code.
-3. **Build** — implement it, ideally on its own branch named after the feature
+3. **Build** — implement it and push directly to `main`. Do not create additional branches unless the maintainer explicitly tells you to (maintainer rule, 2026-12-15)
    code, e.g. `feat/F-001-login`.
 4. **Test** — verify it works, including the edge cases in its acceptance
    criteria.
@@ -397,9 +397,10 @@ filled by the human after submission. A row with blank/`none` Validation is
 not ready and must not be executed. This table is the legacy/reference copy;
 INS-001 below is historical. Agents: `pishach` executes only rows assigned
 to `pishach`/`Muse (pishach)`; generic `Muse` rows belong to the other
-Muse. Validated pishach PRs are auto-merged to `main` (maintainer
-authorisation, 2026-12-15); other agents' PRs and blocked/ambiguous work are
-never auto-merged.
+Muse. All work is pushed directly to `main` — do not create additional
+branches or PRs unless the maintainer explicitly tells you to (maintainer
+rule, 2026-12-15, superseding the earlier branch + auto-merge flow).
+Blocked/ambiguous work is never pushed; report it instead.
 
 | Done | Timestamp | Instruction code | Label | Assigned agent | Instruction | Validation | Status (checked by human) | Execution params |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -462,6 +463,7 @@ that executed the instruction adds the entry; newest entries go at the top.
 
 | Timestamp | Instruction code | Attempt | Result summary | Validation result | Commit / link | Next step |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-15 10:07 IST | — | 1 | Maintainer rule: push directly to main, no additional branches unless explicitly told; all existing branches (ins/INS-003-test-run, docs/update-claude-from-ppt, docs/cost-initial-current-revision1) already merged into main via PRs #1–#3, no open PRs. Cost tables split into Initial estimate / Current / blank Revision 1. | Branch/PR list checked on GitHub; main verified by read-back. | main (direct push) | Fill Revision 1 when repricing. |
 | 2026-12-15 10:00 IST | — | 1 | Updated CLAUDE.md from the PROJECT-TEMP deck (DECK.md transcription of the .pptx): project overview, feature list F-001–F-012, checkpoints CP-01–CP-07, 5-week zero-float Gantt, build diagram/stack decisions, known screen bugs, deployment and deck costs, CSV-queue rules. | Sections verified against DECK.md after commit; open sign-off decisions left explicitly undecided. | PR (this branch), auto-merged | Human to record sign-off decisions: architecture, hosting, optional modules, branding. |
 | 2026-12-15 09:55 IST | INS-003 | 1 | Created test.md in repo root (TEST RUN via Form → Sheet → mirrored CSV queue, assigned to Pishach). | File present at repo root on branch ins/INS-003-test-run, verified by read-back; no test suite exists in repo, output attached in PR/report. | PR (this branch) | Human to review PR, merge, then tick Done and mark Status ✅ Good or ❌ Bad in the Sheet. |
 | 2026-12-14 16:50 IST | INS-001 | 1 | Added Section 8 (Instructions) with timestamp, instruction code, label, assigned agent, checkbox, validation, human-checked Good/Bad status, and execution params next to Status; added this Updates section below it; recurring monitoring of Muse-assigned rows started (every 30 minutes), including re-execution of rows marked Bad using their execution params. | Sections and all requested columns verified in CLAUDE.md after commit; monitor schedule confirmed active. | CLAUDE.md (this commit) | Human to check INS-001 and mark Status ✅ Good or ❌ Bad (with correction notes in Execution params if Bad). |
