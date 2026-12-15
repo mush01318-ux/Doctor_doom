@@ -17,17 +17,14 @@ export default function App() {
 
   return (
     <div className="container">
-      <nav className="top-nav">
-        <button onClick={() => setScreen('splash')}>Splash</button>
-        <button onClick={() => setScreen('login')}>Login</button>
-        <button onClick={() => setScreen('home')}>Patient Home</button>
-        <button onClick={() => setScreen('book')}>Book</button>
-        <button onClick={() => setScreen('staff')}>Reception</button>
-        <button onClick={() => setScreen('admin')}>Admin</button>
-        <button onClick={() => setScreen('mobile-home')}>Mobile Home (full)</button>
-        <button onClick={() => setScreen('mobile-book')}>Mobile Booking (full)</button>
-        <button onClick={() => setScreen('web-admin')}>Web Admin (full)</button>
-        <button onClick={() => setScreen('web-staff')}>Web Staff (full)</button>
+      <nav className="top-nav" aria-label="Prototype screens">
+        {([
+          ['splash', 'Splash'], ['login', 'Login'], ['home', 'Patient Home'], ['book', 'Book'],
+          ['staff', 'Reception'], ['admin', 'Admin'], ['mobile-home', 'Mobile Home (full)'],
+          ['mobile-book', 'Mobile Booking (full)'], ['web-admin', 'Web Admin (full)'], ['web-staff', 'Web Staff (full)'],
+        ] as [ScreenKey, string][]).map(([key, label]) => (
+          <button key={key} className={screen === key ? 'active' : ''} aria-current={screen === key ? 'page' : undefined} onClick={() => setScreen(key)}>{label}</button>
+        ))}
       </nav>
 
       {screen === 'splash' && <SplashScreen onGetStarted={() => setScreen('login')} onLogin={() => setScreen('login')} />}
@@ -37,7 +34,7 @@ export default function App() {
       {screen === 'staff' && <StaffReception />}
       {screen === 'admin' && <AdminDashboard />}
       {screen === 'mobile-home' && <PatientMobileHomeDashboard />}
-      {screen === 'mobile-book' && <PatientMobileAppointmentBooking />}
+      {screen === 'mobile-book' && <PatientMobileAppointmentBooking onBack={() => setScreen('mobile-home')} />}
       {screen === 'web-admin' && <WebAdminKPIDashboard />}
       {screen === 'web-staff' && <WebStaffReceptionWorkspace />}
     </div>

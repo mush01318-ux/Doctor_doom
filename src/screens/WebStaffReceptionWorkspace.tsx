@@ -27,7 +27,7 @@ interface Patient {
   clinician: string;
   specialty: string;
   time: string;
-  status: 'Checked In' | 'Scheduled' | 'In 15 Mins' | 'In 45 Mins' | 'Absent';
+  status: 'Checked In' | 'Scheduled' | 'In 15 Mins' | 'In 45 Mins' | 'Absent' | 'Completed';
   priority: 'Routine' | 'Urgent' | 'Stat';
 }
 
@@ -50,11 +50,11 @@ export default function App() {
     {
       id: '2',
       qNo: '#C-05',
-      name: 'Eleanor Vance',
+      name: 'Meera Iyer',
       patId: 'PAT-8821',
       gender: 'Female',
       age: 29,
-      clinician: 'Dr. Marcus Vance',
+      clinician: 'Dr. Arjun Rao',
       specialty: 'Pediatrics',
       time: '11:00 AM',
       status: 'In 15 Mins',
@@ -63,7 +63,7 @@ export default function App() {
     {
       id: '3',
       qNo: '#C-06',
-      name: 'Marcus Sterling',
+      name: 'Rohan Mehta',
       patId: 'PAT-1204',
       gender: 'Male',
       age: 45,
@@ -89,33 +89,64 @@ export default function App() {
 
   // Active Sidebar Tab State
   const [activeTab, setActiveTab] = useState('reception');
+  const [statusMessage, setStatusMessage] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [sortBy, setSortBy] = useState('time');
+  const [orders, setOrders] = useState([
+    { id: 'CF-8924', patient: 'Aarav Sharma', stage: 'Dispatched', amount: 1250 },
+    { id: 'CF-8925', patient: 'Meera Iyer', stage: 'Packed', amount: 860 },
+    { id: 'CF-8926', patient: 'Rohan Mehta', stage: 'Placed', amount: 430 },
+  ]);
+  const [inbox, setInbox] = useState([
+    { id: 1, from: 'Aarav Sharma', text: 'Can I reschedule to tomorrow?', reply: '', resolved: false },
+    { id: 2, from: 'Neha Gupta', text: 'Is my report ready?', reply: '', resolved: false },
+  ]);
+  const [draftTitle, setDraftTitle] = useState('');
+  const [draftBody, setDraftBody] = useState('');
+  const [drafts, setDrafts] = useState<{ id: number; title: string; status: string }[]>([
+    { id: 1, title: 'Monsoon health tips', status: 'Draft' },
+  ]);
 
   // Handle Check-In Toggle
   const handleCheckIn = (id: string) => {
-    setPatients((prev) =>
-      prev.map((p) => (p.id === id ? { ...p, status: 'Checked In' } : p))
-    );
+    setPatients((prev) => prev.map((p) => (p.id === id ? { ...p, status: 'Checked In' } : p)));
+    setStatusMessage('Patient checked in.');
+  };
+  const handleComplete = (id: string) => {
+    setPatients((prev) => prev.map((p) => (p.id === id ? { ...p, status: 'Completed' } : p)));
+    setCompletedCount((c) => c + 1);
+    setStatusMessage('Consultation completed.');
+  };
+  const handleReschedule = (id: string) => {
+    setPatients((prev) => prev.map((p) => {
+      if (p.id !== id) return p;
+      const later: Record<string, string> = { '10:30 AM': '11:30 AM', '11:00 AM': '12:00 PM', '11:30 AM': '12:30 PM' };
+      return { ...p, time: later[p.time] ?? '01:00 PM', status: 'Scheduled' };
+    }));
+    setStatusMessage('Appointment rescheduled one hour later; patient notified (demo).');
   };
 
   // Handle Mark Absent
   const handleMarkAbsent = (id: string) => {
-    setPatients((prev) =>
-      prev.map((p) => (p.id === id ? { ...p, status: 'Absent' } : p))
-    );
+    setPatients((prev) => prev.map((p) => (p.id === id ? { ...p, status: 'Absent' } : p)));
+    setStatusMessage('Patient marked absent.');
   };
 
   // Handle Remove Patient
   const handleRemovePatient = (id: string) => {
     setPatients((prev) => prev.filter((p) => p.id !== id));
+    setStatusMessage('Patient removed from queue.');
   };
 
   // Handle Walk-In Registration Submit
   const handleRegisterWalkIn = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formName || formClinician === 'Select Clinician') {
-      setFormError('Please fill in the patient name and assign a clinician.');
-      return;
-    }
+    if (formName.trim().length < 3) { setFormError('Enter the patient full name.'); return; }
+    if (formClinician === 'Select Clinician') { setFormError('Assign a clinician.'); return; }
+    if (formGender === 'Select') { setFormError('Select gender.'); return; }
+    if (!/^[6-9]\d{9}$/.test(formPhone.replace(/\D/g, '').slice(-10))) { setFormError('Enter a valid 10-digit Indian mobile number.'); return; }
+    if (formDob && new Date(formDob) > new Date()) { setFormError('Date of birth cannot be in the future.'); return; }
+    setFormError('');
 
     // Extract specialty from clinician selection
     let specialty = 'General Medicine';
@@ -145,6 +176,7 @@ export default function App() {
     };
 
     setPatients((prev) => [...prev, newPatient]);
+    setStatusMessage(`Walk-in registered: ${formName.trim()} added to queue (${newPatient.qNo}).`);
 
     // Reset Form
     setFormName('');
@@ -156,15 +188,19 @@ export default function App() {
   };
 
   // Filtered Patients List
-  const filteredPatients = patients.filter((p) => {
-    if (specialtyFilter === 'All Specialities') return true;
-    return p.specialty.toLowerCase() === specialtyFilter.toLowerCase();
-  });
+  const filteredPatients = patients
+    .filter((p) => specialtyFilter === 'All Specialities' || p.specialty.toLowerCase() === specialtyFilter.toLowerCase())
+    .filter((p) => p.name.toLowerCase().includes(searchQuery.toLowerCase()) || p.patId.toLowerCase().includes(searchQuery.toLowerCase()) || p.qNo.toLowerCase().includes(searchQuery.toLowerCase()))
+    .sort((a, b) => {
+      if (sortBy === 'name') return a.name.localeCompare(b.name);
+      if (sortBy === 'priority') { const rank = { Stat: 0, Urgent: 1, Routine: 2 }; return rank[a.priority] - rank[b.priority]; }
+      return a.time.localeCompare(b.time);
+    });
 
   // Live Stats Counters
   const checkedInCount = patients.filter((p) => p.status === 'Checked In').length;
-  const waitingCount = patients.filter((p) => p.status !== 'Checked In' && p.status !== 'Absent').length;
-  const completedCount = 26; // Static representation of completed today
+  const waitingCount = patients.filter((p) => p.status !== 'Checked In' && p.status !== 'Absent' && p.status !== 'Completed').length;
+  const [completedCount, setCompletedCount] = useState(26);
 
   return (
     <div className="min-h-screen w-full bg-background flex flex-row relative text-foreground font-sans overflow-hidden">
@@ -245,7 +281,7 @@ export default function App() {
               <p className="text-[10px] text-muted-foreground truncate">Lead Receptionist</p>
             </div>
           </div>
-          <button className="w-full py-2 bg-muted hover:bg-destructive/10 hover:text-destructive text-muted-foreground text-xs font-semibold rounded-lg flex items-center justify-center gap-2 transition-all">
+          <button onClick={() => setStatusMessage('Logged out (demo) — use top navigation Login to sign in again.')} className="w-full py-2 bg-muted hover:bg-destructive/10 hover:text-destructive text-muted-foreground text-xs font-semibold rounded-lg flex items-center justify-center gap-2 transition-all">
             <Icon icon="lucide:log-out" className="text-sm" />
             <span>Logout Session</span>
           </button>
@@ -257,7 +293,7 @@ export default function App() {
         {/* Top Workspace Header */}
         <header className="bg-card border-b border-border px-6 py-4 flex items-center justify-between sticky top-0 z-10 shadow-sm">
           <div>
-            <h1 className="font-heading font-bold text-lg text-foreground">Reception Desk Queue Workspace</h1>
+            <h1 className="font-heading font-bold text-lg text-foreground">{activeTab === 'reception' ? 'Reception Desk Queue Workspace' : activeTab === 'orders' ? 'Order Fulfillment View' : activeTab === 'inbox' ? 'Patient Query Inbox' : 'Draft Content Submission'}</h1>
             <p className="text-xs text-muted-foreground">Manage today's active consultations, walk-ins, and check-in workflows.</p>
           </div>
 
@@ -278,6 +314,66 @@ export default function App() {
           </div>
         </header>
 
+
+        {statusMessage && <div className="mx-6 mt-4 rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-accent-foreground">{statusMessage}</div>}
+        {activeTab === 'orders' && (
+          <div className="p-6"><div className="bg-card rounded-xl border border-border shadow-sm p-5 space-y-3">
+            <h3 className="font-heading font-bold text-sm">Medicine Orders — Packing &amp; Dispatch</h3>
+            {orders.map((o) => (
+              <div key={o.id} className="flex justify-between items-center text-xs border-b border-border pb-2">
+                <span><strong>#{o.id}</strong> — {o.patient} • ₹{o.amount.toLocaleString('en-IN')} • {o.stage}</span>
+                <button disabled={o.stage === 'Delivered'} className="px-2 py-1 bg-muted rounded font-bold disabled:opacity-50 cursor-pointer" onClick={() => {
+                  const stages = ['Placed', 'Packed', 'Dispatched', 'On the Way', 'Delivered'];
+                  const next = stages[Math.min(stages.length - 1, stages.indexOf(o.stage) + 1)];
+                  setOrders(orders.map((x) => x.id === o.id ? { ...x, stage: next } : x));
+                  setStatusMessage(`Order #${o.id} → ${next}.`);
+                }}>{o.stage === 'Delivered' ? 'Delivered ✓' : 'Advance Stage'}</button>
+              </div>
+            ))}
+          </div></div>
+        )}
+        {activeTab === 'inbox' && (
+          <div className="p-6"><div className="bg-card rounded-xl border border-border shadow-sm p-5 space-y-4">
+            <h3 className="font-heading font-bold text-sm">Patient Query Inbox</h3>
+            {inbox.map((m) => (
+              <div key={m.id} className="border-b border-border pb-3 space-y-2">
+                <p className="text-xs"><strong>{m.from}:</strong> {m.text} {m.resolved && <span className="font-bold text-tertiary">• Resolved ✓</span>}</p>
+                <div className="flex gap-2">
+                  <input value={m.reply} disabled={m.resolved} placeholder="Type a reply…" className="bg-muted text-xs px-3 py-2 rounded-lg flex-1"
+                    onChange={(e) => setInbox(inbox.map((x) => x.id === m.id ? { ...x, reply: e.target.value } : x))} />
+                  <button disabled={m.resolved || !m.reply.trim()} className="px-3 py-2 bg-secondary text-secondary-foreground text-xs font-bold rounded-lg disabled:opacity-50 cursor-pointer"
+                    onClick={() => { setInbox(inbox.map((x) => x.id === m.id ? { ...x, resolved: true } : x)); setStatusMessage(`Reply sent to ${m.from} and query resolved.`); }}>Send &amp; Resolve</button>
+                </div>
+              </div>
+            ))}
+          </div></div>
+        )}
+        {activeTab === 'drafts' && (
+          <div className="p-6"><div className="bg-card rounded-xl border border-border shadow-sm p-5 space-y-3">
+            <h3 className="font-heading font-bold text-sm">Draft Content Submission</h3>
+            <form className="space-y-2" onSubmit={(e) => {
+              e.preventDefault();
+              if (draftTitle.trim().length < 4 || draftBody.trim().length < 10) { setStatusMessage('Add a title (4+ chars) and body (10+ chars).'); return; }
+              setDrafts([...drafts, { id: Date.now(), title: draftTitle.trim(), status: 'Submitted for review' }]);
+              setStatusMessage(`Draft “${draftTitle.trim()}” submitted for admin review.`);
+              setDraftTitle(''); setDraftBody('');
+            }}>
+              <input value={draftTitle} onChange={(e) => setDraftTitle(e.target.value)} placeholder="Draft title (e.g. Diabetes care tips)" className="w-full bg-muted text-xs px-3 py-2 rounded-lg" />
+              <textarea value={draftBody} onChange={(e) => setDraftBody(e.target.value)} placeholder="Draft content…" rows={4} className="w-full bg-muted text-xs px-3 py-2 rounded-lg" />
+              <div className="flex gap-2">
+                <button type="button" className="px-3 py-2 bg-muted text-xs font-bold rounded-lg cursor-pointer" onClick={() => { if (draftTitle.trim().length < 4) { setStatusMessage('Add a title before saving a draft.'); return; } setDrafts([...drafts, { id: Date.now(), title: draftTitle.trim(), status: 'Draft' }]); setStatusMessage('Draft saved locally.'); setDraftTitle(''); setDraftBody(''); }}>Save Draft</button>
+                <button type="submit" className="px-3 py-2 bg-secondary text-secondary-foreground text-xs font-bold rounded-lg cursor-pointer">Submit for Review</button>
+              </div>
+            </form>
+            {drafts.map((d) => (
+              <div key={d.id} className="flex justify-between text-xs border-b border-border pb-2">
+                <span><strong>{d.title}</strong> — {d.status}</span>
+                <button className="font-bold text-destructive cursor-pointer" onClick={() => { setDrafts(drafts.filter((x) => x.id !== d.id)); setStatusMessage('Draft deleted.'); }}>Delete</button>
+              </div>
+            ))}
+          </div></div>
+        )}
+
         {/* Workspace Split Layout */}
         <div className="p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Daily Appointment Queue (2/3 width) */}
@@ -285,7 +381,12 @@ export default function App() {
             <div className="bg-card rounded-xl border border-border shadow-sm overflow-hidden">
               <div className="px-5 py-4 border-b border-border flex items-center justify-between flex-wrap gap-3">
                 <h3 className="font-heading font-bold text-sm text-foreground">Active Patient Queue</h3>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <input type="search" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Search name / ID / Q-No…"
+                    className="bg-muted text-xs px-2.5 py-1.5 rounded-lg border border-transparent focus:border-primary focus:outline-none" />
+                  <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="bg-muted text-xs px-2.5 py-1.5 rounded-lg cursor-pointer">
+                    <option value="time">Sort: Time</option><option value="name">Sort: Name</option><option value="priority">Sort: Priority</option>
+                  </select>
                   <span className="text-xs text-muted-foreground">Filter Specialty:</span>
                   <select
                     value={specialtyFilter}
@@ -353,10 +454,12 @@ export default function App() {
                           </td>
                           <td className="py-4 px-4">
                             <div className="flex items-center gap-1.5">
-                              {patient.status === 'Checked In' ? (
-                                <span className="px-2.5 py-1 rounded bg-tertiary text-tertiary-foreground text-[10px] font-bold">
-                                  Checked In
-                                </span>
+                              {patient.status === 'Completed' ? (
+                                <span className="px-2.5 py-1 rounded bg-muted text-muted-foreground text-[10px] font-bold">Completed ✓</span>
+                              ) : patient.status === 'Checked In' ? (
+                                <button onClick={() => handleComplete(patient.id)} className="px-2.5 py-1 rounded bg-tertiary text-tertiary-foreground text-[10px] font-bold cursor-pointer" title="Mark consultation complete">
+                                  Checked In — Complete
+                                </button>
                               ) : (
                                 <button
                                   onClick={() => handleCheckIn(patient.id)}
@@ -381,7 +484,7 @@ export default function App() {
                           </td>
                           <td className="py-4 px-4 text-right">
                             <div className="flex justify-end gap-1.5">
-                              <button className="px-2 py-1 bg-muted hover:bg-accent text-foreground text-[10px] font-bold rounded transition-all">
+                              <button onClick={() => handleReschedule(patient.id)} className="px-2 py-1 bg-muted hover:bg-accent text-foreground text-[10px] font-bold rounded transition-all cursor-pointer">
                                 Reschedule
                               </button>
                               <button
@@ -469,8 +572,8 @@ export default function App() {
                 >
                   <option value="Select Clinician">Select Clinician</option>
                   <option value="Dr. Priya Nair (Cardiology)">Dr. Priya Nair (Cardiology)</option>
-                  <option value="Dr. Marcus Vance (Pediatrics)">Dr. Marcus Vance (Pediatrics)</option>
-                  <option value="Dr. Jane Doe (General Medicine)">Dr. Jane Doe (General Medicine)</option>
+                  <option value="Dr. Arjun Rao (Pediatrics)">Dr. Arjun Rao (Pediatrics)</option>
+                  <option value="Dr. Meera Iyer (General Medicine)">Dr. Meera Iyer (General Medicine)</option>
                 </select>
               </div>
 

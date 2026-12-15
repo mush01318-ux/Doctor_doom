@@ -28,7 +28,7 @@ interface TimeSlot {
   disabled?: boolean;
 }
 
-export default function App() {
+export default function App({ onBack }: { onBack?: () => void }) {
   // State for Date Selection
   const [selectedDate, setSelectedDate] = useState<string>("12");
   
@@ -43,15 +43,19 @@ export default function App() {
   // State for Confirmation Modal
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
   const [statusMessage, setStatusMessage] = useState<string>("");
-
-  const dates: DatePill[] = [
-    { day: "Mon", date: "11" },
-    { day: "Tue", date: "12" },
-    { day: "Wed", date: "13" },
-    { day: "Thu", date: "14" },
-    { day: "Fri", date: "15" },
-    { day: "Sat", date: "16", disabled: true },
+  const [errors, setErrors] = useState<{ name?: string; phone?: string; slot?: string }>({});
+  const [monthOffset, setMonthOffset] = useState(0);
+  const [doctor, setDoctor] = useState("Dr. Priya Nair");
+  const doctors = [
+    { name: "Dr. Priya Nair", spec: "Cardiology", fee: 500, exp: "MD · 12 Years Experience" },
+    { name: "Dr. Arjun Rao", spec: "General Medicine", fee: 400, exp: "MBBS, MD · 9 Years Experience" },
+    { name: "Dr. Sana Khan", spec: "Dermatology", fee: 450, exp: "MD · 7 Years Experience" },
   ];
+  const monthNames = ["December 2026", "January 2027", "February 2027"];
+  const baseDay = 11 + monthOffset * 7;
+  const dates: DatePill[] = ["Mon","Tue","Wed","Thu","Fri","Sat"].map((day, i) => ({
+    day, date: String(baseDay + i), disabled: i === 5,
+  }));
 
   const slots: TimeSlot[] = [
     { time: "09:00 AM" },
@@ -63,11 +67,26 @@ export default function App() {
   ];
 
   const handleConfirm = () => {
+    const next: { name?: string; phone?: string; slot?: string } = {};
+    if (patientName.trim().length < 3) next.name = "Enter the patient full name.";
+    if (!/^[6-9]\d{9}$/.test(phone.replace(/\D/g, "").slice(-10))) next.phone = "Enter a valid 10-digit Indian mobile number.";
+    if (!selectedSlot) next.slot = "Select a time slot.";
+    setErrors(next);
+    if (Object.keys(next).length > 0) { setStatusMessage("Please fix the highlighted fields."); return; }
+    setStatusMessage("");
     setShowSuccessModal(true);
   };
 
   const handleReset = () => {
     setShowSuccessModal(false);
+    setSelectedSlot("");
+    setStatusMessage("Booking saved. You can book another appointment.");
+  };
+  const handleCancel = () => {
+    setSelectedSlot(""); setErrors({});
+    setPatientName("Aarav Sharma"); setPhone("+91 98765 43210");
+    setReason("Routine Cardiovascular Checkup");
+    setStatusMessage("Booking cancelled. No slot was reserved — form reset.");
   };
 
   return (
@@ -76,7 +95,7 @@ export default function App() {
       {/* Header */}
       <header className="bg-card px-4 py-3 border-b border-border sticky top-0 z-10 shadow-sm flex items-center gap-3">
         <button 
-          onClick={() => setStatusMessage("Use the top navigation to return to the dashboard.")}
+          onClick={() => (onBack ? onBack() : setStatusMessage("Use the top navigation to return to the dashboard."))}
           className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-accent transition-colors"
         >
           <Icon icon="lucide:arrow-left" className="text-base" />
@@ -102,16 +121,24 @@ export default function App() {
             />
             <div className="flex-1">
               <div className="flex items-center justify-between">
-                <h5 className="font-heading font-bold text-xs text-foreground">Dr. Priya Nair</h5>
-                <span className="bg-accent text-accent-foreground text-[9px] font-bold px-2 py-0.5 rounded-full">Cardiology</span>
+                <h5 className="font-heading font-bold text-xs text-foreground">{doctor}</h5>
+                <span className="bg-accent text-accent-foreground text-[9px] font-bold px-2 py-0.5 rounded-full">{doctors.find((d) => d.name === doctor)?.spec}</span>
               </div>
-              <p className="text-[11px] text-muted-foreground mt-0.5">MD, FACC · 12 Years Experience</p>
+              <p className="text-[11px] text-muted-foreground mt-0.5">{doctors.find((d) => d.name === doctor)?.exp} · Fee ₹{doctors.find((d) => d.name === doctor)?.fee}</p>
               <div className="flex items-center gap-1 mt-1 text-[11px] text-amber-500">
                 <Icon icon="lucide:star" className="fill-amber-500 text-xs" />
                 <span className="font-semibold">4.9</span>
                 <span className="text-muted-foreground">(240 verified reviews)</span>
               </div>
             </div>
+          </div>
+          <div className="flex gap-2">
+            {doctors.map((d) => (
+              <button key={d.name} onClick={() => { setDoctor(d.name); setStatusMessage(`Selected ${d.name} (${d.spec}, ₹${d.fee}).`); }}
+                className={`flex-1 py-2 px-1 rounded-lg border text-[10px] font-bold transition-all cursor-pointer ${doctor === d.name ? "border-primary bg-accent" : "border-border bg-card hover:bg-accent"}`}>
+                {d.name.replace("Dr. ", "Dr. ")}<br /><span className="font-medium text-muted-foreground">{d.spec} • ₹{d.fee}</span>
+              </button>
+            ))}
           </div>
         </section>
 
@@ -122,12 +149,12 @@ export default function App() {
           {/* Calendar Row */}
           <div className="bg-card rounded-xl border border-border p-3 shadow-sm">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-bold text-foreground">December 2026</span>
+              <span className="text-xs font-bold text-foreground">{monthNames[monthOffset]}</span>
               <div className="flex gap-1">
-                <button className="w-6 h-6 rounded bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors">
+                <button aria-label="Previous week" disabled={monthOffset === 0} onClick={() => { setMonthOffset(Math.max(0, monthOffset - 1)); setSelectedDate(String(baseDay - 7 + 1)); }} className="w-6 h-6 rounded bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors disabled:opacity-40 cursor-pointer">
                   <Icon icon="lucide:arrow-left" className="text-xs" />
                 </button>
-                <button className="w-6 h-6 rounded bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors">
+                <button aria-label="Next week" disabled={monthOffset === monthNames.length - 1} onClick={() => { setMonthOffset(Math.min(monthNames.length - 1, monthOffset + 1)); setSelectedDate(String(baseDay + 7 + 1)); }} className="w-6 h-6 rounded bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors disabled:opacity-40 cursor-pointer">
                   <Icon icon="lucide:arrow-right" className="text-xs" />
                 </button>
               </div>
@@ -173,7 +200,7 @@ export default function App() {
 
             {/* Available Time Slot Pills */}
             <div className="mt-4">
-              <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-2">Available Slots (Tomorrow)</p>
+              <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-2">Available Slots — {monthNames[monthOffset]} {selectedDate}</p>
               <div className="grid grid-cols-3 gap-2">
                 {slots.map((slot) => {
                   if (slot.disabled) {
@@ -220,6 +247,7 @@ export default function App() {
                 onChange={(e) => setPatientName(e.target.value)}
                 className="w-full bg-muted text-xs px-3 py-2 rounded-lg border border-transparent focus:border-primary focus:bg-card focus:outline-none transition-all" 
               />
+              {errors.name && <p className="text-[10px] font-semibold text-destructive mt-1">{errors.name}</p>}
             </div>
             <div>
               <label className="block text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">Reason for Visit</label>
@@ -242,6 +270,8 @@ export default function App() {
                 onChange={(e) => setPhone(e.target.value)}
                 className="w-full bg-muted text-xs px-3 py-2 rounded-lg border border-transparent focus:border-primary focus:bg-card focus:outline-none transition-all" 
               />
+              {errors.phone && <p className="text-[10px] font-semibold text-destructive mt-1">{errors.phone}</p>}
+              {errors.slot && <p className="text-[10px] font-semibold text-destructive mt-1">{errors.slot}</p>}
             </div>
           </div>
         </section>
@@ -258,7 +288,7 @@ export default function App() {
       {/* Booking Actions Footer */}
       <div className="absolute bottom-0 left-0 right-0 bg-card border-t border-border p-4 flex gap-3 z-10 shadow-lg">
         <button 
-          onClick={() => setStatusMessage("Booking cancelled. No slot was reserved.")}
+          onClick={handleCancel}
           className="flex-1 py-3 bg-muted text-foreground text-xs font-bold rounded-xl hover:bg-accent text-center transition-all cursor-pointer"
         >
           Cancel
@@ -286,11 +316,11 @@ export default function App() {
             <div className="bg-muted rounded-xl p-3 text-left space-y-2 text-xs">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Doctor:</span>
-                <span className="font-semibold text-foreground">Dr. Priya Nair</span>
+                <span className="font-semibold text-foreground">{doctor}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Date &amp; Time:</span>
-                <span className="font-semibold text-foreground">Dec {selectedDate}, 2026 at {selectedSlot}</span>
+                <span className="font-semibold text-foreground">{monthNames[monthOffset]} {selectedDate} at {selectedSlot} • Token #14</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Patient:</span>

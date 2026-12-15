@@ -191,3 +191,18 @@ input, select {
   color: #0f172a;
   flex: 1;
 }
+
+.top-nav button.active { background: #0284c7; color: #fff; border-color: #0284c7; font-weight: 700; }
+.info-box { color: #f8fafc; }
+input, select, textarea { background: #ffffff; }
+.btn-primary:disabled { opacity: .5; cursor: not-allowed; }
+.toast { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; border-radius: 10px; padding: .65rem 1rem; font-weight: 600; margin: .75rem 0; }
+.form-error { color: #b91c1c; font-weight: 600; font-size: .85rem; }
+.form-success { color: #047857; font-weight: 600; font-size: .85rem; }
+.tab-row { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.tab-row button { background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 999px; padding: .45rem .95rem; cursor: pointer; font-weight: 600; }
+.tab-row button.active { background: #0284c7; color: #fff; border-color: #0284c7; }
+.slot-grid { display: flex; flex-wrap: wrap; gap: .5rem; }
+.slot-grid button { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: .5rem .9rem; cursor: pointer; }
+.slot-grid button.active { background: #0284c7; color: #fff; border-color: #0284c7; font-weight: 700; }
+.slot-grid button:disabled { opacity: .4; cursor: not-allowed; text-decoration: line-through; }
