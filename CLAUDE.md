@@ -358,6 +358,7 @@ that executed the instruction adds the entry; newest entries go at the top.
 
 | Timestamp | Instruction code | Attempt | Result summary | Validation result | Commit / link | Next step |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-15 09:55 IST | INS-003 | 1 | Created test.md in repo root (TEST RUN via Form → Sheet → mirrored CSV queue, assigned to Pishach). | File present at repo root on branch ins/INS-003-test-run, verified by read-back; no test suite exists in repo, output attached in PR/report. | PR (this branch) | Human to review PR, merge, then tick Done and mark Status ✅ Good or ❌ Bad in the Sheet. |
 | 2026-12-14 16:50 IST | INS-001 | 1 | Added Section 8 (Instructions) with timestamp, instruction code, label, assigned agent, checkbox, validation, human-checked Good/Bad status, and execution params next to Status; added this Updates section below it; recurring monitoring of Muse-assigned rows started (every 30 minutes), including re-execution of rows marked Bad using their execution params. | Sections and all requested columns verified in CLAUDE.md after commit; monitor schedule confirmed active. | CLAUDE.md (this commit) | Human to check INS-001 and mark Status ✅ Good or ❌ Bad (with correction notes in Execution params if Bad). |
 
 Update entry rules:
