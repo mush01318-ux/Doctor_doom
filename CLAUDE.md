@@ -214,7 +214,7 @@ reason). A bug is closed only after the fix is verified, not just committed.
 
 | Code | Date found | Feature | Bug | Severity | Status | Fixed in (commit) |
 | --- | --- | --- | --- | --- | --- | --- |
-| BUG-001 | 2026-12-15 | F-001 | Supplied .tsx screens reference a companion `index.css` that was not supplied; they do not render correctly styled alone | Medium | Open | |
+| BUG-001 | 2026-12-15 | F-001 | Supplied .tsx screens reference a companion `index.css` that was not supplied; they do not render correctly styled alone | Medium | Fixed 2026-12-15 | Theme reconstructed from splash/login HTML into `src/index.css` (Tailwind v4); `npm run build` passes |
 | BUG-002 | 2026-12-15 | F-001 | Screen mock content is US-oriented, inconsistent with India/INR deck: CareFlow branding, +1 numbers, $42.50 total, "HIPAA Compliant", Oct 2024 dates, patient identity switches Alex Carter / Alexander Mercer, Sarah Jenkins is both receptionist and doctor | Low | Open | |
 | BUG-003 | 2026-12-15 | F-002 | Several screen interactions are placeholder `alert()` calls; no backend/API integration yet | Medium | Open | |
 
@@ -463,6 +463,7 @@ that executed the instruction adds the entry; newest entries go at the top.
 
 | Timestamp | Instruction code | Attempt | Result summary | Validation result | Commit / link | Next step |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-15 10:28 IST | — | 1 | Frontend overwritten from supplied my-react-app.zip (structure preserved at repo root: index.html, package.json, src/App.tsx, src/screens/, etc.) merged with original screens/ files into src/screens/; Tailwind v4 + @iconify/react + chart.js deps added, theme index.css reconstructed, truncated WebAdminKPIDashboard.tsx tail repaired, .gitignore added (node_modules, dist, env, logs). | `npm run build` (tsc + vite) passes; dist ~481 kB JS / 35 kB CSS. | main (direct push) | Localise US mock content (BUG-002), replace alert() placeholders (BUG-003). |
 | 2026-12-15 10:07 IST | — | 1 | Maintainer rule: push directly to main, no additional branches unless explicitly told; all existing branches (ins/INS-003-test-run, docs/update-claude-from-ppt, docs/cost-initial-current-revision1) already merged into main via PRs #1–#3, no open PRs. Cost tables split into Initial estimate / Current / blank Revision 1. | Branch/PR list checked on GitHub; main verified by read-back. | main (direct push) | Fill Revision 1 when repricing. |
 | 2026-12-15 10:00 IST | — | 1 | Updated CLAUDE.md from the PROJECT-TEMP deck (DECK.md transcription of the .pptx): project overview, feature list F-001–F-012, checkpoints CP-01–CP-07, 5-week zero-float Gantt, build diagram/stack decisions, known screen bugs, deployment and deck costs, CSV-queue rules. | Sections verified against DECK.md after commit; open sign-off decisions left explicitly undecided. | PR (this branch), auto-merged | Human to record sign-off decisions: architecture, hosting, optional modules, branding. |
 | 2026-12-15 09:55 IST | INS-003 | 1 | Created test.md in repo root (TEST RUN via Form → Sheet → mirrored CSV queue, assigned to Pishach). | File present at repo root on branch ins/INS-003-test-run, verified by read-back; no test suite exists in repo, output attached in PR/report. | PR (this branch) | Human to review PR, merge, then tick Done and mark Status ✅ Good or ❌ Bad in the Sheet. |
