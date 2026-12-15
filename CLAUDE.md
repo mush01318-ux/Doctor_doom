@@ -1,4 +1,11 @@
-# Doctordraft1 — Project Guide
+# PROJECT-TEMP — Project Guide
+
+Healthcare & clinic management ecosystem: patient app (Android & iOS), admin
+web portal, staff web portal, and website sync, all powered by a single
+central database. Source proposal: `PROJECT-TEMP-Draft_Final.pptx`
+(transcribed in `DECK.md`); pricing/evaluation notes in `HANDOFF.md`.
+Provider named in the deck: Firm xyz. Final product branding is undecided
+(supplied screens use CareFlow / CareFlow Pro).
 
 This file is the single source of truth for how this project is planned, built,
 tracked, and deployed. Keep it updated as work progresses — a stale checkbox or
@@ -16,9 +23,10 @@ an unlogged bug is worse than none.
 - Never write secrets, API keys, passwords, or card details in this file — only
   the *names* of environment variables.
 - Rows marked _example_ are placeholders. Replace them with real entries.
-- Work is assigned through the **Instructions** table (Section 8). Muse
-  repeatedly monitors that table and executes rows assigned to `Muse`;
-  results are summarized in **Updates** (Section 9).
+- Work is assigned through the Google Form → Google Sheet instruction queue,
+  read by agents as a mirrored published CSV (Section 8). Validation lives
+  only in the Sheet (dropdown or custom text), never in the form. Results are
+  summarized in **Updates** (Section 9) and `data/updates.csv`.
 
 ---
 
@@ -47,9 +55,18 @@ Status key: `Planned` → `In progress` → `In review` → `Done` (or `Dropped`
 
 | Done | Code | Feature | Priority | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
-| - [ ] | F-001 | _example: user login_ | High | Planned | _replace with a real feature_ |
-| - [ ] | F-002 | _example: dashboard_ | Medium | Planned | |
-| - [ ] | F-003 | | | Planned | |
+| - [ ] | F-001 | Patient app: mobile + OTP login, isolated personal records | High | Planned | Android & iOS, React Native preferred |
+| - [ ] | F-002 | Appointments: real-time slots, status tracking, automated reminders | High | Planned | Slot locking shared with website |
+| - [ ] | F-003 | Medicine orders: catalogue, Rx upload, COD/online pay, 7-stage tracking | High | Planned | Stock locking shared with website |
+| - [ ] | F-004 | My Care hub: clinic Rx PDFs, report uploads, treatment history | High | Planned | |
+| - [ ] | F-005 | Live lectures, health tips, quizzes, first-aid safety guide | Medium | Planned | YouTube Live assumed free in costing |
+| - [ ] | F-006 | Fitness sync: Health Connect & HealthKit steps/calories | Medium | Planned | Non-diagnostic only |
+| - [ ] | F-007 | Admin portal: RBAC, staff roles/permissions, schedules, inventory, reports, audit logs | High | Planned | Full owner control |
+| - [ ] | F-008 | Staff portal: reception check-ins, order packing, support queues | High | Planned | Financials & admin settings strictly hidden |
+| - [ ] | F-009 | Website sync: web bookings/orders into same central DB, live slot & stock locking | High | Planned | Scope TBD: full website vs booking widget/API |
+| - [ ] | F-010 | Non-health utilities: 9 calculators, notes, to-do, calendar, reminders, timer/stopwatch, weather, world clock, nearby places/map search | Low | Planned | Daily-retention tools; v1 vs phase 2 TBD |
+| - [ ] | F-011 | Government portal links: DigiLocker, Passport Seva, IRCTC | Low | Planned | External links |
+| - [ ] | F-012 | Optional vault: PIN/biometric document locker & QR/barcode scanner | Low | Planned | Sprint 1 inclusion undecided (deck sign-off item 3) |
 
 ### Per-feature checklist
 
@@ -76,8 +93,13 @@ project can safely roll back to or build on.
 
 | Code | Date | Checkpoint | Exit criteria (how we know it's done) | Status |
 | --- | --- | --- | --- | --- |
-| CP-01 | | _example: project setup complete_ | _repo created, app runs locally_ | Pending |
-| CP-02 | | | | Pending |
+| CP-01 | | Prototype sign-off & DB sync audit | Stakeholder sign-off recorded (architecture, hosting, optional modules); DB sync design audited | Pending |
+| CP-02 | | Core backend, RBAC & slot/order APIs | APIs working with RBAC; slot/order locking verified | Pending |
+| CP-03 | | Patient app + health SDKs + utilities | React Native app builds on Android & iOS; Health Connect/HealthKit sync verified | Pending |
+| CP-04 | | Admin/staff portals & live sync | Portals working against same DB; website sync conflict-free | Pending |
+| CP-05 | | Preflight testing (end of week 3) | Smoke & build verification passed before QA lock | Pending |
+| CP-06 | | Mandatory QA & real-device testing (weeks 4–5) | QA complete on real devices; no open Critical/High bugs | Pending |
+| CP-07 | | Store publishing & code handover (end of week 5) | Apps submitted/published; code and docs handed over | Pending |
 
 Checkpoint entry template:
 
@@ -100,28 +122,39 @@ Mermaid chart below automatically.
 
 ```mermaid
 gantt
-    title Doctordraft1 — Project Plan
+    title PROJECT-TEMP — 5-Week Handover Timeline (start date TBD)
     dateFormat YYYY-MM-DD
     axisFormat %d %b
 
-    section Planning
-    Requirements & design      :a1, 2026-01-01, 7d
-    section Build
-    Core features (F-001–F-003) :a2, after a1, 14d
-    Remaining features          :a3, after a2, 14d
-    section Launch
-    Testing & bug fixes         :a4, after a3, 7d
-    Deployment                  :milestone, after a4, 0d
+    section Week 1
+    Prototype sign-off & DB sync audit   :a1, 2027-01-04, 7d
+    section Weeks 1.5-2.5
+    Core backend, RBAC & slot/order APIs :a2, after a1, 7d
+    React Native app + health SDKs       :a3, after a1, 10d
+    Web admin/staff portals & live sync  :a4, after a1, 10d
+    section Week 3
+    Preflight testing                    :a5, after a3, 4d
+    section Weeks 4-5
+    Mandatory QA & real-device testing   :a6, after a5, 14d
+    Store publishing & code handover     :milestone, after a6, 0d
 ```
+
+Dates above are illustrative placeholders anchored to a Monday start; shift
+them once kickoff is fixed. The deck timeline is **zero float**: weeks 4–5
+are a locked QA period, and post-week-3 scope changes shift launch
+day-for-day.
 
 Same plan as a table (easier to edit quickly):
 
 | Phase | Start | End | Depends on | Status |
 | --- | --- | --- | --- | --- |
-| _example: Planning_ | | | — | Pending |
-| _example: Build_ | | | Planning | Pending |
-| _example: Testing_ | | | Build | Pending |
-| _example: Deployment_ | | | Testing | Pending |
+| Prototype sign-off & DB sync audit | Week 1 | Week 1 | Stakeholder sign-off | Pending |
+| Core backend, RBAC & slot/order APIs | Week 1.5 | Week 2 | CP-01 | Pending |
+| React Native app + health SDKs + utilities | Week 2 | Week 2.5 | CP-02 | Pending |
+| Web admin/staff portals & live sync | Week 2 | Week 2.5 | CP-02 | Pending |
+| Preflight testing (smoke & build verification) | End of week 3 | End of week 3 | CP-03, CP-04 | Pending |
+| Mandatory QA & real-device testing | Week 4 | Week 5 | CP-05 | Pending |
+| Store publishing & code handover | End of week 5 | End of week 5 | CP-06 | Pending |
 
 ---
 
@@ -131,13 +164,34 @@ Replace the placeholder boxes with the actual stack as it is decided.
 
 ```mermaid
 flowchart LR
-    User([User]) --> FE[Frontend<br/>_framework TBD_]
-    FE --> API[Backend / API<br/>_framework TBD_]
-    API --> DB[(Database<br/>_TBD_)]
-    API --> EXT[External services<br/>_auth / payments / AI — TBD_]
-    FE -. deployed on .-> HOST[Hosting<br/>_platform TBD_]
-    API -. deployed on .-> HOST
+    Patient([Patient app<br/>React Native, Android & iOS]) --> API[Central backend / API<br/>RBAC, slot & stock locking]
+    Admin([Admin web portal<br/>React/Next.js]) --> API
+    Staff([Staff web portal<br/>task-scoped, no financials]) --> API
+    Web([Website sync<br/>bookings & orders]) --> API
+    API --> DB[(Central database<br/>single source of truth)]
+    API --> EXT[External services<br/>SMS/OTP DLT, payments, YouTube Live, maps/weather]
+    Patient -. Health Connect / HealthKit .-> HEALTH[On-device health data<br/>non-diagnostic]
+    API -. deployed on .-> HOST[Hosting TBD<br/>Cloud VPS vs BaaS]
 ```
+
+**Stack decisions from the deck**
+
+- Mobile: **React Native (JS/TS) preferred** over Flutter/Dart — OTA JS fixes,
+  native UI components, 60–70% logic/type sharing with React/Next.js web
+  portals, larger hiring pool.
+- Architecture: Patient-Centric vs Clinic-Centric vs **Hybrid** — undecided;
+  deck pricing is based on Hybrid (5 weeks, zero float; the other two are
+  quoted at 4 weeks accelerated). Hybrid: decoupled, tiered SQL + blob,
+  isolated scaling/vaults, unified API gateway, multi-branch capable,
+  offline local cache + sync.
+- Backend hosting: **Cloud VPS** (DigitalOcean/AWS Lightsail, flat
+  ~₹2,500–₹3,500/mo, full control of PostgreSQL/Redis locks, manual patching
+  and security) vs **BaaS** (Supabase/Firebase, managed auth/real-time,
+  rigid logic for 7-stage orders and granular RBAC, usage-cost spikes and
+  lock-in) — undecided.
+- Sign-off still open (deck Section 09): selected architecture, backend
+  hosting, QR scanner & document locker in sprint 1, stakeholder opt-out
+  features, feedback, sign-off name/date.
 
 ### Build & run commands
 
@@ -160,7 +214,9 @@ reason). A bug is closed only after the fix is verified, not just committed.
 
 | Code | Date found | Feature | Bug | Severity | Status | Fixed in (commit) |
 | --- | --- | --- | --- | --- | --- | --- |
-| BUG-001 | | F-00X | _example: login button does nothing on mobile_ | Medium | Open | |
+| BUG-001 | 2026-12-15 | F-001 | Supplied .tsx screens reference a companion `index.css` that was not supplied; they do not render correctly styled alone | Medium | Open | |
+| BUG-002 | 2026-12-15 | F-001 | Screen mock content is US-oriented, inconsistent with India/INR deck: CareFlow branding, +1 numbers, $42.50 total, "HIPAA Compliant", Oct 2024 dates, patient identity switches Alex Carter / Alexander Mercer, Sarah Jenkins is both receptionist and doctor | Low | Open | |
+| BUG-003 | 2026-12-15 | F-002 | Several screen interactions are placeholder `alert()` calls; no backend/API integration yet | Medium | Open | |
 
 Severity key: **Critical** (app unusable / data loss) · **High** (core feature
 broken) · **Medium** (feature impaired, workaround exists) · **Low** (cosmetic).
@@ -235,14 +291,16 @@ New update entry (Section 9, newest at the top):
 
 | Item | Details |
 | --- | --- |
-| Environment | _production / staging_ |
-| Platform | _TBD_ |
-| Live URL | _TBD_ |
+| Environment | production / staging (TBD) |
+| Platform | TBD — Cloud VPS (DigitalOcean/AWS Lightsail) vs BaaS (Supabase/Firebase) |
+| Live URL | TBD |
 | Branch deployed | `main` |
 | Build command | `TBD` |
-| Deploy trigger | _manual / auto-deploy on push to `main`_ |
-| Environment variables (names only) | _e.g. `DATABASE_URL`, `API_KEY` — never the values_ |
-| Rollback steps | _how to return to the previous working version_ |
+| Deploy trigger | TBD |
+| Environment variables (names only) | e.g. `DATABASE_URL`, SMS/OTP provider keys, payment keys — never the values |
+| Rollback steps | TBD once hosting is chosen |
+| Store publishing | Google Play Console + Apple Developer Program; store approval risk noted in deck (HealthKit scrutiny) |
+| Pre-launch setup | DLT SMS registration, SSL, server setup (₹17,100 one-time in deck) |
 
 Deployment checklist:
 
@@ -268,19 +326,25 @@ never delete history, mark it `Cancelled` instead.
 
 | Item | Category | One-time / Recurring | Cost (₹) | Billing cycle | Renewal date | Status | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| _example: domain name_ | Domain | Recurring | | Yearly | | Active | |
-| _example: hosting_ | Hosting | Recurring | | Monthly | | Active | |
-| _example: database_ | Database | Recurring | | Monthly | | Active | |
-| _example: third-party API_ | API | Recurring | | Monthly | | Active | |
-| _example: design / dev tools_ | Tools | One-time | | — | — | Active | |
+| UI/UX prototype + React Native apps + web portals + backend | Build | One-time | 3,65,000 | — | — | Quoted | Deck: "raw internal engineering outlay" (Hybrid); margin/GST treatment unclear |
+| Google Play Console | Store | One-time | ~2,300 | Lifetime | — | Quoted | $25 |
+| Apple Developer Program | Store | Recurring | ~8,700 | Yearly | | Quoted | $99/yr |
+| Deployment setup (DLT SMS + SSL + server) | Setup | One-time | 17,100 | — | — | Quoted | Pre-launch |
+| Cloud, DB, SMS/OTP & maintenance allocation | Hosting/Ops | Recurring | ~12,200 | Monthly | | Quoted | Deck claims 15k–50k MAU; YouTube Live free. Tight at 15k MAU with SMS OTP/reminders, likely insufficient at 50k — see HANDOFF.md |
 
 Cost summary (keep updated):
 
 | Total | Amount (₹) |
 | --- | --- |
-| One-time costs so far | |
-| Recurring — per month | |
-| Recurring — per year | |
+| One-time costs so far | 3,84,400 quoted (3,65,000 + 2,300 + 17,100) |
+| Recurring — per month | ~12,200 quoted |
+| Recurring — per year | ~1,55,100 quoted (12,200×12 + 8,700) |
+
+Unpriced/unclear in the deck: GST, payment-gateway fees, legal/DPDP work,
+security testing, training, content entry, data migration, support hours/SLA,
+backup/disaster recovery, IP/source-code handover terms. See `HANDOFF.md`
+for the full pricing evaluation (lean MVP est. ₹5–8 lakh / 8–12 weeks;
+small-agency production est. ₹8–14 lakh / 12–16 weeks).
 
 Cost rules:
 
@@ -293,9 +357,18 @@ Cost rules:
 
 ## 8. Instructions
 
-This table is the work queue for this project. Add a row to assign work;
-Muse repeatedly monitors this table (every 30 minutes) and follows through
-on every row whose **Assigned agent** is `Muse`.
+The live work queue is the Google Form → Google Sheet queue, read by agents
+as a mirrored published CSV of the Instructions worksheet (no direct
+CLAUDE.md↔Google sync). Instructions are entered via the form (Label,
+Assigned agent, Instruction, Execution params); **Validation is not a form
+question** — it lives only in the Sheet as a dropdown/custom-text column,
+filled by the human after submission. A row with blank/`none` Validation is
+not ready and must not be executed. This table is the legacy/reference copy;
+INS-001 below is historical. Agents: `pishach` executes only rows assigned
+to `pishach`/`Muse (pishach)`; generic `Muse` rows belong to the other
+Muse. Validated pishach PRs are auto-merged to `main` (maintainer
+authorisation, 2026-12-15); other agents' PRs and blocked/ambiguous work are
+never auto-merged.
 
 | Done | Timestamp | Instruction code | Label | Assigned agent | Instruction | Validation | Status (checked by human) | Execution params |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -358,6 +431,7 @@ that executed the instruction adds the entry; newest entries go at the top.
 
 | Timestamp | Instruction code | Attempt | Result summary | Validation result | Commit / link | Next step |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-15 10:00 IST | — | 1 | Updated CLAUDE.md from the PROJECT-TEMP deck (DECK.md transcription of the .pptx): project overview, feature list F-001–F-012, checkpoints CP-01–CP-07, 5-week zero-float Gantt, build diagram/stack decisions, known screen bugs, deployment and deck costs, CSV-queue rules. | Sections verified against DECK.md after commit; open sign-off decisions left explicitly undecided. | PR (this branch), auto-merged | Human to record sign-off decisions: architecture, hosting, optional modules, branding. |
 | 2026-12-15 09:55 IST | INS-003 | 1 | Created test.md in repo root (TEST RUN via Form → Sheet → mirrored CSV queue, assigned to Pishach). | File present at repo root on branch ins/INS-003-test-run, verified by read-back; no test suite exists in repo, output attached in PR/report. | PR (this branch) | Human to review PR, merge, then tick Done and mark Status ✅ Good or ❌ Bad in the Sheet. |
 | 2026-12-14 16:50 IST | INS-001 | 1 | Added Section 8 (Instructions) with timestamp, instruction code, label, assigned agent, checkbox, validation, human-checked Good/Bad status, and execution params next to Status; added this Updates section below it; recurring monitoring of Muse-assigned rows started (every 30 minutes), including re-execution of rows marked Bad using their execution params. | Sections and all requested columns verified in CLAUDE.md after commit; monitor schedule confirmed active. | CLAUDE.md (this commit) | Human to check INS-001 and mark Status ✅ Good or ❌ Bad (with correction notes in Execution params if Bad). |
 
