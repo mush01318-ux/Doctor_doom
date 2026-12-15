@@ -30,8 +30,8 @@ export default function App() {
         <button onClick={() => setScreen('web-staff')}>Web Staff (full)</button>
       </nav>
 
-      {screen === 'splash' && <SplashScreen onGetStarted={() => setScreen('login')} />}
-      {screen === 'login' && <PatientLogin onLoginSuccess={() => setScreen('home')} />}
+      {screen === 'splash' && <SplashScreen onGetStarted={() => setScreen('login')} onLogin={() => setScreen('login')} />}
+      {screen === 'login' && <PatientLogin onBack={() => setScreen('splash')} onLoginSuccess={(role) => setScreen(role === 'patient' ? 'home' : role === 'staff' ? 'staff' : 'admin')} />}
       {screen === 'home' && <PatientHome onBookNew={() => setScreen('book')} />}
       {screen === 'book' && <BookAppointment />}
       {screen === 'staff' && <StaffReception />}
