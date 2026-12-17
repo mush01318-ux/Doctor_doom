@@ -1,42 +1,46 @@
 import { useState } from 'react';
 import SplashScreen from './screens/SplashScreen';
 import PatientLogin from './screens/PatientLogin';
-import PatientHome from './screens/PatientHome';
-import BookAppointment from './screens/BookAppointment';
-import StaffReception from './screens/StaffReception';
-import AdminDashboard from './screens/AdminDashboard';
 import PatientMobileHomeDashboard from './screens/PatientMobileHomeDashboard';
 import PatientMobileAppointmentBooking from './screens/PatientMobileAppointmentBooking';
 import WebAdminKPIDashboard from './screens/WebAdminKPIDashboard';
 import WebStaffReceptionWorkspace from './screens/WebStaffReceptionWorkspace';
+import type { ScreenKey } from './screens/interactions';
 
-type ScreenKey = 'splash' | 'login' | 'home' | 'book' | 'staff' | 'admin' | 'mobile-home' | 'mobile-book' | 'web-admin' | 'web-staff';
+const NAV: { key: ScreenKey; label: string }[] = [
+  { key: 'splash', label: 'Splash' },
+  { key: 'login', label: 'Login' },
+  { key: 'home', label: 'Home' },
+  { key: 'booking', label: 'Booking' },
+  { key: 'web-admin', label: 'Web Admin' },
+  { key: 'web-staff', label: 'Web Staff' },
+];
 
 export default function App() {
   const [screen, setScreen] = useState<ScreenKey>('splash');
-
+  const mobile = screen === 'splash' || screen === 'login' || screen === 'home' || screen === 'booking';
   return (
-    <div className="container">
-      <nav className="top-nav" aria-label="Prototype screens">
-        {([
-          ['splash', 'Splash'], ['login', 'Login'], ['home', 'Patient Home'], ['book', 'Book'],
-          ['staff', 'Reception'], ['admin', 'Admin'], ['mobile-home', 'Mobile Home (full)'],
-          ['mobile-book', 'Mobile Booking (full)'], ['web-admin', 'Web Admin (full)'], ['web-staff', 'Web Staff (full)'],
-        ] as [ScreenKey, string][]).map(([key, label]) => (
-          <button key={key} className={screen === key ? 'active' : ''} aria-current={screen === key ? 'page' : undefined} onClick={() => setScreen(key)}>{label}</button>
+    <div className="min-h-screen bg-slate-200">
+      <nav className="sticky top-0 z-50 flex flex-wrap justify-center gap-1 bg-white/95 backdrop-blur px-3 py-2 shadow-sm">
+        {NAV.map((n) => (
+          <button
+            key={n.key}
+            onClick={() => setScreen(n.key)}
+            aria-current={screen === n.key ? 'page' : undefined}
+            className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${screen === n.key ? 'bg-sky-600 text-white' : 'text-slate-600 hover:bg-sky-50'}`}
+          >
+            {n.label}
+          </button>
         ))}
       </nav>
-
-      {screen === 'splash' && <div className="phone-frame"><SplashScreen onGetStarted={() => setScreen('login')} onLogin={() => setScreen('login')} /></div>}
-      {screen === 'login' && <div className="phone-frame"><PatientLogin onBack={() => setScreen('splash')} onLoginSuccess={(role) => setScreen(role === 'patient' ? 'mobile-home' : role === 'staff' ? 'web-staff' : 'web-admin')} /></div>}
-      {screen === 'home' && <div className="phone-frame"><PatientHome onBookNew={() => setScreen('book')} /></div>}
-      {screen === 'book' && <div className="phone-frame"><BookAppointment /></div>}
-      {screen === 'staff' && <StaffReception />}
-      {screen === 'admin' && <AdminDashboard />}
-      {screen === 'mobile-home' && <div className="phone-frame"><PatientMobileHomeDashboard /></div>}
-      {screen === 'mobile-book' && <div className="phone-frame"><PatientMobileAppointmentBooking onBack={() => setScreen('mobile-home')} /></div>}
-      {screen === 'web-admin' && <WebAdminKPIDashboard />}
-      {screen === 'web-staff' && <WebStaffReceptionWorkspace />}
+      <div className={mobile ? 'mx-auto w-full max-w-[430px] shadow-2xl' : 'w-full'}>
+        {screen === 'splash' && <SplashScreen onNavigate={setScreen} />}
+        {screen === 'login' && <PatientLogin onNavigate={setScreen} />}
+        {screen === 'home' && <PatientMobileHomeDashboard onNavigate={setScreen} />}
+        {screen === 'booking' && <PatientMobileAppointmentBooking onNavigate={setScreen} />}
+        {screen === 'web-admin' && <WebAdminKPIDashboard onNavigate={setScreen} />}
+        {screen === 'web-staff' && <WebStaffReceptionWorkspace onNavigate={setScreen} />}
+      </div>
     </div>
   );
 }

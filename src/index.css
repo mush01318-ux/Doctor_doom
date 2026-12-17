@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
       @theme inline {
         --color-background: var(--background);
@@ -101,139 +102,30 @@
         --accent-text: #667580;
         --destructive-text: #DB2E34;
         }
+.brand-gradient { background-image: linear-gradient(135deg, var(--primary), var(--accent)); }
+      .shadow-theme {
+        box-shadow:
+          calc(var(--shadow-offset-x, 0) * 1px) calc(var(--shadow-offset-y, 10) * 1px)
+          calc(var(--shadow-blur, 30) * 1px) calc(var(--shadow-spread, -8) * 1px)
+          var(--shadow-color, rgba(15, 23, 42, 0.12));
+      }
 
-/* App shell classes (from my-react-app) */
-.container {
-  max-width: 820px;
-  margin: 0 auto;
-}
-
-.top-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
-}
-
-.top-nav button, .btn-secondary {
-  background: #ffffff;
-  color: #0f172a;
-  border: 1px solid #e2e8f0;
-  padding: 0.5rem 0.9rem;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.btn-primary {
-  background: #2563eb;
-  color: #ffffff;
-  border: none;
-  padding: 0.6rem 1.1rem;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-.screen-card {
-  background: #ffffff;
-  border-radius: 12px;
-  padding: 1.75rem;
-}
-
-.center {
-  text-align: center;
-}
-
-.stack {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.row-between {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-}
-
-.row-gap {
-  display: flex;
-  gap: 0.75rem;
-}
-
-.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;
-  margin-top: 1rem;
-}
-
-.info-box {
-  background: #0f172a;
-  padding: 1rem;
-  border-radius: 8px;
-}
-
-.badge {
-  display: inline-block;
-  background: #1d4ed8;
-  padding: 0.25rem 0.65rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-}
-
-input, select {
-  padding: 0.6rem;
-  border-radius: 8px;
-  border: 1px solid #e2e8f0;
-  background: #0f172a;
-  color: #0f172a;
-  flex: 1;
-}
-
-.top-nav button.active { background: #0284c7; color: #fff; border-color: #0284c7; font-weight: 700; }
-.info-box { color: #f8fafc; }
-input, select, textarea { background: #ffffff; }
-.btn-primary:disabled { opacity: .5; cursor: not-allowed; }
-.toast { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; border-radius: 10px; padding: .65rem 1rem; font-weight: 600; margin: .75rem 0; }
-.form-error { color: #b91c1c; font-weight: 600; font-size: .85rem; }
-.form-success { color: #047857; font-weight: 600; font-size: .85rem; }
-.tab-row { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
-.tab-row button { background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 999px; padding: .45rem .95rem; cursor: pointer; font-weight: 600; }
-.tab-row button.active { background: #0284c7; color: #fff; border-color: #0284c7; }
-.slot-grid { display: flex; flex-wrap: wrap; gap: .5rem; }
-.slot-grid button { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: .5rem .9rem; cursor: pointer; }
-.slot-grid button.active { background: #0284c7; color: #fff; border-color: #0284c7; font-weight: 700; }
-.slot-grid button:disabled { opacity: .4; cursor: not-allowed; text-decoration: line-through; }
-
-/* ---- Sample-UI shell (2026-12-17 rebuild) ---- */
-body { background: #eef2f7; font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #0f172a; }
-.container { max-width: none; margin: 0; }
-.top-nav {
-  position: sticky; top: 0; z-index: 100; margin: 0; padding: .6rem 1rem;
-  background: rgba(255,255,255,.95); backdrop-filter: blur(6px);
-  border-bottom: 1px solid #e2e8f0; box-shadow: 0 1px 8px rgba(15,23,42,.05);
-}
-.top-nav button { border-radius: 999px; font-size: .8rem; font-weight: 600; color: #475569; }
-.top-nav button:hover { border-color: #7dd3fc; color: #0284c7; }
-.top-nav button.active { background: #0284c7; color: #fff; border-color: #0284c7; box-shadow: 0 4px 12px rgba(2,132,199,.3); }
-.phone-frame {
-  width: min(430px, 100%); margin: 0 auto; background: #f8fafc;
-  box-shadow: 0 0 0 1px #e2e8f0, 0 18px 50px rgba(15,23,42,.14);
-  min-height: calc(100vh - 57px); position: relative;
-}
-.phone-frame > div { min-height: calc(100vh - 57px); }
-/* Simple screens harmonised with sample cards/colours */
-.screen-card {
-  max-width: 430px; margin: 1.25rem auto; border: 1px solid #e2e8f0;
-  border-radius: 20px; box-shadow: 0 4px 18px rgba(15,23,42,.06); padding: 1.4rem;
-}
-.screen-card h2 { font-size: 1.25rem; font-weight: 800; letter-spacing: -.01em; }
-.btn-primary { background: #0284c7; border-radius: 14px; padding: .75rem 1.2rem; box-shadow: 0 6px 16px rgba(2,132,199,.25); }
-.btn-primary:hover { background: #0369a1; }
-.btn-secondary { border-radius: 14px; font-weight: 600; }
-.info-box { background: #f0f9ff; color: #0f172a; border: 1px solid #e0f2fe; border-radius: 16px; }
-.badge { background: #0284c7; color: #fff; font-weight: 700; }
-input, select, textarea { border-radius: 12px; }
-.tab-row button.active, .slot-grid button.active { background: #0284c7; border-color: #0284c7; }
+      /* Brand colours used as TEXT resolve to a legibility-adjusted variant.
+       *
+       * --primary and friends are tuned to look right as FILLS; painted as text
+       * on the page they are routinely too light — a #16A34A "+8.4%" on a white
+       * card measures 3.3:1. The --*-text tokens are the same hue and chroma
+       * with lightness nudged just far enough to clear AA on the page and card
+       * surfaces, so fills keep the exact brand colour while text becomes
+       * readable.
+       *
+       * This block is intentionally UNLAYERED: unlayered declarations outrank
+       * every cascade layer, so these beat Tailwind's own text-* utilities. The
+       * var() fallbacks leave documents that predate the derived tokens
+       * rendering exactly as before.
+       */
+      .text-primary { color: var(--primary-text, var(--primary)); }
+      .text-secondary { color: var(--secondary-text, var(--secondary)); }
+      .text-tertiary { color: var(--tertiary-text, var(--tertiary)); }
+      .text-accent { color: var(--accent-text, var(--accent)); }
+      .text-destructive { color: var(--destructive-text, var(--destructive)); }
