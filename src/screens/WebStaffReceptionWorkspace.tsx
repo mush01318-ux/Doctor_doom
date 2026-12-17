@@ -271,11 +271,7 @@ export default function App() {
         {/* Sidebar Footer / Staff Profile */}
         <div className="p-4 border-t border-border bg-muted/30">
           <div className="flex items-center gap-3 mb-3">
-            <img
-              src="https://randomuser.me/api/portraits/women/44.jpg"
-              alt="Staff Profile"
-              className="w-9 h-9 rounded-full object-cover"
-            />
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal-100 text-xs font-extrabold text-teal-700">SK</span>
             <div className="flex-1 min-w-0">
               <h4 className="text-xs font-bold text-foreground truncate">Sneha Kulkarni</h4>
               <p className="text-[10px] text-muted-foreground truncate">Lead Receptionist</p>

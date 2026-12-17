@@ -27,14 +27,14 @@ export default function App() {
         ))}
       </nav>
 
-      {screen === 'splash' && <SplashScreen onGetStarted={() => setScreen('login')} onLogin={() => setScreen('login')} />}
-      {screen === 'login' && <PatientLogin onBack={() => setScreen('splash')} onLoginSuccess={(role) => setScreen(role === 'patient' ? 'home' : role === 'staff' ? 'staff' : 'admin')} />}
-      {screen === 'home' && <PatientHome onBookNew={() => setScreen('book')} />}
-      {screen === 'book' && <BookAppointment />}
+      {screen === 'splash' && <div className="phone-frame"><SplashScreen onGetStarted={() => setScreen('login')} onLogin={() => setScreen('login')} /></div>}
+      {screen === 'login' && <div className="phone-frame"><PatientLogin onBack={() => setScreen('splash')} onLoginSuccess={(role) => setScreen(role === 'patient' ? 'mobile-home' : role === 'staff' ? 'web-staff' : 'web-admin')} /></div>}
+      {screen === 'home' && <div className="phone-frame"><PatientHome onBookNew={() => setScreen('book')} /></div>}
+      {screen === 'book' && <div className="phone-frame"><BookAppointment /></div>}
       {screen === 'staff' && <StaffReception />}
       {screen === 'admin' && <AdminDashboard />}
-      {screen === 'mobile-home' && <PatientMobileHomeDashboard />}
-      {screen === 'mobile-book' && <PatientMobileAppointmentBooking onBack={() => setScreen('mobile-home')} />}
+      {screen === 'mobile-home' && <div className="phone-frame"><PatientMobileHomeDashboard /></div>}
+      {screen === 'mobile-book' && <div className="phone-frame"><PatientMobileAppointmentBooking onBack={() => setScreen('mobile-home')} /></div>}
       {screen === 'web-admin' && <WebAdminKPIDashboard />}
       {screen === 'web-staff' && <WebStaffReceptionWorkspace />}
     </div>

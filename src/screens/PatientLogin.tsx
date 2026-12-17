@@ -83,188 +83,141 @@ export default function PatientLogin({ onLoginSuccess, onBack }: PatientLoginPro
   };
 
   return (
-    <div className="mx-auto flex min-h-[80vh] w-full max-w-md flex-col bg-background font-sans text-foreground">
-      <header className="flex items-center gap-3 px-5 pt-5">
-        <button
-          type="button"
-          onClick={onBack}
-          aria-label="Back"
-          className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-foreground transition-colors hover:bg-accent"
-        >
-          <Icon icon="lucide:arrow-left" className="text-base" />
+    <div className="flex min-h-[calc(100vh-57px)] w-full flex-col bg-[#f8fafc] font-sans text-[#0f172a]">
+      <div className="flex items-center justify-between bg-white px-6 pt-4 text-[13px] font-semibold text-slate-500">
+        <span>09:41</span>
+        <span className="flex items-center gap-1.5">
+          <Icon icon="lucide:signal" className="text-sm" />
+          <Icon icon="lucide:wifi" className="text-sm" />
+          <Icon icon="lucide:battery-medium" className="text-base" />
+        </span>
+      </div>
+
+      <header className="relative flex items-center justify-center border-b border-slate-200 bg-white px-6 py-4">
+        <button type="button" onClick={onBack} aria-label="Back"
+          className="absolute left-6 flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 transition hover:bg-sky-100">
+          <Icon icon="lucide:arrow-left" className="text-lg" />
         </button>
         <div className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Icon icon="lucide:heart-pulse" className="text-base" />
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0284c7] text-white shadow-sm">
+            <Icon icon="lucide:activity" className="text-lg" />
           </span>
-          <span className="font-heading text-base font-extrabold tracking-tight">
-            ClinicCare <span className="text-primary">Pro</span>
-          </span>
+          <span className="text-lg font-extrabold tracking-tight">ClinicCare Mobile</span>
         </div>
       </header>
 
-      <section className="px-5 pt-7">
-        <h1 className="font-heading text-2xl font-extrabold">Welcome back</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Sign in with your mobile number — we’ll send a one-time password.
+      <section className="px-6 pt-9 text-center">
+        <svg viewBox="0 0 96 96" className="mx-auto h-[76px] w-[76px] drop-shadow-lg" role="img" aria-label="Secure login shield">
+          <defs><linearGradient id="shield" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7dd3fc"/><stop offset="1" stopColor="#0284c7"/></linearGradient></defs>
+          <path d="M48 6l32 10v26c0 24-14 39-32 48C30 81 16 66 16 42V16z" fill="url(#shield)" stroke="#bae6fd" strokeWidth="3"/>
+          <path d="M42 30h12v12h12v12H54v12H42V54H30V42h12z" fill="#fff"/>
+        </svg>
+        <h1 className="mt-6 text-[27px] font-extrabold tracking-tight">
+          {role === 'patient' ? 'Patient' : role === 'staff' ? 'Staff' : 'Admin'} Secure Login
+        </h1>
+        <p className="mx-auto mt-2 max-w-[320px] text-sm leading-relaxed text-slate-500">
+          Enter your registered mobile number to receive a secure one-time verification code.
         </p>
-      </section>
-
-      {/* Role tabs */}
-      <section className="px-5 pt-5">
-        <div className="grid grid-cols-3 gap-1 rounded-2xl border border-border bg-card p-1 shadow-sm" role="tablist">
+        {/* Discreet role selector */}
+        <div className="mx-auto mt-4 flex w-fit rounded-full border border-slate-200 bg-white p-1 shadow-sm" role="tablist" aria-label="Login role">
           {ROLES.map((r) => (
-            <button
-              key={r.key}
-              type="button"
-              role="tab"
-              aria-selected={role === r.key}
+            <button key={r.key} type="button" role="tab" aria-selected={role === r.key}
               onClick={() => { setRole(r.key); setError(''); }}
-              className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold transition-all ${
-                role === r.key
-                  ? 'bg-primary text-primary-foreground shadow-md'
-                  : 'text-muted-foreground hover:bg-accent hover:text-foreground'
-              }`}
-            >
-              <Icon icon={r.icon} className="text-sm" />
+              className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${role === r.key ? 'bg-[#0284c7] text-white shadow' : 'text-slate-500 hover:text-[#0284c7]'}`}>
               {r.label}
             </button>
           ))}
         </div>
-        <p className="pt-2 text-center text-[11px] text-muted-foreground">
-          {ROLES.find((r) => r.key === role)?.hint}
-        </p>
       </section>
 
-      {notice && (
-        <div className="mx-5 mt-4 rounded-xl bg-accent px-4 py-2.5 text-xs font-semibold text-accent-foreground">
-          {notice}
-        </div>
-      )}
-      {error && (
-        <div className="mx-5 mt-4 rounded-xl bg-destructive/10 px-4 py-2.5 text-xs font-semibold text-destructive">
-          {error}
-        </div>
-      )}
+      {notice && <div className="mx-6 mt-5 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-2.5 text-xs font-semibold text-sky-800">{notice}</div>}
+      {error && <div className="mx-6 mt-5 rounded-2xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-semibold text-red-700">{error}</div>}
 
       {step === 'phone' ? (
-        <form onSubmit={sendOtp} className="space-y-4 px-5 pt-5" noValidate>
-          <div>
-            <label htmlFor="phone" className="text-xs font-bold">Mobile number</label>
-            <div className="mt-1.5 flex items-center gap-2 rounded-xl border border-border bg-card px-3.5 py-3 shadow-sm focus-within:border-primary">
-              <Icon icon="lucide:smartphone" className="text-base text-muted-foreground" />
-              <span className="text-sm font-bold">+91</span>
-              <input
-                id="phone"
-                type="tel"
-                inputMode="numeric"
-                autoComplete="tel-national"
-                placeholder="98765 43210"
-                value={phone}
-                onChange={(e) => { setPhone(e.target.value); setError(''); }}
-                className="w-full bg-transparent text-sm font-semibold outline-none placeholder:text-muted-foreground"
-              />
-              {phoneValid && <Icon icon="lucide:check-circle" className="text-base text-tertiary" />}
-            </div>
-            <p className="pt-1.5 text-[11px] text-muted-foreground">
-              10-digit Indian mobile number. OTP is sent by SMS.
-            </p>
-          </div>
-
-          <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-muted-foreground">
-            <input
-              type="checkbox"
-              checked={agreed}
-              onChange={(e) => setAgreed(e.target.checked)}
-              className="mt-0.5 h-4 w-4 accent-[var(--primary)]"
-            />
-            <span>
-              I agree to ClinicCare’s <span className="font-semibold text-primary underline">Terms of Service</span> and{' '}
-              <span className="font-semibold text-primary underline">Privacy Policy</span>.
+        <form onSubmit={sendOtp} className="px-6 pt-7" noValidate>
+          <label htmlFor="phone" className="text-xs font-bold uppercase tracking-wider text-slate-500">Mobile Number</label>
+          <div className="mt-2 flex gap-2.5">
+            <span className="flex items-center gap-1 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-[15px] font-semibold shadow-sm">
+              +91 <Icon icon="lucide:chevron-down" className="text-sm text-slate-400" />
             </span>
+            <div className="flex flex-1 items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm focus-within:border-[#0284c7]">
+              <Icon icon="lucide:smartphone" className="text-slate-400" />
+              <input id="phone" type="tel" inputMode="numeric" autoComplete="tel-national"
+                placeholder="98765 43210" value={phone}
+                onChange={(e) => { setPhone(e.target.value); setError(''); }}
+                className="w-full bg-transparent text-[15px] font-medium outline-none placeholder:text-slate-400" />
+              {phoneValid && <Icon icon="lucide:check-circle-2" className="text-teal-500" />}
+            </div>
+          </div>
+          <p className="pt-2 text-xs text-slate-400">10-digit Indian mobile number. OTP is sent by SMS / WhatsApp.</p>
+
+          <label className="mt-5 flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-slate-500">
+            <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)}
+              className="mt-0.5 h-4 w-4 accent-[#0284c7]" />
+            <span>I agree to ClinicCare’s <span className="font-semibold text-[#0284c7] underline">Terms of Service</span> and{' '}
+              <span className="font-semibold text-[#0284c7] underline">Privacy Policy</span>.</span>
           </label>
 
-          <button
-            type="submit"
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3.5 text-sm font-bold text-primary-foreground shadow-md transition-all hover:bg-primary/90 disabled:opacity-50"
-            disabled={!phoneValid}
-          >
-            Send OTP
-            <Icon icon="lucide:message-square" className="text-base" />
+          <button type="submit" disabled={!phoneValid}
+            className="mt-7 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#0284c7] py-4 text-[16px] font-bold text-white shadow-lg shadow-sky-600/25 transition hover:bg-sky-700 disabled:opacity-50">
+            Send OTP <Icon icon="lucide:message-square" />
           </button>
         </form>
       ) : (
-        <form onSubmit={verify} className="space-y-4 px-5 pt-5" noValidate>
-          <div>
-            <label className="text-xs font-bold">Enter 6-digit OTP</label>
-            <div className="mt-2 flex justify-between gap-2">
-              {otp.map((d, i) => (
-                <input
-                  key={i}
-                  ref={(el) => { otpRefs.current[i] = el; }}
-                  type="text"
-                  inputMode="numeric"
-                  autoComplete={i === 0 ? 'one-time-code' : 'off'}
-                  maxLength={6}
-                  value={d}
-                  onChange={(e) => setOtpDigit(i, e.target.value)}
-                  onKeyDown={(e) => otpKeyDown(i, e)}
-                  className="h-12 w-full rounded-xl border border-border bg-card text-center font-heading text-lg font-extrabold shadow-sm outline-none focus:border-primary"
-                />
-              ))}
+        <form onSubmit={verify} className="px-6 pt-7" noValidate>
+          <label className="text-xs font-bold uppercase tracking-wider text-slate-500">Mobile Number</label>
+          <div className="mt-2 flex gap-2.5">
+            <span className="flex items-center rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-[15px] font-semibold shadow-sm">+91</span>
+            <div className="flex flex-1 items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm">
+              <span className="flex items-center gap-2 text-[15px] font-medium"><Icon icon="lucide:smartphone" className="text-slate-400" />{digits}</span>
+              <button type="button" onClick={() => { setStep('phone'); setError(''); setNotice(''); }}
+                className="text-xs font-bold text-[#0284c7] hover:underline">Change</button>
             </div>
           </div>
 
-          <button
-            type="submit"
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3.5 text-sm font-bold text-primary-foreground shadow-md transition-all hover:bg-primary/90 disabled:opacity-50"
-            disabled={otp.join('').length !== 6}
-          >
-            Verify &amp; Continue
-            <Icon icon="lucide:arrow-right" className="text-base" />
-          </button>
-
-          <div className="flex items-center justify-between text-xs font-semibold">
-            <button
-              type="button"
-              onClick={() => { setStep('phone'); setError(''); setNotice(''); }}
-              className="text-primary hover:underline"
-            >
-              Change number
-            </button>
-            <button
-              type="button"
-              onClick={resend}
-              disabled={resendIn > 0}
-              className="text-primary hover:underline disabled:text-muted-foreground disabled:no-underline"
-            >
-              {resendIn > 0 ? `Resend OTP in ${resendIn}s` : 'Resend OTP'}
-            </button>
+          <div className="mt-5 rounded-3xl border border-sky-100 bg-sky-50/70 p-4">
+            <div className="flex items-center justify-between">
+              <label className="text-xs font-bold uppercase tracking-wider text-slate-500">Verification Code</label>
+              <button type="button" onClick={resend} disabled={resendIn > 0}
+                className="flex items-center gap-1 text-xs font-semibold text-slate-700 disabled:text-slate-500">
+                <Icon icon="lucide:clock" className="text-sm" />
+                {resendIn > 0 ? `Resend in 0:${String(resendIn).padStart(2, '0')}` : 'Resend OTP'}
+              </button>
+            </div>
+            <div className="mt-3 flex justify-between gap-2">
+              {otp.map((d, i) => (
+                <input key={i} ref={(el) => { otpRefs.current[i] = el; }} type="text" inputMode="numeric"
+                  autoComplete={i === 0 ? 'one-time-code' : 'off'} maxLength={6} value={d} placeholder="-"
+                  onChange={(e) => setOtpDigit(i, e.target.value)} onKeyDown={(e) => otpKeyDown(i, e)}
+                  className="h-14 w-full rounded-2xl border border-slate-200 bg-white text-center text-xl font-extrabold shadow-sm outline-none placeholder:text-slate-300 focus:border-[#0284c7] focus:ring-2 focus:ring-sky-200" />
+              ))}
+            </div>
+            <p className="pt-3 text-center text-xs text-slate-500">We sent a 6-digit security code to your mobile number.</p>
           </div>
+
+          <button type="submit" disabled={otp.join('').length !== 6}
+            className="mt-7 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#0284c7] py-4 text-[16px] font-bold text-white shadow-lg shadow-sky-600/25 transition hover:bg-sky-700 disabled:opacity-50">
+            Verify &amp; Proceed <Icon icon="lucide:check-circle-2" />
+          </button>
         </form>
       )}
 
-      <div className="flex items-center gap-3 px-5 pt-6">
-        <span className="h-px flex-1 bg-border" />
-        <span className="text-[11px] font-semibold text-muted-foreground">or</span>
-        <span className="h-px flex-1 bg-border" />
-      </div>
-
-      <div className="px-5 pt-4">
-        <button
-          type="button"
-          onClick={() => onLoginSuccess(role)}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-muted py-3.5 text-sm font-bold text-foreground transition-all hover:bg-accent"
-        >
-          <Icon icon="lucide:fingerprint" className="text-lg text-primary" />
-          Use Biometric Login
+      <div className="px-6 pt-3.5">
+        <button type="button" onClick={() => onLoginSuccess(role)}
+          className="flex w-full items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white py-4 text-[15px] font-semibold shadow-sm transition hover:border-teal-300 hover:bg-teal-50">
+          <Icon icon="lucide:shield-check" className="text-lg text-teal-600" />
+          Use Face ID / Biometrics
         </button>
       </div>
 
-      <footer className="mt-auto px-5 pb-6 pt-8">
-        <p className="flex items-center justify-center gap-1.5 text-center text-[11px] text-muted-foreground">
-          <Icon icon="lucide:shield-check" className="text-xs" />
-          DPDP Compliant · Your records stay isolated to your account
+      <footer className="mt-auto px-6 pb-7 pt-9 text-center">
+        <p className="flex items-center justify-center gap-4 text-xs font-medium text-slate-500">
+          <span className="flex items-center gap-1"><Icon icon="lucide:lock" className="text-teal-600" /> DPDP Compliant</span>
+          <span className="h-1.5 w-1.5 rounded-full bg-slate-200" />
+          <span className="flex items-center gap-1"><Icon icon="lucide:key-round" className="text-teal-600" /> 256-bit Encryption</span>
+        </p>
+        <p className="mx-auto mt-3 max-w-[300px] text-xs leading-relaxed text-slate-500">
+          By continuing, you agree to ClinicCare’s <span className="underline">Terms of Service</span> &amp; <span className="underline">Privacy Policy</span>.
         </p>
       </footer>
     </div>

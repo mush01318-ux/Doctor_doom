@@ -74,6 +74,11 @@ export default function App() {
   const [emgError, setEmgError] = useState("");
   const [sortBy, setSortBy] = useState("time");
   const [range, setRange] = useState("Today");
+  const [duty, setDuty] = useState([
+    { id: 1, initials: "PN", name: "Dr. Priya Nair", role: "Cardiology Lead", status: "On Duty" },
+    { id: 2, initials: "AM", name: "Dr. Arjun Mehta", role: "Pediatric Specialist", status: "On Break" },
+    { id: 3, initials: "SK", name: "Sneha Kulkarni", role: "Lead Receptionist", status: "On Duty" },
+  ]);
   const [directory, setDirectory] = useState([
     { id: 1, name: "Aarav Sharma", detail: "PAT-9041 • Cardiology • +91 98765 43210" },
     { id: 2, name: "Meera Iyer", detail: "PAT-8821 • Pediatrics • +91 98120 33445" },
@@ -274,11 +279,7 @@ export default function App() {
         {/* Sidebar Footer / Admin Profile */}
         <div className="p-4 border-t border-border bg-muted/30">
           <div className="flex items-center gap-3 mb-3">
-            <img
-              src="https://randomuser.me/api/portraits/men/85.jpg"
-              alt="Admin Profile"
-              className="w-9 h-9 rounded-full object-cover"
-            />
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sky-100 text-xs font-extrabold text-[#0284c7]">KR</span>
             <div className="flex-1 min-w-0">
               <h4 className="text-xs font-bold text-foreground truncate">Chief Admin Dr. Kavita Rao</h4>
               <p className="text-[10px] text-muted-foreground truncate">Super Administrator</p>
@@ -296,7 +297,7 @@ export default function App() {
         {/* Top Workspace Header */}
         <header className="bg-card border-b border-border px-6 py-4 flex items-center justify-between sticky top-0 z-10 shadow-sm">
           <div>
-            <h1 className="font-heading font-bold text-lg text-foreground">{activeTab}</h1>
+            <h1 className="font-heading font-bold text-xl text-foreground">{activeTab === "Dashboard & Analytics" ? "Operational Analytics & KPI Dashboard" : activeTab}</h1>
             <p className="text-xs text-muted-foreground">Real-time clinic metrics, staff performance, and system alerts.</p>
           </div>
 
@@ -579,6 +580,49 @@ export default function App() {
               <button onClick={() => { if (!showAllAlerts && alerts.length <= 3) setAlerts([...alerts, { id: "4", type: "info", title: "Weekly DPDP Audit Export Ready", description: "Audit log export generated for compliance review." }, { id: "5", type: "warning", title: "Egress at 70% of Quota", description: "Report downloads trending high this month." }]); setShowAllAlerts(!showAllAlerts); }} className="w-full mt-4 py-2 bg-muted hover:bg-accent text-foreground text-xs font-semibold rounded-lg text-center transition-all cursor-pointer">
                 {showAllAlerts ? "Show Fewer Alerts" : "View All Alert Logs"}
               </button>
+            </div>
+          </div>
+
+
+          {/* Occupancy + Staff Duty (sample layout) */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="lg:col-span-2 bg-card p-5 rounded-2xl border border-border shadow-sm">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="font-heading font-bold text-[15px]">Clinical Department Occupancy &amp; Capacity</h3>
+                  <p className="text-xs text-muted-foreground">Real-time room allocation, bed occupancy, and clinical service throughput.</p>
+                </div>
+                <span className="rounded-full bg-teal-50 px-2.5 py-1 text-[10px] font-bold text-teal-700">● Live System Status</span>
+              </div>
+              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {[
+                  ["Cardiology Consultations", 85, "#0284c7", "12 active patients · 2 triage beds on standby"],
+                  ["Pediatrics Wing", 40, "#0d9488", "6 active patients · 9 open rooms"],
+                  ["General Outpatient Desk", 95, "#10b981", "18 waiting in lobby · Urgent walk-ins incoming"],
+                  ["Pharmacy Dispensation Line", 60, "#f59e0b", "14 prescription orders currently packaging"],
+                ].map(([name, pct, color, note]) => (
+                  <div key={name as string} className="rounded-2xl border border-border bg-slate-50/60 p-4">
+                    <div className="flex justify-between text-xs font-bold"><span>{name}</span><span style={{ color: color as string }}>{pct}% Occupied</span></div>
+                    <div className="mt-2 h-2 rounded-full bg-slate-200"><div className="h-2 rounded-full" style={{ width: `${pct}%`, background: color as string }} /></div>
+                    <p className="mt-2 text-[11px] text-muted-foreground">{note}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="bg-card p-5 rounded-2xl border border-border shadow-sm">
+              <h3 className="font-heading font-bold text-[15px]">Staff Duty &amp; Shift Logs</h3>
+              <p className="text-xs text-muted-foreground">Toggle staff shift status and track real-time clinical attendance.</p>
+              <div className="mt-4 space-y-2.5">
+                {duty.map((d) => (
+                  <div key={d.id} className="flex items-center gap-3 rounded-2xl border border-border bg-slate-50/60 px-3 py-2.5">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-sky-100 text-xs font-extrabold text-[#0284c7]">{d.initials}</span>
+                    <span className="flex-1 min-w-0"><span className="block truncate text-xs font-bold">{d.name}</span><span className="block text-[10px] text-muted-foreground">{d.role}</span></span>
+                    <button onClick={() => { const next = d.status === "On Duty" ? "On Break" : "On Duty"; setDuty(duty.map((x) => x.id === d.id ? { ...x, status: next } : x)); setStatusMessage(`${d.name} is now ${next}.`); }}
+                      className={`rounded-full px-2.5 py-1 text-[10px] font-bold cursor-pointer ${d.status === "On Duty" ? "bg-emerald-500 text-white" : "bg-amber-500 text-white"}`}>{d.status}</button>
+                  </div>
+                ))}
+              </div>
+              <button onClick={() => setActiveTab("Staff Accounts & RBAC")} className="mt-4 w-full rounded-xl bg-muted py-2.5 text-xs font-bold cursor-pointer hover:bg-accent">Manage Staff Roster</button>
             </div>
           </div>
 

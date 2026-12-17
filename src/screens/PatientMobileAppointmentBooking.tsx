@@ -112,13 +112,7 @@ export default function App({ onBack }: { onBack?: () => void }) {
         <section className="space-y-2">
           <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-wider">1. Select Clinician</h4>
           <div className="bg-card rounded-xl border border-border p-3 flex items-center gap-3.5 shadow-sm">
-            <img 
-              src="https://uxmagic.blob.core.windows.net/public/agent-images/doctor-avatar-1-1797289775640-n8aqbrfnu2e.png" 
-              alt="Dr. Priya Nair" 
-              className="w-14 h-14 rounded-lg object-cover border border-border" 
-              width="1024" 
-              height="1024" 
-            />
+            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-sky-100 text-lg font-extrabold text-[#0284c7]">PN</span>
             <div className="flex-1">
               <div className="flex items-center justify-between">
                 <h5 className="font-heading font-bold text-xs text-foreground">{doctor}</h5>

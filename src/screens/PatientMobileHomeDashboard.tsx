@@ -105,11 +105,7 @@ export default function App() {
         <div className="bg-card px-5 pt-4 pb-5 border-b border-border">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <img
-                src="https://randomuser.me/api/portraits/men/32.jpg"
-                alt="Aarav Sharma Profile"
-                className="w-11 h-11 rounded-full border-2 border-primary object-cover"
-              />
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-[#0284c7] bg-sky-100 text-sm font-extrabold text-[#0284c7]">AS</span>
               <div>
                 <p className="text-xs text-muted-foreground font-medium">Welcome back,</p>
                 <h2 className="text-base font-heading font-bold text-foreground">Aarav Sharma</h2>
@@ -437,13 +433,7 @@ export default function App() {
               </div>
               {showGuide && <p className="text-[11px] text-muted-foreground mt-2">Sip water through the day, carry a bottle, and increase intake in heat or fever. Limit sugary drinks; ORS helps during dehydration. Seek care if dizziness persists.</p>}
               <div className="w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-slate-100 border border-border">
-                <img
-                  src="https://uxmagic.blob.core.windows.net/public/agent-images/wellness-tip-1797293780814-ph4xsyf8bxo.png"
-                  alt="Hydration wellness tip"
-                  className="w-full h-full object-cover"
-                  width="1024"
-                  height="1024"
-                />
+                <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-teal-50 text-teal-600"><Icon icon="lucide:glass-water" className="text-4xl" /></span>
               </div>
             </div>
           </div>

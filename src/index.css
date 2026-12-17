@@ -206,3 +206,34 @@ input, select, textarea { background: #ffffff; }
 .slot-grid button { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: .5rem .9rem; cursor: pointer; }
 .slot-grid button.active { background: #0284c7; color: #fff; border-color: #0284c7; font-weight: 700; }
 .slot-grid button:disabled { opacity: .4; cursor: not-allowed; text-decoration: line-through; }
+
+/* ---- Sample-UI shell (2026-12-17 rebuild) ---- */
+body { background: #eef2f7; font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #0f172a; }
+.container { max-width: none; margin: 0; }
+.top-nav {
+  position: sticky; top: 0; z-index: 100; margin: 0; padding: .6rem 1rem;
+  background: rgba(255,255,255,.95); backdrop-filter: blur(6px);
+  border-bottom: 1px solid #e2e8f0; box-shadow: 0 1px 8px rgba(15,23,42,.05);
+}
+.top-nav button { border-radius: 999px; font-size: .8rem; font-weight: 600; color: #475569; }
+.top-nav button:hover { border-color: #7dd3fc; color: #0284c7; }
+.top-nav button.active { background: #0284c7; color: #fff; border-color: #0284c7; box-shadow: 0 4px 12px rgba(2,132,199,.3); }
+.phone-frame {
+  width: min(430px, 100%); margin: 0 auto; background: #f8fafc;
+  box-shadow: 0 0 0 1px #e2e8f0, 0 18px 50px rgba(15,23,42,.14);
+  min-height: calc(100vh - 57px); position: relative;
+}
+.phone-frame > div { min-height: calc(100vh - 57px); }
+/* Simple screens harmonised with sample cards/colours */
+.screen-card {
+  max-width: 430px; margin: 1.25rem auto; border: 1px solid #e2e8f0;
+  border-radius: 20px; box-shadow: 0 4px 18px rgba(15,23,42,.06); padding: 1.4rem;
+}
+.screen-card h2 { font-size: 1.25rem; font-weight: 800; letter-spacing: -.01em; }
+.btn-primary { background: #0284c7; border-radius: 14px; padding: .75rem 1.2rem; box-shadow: 0 6px 16px rgba(2,132,199,.25); }
+.btn-primary:hover { background: #0369a1; }
+.btn-secondary { border-radius: 14px; font-weight: 600; }
+.info-box { background: #f0f9ff; color: #0f172a; border: 1px solid #e0f2fe; border-radius: 16px; }
+.badge { background: #0284c7; color: #fff; font-weight: 700; }
+input, select, textarea { border-radius: 12px; }
+.tab-row button.active, .slot-grid button.active { background: #0284c7; border-color: #0284c7; }
