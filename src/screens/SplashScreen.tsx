@@ -1,7 +1,7 @@
 import { Icon } from '@iconify/react';
 import { useScreenInteractions, type ScreenKey } from './interactions';
 
-// Converted faithfully from the supplied sample HTML (see frontend/ in repo).
+// Converted faithfully from the supplied updated sample UI (1-67909225.html).
 export default function SplashScreen({ onNavigate }: { onNavigate: (s: ScreenKey) => void }) {
   const { toast, handleClick, handleInput, handleChange } = useScreenInteractions(onNavigate);
   return (
@@ -17,14 +17,14 @@ export default function SplashScreen({ onNavigate }: { onNavigate: (s: ScreenKey
     <div className="flex items-center gap-3">
       {/* Language Selector */}
       <div className="flex items-center gap-1 bg-muted px-2 py-0.5 rounded-full text-[10px] font-semibold text-foreground border border-border cursor-pointer">
-        <Icon icon="lucide:globe" className="text-xs"></Icon>
+        <Icon icon="lucide:globe" className="text-xs" />
         <span>EN</span>
-        <Icon icon="lucide:chevron-down" className="text-[8px]"></Icon>
+        <Icon icon="lucide:chevron-down" className="text-[8px]" />
       </div>
       <div className="flex items-center gap-1.5">
-        <Icon icon="lucide:signal" className="text-sm"></Icon>
-        <Icon icon="lucide:wifi" className="text-sm"></Icon>
-        <Icon icon="lucide:battery" className="text-base"></Icon>
+        <Icon icon="lucide:signal" className="text-sm" />
+        <Icon icon="lucide:wifi" className="text-sm" />
+        <Icon icon="lucide:battery" className="text-base" />
       </div>
     </div>
   </div>
@@ -34,7 +34,7 @@ export default function SplashScreen({ onNavigate }: { onNavigate: (s: ScreenKey
     {/* Brand Logo Icon */}
     <div className="flex items-center gap-2 mb-6">
       <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center shadow-md">
-        <Icon icon="lucide:activity" className="text-2xl text-white"></Icon>
+        <Icon icon="lucide:activity" className="text-2xl text-white" />
       </div>
       <span className="font-heading font-extrabold text-2xl tracking-tight text-foreground">CareFlow <span className="text-primary">Pro</span></span>
     </div>
@@ -42,7 +42,7 @@ export default function SplashScreen({ onNavigate }: { onNavigate: (s: ScreenKey
     {/* Illustration Container */}
     <div className="w-64 h-64 mb-8 relative flex items-center justify-center">
       <div className="absolute inset-0 bg-primary/5 rounded-full animate-pulse"></div>
-      <img src="https://uxmagic.blob.core.windows.net/public/agent-images/splash-hero-1797290650402-45hmmfvx8s.png" alt="Friendly digital healthcare illustration" className="w-56 h-56 object-contain z-10" width={1024} height={1024} />
+      <img src="https://uxmagic.blob.core.windows.net/public/agent-images/splash-hero-1797290650402-45hmmfvx8s.png" alt="Friendly digital healthcare illustration" className="w-56 h-56 object-contain z-10" width="1024" height="1024" />
     </div>
 
     {/* Title & Subtitle */}
@@ -64,14 +64,14 @@ export default function SplashScreen({ onNavigate }: { onNavigate: (s: ScreenKey
     </div>
 
     {/* Get Started Button */}
-    <button data-uxm-link="Patient Mobile Login" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-sans font-semibold py-3.5 px-6 rounded-xl shadow-lg transition-all duration-200 flex items-center justify-center gap-2 text-base active:scale-[0.98]">
+    <button data-uxm-link="Patient Mobile Login Options" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-sans font-semibold py-3.5 px-6 rounded-xl shadow-lg transition-all duration-200 flex items-center justify-center gap-2 text-base active:scale-[0.98]">
       <span>Get Started</span>
-      <Icon icon="lucide:arrow-right" className="text-lg"></Icon>
+      <Icon icon="lucide:arrow-right" className="text-lg" />
     </button>
 
     {/* Secure disclaimer footer */}
     <div className="flex items-center gap-1 text-[11px] text-muted-foreground font-sans mt-2">
-      <Icon icon="lucide:shield" className="text-xs text-secondary"></Icon>
+      <Icon icon="lucide:shield" className="text-xs text-secondary" />
       <span>Secured by CareFlow Clinical Systems</span>
     </div>
   </div>

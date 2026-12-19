@@ -1,7 +1,7 @@
 import { Icon } from '@iconify/react';
 import { useScreenInteractions, type ScreenKey } from './interactions';
 
-// Converted faithfully from the supplied sample HTML (see frontend/ in repo).
+// Converted faithfully from the supplied updated sample UI (3-716b14b1.html).
 export default function PatientMobileHomeDashboard({ onNavigate }: { onNavigate: (s: ScreenKey) => void }) {
   const { toast, handleClick, handleInput, handleChange } = useScreenInteractions(onNavigate);
   return (
@@ -14,15 +14,15 @@ export default function PatientMobileHomeDashboard({ onNavigate }: { onNavigate:
       <span className="font-semibold">09:41</span>
       <div className="flex items-center gap-3">
         {/* Language Selector */}
-        <div className="flex items-center gap-1 bg-muted px-2 py-0.5 rounded-full text-[10px] font-semibold text-foreground border border-border cursor-pointer">
-          <Icon icon="lucide:globe" className="text-xs"></Icon>
+        <div className="flex items-center gap-1 bg-muted px-2 py-0.5 rounded-full text-[10px] font-semibold text-foreground border border-border cursor-pointer hover:bg-accent transition-all">
+          <Icon icon="lucide:globe" className="text-xs" />
           <span>EN</span>
-          <Icon icon="lucide:chevron-down" className="text-[8px]"></Icon>
+          <Icon icon="lucide:chevron-down" className="text-[8px]" />
         </div>
         <div className="flex items-center gap-1.5">
-          <Icon icon="lucide:signal" className="text-sm"></Icon>
-          <Icon icon="lucide:wifi" className="text-sm"></Icon>
-          <Icon icon="lucide:battery" className="text-sm"></Icon>
+          <Icon icon="lucide:signal" className="text-sm" />
+          <Icon icon="lucide:wifi" className="text-sm" />
+          <Icon icon="lucide:battery" className="text-sm" />
         </div>
       </div>
     </div>
@@ -43,8 +43,8 @@ export default function PatientMobileHomeDashboard({ onNavigate }: { onNavigate:
         </div>
         <div className="flex items-center gap-2">
           {/* Notification Bell */}
-          <button data-uxm-link="Patient Mobile Home Dashboard" className="w-10 h-10 rounded-full bg-muted flex items-center justify-center relative hover:bg-accent hover:text-primary transition-colors">
-            <Icon icon="lucide:bell" className="text-lg"></Icon>
+          <button data-uxm-link="Patient Mobile Home Dashboard" className="w-10 h-10 rounded-full bg-muted flex items-center justify-center relative hover:bg-accent hover:text-primary transition-colors cursor-pointer">
+            <Icon icon="lucide:bell" className="text-lg" />
             <span className="absolute top-2 right-2.5 w-2 h-2 bg-destructive rounded-full"></span>
           </button>
         </div>
@@ -53,7 +53,7 @@ export default function PatientMobileHomeDashboard({ onNavigate }: { onNavigate:
       {/* Search Bar */}
       <div className="mt-4 relative">
         <span className="absolute inset-y-0 left-3.5 flex items-center text-muted-foreground">
-          <Icon icon="lucide:search" className="text-lg"></Icon>
+          <Icon icon="lucide:search" className="text-lg" />
         </span>
         <input type="text" placeholder="Search doctors, medicines, guides..." className="w-full bg-muted border border-transparent focus:border-primary focus:bg-card rounded-xl py-2.5 pl-10 pr-4 text-xs font-medium text-foreground placeholder-muted-foreground focus:outline-none transition-all" />
       </div>
@@ -66,7 +66,7 @@ export default function PatientMobileHomeDashboard({ onNavigate }: { onNavigate:
         <div className="absolute top-0 right-0 w-16 h-16 bg-primary/10 rounded-full -mr-4 -mt-4"></div>
         <div className="flex items-center justify-between mb-2">
           <span className="text-[10px] font-bold uppercase tracking-wider text-accent-foreground flex items-center gap-1">
-            <Icon icon="lucide:calendar-check" className="text-xs"></Icon>
+            <Icon icon="lucide:calendar" className="text-xs" />
             Upcoming Appointment
           </span>
           <span className="bg-primary text-primary-foreground text-[9px] font-bold px-2 py-0.5 rounded-full">Confirmed</span>
@@ -82,11 +82,11 @@ export default function PatientMobileHomeDashboard({ onNavigate }: { onNavigate:
           </div>
         </div>
         <div className="mt-3 flex gap-2">
-          <button data-uxm-link="Patient Mobile Appointment Booking" className="bg-primary hover:bg-primary/95 text-primary-foreground text-xs font-semibold py-1.5 px-3 rounded-lg flex items-center gap-1 transition-all">
+          <button data-uxm-link="Patient Mobile Appointment Booking" className="bg-primary hover:bg-primary/95 text-primary-foreground text-xs font-semibold py-1.5 px-3 rounded-lg flex items-center gap-1 transition-all cursor-pointer">
             <span>View Details</span>
-            <Icon icon="lucide:chevron-right" className="text-xs"></Icon>
+            <Icon icon="lucide:chevron-right" className="text-xs" />
           </button>
-          <button data-uxm-link="Patient Mobile Appointment Booking" className="bg-card/85 hover:bg-card text-foreground border border-border text-xs font-medium py-1.5 px-3 rounded-lg transition-all">
+          <button data-uxm-link="Patient Mobile Appointment Booking" className="bg-card/85 hover:bg-card text-foreground border border-border text-xs font-medium py-1.5 px-3 rounded-lg transition-all cursor-pointer">
             Reschedule
           </button>
         </div>
@@ -96,7 +96,7 @@ export default function PatientMobileHomeDashboard({ onNavigate }: { onNavigate:
       <div className="bg-card p-4 rounded-xl border border-border shadow-sm">
         <div className="flex items-center justify-between mb-2">
           <span className="text-[10px] font-bold uppercase tracking-wider text-secondary flex items-center gap-1">
-            <Icon icon="lucide:truck" className="text-xs"></Icon>
+            <Icon icon="lucide:truck" className="text-xs" />
             Medicine Order Status
           </span>
           <span className="text-secondary font-semibold text-xs">Out for Delivery</span>
@@ -106,10 +106,10 @@ export default function PatientMobileHomeDashboard({ onNavigate }: { onNavigate:
             <h4 className="text-xs font-bold text-foreground">Order #CF-8924</h4>
             <p className="text-[11px] text-muted-foreground mt-0.5">3 Prescribed Items • Total $42.50</p>
           </div>
-          <div className="flex items-center gap-1 bg-secondary/10 text-secondary-foreground text-[10px] font-bold px-2 py-1 rounded-md">
-            <Icon icon="lucide:circle-check" className="text-xs"></Icon>
-            Track Live
-          </div>
+          <button data-uxm-link="Patient Mobile My Orders" className="flex items-center gap-1 bg-secondary/10 text-secondary-foreground text-[10px] font-bold px-2 py-1 rounded-md hover:bg-secondary/20 transition-all cursor-pointer">
+            <Icon icon="lucide:circle-check" className="text-xs" />
+            <span>Track Live</span>
+          </button>
         </div>
         {/* Simple progress stepper */}
         <div className="mt-3.5 flex items-center justify-between gap-1">
@@ -134,73 +134,73 @@ export default function PatientMobileHomeDashboard({ onNavigate }: { onNavigate:
       <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">Quick Services</h3>
       <div className="grid grid-cols-3 gap-2.5">
         {/* Book Appointment */}
-        <button data-uxm-link="Patient Mobile Appointment Booking" className="bg-card hover:bg-accent/30 border border-primary/25 rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group">
+        <button data-uxm-link="Patient Mobile Appointment Booking" className="bg-card hover:bg-accent/30 border border-primary/25 rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group cursor-pointer">
           <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
-            <Icon icon="lucide:calendar-plus" className="text-lg"></Icon>
+            <Icon icon="lucide:calendar-plus" className="text-lg" />
           </div>
           <span className="text-[11px] font-semibold text-foreground leading-tight">Book Appointment</span>
         </button>
 
         {/* My Appointments */}
-        <button data-uxm-link="Patient Mobile Appointment Booking" className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group">
+        <button data-uxm-link="Patient Mobile Appointment Booking" className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group cursor-pointer">
           <div className="w-10 h-10 rounded-full bg-muted text-foreground flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
-            <Icon icon="lucide:calendar" className="text-lg"></Icon>
+            <Icon icon="lucide:calendar" className="text-lg" />
           </div>
           <span className="text-[11px] font-semibold text-foreground leading-tight">My Appointments</span>
         </button>
 
         {/* Order Medicine */}
-        <button className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group">
+        <button data-uxm-link="Patient Mobile Feed Digest" className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group cursor-pointer" data-uxm-link-frame="6b23ea22f1617fd132f2c4aa">
           <div className="w-10 h-10 rounded-full bg-muted text-foreground flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
-            <Icon icon="lucide:pill" className="text-lg"></Icon>
+            <Icon icon="lucide:pill" className="text-lg" />
           </div>
           <span className="text-[11px] font-semibold text-foreground leading-tight">Order Medicine</span>
         </button>
 
         {/* My Orders */}
-        <button className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group">
+        <button data-uxm-link="Patient Mobile My Orders" className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group cursor-pointer">
           <div className="w-10 h-10 rounded-full bg-muted text-foreground flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
-            <Icon icon="lucide:shopping-bag" className="text-lg"></Icon>
+            <Icon icon="lucide:shopping-bag" className="text-lg" />
           </div>
           <span className="text-[11px] font-semibold text-foreground leading-tight">My Orders</span>
         </button>
 
         {/* Live My Lecture */}
-        <button className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group">
+        <button className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group cursor-pointer">
           <div className="w-10 h-10 rounded-full bg-muted text-foreground flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
-            <Icon icon="lucide:video" className="text-lg"></Icon>
+            <Icon icon="lucide:video" className="text-lg" />
           </div>
           <span className="text-[11px] font-semibold text-foreground leading-tight">Live Lecture</span>
         </button>
 
         {/* My Prescription */}
-        <button className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group">
+        <button className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group cursor-pointer">
           <div className="w-10 h-10 rounded-full bg-muted text-foreground flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
-            <Icon icon="lucide:file-text" className="text-lg"></Icon>
+            <Icon icon="lucide:file-text" className="text-lg" />
           </div>
           <span className="text-[11px] font-semibold text-foreground leading-tight">Prescriptions</span>
         </button>
 
         {/* Daily Activity */}
-        <button className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group">
+        <button className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group cursor-pointer">
           <div className="w-10 h-10 rounded-full bg-muted text-foreground flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
-            <Icon icon="lucide:activity" className="text-lg"></Icon>
+            <Icon icon="lucide:activity" className="text-lg" />
           </div>
           <span className="text-[11px] font-semibold text-foreground leading-tight">Daily Activity</span>
         </button>
 
         {/* Health & Safety Guide */}
-        <button className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group">
+        <button className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group cursor-pointer">
           <div className="w-10 h-10 rounded-full bg-muted text-foreground flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
-            <Icon icon="lucide:shield-alert" className="text-lg"></Icon>
+            <Icon icon="lucide:shield-alert" className="text-lg" />
           </div>
           <span className="text-[11px] font-semibold text-foreground leading-tight">Safety Guide</span>
         </button>
 
         {/* Useful Tools */}
-        <button className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group">
+        <button className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group cursor-pointer">
           <div className="w-10 h-10 rounded-full bg-muted text-foreground flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
-            <Icon icon="lucide:wrench" className="text-lg"></Icon>
+            <Icon icon="lucide:wrench" className="text-lg" />
           </div>
           <span className="text-[11px] font-semibold text-foreground leading-tight">Useful Tools</span>
         </button>
@@ -212,7 +212,7 @@ export default function PatientMobileHomeDashboard({ onNavigate }: { onNavigate:
       <div className="bg-card border border-border rounded-xl p-4 shadow-sm">
         <div className="flex justify-between items-center mb-3">
           <span className="text-[10px] font-bold uppercase tracking-wider text-tertiary flex items-center gap-1">
-            <Icon icon="lucide:zap" className="text-xs"></Icon>
+            <Icon icon="lucide:zap" className="text-xs" />
             Today's Health Tip
           </span>
           <span className="text-[10px] text-muted-foreground">Updated Daily</span>
@@ -223,9 +223,9 @@ export default function PatientMobileHomeDashboard({ onNavigate }: { onNavigate:
             <p className="text-[11px] text-muted-foreground mt-1 leading-relaxed">
               Drinking 8-10 glasses of water daily boosts cognitive function, improves skin health, and speeds up clinical recovery.
             </p>
-            <button className="text-primary text-[10px] font-bold mt-2 flex items-center gap-0.5 hover:underline">
+            <button className="text-primary text-[10px] font-bold mt-2 flex items-center gap-0.5 hover:underline cursor-pointer">
               <span>Read Full Guide</span>
-              <Icon icon="lucide:arrow-right" className="text-xs"></Icon>
+              <Icon icon="lucide:arrow-right" className="text-xs" />
             </button>
           </div>
           <div className="w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-slate-100 border border-border">
@@ -248,32 +248,32 @@ export default function PatientMobileHomeDashboard({ onNavigate }: { onNavigate:
   {/* Sticky Bottom Navigation Bar */}
   <div className="absolute bottom-0 left-0 right-0 bg-card border-t border-border py-2 px-4 flex justify-between items-center z-40 shadow-lg">
     {/* Home (Active) */}
-    <button data-uxm-link="Patient Mobile Home Dashboard" className="flex flex-col items-center flex-1 py-1 text-primary">
-      <Icon icon="lucide:house" className="text-xl mb-0.5"></Icon>
+    <button data-uxm-link="Patient Mobile Home Dashboard" className="flex flex-col items-center flex-1 py-1 text-primary cursor-pointer">
+      <Icon icon="lucide:house" className="text-xl mb-0.5" />
       <span className="text-[9px] font-bold">Home</span>
     </button>
 
     {/* Appointment */}
-    <button data-uxm-link="Patient Mobile Appointment Booking" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors">
-      <Icon icon="lucide:calendar" className="text-xl mb-0.5"></Icon>
+    <button data-uxm-link="Patient Mobile Appointment Booking" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors cursor-pointer">
+      <Icon icon="lucide:calendar" className="text-xl mb-0.5" />
       <span className="text-[9px] font-semibold">Appointment</span>
     </button>
 
     {/* Medicines */}
-    <button data-uxm-link="Patient Mobile Home Dashboard" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors">
-      <Icon icon="lucide:pill" className="text-xl mb-0.5"></Icon>
+    <button data-uxm-link="Patient Mobile Feed Digest" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors cursor-pointer" data-uxm-link-frame="6b23ea22f1617fd132f2c4aa">
+      <Icon icon="lucide:pill" className="text-xl mb-0.5" />
       <span className="text-[9px] font-semibold">Medicines</span>
     </button>
 
     {/* My Orders */}
-    <button data-uxm-link="Patient Mobile Home Dashboard" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors">
-      <Icon icon="lucide:shopping-bag" className="text-xl mb-0.5"></Icon>
+    <button data-uxm-link="Patient Mobile My Orders" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors cursor-pointer">
+      <Icon icon="lucide:shopping-bag" className="text-xl mb-0.5" />
       <span className="text-[9px] font-semibold">My Orders</span>
     </button>
 
     {/* Profile */}
-    <button data-uxm-link="Patient Mobile Login" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors">
-      <Icon icon="lucide:user" className="text-xl mb-0.5"></Icon>
+    <button data-uxm-link="Patient Mobile Profile" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors cursor-pointer">
+      <Icon icon="lucide:user" className="text-xl mb-0.5" />
       <span className="text-[9px] font-semibold">Profile</span>
     </button>
   </div>
