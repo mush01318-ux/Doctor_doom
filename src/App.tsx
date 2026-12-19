@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Icon } from '@iconify/react';
 import SplashScreen from './screens/SplashScreen';
 import PatientLogin from './screens/PatientLogin';
+import PatientOtp from './screens/PatientOtp';
 import PatientMobileHomeDashboard from './screens/PatientMobileHomeDashboard';
 import PatientMobileAppointments from './screens/PatientMobileAppointments';
 import PatientOrders from './screens/PatientOrders';
@@ -28,7 +29,7 @@ export default function App() {
   const [lang, setLang] = useState<'EN' | 'HI'>('EN');
   const [bell, setBell] = useState(true);
   const [toast, setToast] = useState('');
-  const main = screen !== 'splash' && screen !== 'login';
+  const main = screen !== 'splash' && screen !== 'login' && screen !== 'otp';
   const active = screen === 'orders' ? 'medicine-store' : screen === 'settings' ? 'profile' : screen;
   const showToast = (m: string) => { setToast(m); window.setTimeout(() => setToast(''), 3000); };
   return (
@@ -62,6 +63,7 @@ export default function App() {
         <div className={main ? 'pb-20' : ''}>
           {screen === 'splash' && <SplashScreen onNavigate={setScreen} />}
           {screen === 'login' && <PatientLogin onNavigate={setScreen} />}
+          {screen === 'otp' && <PatientOtp onNavigate={setScreen} />}
           {screen === 'home' && <PatientMobileHomeDashboard onNavigate={setScreen} />}
           {screen === 'appointments' && <PatientMobileAppointments onNavigate={setScreen} />}
           {screen === 'orders' && <PatientOrders onNavigate={setScreen} />}

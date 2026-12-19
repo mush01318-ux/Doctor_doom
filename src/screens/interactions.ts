@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 
 export type ScreenKey =
-  | 'splash' | 'login' | 'home' | 'appointments'
+  | 'splash' | 'login' | 'otp' | 'home' | 'appointments'
   | 'orders' | 'medicine-store' | 'digest' | 'profile' | 'settings';
 
 const LINK_MAP: Record<string, ScreenKey> = {
@@ -86,7 +86,7 @@ export function useScreenInteractions(onNavigate: (s: ScreenKey) => void) {
 
     // Auth / entry
     if (/Get Started/.test(text)) { onNavigate('login'); return; }
-    if (/Sign in with Email/.test(text)) { showToast('Signed in with email (demo)'); onNavigate('home'); return; }
+    if (/Sign in with Email/.test(text)) { onNavigate('otp'); return; }
     if (/Face ID|Biometric/.test(text)) { showToast('Biometric sign-in (demo)'); onNavigate('home'); return; }
     if (/Continue as Guest/.test(text)) { showToast('Continuing as guest'); onNavigate('home'); return; }
     if (/^Back$/.test(text)) { onNavigate('splash'); return; }
