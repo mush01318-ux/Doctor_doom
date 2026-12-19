@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors, radius } from '../theme';
 import { Avatar, Btn, Card, Pill, Progress, Toast, s, useToast } from '../components/common';
 import type { Navigate, ScreenKey } from '../navigation';
 
-const SERVICES: { label: string; icon: keyof typeof Ionicons.glyphMap; target: ScreenKey }[] = [
+const SERVICES: { label: string; icon: string; target: ScreenKey }[] = [
   { label: 'Book Appointment', icon: 'calendar', target: 'appointments' },
   { label: 'My Appointments', icon: 'list', target: 'appointments' },
   { label: 'Order Medicine', icon: 'medkit', target: 'medicine-store' },

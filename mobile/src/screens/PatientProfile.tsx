@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors } from '../theme';
 import { Avatar, Card, Header, Pill, Toast, s, useToast } from '../components/common';
 import type { Navigate } from '../navigation';
@@ -12,7 +12,7 @@ const VITALS = [
 ];
 export default function PatientProfile({ navigate }: { navigate: Navigate }) {
   const toast = useToast();
-  const row = (icon: keyof typeof Ionicons.glyphMap, title: string, sub: string, onPress: () => void) => (
+  const row = (icon: string, title: string, sub: string, onPress: () => void) => (
     <Pressable style={s.between} onPress={onPress}>
       <View style={s.row}><View style={st.icon}><Ionicons name={icon} size={20} color={colors.primary} /></View>
         <View><Text style={[s.body, { fontWeight: '700' }]}>{title}</Text><Text style={s.small}>{sub}</Text></View></View>

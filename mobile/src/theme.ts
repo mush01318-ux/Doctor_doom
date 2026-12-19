@@ -21,7 +21,7 @@ export const colors = {
 
 export const fonts = {
   // Samples load Inter / Plus Jakarta Sans; system font is used until
-  // expo-font is added with the backend/branding pass.
+  // Custom fonts are added with the backend/branding pass.
   regular: undefined as string | undefined,
   heading: undefined as string | undefined,
 };

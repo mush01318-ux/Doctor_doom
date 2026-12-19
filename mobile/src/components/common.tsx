@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors, radius, shadow } from '../theme';
 import type { Navigate, ScreenKey } from '../navigation';
 
@@ -46,7 +46,7 @@ export function Avatar({ initials, size = 48 }: { initials: string; size?: numbe
 export function Progress({ pct, color = colors.teal }: { pct: number; color?: string }) {
   return <View style={s.track}><View style={[s.fill, { width: `${Math.min(100, pct)}%`, backgroundColor: color }]} /></View>;
 }
-const TABS: { key: ScreenKey; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
+const TABS: { key: ScreenKey; label: string; icon: string }[] = [
   { key: 'home', label: 'Home', icon: 'home' },
   { key: 'appointments', label: 'Appointment', icon: 'calendar' },
   { key: 'digest', label: 'Feed', icon: 'newspaper' },

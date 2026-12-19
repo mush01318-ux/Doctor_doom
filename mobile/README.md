@@ -1,44 +1,50 @@
-# CareFlow Pro — Mobile (React Native / Expo)
+# CareFlow Pro — Patient Mobile (bare React Native)
 
-React Native version of the updated 8 patient mobile screens (Splash, Login,
-Home, My Appointments, Medicine Store, My Orders, Daily Digest, My Profile, Settings &
-Preferences), converted faithfully from the supplied sample HTML — exact
-CareFlow content/branding.
+Bare React Native CLI app (no Expo). React Native 0.76.9, React 18.3.1.
+Native projects: `android/` (package `com.careflowpro`) and `ios/` (target `CareFlowPro`, display name "CareFlow Pro").
 
-| Screen | Component |
-| --- | --- |
-| Splash | `src/screens/SplashScreen.tsx` |
-| Patient Login | `src/screens/PatientLogin.tsx` |
-| Patient Home | `src/screens/PatientMobileHomeDashboard.tsx` |
-| My Appointments (+ booking) | `src/screens/PatientMobileAppointments.tsx` |
-| Medicine Store | `src/screens/PatientMedicineStore.tsx` |
-| My Orders | `src/screens/PatientOrders.tsx` |
-| Daily Digest | `src/screens/DailyDigest.tsx` |
-| My Profile | `src/screens/PatientProfile.tsx` |
-| Settings & Preferences | `src/screens/PatientSettings.tsx` |
-
-Navigation is purely in-screen (no top screen-switcher / dev nav):
-Splash Get Started → Login → Home; bottom nav Home / Appointment / Feed /
-Medicine / Profile (My Orders button inside Medicine Store); Settings from Profile; Sign Out → Login. Simple local
-state in `App.tsx`, no navigation library yet.
+Screens: Splash, Login (with OTP step), Home, Appointments, Feed (Daily Digest),
+Medicine Store, My Orders, Profile, Settings. Persistent AC/"Welcome back, Alex Carter"
+header + fixed bottom nav (Home/Appointment/Feed/Medicine/Profile) on post-login screens.
+Mock/local state only — backend not connected yet.
 
 ## Run
 
 ```bash
 cd mobile
 npm install
-npx expo start
+
+# Android (emulator or device connected, Android SDK required)
+npx react-native run-android
+
+# iOS (macOS + Xcode required)
+cd ios && pod install && cd ..
+npx react-native run-ios
+
+# Metro only
+npm start
 ```
 
-Then scan the QR code with the Expo Go app (Android/iOS), or press
-`a` for Android emulator / `i` for iOS simulator / `w` for web.
+Icons: `react-native-vector-icons` (Ionicons). Android fonts are wired via
+`fonts.gradle` in `android/app/build.gradle`; iOS via `UIAppFonts` in
+`ios/CareFlowPro/Info.plist` (pod autolinking supplies the font).
 
-## Status
+## Missing binary files (not in repo)
 
-- UI only: backend is **not connected yet** — all data is mock/local state.
-- All buttons, tabs, toggles, search filtering, date/slot selection, booking
-  validation, cancel/reschedule, reorder/track and voucher claim are active
-  locally with inline feedback.
-- Login: email form with validation, Face ID / guest entry (demo).
-- Theme colours live in `src/theme.ts` (sky primary, teal accent, slate
-  text/background, from the samples). Shared UI in `src/components/common.tsx`.
+The GitHub connector used to push this repo only accepts text files, so these
+template binaries are **not** in the repo and must be restored before a native build:
+
+- `android/gradle/wrapper/gradle-wrapper.jar`
+- `android/app/debug.keystore`
+- `android/app/src/main/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher.png`
+- `android/app/src/main/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher_round.png`
+
+Restore them by scaffolding a throwaway template and copying those files over:
+
+```bash
+npx @react-native-community/cli@15 init CareFlowPro --version 0.76.9 --skip-install
+# copy the files listed above from CareFlowPro/android/... into mobile/android/...
+```
+
+(Or generate fresh launcher icons / a debug keystore; `gradle-wrapper.jar` can also be
+regenerated with a local Gradle install via `gradle wrapper`.)

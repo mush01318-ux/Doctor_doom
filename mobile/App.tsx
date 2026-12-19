@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { StatusBar } from 'expo-status-bar';
-import { SafeAreaView, StyleSheet, View } from 'react-native';
+
+import { SafeAreaView, StatusBar, StyleSheet, View } from 'react-native';
 import SplashScreen from './src/screens/SplashScreen';
 import PatientLogin from './src/screens/PatientLogin';
 import PatientMobileHomeDashboard from './src/screens/PatientMobileHomeDashboard';
@@ -23,7 +23,7 @@ export default function App() {
   const main = screen !== 'splash' && screen !== 'login';
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar style="dark" />
+      <StatusBar barStyle="dark-content" />
       <View style={{ flex: 1 }}>
         {main && <PatientHeader />}
         {screen === 'splash' && <SplashScreen navigate={setScreen} />}
