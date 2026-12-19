@@ -29,22 +29,3 @@ Icons: `react-native-vector-icons` (Ionicons). Android fonts are wired via
 `fonts.gradle` in `android/app/build.gradle`; iOS via `UIAppFonts` in
 `ios/CareFlowPro/Info.plist` (pod autolinking supplies the font).
 
-## Missing binary files (not in repo)
-
-The GitHub connector used to push this repo only accepts text files, so these
-template binaries are **not** in the repo and must be restored before a native build:
-
-- `android/gradle/wrapper/gradle-wrapper.jar`
-- `android/app/debug.keystore`
-- `android/app/src/main/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher.png`
-- `android/app/src/main/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher_round.png`
-
-Restore them by scaffolding a throwaway template and copying those files over:
-
-```bash
-npx @react-native-community/cli@15 init CareFlowPro --version 0.76.9 --skip-install
-# copy the files listed above from CareFlowPro/android/... into mobile/android/...
-```
-
-(Or generate fresh launcher icons / a debug keystore; `gradle-wrapper.jar` can also be
-regenerated with a local Gradle install via `gradle wrapper`.)
