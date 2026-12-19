@@ -1,17 +1,25 @@
 # CareFlow Pro — Mobile (React Native / Expo)
 
-React Native version of the mobile screens, converted from the exact sample
-HTML in `../frontend/`:
+React Native version of the updated 8 patient mobile screens (Splash, Login,
+Home, My Appointments, My Orders, Daily Digest, My Profile, Settings &
+Preferences), converted faithfully from the supplied sample HTML — exact
+CareFlow content/branding.
 
-| Screen | Source | Component |
-| --- | --- | --- |
-| Splash | `frontend/5.html` | `src/screens/SplashScreen.tsx` |
-| Patient Login | `frontend/6.html` | `src/screens/PatientLogin.tsx` |
-| Patient Home | `frontend/1.html` | `src/screens/PatientMobileHomeDashboard.tsx` |
-| Appointment Booking | `frontend/2.html` | `src/screens/PatientMobileAppointmentBooking.tsx` |
+| Screen | Component |
+| --- | --- |
+| Splash | `src/screens/SplashScreen.tsx` |
+| Patient Login | `src/screens/PatientLogin.tsx` |
+| Patient Home | `src/screens/PatientMobileHomeDashboard.tsx` |
+| My Appointments (+ booking) | `src/screens/PatientMobileAppointments.tsx` |
+| My Orders | `src/screens/PatientOrders.tsx` |
+| Daily Digest | `src/screens/DailyDigest.tsx` |
+| My Profile | `src/screens/PatientProfile.tsx` |
+| Settings & Preferences | `src/screens/PatientSettings.tsx` |
 
-Navigation is simple local state in `App.tsx`:
-Splash → Login → Home → Booking. No navigation library yet.
+Navigation is purely in-screen (no top screen-switcher / dev nav):
+Splash Get Started → Login → Home; bottom nav Home / Appointment / Feed /
+My Orders / Profile; Settings from Profile; Sign Out → Login. Simple local
+state in `App.tsx`, no navigation library yet.
 
 ## Run
 
@@ -27,10 +35,9 @@ Then scan the QR code with the Expo Go app (Android/iOS), or press
 ## Status
 
 - UI only: backend is **not connected yet** — all data is mock/local state.
-- All buttons, tabs, OTP inputs, date/slot selection and forms are active
-  locally (validation, search filtering, order-stage tracking, booking
-  confirmation).
-- Login accepts any complete 4-digit OTP for now; real SMS/OTP arrives with
-  the backend.
-- Theme colours/fonts live in `src/theme.ts` (sky primary, teal accent,
-  slate text/background, from the samples).
+- All buttons, tabs, toggles, search filtering, date/slot selection, booking
+  validation, cancel/reschedule, reorder/track and voucher claim are active
+  locally with inline feedback.
+- Login: email form with validation, Face ID / guest entry (demo).
+- Theme colours live in `src/theme.ts` (sky primary, teal accent, slate
+  text/background, from the samples). Shared UI in `src/components/common.tsx`.

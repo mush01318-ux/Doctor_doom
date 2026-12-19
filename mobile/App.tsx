@@ -1,40 +1,38 @@
 import React, { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { SafeAreaView, StyleSheet } from 'react-native';
+import { SafeAreaView, StyleSheet, View } from 'react-native';
 import SplashScreen from './src/screens/SplashScreen';
 import PatientLogin from './src/screens/PatientLogin';
 import PatientMobileHomeDashboard from './src/screens/PatientMobileHomeDashboard';
-import PatientMobileAppointmentBooking from './src/screens/PatientMobileAppointmentBooking';
+import PatientMobileAppointments from './src/screens/PatientMobileAppointments';
+import PatientOrders from './src/screens/PatientOrders';
+import DailyDigest from './src/screens/DailyDigest';
+import PatientProfile from './src/screens/PatientProfile';
+import PatientSettings from './src/screens/PatientSettings';
+import { BottomNav } from './src/components/common';
 import { colors } from './src/theme';
-
-type Screen = 'splash' | 'login' | 'home' | 'booking';
+import type { ScreenKey } from './src/navigation';
 
 // Simple state navigation (no navigation library yet):
-// Splash -> Login -> Home -> Booking. Backend not connected; local state only.
+// Splash -> Login -> Home, bottom nav Home/Appointment/Feed/My Orders/Profile,
+// Settings from Profile, sign out -> Login. Backend not connected; local state only.
 export default function App() {
-  const [screen, setScreen] = useState<Screen>('splash');
-
+  const [screen, setScreen] = useState<ScreenKey>('splash');
+  const main = screen !== 'splash' && screen !== 'login';
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar style="dark" />
-      {screen === 'splash' && (
-        <SplashScreen onGetStarted={() => setScreen('login')} />
-      )}
-      {screen === 'login' && (
-        <PatientLogin
-          onBack={() => setScreen('splash')}
-          onLoginSuccess={() => setScreen('home')}
-        />
-      )}
-      {screen === 'home' && (
-        <PatientMobileHomeDashboard onBookAppointment={() => setScreen('booking')} />
-      )}
-      {screen === 'booking' && (
-        <PatientMobileAppointmentBooking
-          onBack={() => setScreen('home')}
-          onConfirmed={() => setScreen('home')}
-        />
-      )}
+      <View style={{ flex: 1 }}>
+        {screen === 'splash' && <SplashScreen navigate={setScreen} />}
+        {screen === 'login' && <PatientLogin navigate={setScreen} />}
+        {screen === 'home' && <PatientMobileHomeDashboard navigate={setScreen} />}
+        {screen === 'appointments' && <PatientMobileAppointments navigate={setScreen} />}
+        {screen === 'orders' && <PatientOrders navigate={setScreen} />}
+        {screen === 'digest' && <DailyDigest navigate={setScreen} />}
+        {screen === 'profile' && <PatientProfile navigate={setScreen} />}
+        {screen === 'settings' && <PatientSettings navigate={setScreen} />}
+        {main && <BottomNav active={screen} navigate={setScreen} />}
+      </View>
     </SafeAreaView>
   );
 }

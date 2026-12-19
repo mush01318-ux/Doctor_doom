@@ -1,0 +1,63 @@
+import React, { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { colors } from '../theme';
+import { Btn, Card, Header, Pill, Progress, Toast, s, useToast } from '../components/common';
+import type { Navigate } from '../navigation';
+
+const METRICS = [
+  { icon: 'flame' as const, label: 'Calories', value: '450', unit: 'kcal', pct: 75, goal: 'Goal: 600' },
+  { icon: 'navigate' as const, label: 'Distance', value: '5.8', unit: 'km', pct: 72, goal: 'Goal: 8.0' },
+  { icon: 'timer' as const, label: 'Active Time', value: '45', unit: 'mins', pct: 90, goal: 'Goal: 50' },
+];
+const ARTICLES = [
+  { tag: 'Clinical Insights', author: 'Dr. Sarah Jenkins', when: 'Today', title: 'Managing Cardiovascular Health Through Daily Activity', body: 'Regular physical exercise is clinical therapy. Taking at least 8,000 steps a day helps reduce arterial stiffness and stabilizes healthy blood pressure levels.', likes: 42 },
+  { tag: 'Nutrition Tips', author: 'Nutritionist Team', when: 'Yesterday', title: 'The Power of Whole Foods: Building Balanced Meals', body: 'A balanced meal is essential for sustainable metabolic recovery. Learn how to incorporate essential fatty acids, clean proteins, and complex carbohydrates into your daily diet easily.', likes: 108 },
+];
+export default function DailyDigest({ navigate }: { navigate: Navigate }) {
+  const toast = useToast();
+  const [claimed, setClaimed] = useState(false);
+  const [liked, setLiked] = useState<number[]>([]);
+  const [open, setOpen] = useState<number | null>(null);
+  return <ScrollView style={s.page} contentContainerStyle={s.content}>
+    <Header title="Daily Digest" sub="Your personalized wellness & clinical feed" />
+    <Toast msg={toast.msg} />
+    <Card>
+      <View style={s.between}><View><Text style={s.h2}>Daily Activity</Text><Text style={s.small}>Vitals synced 5 mins ago</Text></View><Pill label="On Track" tone="green" /></View>
+      <View style={s.row}><Ionicons name="footsteps" size={30} color={colors.teal} />
+        <Text style={{ fontSize: 34, fontWeight: '800', color: colors.text }}>8,420</Text><Text style={s.muted}>Steps</Text></View>
+      <Progress pct={84} /><Text style={s.small}>Goal: 10,000 steps</Text>
+      <View style={s.row}>{METRICS.map(m => <View key={m.label} style={st.metric}>
+        <Ionicons name={m.icon} size={18} color={colors.primary} />
+        <Text style={st.metricVal}>{m.value} <Text style={s.small}>{m.unit}</Text></Text>
+        <Text style={s.small}>{m.label} · {m.pct}%</Text><Progress pct={m.pct} color={colors.primary} /><Text style={s.small}>{m.goal}</Text>
+      </View>)}</View>
+      <Text style={[s.small, { textAlign: 'center' }]}>Scroll down for clinical posts & promotions</Text>
+    </Card>
+    <Text style={s.h2}>Special Promotions</Text>
+    <Card style={{ backgroundColor: colors.teal }}>
+      <Pill label="Exclusive Offer" tone="green" />
+      <Text style={{ color: '#fff', fontSize: 18, fontWeight: '800' }}>Free Virtual Nutrition Consultation</Text>
+      <Text style={{ color: colors.tealLight }}>Claim your complimentary 1-on-1 nutrition assessment with our clinical experts this week.</Text>
+      <View style={s.between}><Text style={{ color: colors.tealLight, fontSize: 12 }}>Expires in 3 days</Text></View>
+      <Btn label={claimed ? 'Voucher Claimed ✓' : 'Claim Voucher'} outline onPress={() => { setClaimed(true); toast.show('Voucher claimed — check your clinical inbox to book.'); }} />
+    </Card>
+    <Text style={s.h2}>Latest Updates & Articles</Text>
+    {ARTICLES.map((a, i) => <Card key={a.title}>
+      <Pill label={a.tag} />
+      <Text style={s.small}>{a.author} • {a.when}</Text>
+      <Text style={[s.body, { fontWeight: '800', fontSize: 16, lineHeight: 22 }]}>{a.title}</Text>
+      <Text style={[s.muted, { lineHeight: 20 }]}>{a.body}{open === i ? ' Small, consistent daily habits compound into measurable clinical outcomes — discuss your targets at your next visit.' : ''}</Text>
+      <View style={s.between}>
+        <Pressable onPress={() => setOpen(open === i ? null : i)}><Text style={{ color: colors.primary, fontWeight: '700' }}>{open === i ? 'Show Less' : 'Read Full Article'}</Text></Pressable>
+        <Pressable onPress={() => setLiked(l => l.includes(i) ? l.filter(x => x !== i) : [...l, i])} style={s.row}>
+          <Ionicons name={liked.includes(i) ? 'heart' : 'heart-outline'} size={18} color={colors.red} />
+          <Text style={s.muted}>{a.likes + (liked.includes(i) ? 1 : 0)}</Text></Pressable>
+      </View>
+    </Card>)}
+  </ScrollView>;
+}
+const st = StyleSheet.create({
+  metric: { flex: 1, gap: 5, backgroundColor: colors.background, borderRadius: 14, padding: 10 },
+  metricVal: { fontSize: 18, fontWeight: '800', color: colors.text },
+});
