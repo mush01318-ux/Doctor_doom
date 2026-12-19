@@ -26,7 +26,7 @@ export function LangPill() {
 export function Header({ title, sub, right, onBack }: { title: string; sub?: string; right?: React.ReactNode; onBack?: () => void }) {
   return <View style={s.header}>
     {onBack ? <Pressable onPress={onBack} accessibilityLabel="Back" style={s.backBtn}><Ionicons name="chevron-back" size={20} color={colors.text} /></Pressable> : null}
-    <View style={{ flex: 1 }}><Text style={s.h1}>{title}</Text>{sub ? <Text style={s.sub}>{sub}</Text> : null}</View><LangPill />{right}</View>;
+    <View style={{ flex: 1 }}><Text style={s.h1}>{title}</Text>{sub ? <Text style={s.sub}>{sub}</Text> : null}</View>{right}</View>;
 }
 export function Card({ children, style }: { children: React.ReactNode; style?: object }) {
   return <View style={[s.card, style]}>{children}</View>;
@@ -63,7 +63,7 @@ export function BottomNav({ active, navigate }: { active: ScreenKey; navigate: N
 }
 export const s = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background },
-  content: { padding: 20, paddingBottom: 110, gap: 16 },
+  content: { padding: 20, paddingBottom: 28, gap: 16 },
   h1: { fontSize: 20, fontWeight: '800', color: colors.text },
   h2: { fontSize: 16, fontWeight: '800', color: colors.text },
   sub: { fontSize: 13, color: colors.muted, marginTop: 3 },
@@ -92,9 +92,24 @@ export const s = StyleSheet.create({
   fill: { height: 8, borderRadius: 4 },
   toast: { flexDirection: 'row', gap: 8, alignItems: 'center', backgroundColor: colors.text, borderRadius: radius.md, padding: 13 },
   toastText: { color: '#fff', fontSize: 13, flex: 1 },
-  nav: { position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', backgroundColor: '#fff', borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 8, paddingBottom: 18 },
+  chrome: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: colors.border, paddingHorizontal: 20, paddingVertical: 12 },
+  bellBtn: { width: 42, height: 42, borderRadius: 21, backgroundColor: colors.inputBg, alignItems: 'center', justifyContent: 'center' },
+  bellDot: { position: 'absolute', top: 9, right: 10, width: 8, height: 8, borderRadius: 4, backgroundColor: colors.red },
+  nav: { flexDirection: 'row', backgroundColor: '#fff', borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 8, paddingBottom: 18 },
   navItem: { flex: 1, alignItems: 'center', gap: 3 },
   navLabel: { fontSize: 10, color: colors.faint },
   input: { backgroundColor: colors.inputBg, borderRadius: radius.md, paddingHorizontal: 14, paddingVertical: 12, fontSize: 14, color: colors.text, borderWidth: 1, borderColor: colors.border },
   label: { fontSize: 13, fontWeight: '700', color: colors.text, marginBottom: 6 },
 });
+
+export function PatientHeader() {
+  const [bell, setBell] = useState(true);
+  return <View style={s.chrome}>
+    <View style={s.row}><Avatar initials="AC" size={44} />
+      <View><Text style={s.muted}>Welcome back,</Text><Text style={s.h2}>Alex Carter</Text></View></View>
+    <View style={s.row}><LangPill />
+      <Pressable onPress={() => setBell(false)} accessibilityLabel="Notifications" style={s.bellBtn}>
+        <Ionicons name="notifications-outline" size={22} color={colors.text} />
+        {bell ? <View style={s.bellDot} /> : null}</Pressable></View>
+  </View>;
+}

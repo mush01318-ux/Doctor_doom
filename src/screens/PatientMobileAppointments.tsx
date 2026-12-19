@@ -26,11 +26,6 @@ export default function PatientMobileAppointments({ onNavigate }: { onNavigate: 
       </div>
     </div>
     {/* Language Selector */}
-    <button aria-label="Change language" className="flex items-center gap-1 bg-muted px-2 py-1 rounded-full text-[10px] font-semibold text-foreground border border-border cursor-pointer hover:bg-accent transition-all shrink-0">
-      <Icon icon="lucide:globe" className="text-xs" />
-      <span>EN</span>
-      <Icon icon="lucide:chevron-down" className="text-[8px]" />
-    </button>
   </header>
 
   {/* VIEW 1: MY APPOINTMENTS (PEER-CONTROLLED) */}
@@ -345,38 +340,6 @@ export default function PatientMobileAppointments({ onNavigate }: { onNavigate: 
     </div>
   </div>
 
-  {/* Sticky Bottom Navigation Bar */}
-  <div className="absolute bottom-0 left-0 right-0 bg-card border-t border-border py-2 px-4 flex justify-between items-center z-40 shadow-lg">
-    {/* Home */}
-    <button data-uxm-link="Patient Mobile Home Dashboard" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-      <Icon icon="lucide:house" className="text-xl mb-0.5" />
-      <span className="text-[9px] font-semibold">Home</span>
-    </button>
-
-    {/* Appointment (Active) */}
-    <button data-uxm-link="Patient Mobile Appointment Booking" className="flex flex-col items-center flex-1 py-1 text-primary cursor-pointer">
-      <Icon icon="lucide:calendar" className="text-xl mb-0.5" />
-      <span className="text-[9px] font-bold">Appointment</span>
-    </button>
-
-    {/* Feed */}
-    <button data-uxm-link="Patient Mobile Feed Digest" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors cursor-pointer" data-uxm-link-frame="6b23ea22f1617fd132f2c4aa">
-      <Icon icon="lucide:newspaper" className="text-xl mb-0.5" />
-      <span className="text-[9px] font-semibold">Feed</span>
-    </button>
-
-    {/* Medicine */}
-    <button data-uxm-link="Patient Mobile Medicine Store" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-      <Icon icon="lucide:pill" className="text-xl mb-0.5" />
-      <span className="text-[9px] font-semibold">Medicine</span>
-    </button>
-
-    {/* Profile */}
-    <button data-uxm-link="Patient Mobile Profile" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-      <Icon icon="lucide:user" className="text-xl mb-0.5" />
-      <span className="text-[9px] font-semibold">Profile</span>
-    </button>
-  </div>
 </div>
       {toast && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-foreground text-background text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg">

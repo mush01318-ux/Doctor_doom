@@ -30,12 +30,6 @@ export default function PatientMedicineStore({ onNavigate }: { onNavigate: (s: S
     setToast(`${p.name} added to cart${p.rx ? ' — prescription check at checkout' : ''}`);
     window.setTimeout(() => setToast(''), 3000);
   };
-  const nav = (key: ScreenKey, icon: string, label: string, active = false) => (
-    <button onClick={() => onNavigate(key)} className={`flex flex-col items-center flex-1 py-1 cursor-pointer ${active ? 'text-primary' : 'text-muted-foreground hover:text-primary transition-colors'}`}>
-      <Icon icon={icon} className="text-xl mb-0.5" />
-      <span className={`text-[9px] ${active ? 'font-bold' : 'font-semibold'}`}>{label}</span>
-    </button>
-  );
   return (
     <div className="min-h-screen w-full bg-background flex flex-col relative font-sans text-foreground">
       <div className="flex-1 overflow-y-auto pb-24">
@@ -49,9 +43,6 @@ export default function PatientMedicineStore({ onNavigate }: { onNavigate: (s: S
               <p className="text-[10px] text-muted-foreground">Order prescriptions &amp; pharmacy essentials</p>
             </div>
           </div>
-          <button aria-label="Change language" onClick={() => { setToast('Language: English (demo — tap again in app settings)'); window.setTimeout(() => setToast(''), 3000); }} className="flex items-center gap-1 bg-muted px-2 py-1 rounded-full text-[10px] font-semibold text-foreground border border-border cursor-pointer hover:bg-accent transition-all shrink-0">
-            <Icon icon="lucide:globe" className="text-xs" /><span>EN</span><Icon icon="lucide:chevron-down" className="text-[8px]" />
-          </button>
           <button onClick={() => onNavigate('orders')} className="flex items-center gap-1.5 bg-primary text-primary-foreground text-[11px] font-bold px-3 py-2 rounded-full hover:opacity-90 transition-all cursor-pointer">
             <Icon icon="lucide:shopping-bag" className="text-sm" /> My Orders
           </button>
@@ -91,13 +82,6 @@ export default function PatientMedicineStore({ onNavigate }: { onNavigate: (s: S
             {items.length === 0 && <p className="text-sm text-muted-foreground text-center py-6">No medicines match your search.</p>}
           </div>
         </div>
-      </div>
-      <div className="absolute bottom-0 left-0 right-0 bg-card border-t border-border py-2 px-4 flex justify-between items-center z-40 shadow-lg">
-        {nav('home', 'lucide:house', 'Home')}
-        {nav('appointments', 'lucide:calendar', 'Appointment')}
-        {nav('digest', 'lucide:newspaper', 'Feed')}
-        {nav('medicine-store', 'lucide:pill', 'Medicine', true)}
-        {nav('profile', 'lucide:user', 'Profile')}
       </div>
       {toast && <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-foreground text-background text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap">{toast}</div>}
     </div>
