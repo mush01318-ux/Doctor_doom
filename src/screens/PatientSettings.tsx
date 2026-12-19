@@ -13,12 +13,6 @@ export default function PatientSettings({ onNavigate }: { onNavigate: (s: Screen
     <div className="w-full flex justify-between items-center text-xs text-muted-foreground font-sans px-5 pt-3 pb-2 bg-card sticky top-0 z-50">
       <span className="font-semibold">09:41</span>
       <div className="flex items-center gap-3">
-        {/* Language Selector */}
-        <div className="flex items-center gap-1 bg-muted px-2 py-0.5 rounded-full text-[10px] font-semibold text-foreground border border-border cursor-pointer hover:bg-accent transition-all">
-          <Icon icon="lucide:globe" className="text-xs" />
-          <span>EN</span>
-          <Icon icon="lucide:chevron-down" className="text-[8px]" />
-        </div>
         <div className="flex items-center gap-1.5">
           <Icon icon="lucide:signal" className="text-sm" />
           <Icon icon="lucide:wifi" className="text-sm" />
@@ -32,10 +26,15 @@ export default function PatientSettings({ onNavigate }: { onNavigate: (s: Screen
       <button data-uxm-link="Patient Mobile Profile" className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-accent transition-all">
         <Icon icon="lucide:arrow-left" className="text-base" />
       </button>
-      <div>
+      <div className="flex-1">
         <h1 className="text-base font-heading font-bold text-foreground">Settings &amp; Preferences</h1>
         <p className="text-[10px] text-muted-foreground">Manage your notifications, security, and data preferences</p>
       </div>
+      <button aria-label="Change language" className="flex items-center gap-1 bg-muted px-2 py-1 rounded-full text-[10px] font-semibold text-foreground border border-border cursor-pointer hover:bg-accent transition-all shrink-0">
+          <Icon icon="lucide:globe" className="text-xs" />
+          <span>EN</span>
+          <Icon icon="lucide:chevron-down" className="text-[8px]" />
+        </button>
     </div>
 
     {/* Settings Sections */}
@@ -216,16 +215,16 @@ export default function PatientSettings({ onNavigate }: { onNavigate: (s: Screen
       <span className="text-[9px] font-semibold">Appointment</span>
     </button>
 
-    {/* Medicines */}
+    {/* Feed */}
     <button data-uxm-link="Patient Mobile Feed Digest" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors cursor-pointer" data-uxm-link-frame="6b23ea22f1617fd132f2c4aa">
-      <Icon icon="lucide:pill" className="text-xl mb-0.5" />
-      <span className="text-[9px] font-semibold">Medicines</span>
+      <Icon icon="lucide:newspaper" className="text-xl mb-0.5" />
+      <span className="text-[9px] font-semibold">Feed</span>
     </button>
 
-    {/* My Orders */}
-    <button data-uxm-link="Patient Mobile My Orders" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-      <Icon icon="lucide:shopping-bag" className="text-xl mb-0.5" />
-      <span className="text-[9px] font-semibold">My Orders</span>
+    {/* Medicine */}
+    <button data-uxm-link="Patient Mobile Medicine Store" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors cursor-pointer">
+      <Icon icon="lucide:pill" className="text-xl mb-0.5" />
+      <span className="text-[9px] font-semibold">Medicine</span>
     </button>
 
     {/* Profile (Active) */}

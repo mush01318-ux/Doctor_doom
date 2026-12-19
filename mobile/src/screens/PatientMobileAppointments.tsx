@@ -33,7 +33,7 @@ export default function PatientMobileAppointments({ navigate }: { navigate: Navi
     setMode('list'); setTab('Upcoming'); toast.show(`Appointment confirmed for Oct ${day} at ${slot}.`);
   };
   return <ScrollView style={s.page} contentContainerStyle={s.content}>
-    <Header title={mode === 'list' ? 'My Appointments' : 'Book Appointment'}
+    <Header onBack={() => navigate('home')} title={mode === 'list' ? 'My Appointments' : 'Book Appointment'}
       sub={mode === 'list' ? 'Track and manage your scheduled clinic visits' : 'Secure clinic reservation in 3 steps'} />
     <View style={st.seg}>{(['list','book'] as const).map(m => <Pressable key={m} onPress={() => setMode(m)} style={[st.segBtn, mode === m && st.segOn]}>
       <Text style={[st.segText, mode === m && { color: '#fff' }]}>{m === 'list' ? 'My Appointments' : 'Book Appointment'}</Text></Pressable>)}</View>

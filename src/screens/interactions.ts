@@ -2,7 +2,7 @@ import { useCallback, useRef, useState } from 'react';
 
 export type ScreenKey =
   | 'splash' | 'login' | 'home' | 'appointments'
-  | 'orders' | 'digest' | 'profile' | 'settings';
+  | 'orders' | 'medicine-store' | 'digest' | 'profile' | 'settings';
 
 const LINK_MAP: Record<string, ScreenKey> = {
   'Patient Mobile Splash Screen': 'splash',
@@ -11,6 +11,7 @@ const LINK_MAP: Record<string, ScreenKey> = {
   'Patient Mobile Home Dashboard': 'home',
   'Patient Mobile Appointment Booking': 'appointments',
   'Patient Mobile My Orders': 'orders',
+  'Patient Mobile Medicine Store': 'medicine-store',
   'Patient Mobile Feed Digest': 'digest',
   'Patient Mobile Profile': 'profile',
   'Patient Mobile Settings': 'settings',
@@ -75,6 +76,13 @@ export function useScreenInteractions(onNavigate: (s: ScreenKey) => void) {
       return;
     }
     if (btn.disabled) return;
+    if (/^(EN|HI)$/.test(text)) {
+      const span = btn.querySelector('span');
+      const next = text === 'EN' ? 'HI' : 'EN';
+      if (span) span.textContent = next;
+      showToast(next === 'HI' ? 'भाषा: हिन्दी (demo)' : 'Language: English (demo)');
+      return;
+    }
 
     // Auth / entry
     if (/Get Started/.test(text)) { onNavigate('login'); return; }
@@ -88,7 +96,7 @@ export function useScreenInteractions(onNavigate: (s: ScreenKey) => void) {
     const NAV_TEXT: Record<string, ScreenKey> = {
       Home: 'home', Appointment: 'appointments', Appointments: 'appointments',
       'My Appointments': 'appointments', 'Book Appointment': 'appointments',
-      Medicines: 'orders', 'My Orders': 'orders', 'Order Medicine': 'orders',
+      Medicine: 'medicine-store', 'My Orders': 'orders', 'Order Medicine': 'medicine-store',
       Feed: 'digest', Profile: 'profile',
     };
     if (NAV_TEXT[text]) { onNavigate(NAV_TEXT[text]); return; }

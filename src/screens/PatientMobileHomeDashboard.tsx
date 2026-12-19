@@ -13,12 +13,6 @@ export default function PatientMobileHomeDashboard({ onNavigate }: { onNavigate:
     <div className="w-full flex justify-between items-center text-xs text-muted-foreground font-sans px-5 pt-3 pb-2 bg-card sticky top-0 z-50">
       <span className="font-semibold">09:41</span>
       <div className="flex items-center gap-3">
-        {/* Language Selector */}
-        <div className="flex items-center gap-1 bg-muted px-2 py-0.5 rounded-full text-[10px] font-semibold text-foreground border border-border cursor-pointer hover:bg-accent transition-all">
-          <Icon icon="lucide:globe" className="text-xs" />
-          <span>EN</span>
-          <Icon icon="lucide:chevron-down" className="text-[8px]" />
-        </div>
         <div className="flex items-center gap-1.5">
           <Icon icon="lucide:signal" className="text-sm" />
           <Icon icon="lucide:wifi" className="text-sm" />
@@ -42,6 +36,11 @@ export default function PatientMobileHomeDashboard({ onNavigate }: { onNavigate:
           </div>
         </div>
         <div className="flex items-center gap-2">
+          <button aria-label="Change language" className="flex items-center gap-1 bg-muted px-2 py-1 rounded-full text-[10px] font-semibold text-foreground border border-border cursor-pointer hover:bg-accent transition-all shrink-0">
+          <Icon icon="lucide:globe" className="text-xs" />
+          <span>EN</span>
+          <Icon icon="lucide:chevron-down" className="text-[8px]" />
+        </button>
           {/* Notification Bell */}
           <button data-uxm-link="Patient Mobile Home Dashboard" className="w-10 h-10 rounded-full bg-muted flex items-center justify-center relative hover:bg-accent hover:text-primary transition-colors cursor-pointer">
             <Icon icon="lucide:bell" className="text-lg" />
@@ -150,7 +149,7 @@ export default function PatientMobileHomeDashboard({ onNavigate }: { onNavigate:
         </button>
 
         {/* Order Medicine */}
-        <button data-uxm-link="Patient Mobile Feed Digest" className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group cursor-pointer" data-uxm-link-frame="6b23ea22f1617fd132f2c4aa">
+        <button data-uxm-link="Patient Mobile Medicine Store" className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group cursor-pointer" data-uxm-link-frame="6b23ea22f1617fd132f2c4aa">
           <div className="w-10 h-10 rounded-full bg-muted text-foreground flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
             <Icon icon="lucide:pill" className="text-lg" />
           </div>
@@ -259,16 +258,16 @@ export default function PatientMobileHomeDashboard({ onNavigate }: { onNavigate:
       <span className="text-[9px] font-semibold">Appointment</span>
     </button>
 
-    {/* Medicines */}
+    {/* Feed */}
     <button data-uxm-link="Patient Mobile Feed Digest" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors cursor-pointer" data-uxm-link-frame="6b23ea22f1617fd132f2c4aa">
-      <Icon icon="lucide:pill" className="text-xl mb-0.5" />
-      <span className="text-[9px] font-semibold">Medicines</span>
+      <Icon icon="lucide:newspaper" className="text-xl mb-0.5" />
+      <span className="text-[9px] font-semibold">Feed</span>
     </button>
 
-    {/* My Orders */}
-    <button data-uxm-link="Patient Mobile My Orders" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-      <Icon icon="lucide:shopping-bag" className="text-xl mb-0.5" />
-      <span className="text-[9px] font-semibold">My Orders</span>
+    {/* Medicine */}
+    <button data-uxm-link="Patient Mobile Medicine Store" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors cursor-pointer">
+      <Icon icon="lucide:pill" className="text-xl mb-0.5" />
+      <span className="text-[9px] font-semibold">Medicine</span>
     </button>
 
     {/* Profile */}

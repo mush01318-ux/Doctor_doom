@@ -2,17 +2,16 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors } from '../theme';
-import { Brand, Btn, s } from '../components/common';
+import { Brand, Btn, LangPill, s } from '../components/common';
 import type { Navigate } from '../navigation';
 
 export default function SplashScreen({ navigate }: { navigate: Navigate }) {
   return <ScrollView style={s.page} contentContainerStyle={st.wrap}>
     <View style={st.blob} /><View style={st.blob2} />
     <View style={s.between}><Text style={{ fontWeight: '600' }}>09:41</Text>
-      <View style={s.row}><View style={st.lang}><Ionicons name="globe-outline" size={12} /><Text style={st.langText}>EN</Text><Ionicons name="chevron-down" size={9} /></View>
-      <Ionicons name="cellular" size={15} /><Ionicons name="wifi" size={15} /><Ionicons name="battery-full" size={18} /></View></View>
+      <View style={s.row}><Ionicons name="cellular" size={15} /><Ionicons name="wifi" size={15} /><Ionicons name="battery-full" size={18} /></View></View>
     <View style={st.center}>
-      <Brand />
+      <View style={s.row}><Brand /><LangPill /></View>
       <View style={st.hero}><Ionicons name="medkit" size={110} color={colors.primary} /></View>
       <Text style={st.title}>Your Trusted Clinical Companion</Text>
       <Text style={st.sub}>Book appointments, order prescriptions, track health metrics, and connect with your clinic seamlessly.</Text>

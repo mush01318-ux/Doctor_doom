@@ -14,17 +14,9 @@ export default function PatientMobileAppointments({ onNavigate }: { onNavigate: 
   {/* Header */}
   <header className="bg-card px-4 py-3 border-b border-border sticky top-0 z-10 shadow-sm flex items-center justify-between">
     <div className="flex items-center gap-3">
-      {/* Back button behavior depends on which view is active */}
-      <div className="relative w-8 h-8">
-        {/* Back button for My Appointments (goes to Home) */}
-        <button data-uxm-link="Patient Mobile Home Dashboard" className="absolute inset-0 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-accent peer-checked/my-appts:flex hidden">
-          <Icon icon="lucide:arrow-left" className="text-base" />
-        </button>
-        {/* Back button for New Booking (switches back to My Appointments tab) */}
-        <label htmlFor="tab-my-appointments" className="absolute inset-0 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-accent cursor-pointer peer-checked/book-new:flex hidden">
-          <Icon icon="lucide:arrow-left" className="text-base" />
-        </label>
-      </div>
+      <button data-uxm-link="Patient Mobile Home Dashboard" aria-label="Back to Home" className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-accent transition-all cursor-pointer shrink-0">
+        <Icon icon="lucide:chevron-left" className="text-lg" />
+      </button>
       <div>
         {/* Dynamic Title based on Active Main Tab */}
         <h3 className="font-heading font-bold text-sm text-foreground block peer-checked/my-appts:block hidden">My Appointments</h3>
@@ -34,11 +26,11 @@ export default function PatientMobileAppointments({ onNavigate }: { onNavigate: 
       </div>
     </div>
     {/* Language Selector */}
-    <div className="flex items-center gap-1 bg-muted px-2 py-1 rounded-full text-[10px] font-semibold text-foreground border border-border cursor-pointer shrink-0">
+    <button aria-label="Change language" className="flex items-center gap-1 bg-muted px-2 py-1 rounded-full text-[10px] font-semibold text-foreground border border-border cursor-pointer hover:bg-accent transition-all shrink-0">
       <Icon icon="lucide:globe" className="text-xs" />
       <span>EN</span>
       <Icon icon="lucide:chevron-down" className="text-[8px]" />
-    </div>
+    </button>
   </header>
 
   {/* VIEW 1: MY APPOINTMENTS (PEER-CONTROLLED) */}
@@ -367,16 +359,16 @@ export default function PatientMobileAppointments({ onNavigate }: { onNavigate: 
       <span className="text-[9px] font-bold">Appointment</span>
     </button>
 
-    {/* Medicines */}
+    {/* Feed */}
     <button data-uxm-link="Patient Mobile Feed Digest" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors cursor-pointer" data-uxm-link-frame="6b23ea22f1617fd132f2c4aa">
-      <Icon icon="lucide:pill" className="text-xl mb-0.5" />
-      <span className="text-[9px] font-semibold">Medicines</span>
+      <Icon icon="lucide:newspaper" className="text-xl mb-0.5" />
+      <span className="text-[9px] font-semibold">Feed</span>
     </button>
 
-    {/* My Orders */}
-    <button data-uxm-link="Patient Mobile My Orders" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-      <Icon icon="lucide:shopping-bag" className="text-xl mb-0.5" />
-      <span className="text-[9px] font-semibold">My Orders</span>
+    {/* Medicine */}
+    <button data-uxm-link="Patient Mobile Medicine Store" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors cursor-pointer">
+      <Icon icon="lucide:pill" className="text-xl mb-0.5" />
+      <span className="text-[9px] font-semibold">Medicine</span>
     </button>
 
     {/* Profile */}

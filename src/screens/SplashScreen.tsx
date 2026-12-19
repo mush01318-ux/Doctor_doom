@@ -15,12 +15,6 @@ export default function SplashScreen({ onNavigate }: { onNavigate: (s: ScreenKey
   <div className="w-full flex justify-between items-center text-xs text-muted-foreground font-sans px-2 pt-2 z-10">
     <span className="font-semibold">09:41</span>
     <div className="flex items-center gap-3">
-      {/* Language Selector */}
-      <div className="flex items-center gap-1 bg-muted px-2 py-0.5 rounded-full text-[10px] font-semibold text-foreground border border-border cursor-pointer">
-        <Icon icon="lucide:globe" className="text-xs" />
-        <span>EN</span>
-        <Icon icon="lucide:chevron-down" className="text-[8px]" />
-      </div>
       <div className="flex items-center gap-1.5">
         <Icon icon="lucide:signal" className="text-sm" />
         <Icon icon="lucide:wifi" className="text-sm" />
@@ -37,6 +31,11 @@ export default function SplashScreen({ onNavigate }: { onNavigate: (s: ScreenKey
         <Icon icon="lucide:activity" className="text-2xl text-white" />
       </div>
       <span className="font-heading font-extrabold text-2xl tracking-tight text-foreground">CareFlow <span className="text-primary">Pro</span></span>
+      <button aria-label="Change language" className="flex items-center gap-1 bg-muted px-2 py-1 rounded-full text-[10px] font-semibold text-foreground border border-border cursor-pointer hover:bg-accent transition-all shrink-0">
+          <Icon icon="lucide:globe" className="text-xs" />
+          <span>EN</span>
+          <Icon icon="lucide:chevron-down" className="text-[8px]" />
+        </button>
     </div>
 
     {/* Illustration Container */}

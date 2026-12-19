@@ -16,8 +16,17 @@ export function Brand() {
   return <View style={s.brand}><View style={s.logo}><Ionicons name="pulse" size={22} color="#fff" /></View>
     <Text style={s.brandText}>CareFlow <Text style={{ color: colors.primary }}>Pro</Text></Text></View>;
 }
-export function Header({ title, sub, right }: { title: string; sub?: string; right?: React.ReactNode }) {
-  return <View style={s.header}><View style={{ flex: 1 }}><Text style={s.h1}>{title}</Text>{sub ? <Text style={s.sub}>{sub}</Text> : null}</View>{right}</View>;
+export function LangPill() {
+  const [lang, setLang] = useState<'EN'|'HI'>('EN');
+  return <Pressable onPress={() => setLang(lang === 'EN' ? 'HI' : 'EN')} accessibilityLabel="Change language" style={s.lang}>
+    <Ionicons name="globe-outline" size={12} color={colors.text} />
+    <Text style={s.langText}>{lang}</Text>
+    <Ionicons name="chevron-down" size={9} color={colors.text} /></Pressable>;
+}
+export function Header({ title, sub, right, onBack }: { title: string; sub?: string; right?: React.ReactNode; onBack?: () => void }) {
+  return <View style={s.header}>
+    {onBack ? <Pressable onPress={onBack} accessibilityLabel="Back" style={s.backBtn}><Ionicons name="chevron-back" size={20} color={colors.text} /></Pressable> : null}
+    <View style={{ flex: 1 }}><Text style={s.h1}>{title}</Text>{sub ? <Text style={s.sub}>{sub}</Text> : null}</View><LangPill />{right}</View>;
 }
 export function Card({ children, style }: { children: React.ReactNode; style?: object }) {
   return <View style={[s.card, style]}>{children}</View>;
@@ -41,12 +50,12 @@ const TABS: { key: ScreenKey; label: string; icon: keyof typeof Ionicons.glyphMa
   { key: 'home', label: 'Home', icon: 'home' },
   { key: 'appointments', label: 'Appointment', icon: 'calendar' },
   { key: 'digest', label: 'Feed', icon: 'newspaper' },
-  { key: 'orders', label: 'My Orders', icon: 'bag-handle' },
+  { key: 'medicine-store', label: 'Medicine', icon: 'medkit' },
   { key: 'profile', label: 'Profile', icon: 'person' },
 ];
 export function BottomNav({ active, navigate }: { active: ScreenKey; navigate: Navigate }) {
   return <View style={s.nav}>{TABS.map(t => {
-    const on = active === t.key || (t.key === 'profile' && active === 'settings');
+    const on = active === t.key || (t.key === 'profile' && active === 'settings') || (t.key === 'medicine-store' && active === 'orders');
     return <Pressable key={t.key} onPress={() => navigate(t.key)} style={s.navItem}>
       <Ionicons name={t.icon} size={22} color={on ? colors.primary : colors.faint} />
       <Text style={[s.navLabel, on && { color: colors.primary, fontWeight: '700' }]}>{t.label}</Text></Pressable>;
@@ -62,6 +71,9 @@ export const s = StyleSheet.create({
   muted: { fontSize: 13, color: colors.muted },
   small: { fontSize: 12, color: colors.muted },
   header: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
+  lang: { flexDirection: 'row', alignItems: 'center', gap: 3, backgroundColor: colors.inputBg, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 5, borderWidth: 1, borderColor: colors.border },
+  langText: { fontSize: 10, fontWeight: '700', color: colors.text },
+  backBtn: { width: 36, height: 36, borderRadius: 18, backgroundColor: colors.inputBg, alignItems: 'center', justifyContent: 'center' },
   card: { backgroundColor: colors.card, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, padding: 16, gap: 10, ...shadow },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   between: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },

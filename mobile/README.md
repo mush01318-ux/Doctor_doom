@@ -1,7 +1,7 @@
 # CareFlow Pro — Mobile (React Native / Expo)
 
 React Native version of the updated 8 patient mobile screens (Splash, Login,
-Home, My Appointments, My Orders, Daily Digest, My Profile, Settings &
+Home, My Appointments, Medicine Store, My Orders, Daily Digest, My Profile, Settings &
 Preferences), converted faithfully from the supplied sample HTML — exact
 CareFlow content/branding.
 
@@ -11,6 +11,7 @@ CareFlow content/branding.
 | Patient Login | `src/screens/PatientLogin.tsx` |
 | Patient Home | `src/screens/PatientMobileHomeDashboard.tsx` |
 | My Appointments (+ booking) | `src/screens/PatientMobileAppointments.tsx` |
+| Medicine Store | `src/screens/PatientMedicineStore.tsx` |
 | My Orders | `src/screens/PatientOrders.tsx` |
 | Daily Digest | `src/screens/DailyDigest.tsx` |
 | My Profile | `src/screens/PatientProfile.tsx` |
@@ -18,7 +19,7 @@ CareFlow content/branding.
 
 Navigation is purely in-screen (no top screen-switcher / dev nav):
 Splash Get Started → Login → Home; bottom nav Home / Appointment / Feed /
-My Orders / Profile; Settings from Profile; Sign Out → Login. Simple local
+Medicine / Profile (My Orders button inside Medicine Store); Settings from Profile; Sign Out → Login. Simple local
 state in `App.tsx`, no navigation library yet.
 
 ## Run

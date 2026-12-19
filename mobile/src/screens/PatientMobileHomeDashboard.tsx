@@ -2,13 +2,13 @@ import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, radius } from '../theme';
-import { Avatar, Btn, Card, Pill, Progress, Toast, s, useToast } from '../components/common';
+import { Avatar, Btn, Card, LangPill, Pill, Progress, Toast, s, useToast } from '../components/common';
 import type { Navigate, ScreenKey } from '../navigation';
 
 const SERVICES: { label: string; icon: keyof typeof Ionicons.glyphMap; target: ScreenKey }[] = [
   { label: 'Book Appointment', icon: 'calendar', target: 'appointments' },
   { label: 'My Appointments', icon: 'list', target: 'appointments' },
-  { label: 'Order Medicine', icon: 'medkit', target: 'orders' },
+  { label: 'Order Medicine', icon: 'medkit', target: 'medicine-store' },
   { label: 'My Orders', icon: 'bag-handle', target: 'orders' },
   { label: 'Live Lecture', icon: 'videocam', target: 'digest' },
   { label: 'Prescriptions', icon: 'document-text', target: 'profile' },
@@ -29,8 +29,9 @@ export default function PatientMobileHomeDashboard({ navigate }: { navigate: Nav
   return <ScrollView style={s.page} contentContainerStyle={s.content}>
     <View style={s.between}>
       <View style={s.row}><Avatar initials="AC" /><View><Text style={s.muted}>Welcome back,</Text><Text style={s.h2}>Alex Carter</Text></View></View>
+      <View style={s.row}><LangPill />
       <Pressable onPress={() => { setBell(false); toast.show('No new notifications. Appointment today at 2:30 PM.'); }} style={st.bell}>
-        <Ionicons name="notifications-outline" size={22} color={colors.text} />{bell ? <View style={st.dot} /> : null}</Pressable>
+        <Ionicons name="notifications-outline" size={22} color={colors.text} />{bell ? <View style={st.dot} /> : null}</Pressable></View>
     </View>
     <TextInput style={s.input} placeholder="Search services…" value={query} onChangeText={setQuery} />
     <Toast msg={toast.msg} />

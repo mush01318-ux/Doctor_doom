@@ -13,12 +13,6 @@ export default function PatientOrders({ onNavigate }: { onNavigate: (s: ScreenKe
     <div className="w-full flex justify-between items-center text-xs text-muted-foreground font-sans px-5 pt-3 pb-2 bg-card sticky top-0 z-50">
       <span className="font-semibold">09:41</span>
       <div className="flex items-center gap-3">
-        {/* Language Selector */}
-        <div className="flex items-center gap-1 bg-muted px-2 py-0.5 rounded-full text-[10px] font-semibold text-foreground border border-border cursor-pointer hover:bg-accent transition-all">
-          <Icon icon="lucide:globe" className="text-xs" />
-          <span>EN</span>
-          <Icon icon="lucide:chevron-down" className="text-[8px]" />
-        </div>
         <div className="flex items-center gap-1.5">
           <Icon icon="lucide:signal" className="text-sm" />
           <Icon icon="lucide:wifi" className="text-sm" />
@@ -30,17 +24,24 @@ export default function PatientOrders({ onNavigate }: { onNavigate: (s: ScreenKe
     {/* Header */}
     <div className="bg-card px-5 py-4 border-b border-border flex items-center justify-between">
       <div className="flex items-center gap-3">
-        <button data-uxm-link="Patient Mobile Home Dashboard" className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-accent hover:text-primary transition-all cursor-pointer">
-          <Icon icon="lucide:arrow-left" className="text-base" />
+        <button data-uxm-link="Patient Mobile Medicine Store" aria-label="Back to Medicine Store" className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-accent hover:text-primary transition-all cursor-pointer">
+          <Icon icon="lucide:chevron-left" className="text-lg" />
         </button>
         <div>
           <h1 className="text-base font-heading font-bold text-foreground">My Orders</h1>
           <p className="text-[10px] text-muted-foreground">Track prescriptions &amp; pharmacy orders</p>
         </div>
       </div>
+      <div className="flex items-center gap-2">
+        <button aria-label="Change language" className="flex items-center gap-1 bg-muted px-2 py-1 rounded-full text-[10px] font-semibold text-foreground border border-border cursor-pointer hover:bg-accent transition-all shrink-0">
+          <Icon icon="lucide:globe" className="text-xs" />
+          <span>EN</span>
+          <Icon icon="lucide:chevron-down" className="text-[8px]" />
+        </button>
       <div className="flex items-center gap-1.5">
         <span className="w-2 h-2 rounded-full bg-tertiary"></span>
         <span className="text-[10px] font-semibold text-tertiary-text">Live Sync</span>
+      </div>
       </div>
     </div>
 
@@ -191,16 +192,16 @@ export default function PatientOrders({ onNavigate }: { onNavigate: (s: ScreenKe
       <span className="text-[9px] font-semibold">Appointment</span>
     </button>
 
-    {/* Medicines */}
+    {/* Feed */}
     <button data-uxm-link="Patient Mobile Feed Digest" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors cursor-pointer" data-uxm-link-frame="6b23ea22f1617fd132f2c4aa">
-      <Icon icon="lucide:pill" className="text-xl mb-0.5" />
-      <span className="text-[9px] font-semibold">Medicines</span>
+      <Icon icon="lucide:newspaper" className="text-xl mb-0.5" />
+      <span className="text-[9px] font-semibold">Feed</span>
     </button>
 
-    {/* My Orders (Active) */}
-    <button data-uxm-link="Patient Mobile My Orders" className="flex flex-col items-center flex-1 py-1 text-primary cursor-pointer">
-      <Icon icon="lucide:shopping-bag" className="text-xl mb-0.5" />
-      <span className="text-[9px] font-bold">My Orders</span>
+    {/* Medicine (Active) */}
+    <button data-uxm-link="Patient Mobile Medicine Store" className="flex flex-col items-center flex-1 py-1 text-primary cursor-pointer">
+      <Icon icon="lucide:pill" className="text-xl mb-0.5" />
+      <span className="text-[9px] font-bold">Medicine</span>
     </button>
 
     {/* Profile */}

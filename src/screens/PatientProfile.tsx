@@ -13,12 +13,6 @@ export default function PatientProfile({ onNavigate }: { onNavigate: (s: ScreenK
     <div className="w-full flex justify-between items-center text-xs text-muted-foreground font-sans px-5 pt-3 pb-2 bg-card sticky top-0 z-50">
       <span className="font-semibold">09:41</span>
       <div className="flex items-center gap-3">
-        {/* Language Selector */}
-        <div className="flex items-center gap-1 bg-muted px-2 py-0.5 rounded-full text-[10px] font-semibold text-foreground border border-border cursor-pointer hover:bg-accent transition-all">
-          <Icon icon="lucide:globe" className="text-xs" />
-          <span>EN</span>
-          <Icon icon="lucide:chevron-down" className="text-[8px]" />
-        </div>
         <div className="flex items-center gap-1.5">
           <Icon icon="lucide:signal" className="text-sm" />
           <Icon icon="lucide:wifi" className="text-sm" />
@@ -31,10 +25,17 @@ export default function PatientProfile({ onNavigate }: { onNavigate: (s: ScreenK
     <div className="bg-card px-5 pt-4 pb-6 border-b border-border shadow-sm">
       <div className="flex items-center justify-between mb-4">
         <h1 className="text-lg font-heading font-bold text-foreground">My Profile</h1>
+        <div className="flex items-center gap-2">
+          <button aria-label="Change language" className="flex items-center gap-1 bg-muted px-2 py-1 rounded-full text-[10px] font-semibold text-foreground border border-border cursor-pointer hover:bg-accent transition-all shrink-0">
+          <Icon icon="lucide:globe" className="text-xs" />
+          <span>EN</span>
+          <Icon icon="lucide:chevron-down" className="text-[8px]" />
+        </button>
         <button data-uxm-link="Patient Mobile Login Options" className="text-xs font-bold text-destructive hover:underline flex items-center gap-1">
           <Icon icon="lucide:log-out" className="text-sm" />
           <span>Sign Out</span>
         </button>
+        </div>
       </div>
 
       {/* Patient Identity Card */}
@@ -185,16 +186,16 @@ export default function PatientProfile({ onNavigate }: { onNavigate: (s: ScreenK
       <span className="text-[9px] font-semibold">Appointment</span>
     </button>
 
-    {/* Medicines */}
+    {/* Feed */}
     <button data-uxm-link="Patient Mobile Feed Digest" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors cursor-pointer" data-uxm-link-frame="6b23ea22f1617fd132f2c4aa">
-      <Icon icon="lucide:pill" className="text-xl mb-0.5" />
-      <span className="text-[9px] font-semibold">Medicines</span>
+      <Icon icon="lucide:newspaper" className="text-xl mb-0.5" />
+      <span className="text-[9px] font-semibold">Feed</span>
     </button>
 
-    {/* My Orders */}
-    <button data-uxm-link="Patient Mobile My Orders" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-      <Icon icon="lucide:shopping-bag" className="text-xl mb-0.5" />
-      <span className="text-[9px] font-semibold">My Orders</span>
+    {/* Medicine */}
+    <button data-uxm-link="Patient Mobile Medicine Store" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors cursor-pointer">
+      <Icon icon="lucide:pill" className="text-xl mb-0.5" />
+      <span className="text-[9px] font-semibold">Medicine</span>
     </button>
 
     {/* Profile (Active) */}

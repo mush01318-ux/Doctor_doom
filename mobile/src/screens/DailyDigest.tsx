@@ -32,7 +32,6 @@ export default function DailyDigest({ navigate }: { navigate: Navigate }) {
         <Text style={st.metricVal}>{m.value} <Text style={s.small}>{m.unit}</Text></Text>
         <Text style={s.small}>{m.label} · {m.pct}%</Text><Progress pct={m.pct} color={colors.primary} /><Text style={s.small}>{m.goal}</Text>
       </View>)}</View>
-      <Text style={[s.small, { textAlign: 'center' }]}>Scroll down for clinical posts & promotions</Text>
     </Card>
     <Text style={s.h2}>Special Promotions</Text>
     <Card style={{ backgroundColor: colors.teal }}>

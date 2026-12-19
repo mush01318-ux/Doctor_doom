@@ -4,6 +4,7 @@ import PatientLogin from './screens/PatientLogin';
 import PatientMobileHomeDashboard from './screens/PatientMobileHomeDashboard';
 import PatientMobileAppointments from './screens/PatientMobileAppointments';
 import PatientOrders from './screens/PatientOrders';
+import PatientMedicineStore from './screens/PatientMedicineStore';
 import DailyDigest from './screens/DailyDigest';
 import PatientProfile from './screens/PatientProfile';
 import PatientSettings from './screens/PatientSettings';
@@ -21,6 +22,7 @@ export default function App() {
         {screen === 'home' && <PatientMobileHomeDashboard onNavigate={setScreen} />}
         {screen === 'appointments' && <PatientMobileAppointments onNavigate={setScreen} />}
         {screen === 'orders' && <PatientOrders onNavigate={setScreen} />}
+        {screen === 'medicine-store' && <PatientMedicineStore onNavigate={setScreen} />}
         {screen === 'digest' && <DailyDigest onNavigate={setScreen} />}
         {screen === 'profile' && <PatientProfile onNavigate={setScreen} />}
         {screen === 'settings' && <PatientSettings onNavigate={setScreen} />}

@@ -1,0 +1,75 @@
+import React, { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { colors, radius } from '../theme';
+import { Btn, Card, Header, Pill, Toast, s, useToast } from '../components/common';
+import type { Navigate } from '../navigation';
+
+// Medicine Store — reached from the bottom-nav "Medicine" tab.
+// "My Orders" button visits the existing orders screen.
+const CATEGORIES = ['All', 'Prescription', 'Vitamins', 'Pain Relief', 'Cold & Flu'];
+const PRODUCTS = [
+  { id: 1, name: 'Lipitor 10mg Tablets', detail: '30 tablets · 1 pack', price: 24.50, category: 'Prescription', rx: true },
+  { id: 2, name: 'Amoxicillin 500mg', detail: '20 capsules', price: 18.90, category: 'Prescription', rx: true },
+  { id: 3, name: 'Vitamin C 500mg', detail: '1 bottle · 60 tablets', price: 9.99, category: 'Vitamins', rx: false },
+  { id: 4, name: 'Vitamin D3 1000 IU', detail: '1 bottle · 90 softgels', price: 12.50, category: 'Vitamins', rx: false },
+  { id: 5, name: 'Paracetamol 500mg', detail: '100 tablets', price: 6.00, category: 'Pain Relief', rx: false },
+  { id: 6, name: 'Ibuprofen 200mg', detail: '50 tablets', price: 7.75, category: 'Pain Relief', rx: false },
+  { id: 7, name: 'Cold & Flu Relief', detail: '24 caplets', price: 11.25, category: 'Cold & Flu', rx: false },
+  { id: 8, name: 'Cough Syrup 150ml', detail: 'Sugar-free', price: 8.40, category: 'Cold & Flu', rx: false },
+];
+
+export default function PatientMedicineStore({ navigate }: { navigate: Navigate }) {
+  const toast = useToast();
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('All');
+  const [cart, setCart] = useState<Record<number, number>>({});
+  const items = PRODUCTS.filter(p =>
+    (category === 'All' || p.category === category) &&
+    p.name.toLowerCase().includes(query.toLowerCase()));
+  const cartCount = Object.values(cart).reduce((a, b) => a + b, 0);
+  const add = (p: typeof PRODUCTS[number]) => {
+    setCart(c => ({ ...c, [p.id]: (c[p.id] || 0) + 1 }));
+    toast.show(`${p.name} added to cart${p.rx ? ' — prescription check at checkout' : ''}`);
+  };
+  return <ScrollView style={s.page} contentContainerStyle={s.content}>
+    <Header onBack={() => navigate('home')} title="Medicine Store" sub="Order prescriptions & pharmacy essentials"
+      right={<Pressable onPress={() => navigate('orders')} style={st.ordersBtn}>
+        <Ionicons name="bag-handle" size={15} color="#fff" />
+        <Text style={st.ordersText}>My Orders</Text></Pressable>} />
+    <TextInput style={s.input} placeholder="Search medicines…" value={query} onChangeText={setQuery} />
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
+      {CATEGORIES.map(c => <Pressable key={c} onPress={() => setCategory(c)}
+        style={[st.chip, category === c && st.chipOn]}>
+        <Text style={[st.chipText, category === c && { color: '#fff' }]}>{c}</Text></Pressable>)}
+    </ScrollView>
+    <Toast msg={toast.msg} />
+    {cartCount > 0 ? <Card style={{ backgroundColor: colors.tealLight, borderColor: colors.teal }}>
+      <View style={s.between}><Text style={[s.body, { fontWeight: '700' }]}>{cartCount} item{cartCount > 1 ? 's' : ''} in cart</Text>
+        <Pressable onPress={() => toast.show('Checkout is demo-only — backend connects later')} style={st.checkout}>
+          <Text style={{ color: '#fff', fontWeight: '700', fontSize: 13 }}>Checkout</Text></Pressable></View>
+    </Card> : null}
+    {items.map(p => <Card key={p.id}>
+      <View style={s.row}>
+        <View style={st.icon}><Ionicons name="medkit" size={22} color={colors.primary} /></View>
+        <View style={{ flex: 1 }}>
+          <Text style={[s.body, { fontWeight: '700' }]}>{p.name}</Text>
+          <Text style={s.muted}>{p.detail}{p.rx ? ' · Prescription required' : ''}</Text>
+          <Text style={[s.body, { fontWeight: '800', marginTop: 4 }]}>${p.price.toFixed(2)}</Text>
+        </View>
+        {p.rx ? <Pill label="Rx" tone="amber" /> : null}
+      </View>
+      <Btn label={cart[p.id] ? `Add to Cart (${cart[p.id]} in cart)` : 'Add to Cart'} onPress={() => add(p)} />
+    </Card>)}
+    {items.length === 0 ? <Text style={s.muted}>No medicines match your search.</Text> : null}
+  </ScrollView>;
+}
+const st = StyleSheet.create({
+  ordersBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: colors.primary, borderRadius: radius.pill, paddingHorizontal: 14, paddingVertical: 9 },
+  ordersText: { color: '#fff', fontWeight: '700', fontSize: 13 },
+  chip: { backgroundColor: colors.inputBg, borderRadius: radius.pill, paddingHorizontal: 14, paddingVertical: 8 },
+  chipOn: { backgroundColor: colors.primary },
+  chipText: { fontSize: 12, fontWeight: '700', color: colors.muted },
+  icon: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.primaryLight, alignItems: 'center', justifyContent: 'center' },
+  checkout: { backgroundColor: colors.primary, borderRadius: radius.pill, paddingHorizontal: 16, paddingVertical: 8 },
+});

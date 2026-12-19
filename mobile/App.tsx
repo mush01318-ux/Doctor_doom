@@ -6,6 +6,7 @@ import PatientLogin from './src/screens/PatientLogin';
 import PatientMobileHomeDashboard from './src/screens/PatientMobileHomeDashboard';
 import PatientMobileAppointments from './src/screens/PatientMobileAppointments';
 import PatientOrders from './src/screens/PatientOrders';
+import PatientMedicineStore from './src/screens/PatientMedicineStore';
 import DailyDigest from './src/screens/DailyDigest';
 import PatientProfile from './src/screens/PatientProfile';
 import PatientSettings from './src/screens/PatientSettings';
@@ -14,7 +15,7 @@ import { colors } from './src/theme';
 import type { ScreenKey } from './src/navigation';
 
 // Simple state navigation (no navigation library yet):
-// Splash -> Login -> Home, bottom nav Home/Appointment/Feed/My Orders/Profile,
+// Splash -> Login -> Home, bottom nav Home/Appointment/Feed/Medicine/Profile (My Orders inside Medicine Store),
 // Settings from Profile, sign out -> Login. Backend not connected; local state only.
 export default function App() {
   const [screen, setScreen] = useState<ScreenKey>('splash');
@@ -28,6 +29,7 @@ export default function App() {
         {screen === 'home' && <PatientMobileHomeDashboard navigate={setScreen} />}
         {screen === 'appointments' && <PatientMobileAppointments navigate={setScreen} />}
         {screen === 'orders' && <PatientOrders navigate={setScreen} />}
+        {screen === 'medicine-store' && <PatientMedicineStore navigate={setScreen} />}
         {screen === 'digest' && <DailyDigest navigate={setScreen} />}
         {screen === 'profile' && <PatientProfile navigate={setScreen} />}
         {screen === 'settings' && <PatientSettings navigate={setScreen} />}

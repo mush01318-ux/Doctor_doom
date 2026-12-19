@@ -13,12 +13,6 @@ export default function DailyDigest({ onNavigate }: { onNavigate: (s: ScreenKey)
     <div className="w-full flex justify-between items-center text-xs text-muted-foreground font-sans px-5 pt-3 pb-2 bg-card sticky top-0 z-50">
       <span className="font-semibold">09:41</span>
       <div className="flex items-center gap-3">
-        {/* Language Selector */}
-        <div className="flex items-center gap-1 bg-muted px-2 py-0.5 rounded-full text-[10px] font-semibold text-foreground border border-border cursor-pointer hover:bg-accent transition-all">
-          <Icon icon="lucide:globe" className="text-xs" />
-          <span>EN</span>
-          <Icon icon="lucide:chevron-down" className="text-[8px]" />
-        </div>
         <div className="flex items-center gap-1.5">
           <Icon icon="lucide:signal" className="text-sm" />
           <Icon icon="lucide:wifi" className="text-sm" />
@@ -34,9 +28,16 @@ export default function DailyDigest({ onNavigate }: { onNavigate: (s: ScreenKey)
           <h1 className="text-lg font-heading font-bold text-foreground">Daily Digest</h1>
           <p className="text-xs text-muted-foreground">Your personalized wellness &amp; clinical feed</p>
         </div>
+        <div className="flex items-center gap-2">
+          <button aria-label="Change language" className="flex items-center gap-1 bg-muted px-2 py-1 rounded-full text-[10px] font-semibold text-foreground border border-border cursor-pointer hover:bg-accent transition-all shrink-0">
+          <Icon icon="lucide:globe" className="text-xs" />
+          <span>EN</span>
+          <Icon icon="lucide:chevron-down" className="text-[8px]" />
+        </button>
         <div className="relative w-10 h-10 rounded-full bg-muted flex items-center justify-center text-foreground cursor-pointer hover:bg-accent hover:text-primary transition-all">
           <Icon icon="lucide:bell" className="text-lg" />
           <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-destructive rounded-full"></span>
+        </div>
         </div>
       </div>
     </div>
@@ -128,14 +129,6 @@ export default function DailyDigest({ onNavigate }: { onNavigate: (s: ScreenKey)
                 <p className="text-[9px] text-muted-foreground">Goal: 50</p>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Down Arrow Hover Scroll Indicator */}
-        <div className="mt-5 pt-3 border-t border-border/60 flex flex-col items-center justify-center text-center group cursor-pointer">
-          <p className="text-[10px] text-muted-foreground font-medium group-hover:text-primary transition-colors">Scroll down for clinical posts &amp; promotions</p>
-          <div className="mt-1 animate-bounce text-muted-foreground group-hover:text-primary transition-colors">
-            <Icon icon="lucide:chevron-down" className="text-sm" />
           </div>
         </div>
       </div>
@@ -254,10 +247,10 @@ export default function DailyDigest({ onNavigate }: { onNavigate: (s: ScreenKey)
       <span className="text-[9px] font-bold">Feed</span>
     </button>
 
-    {/* My Orders */}
-    <button data-uxm-link="Patient Mobile My Orders" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-      <Icon icon="lucide:shopping-bag" className="text-xl mb-0.5" />
-      <span className="text-[9px] font-semibold">My Orders</span>
+    {/* Medicine */}
+    <button data-uxm-link="Patient Mobile Medicine Store" className="flex flex-col items-center flex-1 py-1 text-muted-foreground hover:text-primary transition-colors cursor-pointer">
+      <Icon icon="lucide:pill" className="text-xl mb-0.5" />
+      <span className="text-[9px] font-semibold">Medicine</span>
     </button>
 
     {/* Profile */}

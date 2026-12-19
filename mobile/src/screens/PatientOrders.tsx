@@ -14,7 +14,7 @@ export default function PatientOrders({ navigate }: { navigate: Navigate }) {
   const [stage, setStage] = useState(3);
   const [showAll, setShowAll] = useState(false);
   return <ScrollView style={s.page} contentContainerStyle={s.content}>
-    <Header title="My Orders" sub="Track prescriptions & pharmacy orders" right={<Pill label="● Live Sync" tone="green" />} />
+    <Header onBack={() => navigate('medicine-store')} title="My Orders" sub="Track prescriptions & pharmacy orders" right={<Pill label="● Live Sync" tone="green" />} />
     <Toast msg={toast.msg} />
     <Card>
       <View style={s.between}><Text style={s.h2}>Active Order Tracker</Text><Pill label={stage >= 4 ? 'Arrived' : 'Out for Delivery'} tone="amber" /></View>
