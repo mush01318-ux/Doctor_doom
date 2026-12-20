@@ -1,9 +1,24 @@
+import { useState } from 'react';
 import { Icon } from '@iconify/react';
 import { useScreenInteractions, type ScreenKey } from './interactions';
 
 // Converted faithfully from the supplied updated sample UI (8.html).
 export default function PatientSettings({ onNavigate }: { onNavigate: (s: ScreenKey) => void }) {
   const { toast, handleClick, handleInput, handleChange } = useScreenInteractions(onNavigate);
+  // Face ID / Fingerprint unlock gate, default ON. Off = app opens with the
+  // existing session without a biometric gate; the refresh token still lives
+  // in Keychain/Keystore and OTP remains first-login / step-up only.
+  const [biometricEnabled, setBiometricEnabled] = useState(
+    () => localStorage.getItem('careflow_biometric_enabled') !== 'false',
+  );
+  const [biometricToast, setBiometricToast] = useState('');
+  const toggleBiometric = () => {
+    const next = !biometricEnabled;
+    setBiometricEnabled(next);
+    localStorage.setItem('careflow_biometric_enabled', String(next));
+    setBiometricToast(`Face ID / Fingerprint ${next ? 'on' : 'off'}`);
+    window.setTimeout(() => setBiometricToast(''), 3200);
+  };
   return (
     <div onClick={handleClick} onInput={handleInput} onChange={handleChange}>
 <div className="min-h-screen w-full bg-background flex flex-col relative font-sans text-foreground">
@@ -60,6 +75,29 @@ export default function PatientSettings({ onNavigate }: { onNavigate: (s: Screen
             </div>
           </div>
 
+          {/* Face ID / Fingerprint */}
+          <div className="p-3.5 flex items-center justify-between hover:bg-muted/10 transition-colors">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+                <Icon icon="lucide:fingerprint" className="text-base" />
+              </div>
+              <div>
+                <p className="text-xs font-bold text-foreground">Face ID / Fingerprint</p>
+                <p className="text-[10px] text-muted-foreground">{biometricEnabled ? 'Use biometrics to unlock the app' : 'Off: opens with existing session, no biometric gate'}</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={biometricEnabled}
+              aria-label="Face ID / Fingerprint"
+              onClick={(e) => { e.stopPropagation(); toggleBiometric(); }}
+              className={`w-9 h-5.5 ${biometricEnabled ? 'bg-primary justify-end' : 'bg-muted justify-start'} rounded-full relative p-0.5 cursor-pointer flex items-center transition-all`}
+            >
+              <div className="w-4.5 h-4.5 bg-card rounded-full shadow-sm"></div>
+            </button>
+          </div>
+
           {/* App Language */}
           <div className="p-3.5 flex items-center justify-between hover:bg-muted/10 transition-colors">
             <div className="flex items-center gap-3">
@@ -85,22 +123,6 @@ export default function PatientSettings({ onNavigate }: { onNavigate: (s: Screen
         <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Security &amp; Privacy</h3>
         <div className="bg-card border border-border rounded-xl divide-y divide-border shadow-sm overflow-hidden">
           
-          {/* Biometric Login */}
-          <div className="p-3.5 flex items-center justify-between hover:bg-muted/10 transition-colors">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center">
-                <Icon icon="lucide:lock" className="text-base" />
-              </div>
-              <div>
-                <p className="text-xs font-bold text-foreground">Biometric Login</p>
-                <p className="text-[10px] text-muted-foreground">Use Face ID / Touch ID at startup</p>
-              </div>
-            </div>
-            <div className="w-9 h-5.5 bg-primary rounded-full relative p-0.5 cursor-pointer flex items-center justify-end transition-all">
-              <div className="w-4.5 h-4.5 bg-card rounded-full shadow-sm"></div>
-            </div>
-          </div>
-
           {/* Data Sharing & HIPAA */}
           <div className="p-3.5 flex items-center justify-between hover:bg-muted/10 transition-colors">
             <div className="flex items-center gap-3">
@@ -185,9 +207,9 @@ export default function PatientSettings({ onNavigate }: { onNavigate: (s: Screen
   </div>
 
 </div>
-      {toast && (
+      {(biometricToast || toast) && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-foreground text-background text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg">
-          {toast}
+          {biometricToast || toast}
         </div>
       )}
     </div>

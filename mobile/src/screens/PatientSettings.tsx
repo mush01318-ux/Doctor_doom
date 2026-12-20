@@ -9,7 +9,12 @@ export default function PatientSettings({ navigate }: { navigate: Navigate }) {
   const toast = useToast();
   const [push, setPush] = useState(true);
   const [email, setEmail] = useState(true);
-  const [biometric, setBiometric] = useState(false);
+  // Face ID / Fingerprint unlock gate, default ON. Off = app opens with the
+  // existing session without a biometric gate; the refresh token still lives
+  // in Keychain/Keystore and OTP remains first-login / step-up only.
+  // Persistence: in-memory for now — when secure storage is wired, the
+  // Keychain/Keystore gate reads this flag before prompting biometrics.
+  const [biometric, setBiometric] = useState(true);
   const [language, setLanguage] = useState('English');
   const toggle = (label: string, value: boolean, set: (v: boolean) => void, sub: string) => (
     <View style={s.between}><View style={{ flex: 1 }}><Text style={[s.body, { fontWeight: '700' }]}>{label}</Text><Text style={s.small}>{sub}</Text></View>
@@ -29,14 +34,14 @@ export default function PatientSettings({ navigate }: { navigate: Navigate }) {
       <View style={st.divider} />
       {toggle('Email Summaries', email, setEmail, 'Weekly health reports & clinic newsletters')}
       <View style={st.divider} />
+      {toggle('Face ID / Fingerprint', biometric, setBiometric, biometric ? 'Use biometrics to unlock the app' : 'Off: opens with existing session, no biometric gate')}
+      <View style={st.divider} />
       <Pressable style={s.between} onPress={() => { const next = language === 'English' ? 'Spanish' : 'English'; setLanguage(next); toast.show(`App language set to ${next}.`); }}>
         <View><Text style={[s.body, { fontWeight: '700' }]}>App Language</Text><Text style={s.small}>Change default medical terminology</Text></View>
         <View style={s.row}><Text style={{ color: colors.primary, fontWeight: '700' }}>{language}</Text><Ionicons name="chevron-forward" size={18} color={colors.faint} /></View></Pressable>
     </Card>
     <Text style={s.h2}>Security & Privacy</Text>
     <Card>
-      {toggle('Biometric Login', biometric, setBiometric, 'Use Face ID / Touch ID at startup')}
-      <View style={st.divider} />
       {link('Data Sharing & HIPAA', 'Manage clinician access to your PHI', 'Clinician access controls open with the backend.')}
       <View style={st.divider} />
       {link('Change Password', 'Update your clinical account credentials', 'Password reset link sent to your email (demo).')}
