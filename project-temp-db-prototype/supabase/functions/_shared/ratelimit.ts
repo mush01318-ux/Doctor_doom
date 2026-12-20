@@ -1,15 +1,12 @@
 // PROJECT-TEMP prototype Edge Function — Supabase-only, preliminary, throwaway project only.
-
 import { adminClient } from "./clients.ts";
 import { err } from "./http.ts";
-// Prototype rate limit backed by abuse_events counts. Production: move to
-// gateway/Upstash-style limiter; keep these caps as defence in depth.
-export async function rateLimit(kind: string, key: string, max: number, windowMin: number) {
-  const admin = adminClient();
-  const since = new Date(Date.now() - windowMin * 60_000).toISOString();
-  const { count } = await admin.from("abuse_events").select("id", { count: "exact", head: true })
-    .eq("kind", kind).eq("device_id", key).gte("created_at", since);
-  if ((count ?? 0) >= max) return err("rate_limited", 429);
-  await admin.from("abuse_events").insert({ kind, device_id: key });
-  return null;
+// DB-backed atomic limiter (rate_limit_hit RPC, advisory lock): in-memory
+// limits are ineffective across serverless instances. Keys are hashed in DB
+// (phone/IP are PII). Fails CLOSED on limiter error for abuse-sensitive kinds.
+export async function rateLimit(kind: string, key: string, max: number, windowMin: number, req?: Request) {
+  const { data, error } = await adminClient().rpc("rate_limit_hit", {
+    p_kind: kind, p_key: key, p_max: max, p_window_minutes: windowMin });
+  if (error) { console.error("rate_limit_hit failed", kind); return err("rate_limited", 429, undefined, req); }
+  return data === true ? null : err("rate_limited", 429, undefined, req);
 }

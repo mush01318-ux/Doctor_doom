@@ -10,10 +10,13 @@ export async function requireActor(req: Request): Promise<Actor | Response> {
   const { data: { user }, error } = await supa.auth.getUser();
   if (error || !user) return err("unauthorized", 401);
   const admin = adminClient();
-  const [{ data: staff }, { data: patient }] = await Promise.all([
+  const [{ data: profile, error: pErr }, { data: staff, error: sErr }, { data: patient, error: ptErr }] = await Promise.all([
+    admin.from("users").select("status,deleted_at").eq("id", user.id).maybeSingle(),
     admin.from("staff_members").select("roles(name)").eq("user_id", user.id).eq("is_active", true).maybeSingle(),
     admin.from("patients").select("id").eq("user_id", user.id).is("deleted_at", null).maybeSingle(),
   ]);
+  if (pErr || sErr || ptErr || !profile || profile.status !== "active" || profile.deleted_at)
+    return err("unauthorized", 401); // suspended/closed/unknown profile: fail closed
   // deno-lint-ignore no-explicit-any
   const role = (staff as any)?.roles?.name ?? null;
   return { userId: user.id, role, patientId: patient?.id ?? null };
