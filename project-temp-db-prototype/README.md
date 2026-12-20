@@ -1,0 +1,46 @@
+# PROJECT-TEMP — Prototype Database Functions
+
+**Status: PRELIMINARY PROTOTYPE — NOT ready for deploy, NOT production.**
+**Target: Supabase exclusively.** Assumes Supabase `auth` schema (`auth.users`, `auth.uid()`),
+Supabase roles (`anon` / `authenticated` / `service_role`), Supabase Storage buckets/policies,
+and RLS. No plain-Postgres/VPS compatibility is intended or tested.
+
+> Apply only to a **throwaway Supabase project**. Never production, never a project with real patient data.
+
+Translated 2026-12-20 from DB draft v0.3 (§1–22, screening rounds 1–3). Raw inputs in `raw/`,
+history in `revisions/REVISIONS.md`. Build-start defaults (local cart, 15-min hold, doctor
+earnings off, hourly SQLite sync) were **proposed, not accepted** by the user — marked proposed in seed/settings.
+
+## Layout
+```
+supabase/migrations/   0001 platform+identity · 0002 scheduling · 0003 clinical · 0004 pharmacy
+                       0005 payments · 0006 engagement/support · 0007 RLS+storage · 0008 functions/RPCs
+seed/                  reference seed + sample/mock seed (never production)
+raw/                   source artifacts used to produce this (+ SOURCES.md)
+revisions/             REVISIONS.md — design history + decision log
+tests/                 SQL checks + concurrency/webhook test plan
+```
+
+## Apply (throwaway Supabase project only)
+Option A — Supabase CLI: copy `supabase/migrations/` into your Supabase project's
+`supabase/migrations/` (rename with timestamps if CLI requires), then `supabase db push`
+against the throwaway project. Then run `seed/0001_seed_reference.sql` in SQL editor;
+`seed/0002_seed_sample_mock.sql` only for demo data.
+Option B — SQL editor: paste migrations 0001→0008 in order, then seed.
+
+Auth setup (manual, dashboard): phone OTP provider (WhatsApp-first hook), staff email+password+MFA,
+region ap-south-1 (Mumbai) to record, PITR add-on decision per draft. Storage buckets are created
+in 0007; verify policies in dashboard after applying.
+
+## Module map (feature isolation, draft §12)
+identity (users/patients/staff/roles/consents) · scheduling (doctors/appointments) ·
+clinical (prescriptions/records/vitals) · pharmacy (medicines/batches/ledger/reservations/orders) ·
+payments (payments/refunds/invoices/idempotency) · engagement (content/notifications) ·
+support (tickets) · platform (clinics/settings/audit/outbox). Stateful writes via RPCs (0008);
+side effects via outbox; kill switches in app_settings.
+
+## Safety checklist pointer
+Before anything beyond a throwaway project: RLS tests per verb/role in CI, last-slot/last-unit
+concurrency tests, webhook replay test, restore drill (DB+Auth+Storage), secret scanning,
+MFA enforcement, storage policy verification. See `tests/` and raw final report §9.
+Design verdict stands: safe blueprint; safety depends on implementation/tests.
