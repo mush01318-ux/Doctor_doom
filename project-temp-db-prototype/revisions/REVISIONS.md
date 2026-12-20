@@ -19,3 +19,4 @@
 Locked: Supabase (Mumbai region to record), single clinic, no family, payment toggle, doctor login, PITR+SQLite, audit 2-day local, 1 patient/slot, freeze-at-checkout, grades, feature isolation, auth (patient WhatsApp OTP; staff email+password+MFA).
 Proposed/unaccepted: cart local-only, 15-min hold, doctor earnings off, SQLite hourly sync, reservation TTL A=5/other=10 (from draft §17.5).
 Open: repo push of draft/report, quotation PITR +~₹9,000/mo correction.
+- **prototype-0.3 (2026-12-20)** — backend iterative security screening (BACKEND-SCREENING-REPORT.md): 6 high + 11 medium found and neutralised in code (OTP hook signature fail-closed, cron secret fail-closed + outbox claim, checkout claim-first idempotency + release, RPC internal authorisation, payment amount/linkage validation, atomic hashed rate limiter, RLS/policy tightening, input/CORS/method guards). Migration 0009 added. Delivered via PR into `alp`, merged per user direction, screening branch deleted.
