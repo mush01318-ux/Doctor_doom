@@ -1,0 +1,8 @@
+.env
+.env.local
+supabase/.env
+supabase/.env.local
+*.keystore
+*.sqlite
+*.sqlite3
+node_modules/

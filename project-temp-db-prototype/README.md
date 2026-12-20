@@ -19,6 +19,12 @@ seed/                  reference seed + sample/mock seed (never production)
 raw/                   source artifacts used to produce this (+ SOURCES.md)
 revisions/             REVISIONS.md — design history + decision log
 tests/                 SQL checks + concurrency/webhook test plan
+supabase/functions/    Edge Functions (Deno): otp-send, checkout, payment-create,
+                       payment-webhook, refund, notifications-dispatch,
+                       sqlite-snapshot-export, admin-settings, health + _shared/
+supabase/config.toml   per-function verify_jwt settings
+supabase/.env.example  secret NAMES only (values never committed)
+SECRETS.md             secrets model, placement, rotation
 ```
 
 ## Apply (throwaway Supabase project only)
@@ -28,6 +34,9 @@ against the throwaway project. Then run `seed/0001_seed_reference.sql` in SQL ed
 `seed/0002_seed_sample_mock.sql` only for demo data.
 Option B — SQL editor: paste migrations 0001→0008 in order, then seed.
 
+Backend functions: `supabase functions deploy <name>` per function (throwaway project),
+set secrets per SECRETS.md (`supabase secrets set`), local serve with `.env.local` copy of
+`.env.example`. Provider integrations (WhatsApp/MSG91/Razorpay) are stubs until keys set.
 Auth setup (manual, dashboard): phone OTP provider (WhatsApp-first hook), staff email+password+MFA,
 region ap-south-1 (Mumbai) to record, PITR add-on decision per draft. Storage buckets are created
 in 0007; verify policies in dashboard after applying.

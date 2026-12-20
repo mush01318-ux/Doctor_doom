@@ -12,7 +12,8 @@
 - **Build-start defaults proposed (2026-12-20)** — local-only cart, 15-min hold, doctor earnings off, hourly SQLite sync. **User said "not now" — NOT accepted/locked.** Marked proposed wherever used.
 
 ## Prototype revisions
-- **prototype-0.1 (2026-12-20)** — this directory: migrations 0001–0008, seed reference+mock, raw sources, tests checklist. Preliminary SQL translated from v0.3 draft; not applied anywhere, not pushed to repo, no Supabase project created.
+- **prototype-0.1 (2026-12-20)** — this directory: migrations 0001–0008, seed reference+mock, raw sources, tests checklist. Preliminary SQL translated from v0.3 draft; pushed to GitHub branch `alp` (9f5b8b0), no Supabase project created.
+- **prototype-0.2 (2026-12-20)** — backend Edge Functions + secrets handling: _shared (clients/auth/ratelimit/audit/env fail-closed), otp-send (WhatsApp-first/MSG91 stub), checkout (idempotency + server pricing), payment-create/webhook (HMAC, replay-safe), refund, notifications-dispatch (outbox), sqlite-snapshot-export (timestamped sync_meta, audit 2-day), admin-settings (owner-only kill switches), health. `config.toml` verify_jwt per function, `.env.example` names-only, `SECRETS.md`, `.gitignore` for env files. Supabase-only, preliminary, throwaway project.
 
 ## Decision log (locked vs proposed)
 Locked: Supabase (Mumbai region to record), single clinic, no family, payment toggle, doctor login, PITR+SQLite, audit 2-day local, 1 patient/slot, freeze-at-checkout, grades, feature isolation, auth (patient WhatsApp OTP; staff email+password+MFA).

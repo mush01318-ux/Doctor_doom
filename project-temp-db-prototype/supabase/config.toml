@@ -1,0 +1,31 @@
+# PROJECT-TEMP prototype — Supabase-only, preliminary. Throwaway project only.
+# Function JWT verification: webhook + OTP hook + cron/health are signature/secret
+# verified inside the function; everything else requires a user JWT.
+project_id = "project-temp-prototype"
+
+[functions.otp-send]
+verify_jwt = false
+
+[functions.checkout]
+verify_jwt = true
+
+[functions.payment-create]
+verify_jwt = true
+
+[functions.payment-webhook]
+verify_jwt = false
+
+[functions.refund]
+verify_jwt = true
+
+[functions.notifications-dispatch]
+verify_jwt = false
+
+[functions.sqlite-snapshot-export]
+verify_jwt = true
+
+[functions.admin-settings]
+verify_jwt = true
+
+[functions.health]
+verify_jwt = false
