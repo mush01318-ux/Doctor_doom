@@ -63,7 +63,7 @@ export function ScrollHint() {
   return (
     <button type="button" aria-label="Scroll down"
       onClick={(e) => e.currentTarget.closest('section')?.nextElementSibling?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-      className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 w-11 h-11 rounded-full bg-card/90 backdrop-blur border border-border shadow-lg flex items-center justify-center text-primary cursor-pointer animate-bounce hover:bg-accent hover:scale-110 transition-all">
+      className="web-scroll-hint absolute bottom-4 left-1/2 -translate-x-1/2 z-20 w-11 h-11 rounded-full bg-card/90 backdrop-blur border border-border shadow-lg flex items-center justify-center text-primary cursor-pointer animate-bounce hover:bg-accent hover:scale-110 transition-all">
       <Icon icon="lucide:chevron-down" className="text-2xl" />
     </button>
   );

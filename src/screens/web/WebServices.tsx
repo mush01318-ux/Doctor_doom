@@ -9,7 +9,7 @@ export default function WebServices({ onNavigate, toast }: { onNavigate: (s: str
     <div className="web-page min-h-screen w-full bg-background flex flex-col relative">
       <WebHeader active="web-services" onNavigate={onNavigate} toast={toast} />
       {/* Services Hero */}
-      <section className="py-12 sm:py-20 bg-gradient-to-b from-accent/30 to-background relative overflow-hidden">
+      <section className="web-hero py-12 sm:py-20 bg-gradient-to-b from-accent/30 to-background relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-accent/20 via-transparent to-transparent pointer-events-none"></div>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center flex flex-col gap-6 relative z-10">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-accent-foreground font-sans font-bold text-xs tracking-wider uppercase mx-auto border border-accent/20"><Icon icon="lucide:shield" className="text-sm text-primary" /> Comprehensive Care</div>
