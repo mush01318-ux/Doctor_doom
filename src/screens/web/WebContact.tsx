@@ -5,13 +5,30 @@ import type { ChangeEvent } from 'react';
 import { Icon } from '@iconify/react';
 import { GetAppButtons, ScrollHint } from '../../components/WebExtras';
 import WebHeader from '../../components/WebHeader';
+import QueryChat from '../../components/QueryChat';
+import { loadQueries, newGuidedQuery, saveQueries } from '../../utils/queryStore';
+import type { PatientQuery } from '../../utils/queryStore';
 
 export default function WebContact({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
   const [fields, setFields] = useState<Record<string, string>>({ firstName: "", lastName: "", email: "", subject: "", message: "" });
   // Website booking + queries: both stay available here (patients use the
   // app for everything else). Choosing one prefills the subject.
   const [mode, setMode] = useState<'booking' | 'query'>('query');
-  const chooseMode = (m: 'booking' | 'query') => { setMode(m); setFields(f => ({ ...f, subject: m === 'booking' ? 'Appointment booking' : 'Query for clinic staff' })); };
+  // Query/support uses the SAME guided messaging chat + shared queryStore
+  // thread as app My Queries, website help agent and Staff Inbox.
+  const [queries, setQueries] = useState<PatientQuery[]>(loadQueries);
+  const activeQuery = queries[0] || null;
+  const persistQueries = (next: PatientQuery[]) => { setQueries(next); saveQueries(next); };
+  const chooseMode = (m: 'booking' | 'query') => {
+    setMode(m);
+    if (m === 'booking') setFields(f => ({ ...f, subject: 'Appointment booking' }));
+    else {
+      const fresh = loadQueries();
+      if (!fresh.length || (fresh[0].guided?.step === 'done' && fresh[0].status === 'Resolved')) {
+        persistQueries([newGuidedQuery('website', fresh), ...fresh]);
+      } else setQueries(fresh);
+    }
+  };
   const setField = (k: string) => (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setFields(f => ({ ...f, [k]: e.target.value }));
   return (
@@ -37,6 +54,18 @@ export default function WebContact({ onNavigate, toast }: { onNavigate: (s: stri
               <button type="button" aria-pressed={mode === 'booking'} onClick={() => chooseMode('booking')} className={`px-5 py-3.5 rounded-xl font-sans font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer ${mode === 'booking' ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/15' : 'border border-border text-foreground hover:bg-muted'}`}><Icon icon="lucide:calendar" className="text-lg" />Book Appointment</button>
               <button type="button" aria-pressed={mode === 'query'} onClick={() => chooseMode('query')} className={`px-5 py-3.5 rounded-xl font-sans font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer ${mode === 'query' ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/15' : 'border border-border text-foreground hover:bg-muted'}`}><Icon icon="lucide:message-square" className="text-lg" />Raise a Query</button>
             </div>
+            {mode === 'query' ? (
+              <div className="border border-border rounded-2xl overflow-hidden flex flex-col h-[min(70dvh,640px)] min-h-[420px]">
+                <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-border shrink-0">
+                  <div className="flex items-center gap-3">
+                    <span className="w-11 h-11 rounded-full bg-primary text-primary-foreground flex items-center justify-center shrink-0"><Icon icon="lucide:headset" className="text-xl" /></span>
+                    <div><p className="font-heading font-bold text-foreground">Chat with clinic staff</p><p className="text-xs text-muted-foreground">Same thread as the app and help agent.</p></div>
+                  </div>
+                  <button type="button" onClick={() => persistQueries([newGuidedQuery('website', queries), ...queries])} className="text-xs font-bold text-primary hover:underline cursor-pointer shrink-0">New Query</button>
+                </div>
+                {activeQuery && <QueryChat query={activeQuery} onChange={q => persistQueries(queries.map(x => x.id === q.id ? q : x))} />}
+              </div>
+            ) : (
             <form className="space-y-6" onSubmit={(e) => { e.preventDefault(); if (!fields.firstName.trim() || !fields.email.trim() || !fields.message.trim()) { toast('Please complete First Name, Email Address and Message'); return; } toast('Support request submitted — we will reply to ' + fields.email); setFields({ firstName: '', lastName: '', email: '', subject: '', message: '' }); }}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="flex flex-col gap-2"><label className="text-xs font-sans font-bold text-foreground uppercase tracking-wider">First Name</label><input type="text" placeholder="Alex" className="w-full h-12 px-4 rounded-xl border border-input bg-card font-sans text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary" value={fields.firstName} onChange={setField('firstName')} /></div>
@@ -47,6 +76,7 @@ export default function WebContact({ onNavigate, toast }: { onNavigate: (s: stri
               <div className="flex flex-col gap-2"><label className="text-xs font-sans font-bold text-foreground uppercase tracking-wider">Message</label><textarea rows={5} placeholder="Type your message or clinical query here..." className="w-full p-4 rounded-xl border border-input bg-card font-sans text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary resize-none" value={fields.message} onChange={setField('message')}></textarea></div>
               <button type="button" className="w-full py-4 rounded-xl bg-primary text-primary-foreground font-sans font-bold shadow-lg shadow-primary/10 hover:opacity-95 transition-all flex items-center justify-center gap-2" onClick={() => { if (!fields.firstName.trim() || !fields.email.trim() || !fields.message.trim()) { toast('Please complete First Name, Email Address and Message'); return; } toast('Support request submitted — we will reply to ' + fields.email); setFields({ firstName: '', lastName: '', email: '', subject: '', message: '' }); }}><Icon icon="lucide:send" className="text-lg" /> Submit Support Request</button>
             </form>
+            )}
           </div>
           {/* Right Column: Contact Details & Map */}
           <div className="lg:col-span-5 flex flex-col gap-8">
@@ -100,7 +130,7 @@ export default function WebContact({ onNavigate, toast }: { onNavigate: (s: stri
               <div className="w-12 h-12 rounded-xl bg-teal-50 flex items-center justify-center text-secondary shrink-0 animate-pulse"><Icon icon="lucide:refresh-cw" className="text-2xl" /></div>
               <div>
                 <h4 className="font-heading font-bold text-foreground text-base">Direct Clinical Triage Connection</h4>
-                <p className="font-sans text-sm text-muted-foreground mt-0.5 max-w-xl text-pretty leading-relaxed">All queries submitted through this public contact form are instantly routed to our **Web Staff Patient Query Inbox** where receptionists triage and response times average under 15 minutes.</p>
+                <p className="font-sans text-sm text-muted-foreground mt-0.5 max-w-xl text-pretty leading-relaxed">All queries sent through this chat are instantly routed to our **Web Staff Patient Query Inbox** where receptionists triage and response times average under 15 minutes.</p>
               </div>
             </div>
             <button className="px-6 py-3 rounded-xl bg-secondary text-secondary-foreground font-sans font-bold text-sm shadow-md hover:opacity-95 transition-all shrink-0" data-uxm-link="Web Staff Patient Query Inbox" onClick={() => onNavigate('staff')}>View Reception Inbox Demo</button>
