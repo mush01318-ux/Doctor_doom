@@ -1,7 +1,7 @@
 // Shared Web Public header (Home / Services / Medical Team / Pricing /
 // Contact). Ribbon: hamburger + logo + page nav (where it fits) + EN/HI
 // pill + Get the App CTA. NO portal links in the ribbon. Left drawer:
-// page nav, Book Appointment / Raise a Query, Get the App, and Admin /
+// page nav, Get the App, and Admin /
 // Staff portal logins pinned at the BOTTOM. There is no patient web
 // portal — patients use the app only ('app' -> phones go to their app
 // store via App.tsx/utils/appStore, desktop opens the app demo).
@@ -147,14 +147,8 @@ export default function WebHeader({ active, onNavigate, toast }: {
                 </div>
               </div>
 
-              {/* Booking + queries stay available on the website */}
+              {/* Booking/query access via Contact page + help agent, not drawer */}
               <div className="border-t border-border pt-4 flex flex-col gap-3">
-                <button className="w-full px-5 h-11 rounded-xl bg-primary text-primary-foreground font-sans font-bold text-sm shadow-lg shadow-primary/10 hover:opacity-95 transition-all flex items-center justify-center gap-2 cursor-pointer" data-uxm-link="Web Public Contact & Support" onClick={() => go('web-contact')}>
-                  <Icon icon="lucide:calendar" className="text-lg" />Book Appointment
-                </button>
-                <button className="w-full px-5 h-11 rounded-xl border border-border font-sans font-bold text-sm text-foreground hover:bg-muted transition-all flex items-center justify-center gap-2 cursor-pointer" data-uxm-link="Web Public Contact & Support" onClick={() => go('web-contact')}>
-                  <Icon icon="lucide:message-square" className="text-lg" />Raise a Query
-                </button>
                 <GetAppButtons />
               </div>
 
