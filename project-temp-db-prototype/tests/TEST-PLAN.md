@@ -45,3 +45,11 @@ is production work, out of prototype scope.
   both and clears claim hash; different phone claims nothing.
 - Settings: public_settings() includes help_agent_enabled + daily_activity_enabled;
   toggling help_agent_enabled is owner/admin-write only.
+
+## Migration 0011 (app requests / offline)
+- Tier1 queued offline rejected (submit + check constraint); Tier2 offline booking/order expires 30 min after client_created_at; decide after expiry -> expired.
+- Idempotency: same idempotency_key/client_request_id resubmit returns same row, no duplicate execution.
+- Privilege: patient reads own only; reception cannot decide Tier1; admin/owner/pharmacist can; staff decide Tier2; privilege rechecked at decision.
+- Batch hydration: list_app_requests limit >50 capped at 50; cursor pages without overlap/gap; status/action filters.
+- Retention: cleanup_app_requests deletes only >1 day, batched; app_requests absent from sync_* snapshot views.
+- Payload: only 64-hex payload_hash stored, no PHI columns.
