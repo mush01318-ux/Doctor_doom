@@ -6,7 +6,7 @@
 // Staff portal logins pinned at the BOTTOM. There is no patient web
 // portal — patients use the app only ('app' -> phones go to their app
 // store via App.tsx/utils/appStore, desktop opens the app demo).
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Icon } from '@iconify/react';
 import { LanguageToggle } from './WebExtras';
 
@@ -31,27 +31,6 @@ export default function WebHeader({ active, onNavigate, toast }: {
   toast: (m: string) => void;
 }) {
   const [open, setOpen] = useState(false);
-  const headerRef = useRef<HTMLElement>(null);
-
-  // Measure only the actual ribbon height so the hero can be
-  // calc(100svh - ribbon) in CSS. No JS content scaling: a viewport
-  // scale factor multiplied into font sizes shrank text below readable
-  // and distorted layout; sections use normal responsive CSS instead.
-  useEffect(() => {
-    const apply = () => {
-      const page = headerRef.current?.closest('.web-page') as HTMLElement | null;
-      if (!page || !headerRef.current) return;
-      page.style.setProperty('--web-ribbon-h', `${headerRef.current.offsetHeight}px`);
-    };
-    apply();
-    window.addEventListener('resize', apply);
-    window.addEventListener('orientationchange', apply);
-    return () => {
-      window.removeEventListener('resize', apply);
-      window.removeEventListener('orientationchange', apply);
-    };
-  }, []);
-
   // Close on Escape and lock body scroll while the drawer is open.
   useEffect(() => {
     if (!open) return;
@@ -74,7 +53,7 @@ export default function WebHeader({ active, onNavigate, toast }: {
 
   return (
     <>
-      <header ref={headerRef} className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border">
+      <header className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
           {/* Hamburger (left drawer) + Logo */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0">

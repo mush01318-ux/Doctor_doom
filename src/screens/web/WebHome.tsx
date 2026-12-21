@@ -10,7 +10,7 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
     <div className="web-page min-h-screen w-full bg-background flex flex-col relative">
       <WebHeader active="web-home" onNavigate={onNavigate} toast={toast} />
       {/* Hero Section */}
-      <section className="web-hero pt-6 pb-16 sm:pt-10 sm:pb-20 lg:pt-14 lg:pb-24 bg-gradient-to-b from-accent/40 via-background to-background relative overflow-hidden">
+      <section className="pt-6 pb-16 sm:pt-10 sm:pb-20 lg:pt-14 lg:pb-24 bg-gradient-to-b from-accent/40 via-background to-background relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-accent/30 via-transparent to-transparent pointer-events-none"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center relative z-10">
           {/* Hero Content */}
@@ -27,7 +27,7 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
           {/* Hero Image / Visual */}
           <div className="lg:col-span-6 relative">
             <div className="absolute inset-0 bg-primary/10 rounded-3xl blur-3xl -z-10 transform rotate-3"></div>
-            <div className="overflow-hidden rounded-3xl border border-border shadow-2xl bg-card transition-all hover:scale-[1.01]"><img src="https://uxmagic.blob.core.windows.net/public/agent-images/web-hero-1797773820064-m7kbv07uxoa.png" alt="Doctor consulting patient in bright modern office" className="web-hero-image w-full aspect-[4/3] object-cover" width="1536" height="1024" /></div>
+            <div className="overflow-hidden rounded-3xl border border-border shadow-2xl bg-card transition-all hover:scale-[1.01]"><img src="https://uxmagic.blob.core.windows.net/public/agent-images/web-hero-1797773820064-m7kbv07uxoa.png" alt="Doctor consulting patient in bright modern office" className="w-full h-auto" width="1536" height="1024" /></div>
             {/* Floating Telemetry Card Preview */}
             <div className="absolute -bottom-6 left-4 lg:-left-6 bg-card rounded-2xl p-5 border border-border shadow-2xl max-w-[calc(100%-2rem)] sm:max-w-xs hidden sm:block hover:translate-y-[-2px] transition-all">
               <div className="flex items-center justify-between gap-4 mb-3">
