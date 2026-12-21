@@ -7,7 +7,7 @@ import { GuideHighlight, type GuideHighlightId } from '../components/CoachMarkGu
 import { tr, useLang } from '../i18n';
 import type { Navigate } from '../navigation';
 
-// Raise Query with Staff: WhatsApp-style guided chat (bot asks category
+// Raise Query with Staff: Messaging-app structure (CareFlow palette, not WhatsApp theme): guided chat (bot asks category
 // chips -> subject -> details, then free chat). Local-state mock; shared
 // thread connects to backend support module later.
 type Msg = { id: string; from: 'patient' | 'staff' | 'bot'; text: string; at: string };
@@ -57,7 +57,7 @@ export default function RaiseQuery({ navigate, guideHighlight }: {
   };
 
   if (open) return (
-    <View style={{ flex: 1, backgroundColor: '#e7dfd3' }}>
+    <View style={{ flex: 1, backgroundColor: '#f1f5f9' }}>
       <View style={st.chatHead}>
         <Pressable onPress={() => setOpenId(null)} accessibilityLabel={tr('Back')} style={st.backBtn}>
           <Ionicons name="arrow-back" size={18} color="#fff" />
@@ -124,14 +124,14 @@ export default function RaiseQuery({ navigate, guideHighlight }: {
   </ScrollView>;
 }
 const st = StyleSheet.create({
-  chatHead: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#075e54', paddingHorizontal: 12, paddingVertical: 10 },
+  chatHead: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#0284c7', paddingHorizontal: 12, paddingVertical: 10 },
   backBtn: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   avatar: { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.2)', alignItems: 'center', justifyContent: 'center' },
-  onlineDot: { position: 'absolute', bottom: 0, right: 0, width: 12, height: 12, borderRadius: 6, backgroundColor: '#25d366', borderWidth: 2, borderColor: '#075e54' },
+  onlineDot: { position: 'absolute', bottom: 0, right: 0, width: 12, height: 12, borderRadius: 6, backgroundColor: '#0d9488', borderWidth: 2, borderColor: '#0284c7' },
   dateWrap: { alignItems: 'center', marginVertical: 4 },
   datePill: { backgroundColor: 'rgba(255,255,255,0.9)', paddingHorizontal: 12, paddingVertical: 4, borderRadius: 8, fontSize: 10, fontWeight: '700', color: colors.muted, overflow: 'hidden' },
   bubble: { maxWidth: '82%', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 12, shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 2, elevation: 1 },
-  bubbleRight: { alignSelf: 'flex-end', backgroundColor: '#dcf8c6', borderTopRightRadius: 0 },
+  bubbleRight: { alignSelf: 'flex-end', backgroundColor: '#e0f2fe', borderTopRightRadius: 0 },
   bubbleLeft: { alignSelf: 'flex-start', backgroundColor: '#fff', borderTopLeftRadius: 0 },
   bubbleBot: { borderLeftWidth: 4, borderLeftColor: colors.primary },
   botWho: { fontSize: 10, fontWeight: '800', color: colors.primary, marginBottom: 2 },
@@ -139,7 +139,7 @@ const st = StyleSheet.create({
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingTop: 8 },
   chip: { borderWidth: 1, borderColor: colors.primary, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8, backgroundColor: '#fff' },
   chipText: { fontSize: 12, fontWeight: '700', color: colors.primary },
-  inputBar: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 10, backgroundColor: '#f0f0f0' },
+  inputBar: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 10, backgroundColor: '#f8fafc' },
   input: { flex: 1, backgroundColor: '#fff', borderRadius: 999, borderWidth: 1, borderColor: colors.border, paddingHorizontal: 16, paddingVertical: 11, fontSize: 14, color: colors.text },
-  sendBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#25d366', alignItems: 'center', justifyContent: 'center' },
+  sendBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#0284c7', alignItems: 'center', justifyContent: 'center' },
 });
