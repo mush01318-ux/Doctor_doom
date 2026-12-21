@@ -6,6 +6,15 @@
 // later (alp engagement/support) — no PHI beyond what the demo user types.
 export type QueryStatus = 'Open' | 'Replied' | 'Resolved';
 
+export type ChatMessage = {
+  id: string;
+  from: 'patient' | 'staff' | 'bot';
+  text: string;
+  at: string; // display time, e.g. 2:30 PM
+};
+
+export type GuidedStep = 'category' | 'subject' | 'details' | 'phone' | 'done';
+
 export type PatientQuery = {
   id: string;
   category: string;
@@ -15,7 +24,49 @@ export type PatientQuery = {
   when: string;
   reply?: string;
   assignedTo?: string;
+  // Shared thread: same messages in app My Queries, website help agent
+  // and Staff Inbox (same-browser demo; backend support module later).
+  messages?: ChatMessage[];
+  guided?: { step: GuidedStep; source: 'app' | 'website'; phone?: string; name?: string };
+  source?: 'app' | 'website';
+  patientName?: string;
+  phone?: string;
 };
+
+export const nowTime = () =>
+  new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
+
+export const msg = (from: ChatMessage['from'], text: string): ChatMessage =>
+  ({ id: Math.random().toString(36).slice(2, 10), from, text, at: nowTime() });
+
+// Thread messages, migrating legacy message/reply rows on the fly.
+export function threadMessages(q: PatientQuery): ChatMessage[] {
+  if (q.messages && q.messages.length) return q.messages;
+  const out: ChatMessage[] = [];
+  if (q.message) out.push({ id: q.id + '-p', from: 'patient', text: q.message, at: q.when });
+  if (q.reply) out.push({ id: q.id + '-s', from: 'staff', text: q.reply, at: q.when });
+  return out;
+}
+
+export function appendMessage(queries: PatientQuery[], id: string, m: ChatMessage,
+  patch: Partial<PatientQuery> = {}): PatientQuery[] {
+  const q = queries.find(x => x.id === id);
+  if (!q) return queries;
+  return updateQuery(queries, id, { ...patch, messages: [...threadMessages(q), m] });
+}
+
+export const QUERY_CATEGORIES = ['Appointment', 'Medicine Order', 'Prescription', 'Billing', 'Other'];
+
+// New guided chat: staff bot greets and asks for a category first.
+// Guided state lives on the query, so it resumes across app/website.
+export function newGuidedQuery(source: 'app' | 'website', existing: PatientQuery[]): PatientQuery {
+  return {
+    id: `Q-${1043 + existing.length}`,
+    category: '', subject: '', message: '', status: 'Open', when: 'Just now',
+    source, guided: { step: 'category', source },
+    messages: [msg('bot', 'Hello! I am the clinic assistant. What is your query about? Please select a category.')],
+  };
+}
 
 const KEY = 'careflow_patient_queries';
 

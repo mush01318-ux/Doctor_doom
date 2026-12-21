@@ -7,13 +7,23 @@ import { GuideHighlight, type GuideHighlightId } from '../components/CoachMarkGu
 import { tr, useLang } from '../i18n';
 import type { Navigate } from '../navigation';
 
-// Raise Query with Staff: local-state mock. Queries, staff replies and
-// status connect to the backend support module later (alp engagement/support).
-type Query = { id: string; category: string; subject: string; message: string; status: string; when: string };
+// Raise Query with Staff: WhatsApp-style guided chat (bot asks category
+// chips -> subject -> details, then free chat). Local-state mock; shared
+// thread connects to backend support module later.
+type Msg = { id: string; from: 'patient' | 'staff' | 'bot'; text: string; at: string };
+type Step = 'category' | 'subject' | 'details' | 'done';
+type Query = { id: string; category: string; subject: string; status: string; when: string; step: Step; messages: Msg[] };
 const CATEGORIES = ['Appointment', 'Medicine Order', 'Prescription', 'Billing', 'Other'];
-const SEED: Query[] = [
-  { id: 'Q-1042', category: 'Medicine Order', subject: 'Delivery time for order #CF-8924', message: 'Please confirm the expected delivery time today.', status: 'Replied', when: 'Yesterday' },
-];
+const now = () => new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
+const m = (from: Msg['from'], text: string): Msg => ({ id: Math.random().toString(36).slice(2, 9), from, text, at: now() });
+const SEED: Query[] = [{
+  id: 'Q-1042', category: 'Medicine Order', subject: 'Delivery time for order #CF-8924',
+  status: 'Replied', when: 'Yesterday', step: 'done',
+  messages: [
+    { id: 'a', from: 'patient', text: 'Please confirm the expected delivery time today.', at: 'Yesterday' },
+    { id: 'b', from: 'staff', text: 'Your order is out for delivery and should reach you by 4:00 PM today. Thank you for checking.', at: 'Yesterday' },
+  ],
+}];
 
 export default function RaiseQuery({ navigate, guideHighlight }: {
   navigate: Navigate; guideHighlight?: GuideHighlightId;
@@ -21,82 +31,115 @@ export default function RaiseQuery({ navigate, guideHighlight }: {
   useLang();
   const toast = useToast();
   const [queries, setQueries] = useState<Query[]>(SEED);
-  const [category, setCategory] = useState(CATEGORIES[0]);
-  const [subject, setSubject] = useState('');
-  const [message, setMessage] = useState('');
   const [openId, setOpenId] = useState<string | null>(null);
+  const [draft, setDraft] = useState('');
+  const open = queries.find(q => q.id === openId) || null;
+  const update = (q: Query) => setQueries(queries.map(x => x.id === q.id ? q : x));
 
-  const submit = () => {
-    if (!subject.trim() || !message.trim()) { toast.show('Please add a subject and message'); return; }
+  const startNew = () => {
     const q: Query = {
-      id: `Q-${1043 + queries.length - SEED.length}`, category,
-      subject: subject.trim(), message: message.trim(), status: 'Open', when: 'Just now',
+      id: `Q-${1043 + queries.length - SEED.length}`, category: '', subject: '',
+      status: 'Open', when: 'Just now', step: 'category',
+      messages: [m('bot', tr('Hello! I am the clinic assistant. What is your query about? Please select a category.'))],
     };
-    setQueries([q, ...queries]);
-    setSubject(''); setMessage('');
-    toast.show('Query submitted — clinic staff will reply here');
+    setQueries([q, ...queries]); setOpenId(q.id);
   };
+  const pick = (c: string) => open && update({ ...open, category: c, step: 'subject',
+    messages: [...open.messages, m('patient', tr(c)), m('bot', tr('Got it. Please give your query a short subject.'))] });
+  const send = () => {
+    if (!open || !draft.trim()) return;
+    const text = draft.trim(); setDraft('');
+    if (open.step === 'subject') update({ ...open, subject: text, step: 'details',
+      messages: [...open.messages, m('patient', text), m('bot', tr('Thanks. Please describe your query in detail.'))] });
+    else if (open.step === 'details') update({ ...open, step: 'done',
+      messages: [...open.messages, m('patient', text), m('bot', tr('Thank you! Your query has been sent to clinic staff. You can continue chatting here.'))] });
+    else update({ ...open, messages: [...open.messages, m('patient', text)] });
+  };
+
+  if (open) return (
+    <View style={{ flex: 1, backgroundColor: '#e7dfd3' }}>
+      <View style={st.chatHead}>
+        <Pressable onPress={() => setOpenId(null)} accessibilityLabel={tr('Back')} style={st.backBtn}>
+          <Ionicons name="arrow-back" size={18} color="#fff" />
+        </Pressable>
+        <View style={st.avatar}><Ionicons name="headset" size={20} color="#fff" /><View style={st.onlineDot} /></View>
+        <View style={{ flex: 1 }}>
+          <Text style={{ color: '#fff', fontWeight: '800', fontSize: 15 }}>{tr('Clinic Staff')}</Text>
+          <Text style={{ color: '#d9fdd3', fontSize: 11 }}>{tr('online')}</Text>
+        </View>
+        <Text style={{ color: '#fff', fontSize: 11, fontWeight: '700' }}>{open.id}</Text>
+      </View>
+      <ScrollView contentContainerStyle={{ padding: 12, gap: 6 }}>
+        <View style={st.dateWrap}><Text style={st.datePill}>{tr('Today')}</Text></View>
+        {open.messages.map(x => {
+          const right = x.from === 'patient';
+          return (
+            <View key={x.id} style={[st.bubble, right ? st.bubbleRight : st.bubbleLeft, x.from === 'bot' && st.bubbleBot]}>
+              {x.from === 'bot' ? <Text style={st.botWho}>{tr('Clinic Assistant')}</Text> : null}
+              <Text style={{ fontSize: 13.5, color: colors.text, lineHeight: 19 }}>{x.text}</Text>
+              <Text style={st.time}>{x.at}{right ? '  ✓✓' : ''}</Text>
+            </View>
+          );
+        })}
+        {open.step === 'category' ? (
+          <View style={st.wrap}>{CATEGORIES.map(c => (
+            <Pressable key={c} onPress={() => pick(c)} style={st.chip}>
+              <Text style={st.chipText}>{tr(c)}</Text>
+            </Pressable>))}
+          </View>
+        ) : null}
+      </ScrollView>
+      <View style={st.inputBar}>
+        <TextInput value={draft} onChangeText={setDraft} editable={open.step !== 'category'}
+          placeholder={tr(open.step === 'category' ? 'Select a category above' : open.step === 'subject' ? 'Type a short subject' : open.step === 'details' ? 'Describe your query' : 'Type a message')}
+          placeholderTextColor={colors.faint} style={st.input} onSubmitEditing={send} />
+        <Pressable onPress={send} accessibilityLabel={tr('Send')} style={st.sendBtn}>
+          <Ionicons name="send" size={18} color="#fff" />
+        </Pressable>
+      </View>
+    </View>
+  );
 
   return <ScrollView style={s.page} contentContainerStyle={s.content}>
     <Header title="Raise Query with Staff" sub="Message the clinic support team" onBack={() => navigate('profile')} />
     <Toast msg={toast.msg} />
-    <Text style={s.h2}>{tr('New Query')}</Text>
     <GuideHighlight active={guideHighlight === 'raise-query'}>
-    <Card>
-      <Text style={s.label}>{tr('Category')}</Text>
-      <View style={st.wrap}>
-        {CATEGORIES.map(c => (
-          <Pressable key={c} onPress={() => setCategory(c)}
-            style={[st.chip, category === c && st.chipOn]}>
-            <Text style={[st.chipText, category === c && { color: '#fff' }]}>{tr(c)}</Text>
-          </Pressable>
-        ))}
-      </View>
-      <Text style={s.label}>{tr('Subject')}</Text>
-      <TextInput value={subject} onChangeText={setSubject} placeholder={tr('Brief subject')}
-        placeholderTextColor={colors.faint} style={s.input} />
-      <Text style={s.label}>{tr('Message')}</Text>
-      <TextInput value={message} onChangeText={setMessage} placeholder={tr('Describe your query')}
-        placeholderTextColor={colors.faint} style={[s.input, { minHeight: 96, textAlignVertical: 'top' }]} multiline />
-      <Btn label="Submit Query" onPress={submit} />
-    </Card>
+      <Btn label="New Query" onPress={startNew} />
     </GuideHighlight>
     <Text style={s.h2}>{tr('My Queries')}</Text>
     {queries.map(q => (
       <Card key={q.id}>
-        <Pressable onPress={() => setOpenId(openId === q.id ? null : q.id)} accessibilityLabel="View query thread">
+        <Pressable onPress={() => setOpenId(q.id)} accessibilityLabel="View query thread">
           <View style={s.between}>
-            <Text style={s.small}>{q.id} • {tr(q.category)}</Text>
+            <Text style={s.small}>{q.id}{q.category ? ` • ${tr(q.category)}` : ''}</Text>
             <Pill label={q.status} tone={q.status === 'Open' ? 'sky' : 'green'} />
           </View>
-          <Text style={[s.body, { fontWeight: '800', marginTop: 4 }]}>{q.subject}</Text>
+          <Text style={[s.body, { fontWeight: '800', marginTop: 4 }]}>{q.subject || tr('New Query')}</Text>
+          <Text style={s.small} numberOfLines={1}>{q.messages[q.messages.length - 1]?.text}</Text>
           <Text style={s.small}>{tr(q.when)}</Text>
         </Pressable>
-        {openId === q.id ? (
-          <View style={{ gap: 8, marginTop: 6 }}>
-            <View style={st.bubbleYou}>
-              <Text style={st.bubbleWho}>{tr('You')}</Text>
-              <Text style={s.body}>{q.message}</Text>
-            </View>
-            <View style={st.bubbleStaff}>
-              <Text style={[st.bubbleWho, { color: colors.primary }]}>{tr('Clinic Staff')}</Text>
-              <Text style={s.body}>{q.status === 'Replied'
-                ? 'Your order is out for delivery and should reach you by 4:00 PM today. Thank you for checking.'
-                : 'Thanks for your query. Our staff will reply here shortly.'}</Text>
-            </View>
-          </View>
-        ) : null}
       </Card>
     ))}
     {queries.length === 0 ? <Text style={s.muted}>{tr('No queries yet')}</Text> : null}
   </ScrollView>;
 }
 const st = StyleSheet.create({
-  wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { borderWidth: 1, borderColor: colors.border, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 7, backgroundColor: '#fff' },
-  chipOn: { backgroundColor: colors.primary, borderColor: colors.primary },
-  chipText: { fontSize: 12, fontWeight: '700', color: colors.text },
-  bubbleYou: { backgroundColor: colors.inputBg, borderRadius: 14, borderBottomLeftRadius: 4, padding: 12, gap: 2 },
-  bubbleStaff: { backgroundColor: colors.primaryLight, borderRadius: 14, borderBottomRightRadius: 4, padding: 12, gap: 2, marginLeft: 24 },
-  bubbleWho: { fontSize: 10, fontWeight: '800', textTransform: 'uppercase', color: colors.muted },
+  chatHead: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#075e54', paddingHorizontal: 12, paddingVertical: 10 },
+  backBtn: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  avatar: { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.2)', alignItems: 'center', justifyContent: 'center' },
+  onlineDot: { position: 'absolute', bottom: 0, right: 0, width: 12, height: 12, borderRadius: 6, backgroundColor: '#25d366', borderWidth: 2, borderColor: '#075e54' },
+  dateWrap: { alignItems: 'center', marginVertical: 4 },
+  datePill: { backgroundColor: 'rgba(255,255,255,0.9)', paddingHorizontal: 12, paddingVertical: 4, borderRadius: 8, fontSize: 10, fontWeight: '700', color: colors.muted, overflow: 'hidden' },
+  bubble: { maxWidth: '82%', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 12, shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 2, elevation: 1 },
+  bubbleRight: { alignSelf: 'flex-end', backgroundColor: '#dcf8c6', borderTopRightRadius: 0 },
+  bubbleLeft: { alignSelf: 'flex-start', backgroundColor: '#fff', borderTopLeftRadius: 0 },
+  bubbleBot: { borderLeftWidth: 4, borderLeftColor: colors.primary },
+  botWho: { fontSize: 10, fontWeight: '800', color: colors.primary, marginBottom: 2 },
+  time: { fontSize: 10, color: colors.muted, textAlign: 'right', marginTop: 2 },
+  wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingTop: 8 },
+  chip: { borderWidth: 1, borderColor: colors.primary, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8, backgroundColor: '#fff' },
+  chipText: { fontSize: 12, fontWeight: '700', color: colors.primary },
+  inputBar: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 10, backgroundColor: '#f0f0f0' },
+  input: { flex: 1, backgroundColor: '#fff', borderRadius: 999, borderWidth: 1, borderColor: colors.border, paddingHorizontal: 16, paddingVertical: 11, fontSize: 14, color: colors.text },
+  sendBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#25d366', alignItems: 'center', justifyContent: 'center' },
 });

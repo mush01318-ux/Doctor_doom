@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { Icon } from '@iconify/react';
 import { AdminNav, StaffNav } from './PortalNav';
-import { loadQueries, peekPendingOpenQuery, queryCounts, setPendingOpenQuery, updateQuery } from '../../utils/queryStore';
+import { appendMessage, loadQueries, msg, peekPendingOpenQuery, queryCounts, setPendingOpenQuery, threadMessages, updateQuery } from '../../utils/queryStore';
+import { ChatBubbles } from '../../components/QueryChat';
 import type { PatientQuery, QueryStatus } from '../../utils/queryStore';
 import { QueryStatusBadge } from '../../components/PatientQueriesCard';
 
@@ -44,7 +45,7 @@ export default function StaffInbox({ onNavigate, toast, portal = 'staff', readOn
     if (!appSelected || isReadOnly) return;
     if (!fields.reply.trim()) { toast('Type a message first'); return; }
     // Replying marks the query Replied, unless it is already Resolved.
-    setAppQueries(updateQuery(appQueries, appSelected.id, {
+    setAppQueries(appendMessage(appQueries, appSelected.id, msg('staff', fields.reply.trim()), {
       reply: fields.reply.trim(),
       status: appSelected.status === 'Resolved' ? 'Resolved' : 'Replied',
     }));
@@ -190,6 +191,7 @@ export default function StaffInbox({ onNavigate, toast, portal = 'staff', readOn
                 <div className="w-9 h-9 rounded-full bg-primary/10 text-primary-foreground font-bold flex items-center justify-center text-xs">{appSelected ? 'AC' : 'AM'}</div>
                 <div>
                   <h3 className="font-bold text-sm text-foreground">{appSelected ? 'Alex Carter' : 'Alexander Mercer'}</h3>
+                  <p className="text-[10px] text-tertiary-foreground font-semibold">online</p>
                   <p className="text-[10px] text-muted-foreground">{appSelected ? `${appSelected.id} · ${appSelected.category} · Raised from patient app${appSelected.assignedTo ? ` · Assigned to ${appSelected.assignedTo}` : ' · Unassigned'}` : 'Patient ID: PAT-9041 · Blue Shield Standard · +1 (555) 019-3281'}</p>
                 </div>
               </div>
@@ -209,32 +211,17 @@ export default function StaffInbox({ onNavigate, toast, portal = 'staff', readOn
             </div>
             {/* Chat History Scroll Area */}
             {appSelected ? (
-            <div className="flex-1 p-4 sm:p-6 overflow-y-auto space-y-4">
-              <div className="flex items-center justify-center my-2"><span className="bg-muted px-3 py-1 rounded-full text-[9px] font-bold text-muted-foreground uppercase tracking-wider">{appSelected.when}</span></div>
+            <div className="flex-1 p-4 sm:p-6 overflow-y-auto space-y-1.5 bg-[#e7dfd3]">
               {appSelected.status === 'Resolved' && (
-              <div className="flex items-center justify-center gap-1.5 text-[11px] font-semibold text-tertiary-foreground bg-tertiary/10 border border-tertiary/20 rounded-lg px-3 py-2">
+              <div className="flex items-center justify-center gap-1.5 text-[11px] font-semibold text-tertiary-foreground bg-white/90 shadow-sm rounded-lg px-3 py-2 mb-2">
                 <Icon icon="lucide:circle-check" className="text-sm" />
                 <span>This query is resolved{appSelected.assignedTo ? ` · handled by ${appSelected.assignedTo}` : ''}</span>
               </div>
               )}
-              <div className="flex items-start gap-3 max-w-[88%] sm:max-w-[70%]">
-                <div className="w-7 h-7 rounded-full bg-primary/10 text-primary-foreground font-bold flex items-center justify-center text-[10px] shrink-0">AC</div>
-                <div className="bg-card p-3.5 rounded-xl rounded-tl-none border border-border shadow-sm">
-                  <p className="text-xs font-bold text-foreground">{appSelected.subject}</p>
-                  <p className="text-xs text-foreground leading-relaxed mt-1">{appSelected.message}</p>
-                </div>
-              </div>
-              {appSelected.reply && (
-              <div className="flex items-start gap-3 max-w-[88%] sm:max-w-[70%] ml-auto flex-row-reverse">
-                <div className="w-7 h-7 rounded-full bg-secondary/10 text-secondary-foreground font-bold flex items-center justify-center text-[10px] shrink-0">SJ</div>
-                <div className="bg-secondary text-secondary-foreground p-3.5 rounded-xl rounded-tr-none shadow-sm">
-                  <p className="text-xs leading-relaxed">{appSelected.reply}</p>
-                </div>
-              </div>
-              )}
+              <ChatBubbles messages={threadMessages(appSelected)} mine="staff" />
             </div>
             ) : (
-            <div className="flex-1 p-4 sm:p-6 overflow-y-auto space-y-4">
+            <div className="flex-1 p-4 sm:p-6 overflow-y-auto space-y-1.5 bg-[#e7dfd3]">
               {/* Divider: Today */}
               <div className="flex items-center justify-center my-2"><span className="bg-muted px-3 py-1 rounded-full text-[9px] font-bold text-muted-foreground uppercase tracking-wider">Today, Oct 12</span></div>
               {/* Message Left (Patient) */}
@@ -248,7 +235,7 @@ export default function StaffInbox({ onNavigate, toast, portal = 'staff', readOn
               {/* Message Right (Staff Response) */}
               <div className="flex items-start gap-3 max-w-[88%] sm:max-w-[70%] ml-auto flex-row-reverse">
                 <div className="w-7 h-7 rounded-full bg-secondary/10 text-secondary-foreground font-bold flex items-center justify-center text-[10px] shrink-0">SJ</div>
-                <div className="bg-secondary text-secondary-foreground p-3.5 rounded-xl rounded-tr-none shadow-sm">
+                <div className="bg-[#dcf8c6] text-foreground p-3.5 rounded-xl rounded-tr-none shadow-sm">
                   <p className="text-xs leading-relaxed">Hello Alexander! Let me check Dr. Jenkins' schedule for tomorrow afternoon. Yes, we do have a 3:00 PM consultation slot open. I've put a temporary hold on it for you. Would you like me to confirm this change?</p>
                   <span className="text-[9px] opacity-80 mt-1.5 block text-right">10:16 AM</span>
                 </div>
@@ -275,10 +262,10 @@ export default function StaffInbox({ onNavigate, toast, portal = 'staff', readOn
               {/* Chat Input Form */}
               <div className="flex gap-3">
                 <div className="relative flex-1">
-                  <input type="text" placeholder={appSelected ? "Type your message here to reply to Alex..." : "Type your message here to reply to Alexander..."} className="w-full bg-muted text-xs px-4 py-3 rounded-lg border border-transparent focus:border-secondary focus:bg-card focus:outline-none transition-all placeholder:text-muted-foreground" value={fields.reply} onChange={setField('reply')} />
+                  <input type="text" placeholder={appSelected ? "Type your message here to reply to Alex..." : "Type your message here to reply to Alexander..."} className="w-full bg-white text-xs px-4 py-3 min-h-11 rounded-full border border-border focus:border-secondary focus:outline-none transition-all placeholder:text-muted-foreground" value={fields.reply} onChange={setField('reply')} />
                   <div className="absolute right-3 inset-y-0 flex items-center gap-2 text-muted-foreground"><button className="hover:text-foreground cursor-pointer" aria-label="Attach link" onClick={() => toast("Attach link")}><Icon icon="lucide:link" className="text-sm" /></button><button className="hover:text-foreground cursor-pointer" aria-label="Attach image" onClick={() => toast("Attach image")}><Icon icon="lucide:image" className="text-sm" /></button></div>
                 </div>
-                <button className="px-5 bg-secondary text-secondary-foreground text-xs font-bold rounded-lg hover:bg-secondary/90 flex items-center gap-2 shadow-sm cursor-pointer" onClick={() => { if (appSelected) { sendAppReply(); return; } if (!fields.reply.trim()) { toast('Type a message first'); return; } toast('Reply sent to Alexander Mercer'); setFields(f => ({ ...f, reply: '' })); }}><span>Send</span><Icon icon="lucide:send" className="text-xs" /></button>
+                <button className="w-11 h-11 rounded-full bg-[#25d366] text-white flex items-center justify-center shadow-md hover:scale-105 transition-transform cursor-pointer shrink-0" aria-label="Send" onClick={() => { if (appSelected) { sendAppReply(); return; } if (!fields.reply.trim()) { toast('Type a message first'); return; } toast('Reply sent to Alexander Mercer'); setFields(f => ({ ...f, reply: '' })); }}><Icon icon="lucide:send-horizontal" className="text-base" /></button>
               </div>
             </div>
             )}
