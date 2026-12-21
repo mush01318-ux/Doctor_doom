@@ -24,12 +24,16 @@ import AdminCatalogue from './screens/admin/AdminCatalogue';
 import StaffReception from './screens/admin/StaffReception';
 import StaffFulfillment from './screens/admin/StaffFulfillment';
 import StaffInbox from './screens/admin/StaffInbox';
+import PortalLogin, { SESSION_KEYS } from './screens/admin/PortalLogin';
 
-// Root = selector (Web Public / Web Staff/Admin / App). Hash routes so
-// GitHub Pages deep-links work: #/web, #/admin, #/app (+ screen suffix).
+// Root = selector (Web Public / Web Admin / Web Staff / App). Admin and
+// Staff are separate portals with different privileges: separate shells,
+// nav and route namespaces (#/admin/…, #/staff/…). Mock separation only —
+// real enforcement is backend RBAC/RLS. Hash routes for GitHub Pages.
 const APP_SCREENS = ['splash','login','otp','home','course','appointments','digest','medicine','orders','profile','settings','prescriptions'];
 const WEB_SCREENS: Record<string,string> = {'web-home':'home','web-services':'services','web-team':'team','web-pricing':'pricing','web-contact':'contact'};
-const ADMIN_SCREENS: Record<string,string> = {'admin-dashboard':'dashboard','admin-patients':'patients','admin-staff':'staff','admin-catalogue':'catalogue','staff-reception':'reception','staff-fulfillment':'fulfillment','staff-inbox':'inbox'};
+const ADMIN_SCREENS: Record<string,string> = {'admin-login':'login','admin-dashboard':'dashboard','admin-patients':'patients','admin-staff':'staff','admin-catalogue':'catalogue','admin-reception':'reception','admin-fulfillment':'fulfillment'};
+const STAFF_SCREENS: Record<string,string> = {'staff-login':'login','staff-reception':'reception','staff-fulfillment':'fulfillment','staff-inbox':'inbox','staff-patients':'patients'};
 
 function routeFromHash(): string {
   const h = window.location.hash.replace(/^#\/?/, '');
@@ -38,16 +42,18 @@ function routeFromHash(): string {
   if (surface === 'app') return APP_SCREENS.includes(screen) ? screen : 'splash';
   if (surface === 'web') return 'web-' + (['home','services','team','pricing','contact'].includes(screen) ? screen : 'home');
   if (surface === 'admin') return Object.keys(ADMIN_SCREENS).find(k => ADMIN_SCREENS[k] === screen) || 'admin-dashboard';
+  if (surface === 'staff') return screen === 'dashboard' ? 'staff-reception' : Object.keys(STAFF_SCREENS).find(k => STAFF_SCREENS[k] === screen) || 'staff-reception';
   return 'selector';
 }
 function hashFor(key: string): string {
   if (key === 'selector') return '#/';
   if (key === 'app') return '#/app/splash';
-  if (key === 'web') return '#/admin/reception'; // login "Web Staff Portal"
-  if (key === 'admin') return '#/admin/dashboard';
+  if (key === 'staff') return '#/staff/login'; // Staff Portal entry -> login
+  if (key === 'admin') return '#/admin/login'; // Admin Portal entry -> login
   if (APP_SCREENS.includes(key)) return '#/app/' + key;
   if (WEB_SCREENS[key]) return '#/web/' + WEB_SCREENS[key];
   if (ADMIN_SCREENS[key]) return '#/admin/' + ADMIN_SCREENS[key];
+  if (STAFF_SCREENS[key]) return '#/staff/' + STAFF_SCREENS[key];
   return '#/';
 }
 
@@ -69,22 +75,34 @@ export default function App() {
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
-  const navigate = (key: string) => { window.location.hash = hashFor(key); };
+  const navigate = (key: string) => {
+    if (key === 'admin-logout') { sessionStorage.removeItem(SESSION_KEYS.admin); window.location.hash = '#/admin/login'; return; }
+    if (key === 'staff-logout') { sessionStorage.removeItem(SESSION_KEYS.staff); window.location.hash = '#/staff/login'; return; }
+    window.location.hash = hashFor(key);
+  };
+  // Auth gate (mock): portal screens require that portal's session.
+  useEffect(() => {
+    if (screen.startsWith('admin-') && screen !== 'admin-login' && !sessionStorage.getItem(SESSION_KEYS.admin))
+      window.location.hash = '#/admin/login';
+    if (screen.startsWith('staff-') && screen !== 'staff-login' && !sessionStorage.getItem(SESSION_KEYS.staff))
+      window.location.hash = '#/staff/login';
+  }, [screen]);
   const toast = (m: string) => { setToastMsg(m); window.setTimeout(() => setToastMsg(''), 3000); };
   const props = { onNavigate: navigate, toast };
 
   if (screen === 'selector') return (
     <div className="min-h-screen bg-background flex items-center justify-center p-6">
-      <div className="w-full max-w-3xl text-center">
+      <div className="w-full max-w-5xl text-center">
         <div className="flex items-center justify-center gap-2 mb-2">
           <span className="text-3xl font-heading font-extrabold text-foreground">CareFlow</span>
           <span className="bg-primary text-primary-foreground text-xs font-bold px-2 py-0.5 rounded-full">Pro</span>
         </div>
         <p className="text-muted-foreground mb-10">Your Trusted Clinical Companion</p>
-        <div className="grid sm:grid-cols-3 gap-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             { key: 'web-home', icon: 'lucide:globe', title: 'Web Public', sub: 'Clinic website', badge: '' },
-            { key: 'admin-dashboard', icon: 'lucide:layout-dashboard', title: 'Web Staff/Admin', sub: 'Staff & admin portal', badge: 'Tablet / Desktop only' },
+            { key: 'admin-login', icon: 'lucide:layout-dashboard', title: 'Web Admin', sub: 'Admin portal — full privileges', badge: 'Tablet / Desktop only' },
+            { key: 'staff-login', icon: 'lucide:clipboard-list', title: 'Web Staff', sub: 'Staff portal — reception & support', badge: 'Tablet / Desktop only' },
             { key: 'splash', icon: 'lucide:smartphone', title: 'App', sub: 'Patient mobile app', badge: '' },
           ].map(o => (
             <button key={o.key} onClick={() => navigate(o.key)}
@@ -112,13 +130,22 @@ export default function App() {
   </>);
 
   if (ADMIN_SCREENS[screen]) return (<>
+    {screen === 'admin-login' && <PortalLogin portal="admin" onNavigate={navigate} />}
     {screen === 'admin-dashboard' && <AdminDashboard {...props} />}
-    {screen === 'admin-patients' && <AdminPatients {...props} />}
+    {screen === 'admin-patients' && <AdminPatients {...props} portal="admin" />}
     {screen === 'admin-staff' && <AdminStaff {...props} />}
     {screen === 'admin-catalogue' && <AdminCatalogue {...props} />}
-    {screen === 'staff-reception' && <StaffReception {...props} />}
-    {screen === 'staff-fulfillment' && <StaffFulfillment {...props} />}
+    {screen === 'admin-reception' && <StaffReception {...props} portal="admin" />}
+    {screen === 'admin-fulfillment' && <StaffFulfillment {...props} portal="admin" />}
+    {toastMsg && <Toast msg={toastMsg} />}
+  </>);
+
+  if (STAFF_SCREENS[screen]) return (<>
+    {screen === 'staff-login' && <PortalLogin portal="staff" onNavigate={navigate} />}
+    {screen === 'staff-reception' && <StaffReception {...props} portal="staff" />}
+    {screen === 'staff-fulfillment' && <StaffFulfillment {...props} portal="staff" />}
     {screen === 'staff-inbox' && <StaffInbox {...props} />}
+    {screen === 'staff-patients' && <AdminPatients {...props} portal="staff" />}
     {toastMsg && <Toast msg={toastMsg} />}
   </>);
 

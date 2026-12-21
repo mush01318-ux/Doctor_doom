@@ -19,7 +19,7 @@ export default function CourseCurator({ onNavigate, toast }: { onNavigate: (s: s
     'Patient Mobile Settings': 'settings',
     'Patient Mobile Prescription History': 'prescriptions',
     'Patient Mobile Course Curator': 'course',
-    'Web Staff Reception Workspace': 'web',
+    'Web Staff Reception Workspace': 'staff',
     'Web Admin KPI Dashboard': 'admin',
   };
   const selectInGroup = (el: HTMLElement) => {

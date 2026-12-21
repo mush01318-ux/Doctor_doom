@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { Icon } from '@iconify/react';
+import { AdminNav } from './PortalNav';
 
 export default function AdminCatalogue({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
   const [fields, setFields] = useState<Record<string, string>>({ search: "" });
@@ -29,7 +30,7 @@ export default function AdminCatalogue({ onNavigate, toast }: { onNavigate: (s: 
             </div>
           </div>
           {/* Navigation Links */}
-          <nav className="p-4 space-y-1"><button data-uxm-link="Web Admin KPI Dashboard" className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted text-xs font-medium transition-all text-left cursor-pointer" onClick={() => onNavigate('admin-dashboard')}><Icon icon="lucide:layout-dashboard" className="text-base" /><span>Dashboard &amp; Analytics</span></button><button data-uxm-link="Web Admin Patient Directory" className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted text-xs font-medium transition-all text-left cursor-pointer" onClick={() => onNavigate('admin-patients')}><Icon icon="lucide:user" className="text-base" /><span>Patient Directory</span></button><button data-uxm-link="Web Admin Staff Accounts &amp; RBAC" className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted text-xs font-medium transition-all text-left cursor-pointer" onClick={() => onNavigate('admin-staff')}><Icon icon="lucide:shield" className="text-base" /><span>Staff Accounts &amp; RBAC</span></button><button data-uxm-link="Web Admin Medicine Catalogue CMS" className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg bg-accent text-primary text-xs font-semibold transition-all text-left cursor-pointer" onClick={() => onNavigate('admin-catalogue')}><Icon icon="lucide:shopping-cart" className="text-base" /><span className="text-accent-foreground">Medicine Catalogue CMS</span></button><button data-uxm-link="Web Staff Order Fulfillment View" className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted text-xs font-medium transition-all text-left cursor-pointer" onClick={() => onNavigate('staff-fulfillment')}><Icon icon="lucide:file" className="text-base" /><span>Order Fulfillment Board</span></button><button data-uxm-link="Web Admin KPI Dashboard" className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted text-xs font-medium transition-all text-left cursor-pointer" onClick={() => toast('System Configuration — no supplied screen in this set')}><Icon icon="lucide:settings" className="text-base" /><span>System Configuration</span></button></nav>
+          <AdminNav active="admin-catalogue" onNavigate={onNavigate} toast={toast} />
         </div>
         {/* Sidebar Footer / Admin Profile with Custom Avatar */}
         <div className="p-4 border-t border-border bg-muted/30">
@@ -42,8 +43,7 @@ export default function AdminCatalogue({ onNavigate, toast }: { onNavigate: (s: 
             </div>
           </div>
           {/* Quick Role Toggle Button to Staff View */}
-          <button data-uxm-link="Web Staff Reception Workspace" className="w-full mb-2 py-2 bg-secondary/10 hover:bg-secondary/25 text-secondary text-xs font-semibold rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer" onClick={() => onNavigate('staff-reception')}><Icon icon="lucide:refresh-cw" className="text-sm" /><span className="text-secondary-foreground">Switch to Staff View</span></button>
-          <button data-uxm-link="Patient Mobile Splash Screen" className="w-full py-2 bg-muted hover:bg-destructive/10 hover:text-destructive text-muted-foreground text-xs font-semibold rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer" onClick={() => onNavigate('selector')}><Icon icon="lucide:log-out" className="text-sm" /><span>Logout Session</span></button>
+          <button data-uxm-link="Patient Mobile Splash Screen" className="w-full py-2 bg-muted hover:bg-destructive/10 hover:text-destructive text-muted-foreground text-xs font-semibold rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer" onClick={() => onNavigate('admin-logout')}><Icon icon="lucide:log-out" className="text-sm" /><span>Logout Session</span></button>
         </div>
       </aside>
       {/* Main Workspace */}

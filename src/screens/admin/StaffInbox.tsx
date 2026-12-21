@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { Icon } from '@iconify/react';
+import { StaffNav } from './PortalNav';
 
 export default function StaffInbox({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
   const [fields, setFields] = useState<Record<string, string>>({ search: "", reply: "" });
@@ -25,11 +26,11 @@ export default function StaffInbox({ onNavigate, toast }: { onNavigate: (s: stri
             <div className="w-9 h-9 rounded-lg bg-secondary flex items-center justify-center text-secondary-foreground"><Icon icon="lucide:activity" className="text-xl" /></div>
             <div>
               <h2 className="font-heading font-bold text-sm leading-tight text-foreground">CareFlow Staff</h2>
-              <p className="text-[10px] text-muted-foreground">Reception &amp; Support Portal</p>
+              <p className="text-[10px] text-muted-foreground">Staff Portal</p>
             </div>
           </div>
           {/* Navigation Links */}
-          <nav className="p-4 space-y-1"><button data-uxm-link="Web Staff Reception Workspace" className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted text-xs font-medium transition-all text-left cursor-pointer" onClick={() => onNavigate('staff-reception')}><Icon icon="lucide:list" className="text-base" /><span>Reception Queue</span></button><button data-uxm-link="Web Staff Order Fulfillment View" className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted text-xs font-medium transition-all text-left cursor-pointer" onClick={() => onNavigate('staff-fulfillment')}><Icon icon="lucide:shopping-cart" className="text-base" /><span>Order Fulfillment View</span></button><button data-uxm-link="Web Staff Patient Query Inbox" className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg bg-accent text-secondary text-xs font-semibold transition-all text-left cursor-pointer" onClick={() => onNavigate('staff-inbox')}><Icon icon="lucide:message-circle" className="text-base" /><span className="text-accent-foreground">Patient Query Inbox</span></button><button data-uxm-link="Web Staff Reception Workspace" className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted text-xs font-medium transition-all text-left cursor-pointer" onClick={() => toast('Draft Content Submission — no supplied screen in this set')}><Icon icon="lucide:file" className="text-base" /><span>Draft Content Submission</span></button></nav>
+          <StaffNav active="staff-inbox" onNavigate={onNavigate} toast={toast} />
         </div>
         {/* Sidebar Footer / Staff Profile with Custom Avatar */}
         <div className="p-4 border-t border-border bg-muted/30">
@@ -41,9 +42,7 @@ export default function StaffInbox({ onNavigate, toast }: { onNavigate: (s: stri
               <p className="text-[10px] text-muted-foreground truncate">Lead Receptionist</p>
             </div>
           </div>
-          {/* Quick Role Toggle Button to Admin View */}
-          <button data-uxm-link="Web Admin KPI Dashboard" className="w-full mb-2 py-2 bg-primary/10 hover:bg-primary/25 text-primary text-xs font-semibold rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer" onClick={() => onNavigate('admin-dashboard')}><Icon icon="lucide:refresh-cw" className="text-sm" /><span className="text-primary-foreground">Switch to Admin View</span></button>
-          <button data-uxm-link="Patient Mobile Splash Screen" className="w-full py-2 bg-muted hover:bg-destructive/10 hover:text-destructive text-muted-foreground text-xs font-semibold rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer" onClick={() => onNavigate('selector')}><Icon icon="lucide:log-out" className="text-sm" /><span>Logout Session</span></button>
+          <button data-uxm-link="Patient Mobile Splash Screen" className="w-full py-2 bg-muted hover:bg-destructive/10 hover:text-destructive text-muted-foreground text-xs font-semibold rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer" onClick={() => onNavigate('staff-logout')}><Icon icon="lucide:log-out" className="text-sm" /><span>Logout Session</span></button>
         </div>
       </aside>
       {/* Main Workspace */}

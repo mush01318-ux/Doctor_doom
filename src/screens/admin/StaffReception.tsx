@@ -3,8 +3,9 @@
 import { useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { Icon } from '@iconify/react';
+import { AdminNav, StaffNav } from './PortalNav';
 
-export default function StaffReception({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
+export default function StaffReception({ onNavigate, toast, portal = 'staff' }: { onNavigate: (s: string) => void; toast: (m: string) => void; portal?: 'admin' | 'staff' }) {
   const [fields, setFields] = useState<Record<string, string>>({ speciality: "All Specialities", patientName: "", dob: "", gender: "Select", phone: "", clinician: "Select Clinician" });
   const setField = (k: string) => (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setFields(f => ({ ...f, [k]: e.target.value }));
@@ -29,26 +30,24 @@ export default function StaffReception({ onNavigate, toast }: { onNavigate: (s: 
           <div className="p-5 border-b border-border flex items-center gap-3">
             <div className="w-9 h-9 rounded-lg bg-secondary flex items-center justify-center text-secondary-foreground"><Icon icon="lucide:activity" className="text-xl" /></div>
             <div>
-              <h2 className="font-heading font-bold text-sm leading-tight text-foreground">CareFlow Staff</h2>
-              <p className="text-[10px] text-muted-foreground">Reception &amp; Support Portal</p>
+              <h2 className="font-heading font-bold text-sm leading-tight text-foreground">{portal === 'admin' ? 'CareFlow Pro' : 'CareFlow Staff'}</h2>
+              <p className="text-[10px] text-muted-foreground">{portal === 'admin' ? 'Clinic Admin Portal' : 'Staff Portal'}</p>
             </div>
           </div>
           {/* Navigation Links */}
-          <nav className="p-4 space-y-1"><button data-uxm-link="Web Staff Reception Workspace" className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg bg-accent text-secondary text-xs font-semibold transition-all text-left cursor-pointer" onClick={() => onNavigate('staff-reception')}><Icon icon="lucide:list" className="text-base" /><span className="text-accent-foreground">Reception Queue</span></button><button data-uxm-link="Web Staff Order Fulfillment View" className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted text-xs font-medium transition-all text-left cursor-pointer" onClick={() => onNavigate('staff-fulfillment')}><Icon icon="lucide:shopping-cart" className="text-base" /><span>Order Fulfillment View</span></button><button data-uxm-link="Web Staff Patient Query Inbox" className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted text-xs font-medium transition-all text-left cursor-pointer" onClick={() => onNavigate('staff-inbox')}><Icon icon="lucide:message-circle" className="text-base" /><span>Patient Query Inbox</span></button><button data-uxm-link="Web Staff Reception Workspace" className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted text-xs font-medium transition-all text-left cursor-pointer" onClick={() => toast('Draft Content Submission — no supplied screen in this set')}><Icon icon="lucide:file" className="text-base" /><span>Draft Content Submission</span></button></nav>
+          {portal === 'admin' ? <AdminNav active="admin-reception" onNavigate={onNavigate} toast={toast} /> : <StaffNav active="staff-reception" onNavigate={onNavigate} toast={toast} />}
         </div>
         {/* Sidebar Footer / Staff Profile with Custom Avatar */}
         <div className="p-4 border-t border-border bg-muted/30">
           <div className="flex items-center gap-3 mb-3">
             {/* Custom Stylized Staff Avatar */}
-            <div className="w-9 h-9 rounded-full bg-secondary/10 border border-secondary/20 flex items-center justify-center text-secondary-foreground font-bold text-xs">SJ</div>
+            <div className="w-9 h-9 rounded-full bg-secondary/10 border border-secondary/20 flex items-center justify-center text-secondary-foreground font-bold text-xs">{portal === 'admin' ? 'DC' : 'SJ'}</div>
             <div className="flex-1 min-w-0">
-              <h4 className="text-xs font-bold text-foreground truncate">Sarah Jenkins</h4>
-              <p className="text-[10px] text-muted-foreground truncate">Lead Receptionist</p>
+              <h4 className="text-xs font-bold text-foreground truncate">{portal === 'admin' ? 'Dr. Carter' : 'Sarah Jenkins'}</h4>
+              <p className="text-[10px] text-muted-foreground truncate">{portal === 'admin' ? 'Super Administrator' : 'Lead Receptionist'}</p>
             </div>
           </div>
-          {/* Quick Role Toggle Button to Admin View */}
-          <button data-uxm-link="Web Admin KPI Dashboard" className="w-full mb-2 py-2 bg-primary/10 hover:bg-primary/25 text-primary text-xs font-semibold rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer" onClick={() => onNavigate('admin-dashboard')}><Icon icon="lucide:refresh-cw" className="text-sm" /><span className="text-primary-foreground">Switch to Admin View</span></button>
-          <button data-uxm-link="Patient Mobile Splash Screen" className="w-full py-2 bg-muted hover:bg-destructive/10 hover:text-destructive text-muted-foreground text-xs font-semibold rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer" onClick={() => onNavigate('selector')}><Icon icon="lucide:log-out" className="text-sm" /><span>Logout Session</span></button>
+          <button data-uxm-link="Patient Mobile Splash Screen" className="w-full py-2 bg-muted hover:bg-destructive/10 hover:text-destructive text-muted-foreground text-xs font-semibold rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer" onClick={() => onNavigate(portal === 'admin' ? 'admin-logout' : 'staff-logout')}><Icon icon="lucide:log-out" className="text-sm" /><span>Logout Session</span></button>
         </div>
       </aside>
       {/* Main Workspace */}
