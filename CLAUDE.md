@@ -447,6 +447,52 @@ website/selector are redirected to their store, desktop opens the app
 demo. Full website/app i18n (EN/HI) later — currently the language pill
 persists and translates key labels only.
 
+### Architecture decision + scheduled adaptation — bifurcated React, sensitive sections to native from beta-2 (added 2026-12-21)
+
+**Target architecture (decided 2026-12-21): bifurcated React.**
+- **Shared logic, one TypeScript package:** API client, auth/session,
+  booking/order state, validation, types generated from the Supabase
+  schema, i18n strings. Web and app consume it; business rules must not
+  diverge between surfaces or creep into screens.
+- **Separate UI per surface:** React web (public / admin / staff),
+  React Native app. UI divergence between surfaces is fine and expected.
+- **Native modules for sensitive sections only:** Swift (iOS) / Kotlin
+  (Android) behind typed interfaces — credentials, biometrics, health
+  data, attestation. Everything else stays React/shared logic.
+- **LTS posture:** pin React Native + Xcode versions, one deliberate
+  upgrade a year (not per iOS release), periodic Cloud Mac testing tied
+  to iOS update/patch cycles. Flutter and full-native (SwiftUI/Kotlin)
+  rewrites were reviewed 2026-12-21 and **not adopted** — cost without
+  proportional gain at this scope; Ruby/CocoaPods remains build-machine
+  only and never ships in the app.
+- No conflict with the `alp` backend/DB design (Supabase Auth/RLS/RPCs
+  are client-agnostic) or the auth design (refresh token in
+  Keychain/Keystore + biometric gate + device key). Current UI is
+  mock/pre-wiring; extract the shared logic package when wiring the
+  backend.
+
+**Scheduled adaptation — post-beta, starting beta-2:** after the beta
+release, cautiously move sensitive sections to the safer native end in
+phases. No big-bang; each phase ships with a typed interface, a
+fallback, and tests before the next begins.
+- **Phase 1 — credentials:** refresh token + device private key in
+  iOS Keychain / Android Keystore (hardware-backed, non-exportable),
+  biometric gate (Face ID/fingerprint, user toggle in App Preferences),
+  secure wipe on logout/revocation. Access JWT in memory only.
+- **Phase 2 — health + trust:** HealthKit / Health Connect native
+  module (per-type permission), App Attest / Play Integrity attestation
+  verified server-side, step-up auth (fresh OTP/biometric) for phone
+  change, record export, refunds.
+- **Phase 3 — PHI screen protections:** screenshot/clipboard protection
+  on prescription/report screens; encrypted offline prescriptions/
+  reports only if offline access is required, key held in
+  Keychain/Keystore.
+- **Invariant throughout:** JS/shared logic never stores Tier-1
+  secrets or PHI (refresh token, device key, health data,
+  prescriptions/reports) in AsyncStorage/localStorage/app cache. Cache
+  holds only non-sensitive data (catalogue, doctors, slots, feed, cart,
+  language).
+
 ### Monitoring and re-execution rules (for Muse)
 
 1. On every check, read this table and pick up, oldest instruction code
