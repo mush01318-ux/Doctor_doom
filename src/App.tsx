@@ -32,6 +32,7 @@ import SystemConfiguration from './screens/admin/SystemConfiguration';
 import { redirectToStoreIfPhone } from './utils/appStore';
 import { applyTranslations, LANG_KEY, type Lang } from './i18n';
 import CoachGuide, { GUIDE_EVENT, GUIDE_PENDING_KEY } from './components/CoachGuide';
+import HelpAgent from './components/HelpAgent';
 
 // Root = selector (Web Public / Web Admin / Web Staff / App). Admin and
 // Staff are separate portals with different privileges: separate shells,
@@ -167,6 +168,7 @@ export default function App() {
     {screen === 'web-team' && <WebTeam {...props} />}
     {screen === 'web-pricing' && <WebPricing {...props} />}
     {screen === 'web-contact' && <WebContact {...props} />}
+    <HelpAgent toast={toast} onNavigate={navigate} />
     {toastMsg && <Toast msg={toastMsg} />}
   </>);
 

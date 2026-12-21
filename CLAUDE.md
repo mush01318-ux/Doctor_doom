@@ -493,6 +493,19 @@ fallback, and tests before the next begins.
   holds only non-sensitive data (catalogue, doctors, slots, feed, cart,
   language).
 
+### Decision pending — floating help agent vs old-school interaction page (added 2026-12-21)
+
+**Not decided.** Keep both staff reach-out paths available behind the
+toggle until the maintainer chooses: floating circular "Can I help you?"
+help agent on the website (query panel submitting to the staff inbox)
+vs the old-school staff-patient interaction page (Contact & Support
+query/booking form). Toggleable developer feature:
+`FEATURES.helpAgent` in `src/config/features.ts` (default **ON** for
+demo) + Admin System Configuration toggle "Help agent (website)"
+(localStorage demo override; real value from backend `app_settings`
+when wired). Toggle OFF reveals the old-school "Ask Staff" query page
+link instead of the agent. Do not remove either path until decided.
+
 ### Monitoring and re-execution rules (for Muse)
 
 1. On every check, read this table and pick up, oldest instruction code

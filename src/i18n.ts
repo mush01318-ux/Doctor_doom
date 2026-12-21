@@ -18,7 +18,7 @@ export const HI: Record<string, string> = {
   'Home': 'होम', 'Services': 'सेवाएँ', 'Medical Team': 'चिकित्सा टीम',
   'Pricing & Insurance': 'मूल्य और बीमा', 'Contact & Support': 'संपर्क और सहायता',
   'Staff Portal': 'स्टाफ पोर्टल', 'Get the app': 'ऐप प्राप्त करें',
-  'Admin Portal': 'एडमिन पोर्टल', 'Get the App': 'ऐप प्राप्त करें', 'Raise a Query': 'प्रश्न पूछें', 'Scroll down': 'नीचे स्क्रॉल करें', 'Website': 'वेबसाइट', 'App & Portals': 'ऐप और पोर्टल', 'Menu': 'मेनू', 'Open menu': 'मेनू खोलें', 'Close menu': 'मेनू बंद करें',
+  'Admin Portal': 'एडमिन पोर्टल', 'Get the App': 'ऐप प्राप्त करें', 'Raise a Query': 'प्रश्न पूछें', 'Scroll down': 'नीचे स्क्रॉल करें', 'Can I help you?': 'क्या मैं आपकी मदद कर सकता हूँ?', 'Message clinic staff — we reply soon.': 'क्लिनिक स्टाफ को संदेश भेजें — हम जल्द जवाब देंगे।', 'Your name': 'आपका नाम', 'Phone number (optional)': 'फ़ोन नंबर (वैकल्पिक)', 'How can we help?': 'हम कैसे मदद कर सकते हैं?', 'Send to Staff': 'स्टाफ को भेजें', 'Query sent': 'प्रश्न भेजा गया', 'Clinic staff will reply shortly. Thank you!': 'क्लिनिक स्टाफ जल्द जवाब देगा। धन्यवाद!', 'General Query': 'सामान्य प्रश्न', 'Please add your name and message': 'कृपया अपना नाम और संदेश जोड़ें', 'Website': 'वेबसाइट', 'App & Portals': 'ऐप और पोर्टल', 'Menu': 'मेनू', 'Open menu': 'मेनू खोलें', 'Close menu': 'मेनू बंद करें',
   'Get Started Now': 'अभी शुरू करें', 'Explore Services': 'सेवाएँ देखें',
   'Your Health. Connected & Simplified.': 'आपका स्वास्थ्य। जुड़ा और सरल।',
   'Next-Gen Clinical Platform': 'अगली पीढ़ी का क्लिनिकल प्लेटफ़ॉर्म',
