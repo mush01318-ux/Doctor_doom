@@ -26,6 +26,7 @@ import StaffFulfillment from './screens/admin/StaffFulfillment';
 import StaffInbox from './screens/admin/StaffInbox';
 import PortalLogin, { SESSION_KEYS } from './screens/admin/PortalLogin';
 import SystemConfiguration from './screens/admin/SystemConfiguration';
+import { redirectToStoreIfPhone } from './utils/appStore';
 
 // Root = selector (Web Public / Web Admin / Web Staff / App). Admin and
 // Staff are separate portals with different privileges: separate shells,
@@ -79,6 +80,9 @@ export default function App() {
   const navigate = (key: string) => {
     if (key === 'admin-logout') { sessionStorage.removeItem(SESSION_KEYS.admin); window.location.hash = '#/admin/login'; return; }
     if (key === 'staff-logout') { sessionStorage.removeItem(SESSION_KEYS.staff); window.location.hash = '#/staff/login'; return; }
+    // App entry from selector/website: phones go to their app store,
+    // desktop opens the app demo.
+    if (key === 'app' && redirectToStoreIfPhone()) return;
     window.location.hash = hashFor(key);
   };
   // Auth gate (mock): portal screens require that portal's session.
@@ -104,7 +108,7 @@ export default function App() {
             { key: 'web-home', icon: 'lucide:globe', title: 'Web Public', sub: 'Clinic website', badge: '' },
             { key: 'admin-login', icon: 'lucide:layout-dashboard', title: 'Web Admin', sub: 'Admin portal — full privileges', badge: 'Tablet / Desktop only' },
             { key: 'staff-login', icon: 'lucide:clipboard-list', title: 'Web Staff', sub: 'Staff portal — reception & support', badge: 'Tablet / Desktop only' },
-            { key: 'splash', icon: 'lucide:smartphone', title: 'App', sub: 'Patient mobile app', badge: '' },
+            { key: 'app', icon: 'lucide:smartphone', title: 'App', sub: 'Patient mobile app', badge: '' },
           ].map(o => (
             <button key={o.key} onClick={() => navigate(o.key)}
               className="relative bg-card border border-border rounded-2xl shadow-theme p-8 cursor-pointer hover:border-primary hover:shadow-lg transition-all flex flex-col items-center gap-3">

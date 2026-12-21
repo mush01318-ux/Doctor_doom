@@ -440,6 +440,12 @@ Until then these remain mock/local in the frontend. When implementing:
 read via Supabase (RLS-scoped, public views for website data), keep
 initials avatars (no external portrait photos), and remove the hardcoded
 copies so admin edits reflect everywhere.
+**Also scheduled (2026-12-21):** replace placeholder app-store URLs
+(`src/utils/appStore.ts` — Play `com.careflowpro`, App Store
+`id0000000000`) with real listings when published; phone visitors to the
+website/selector are redirected to their store, desktop opens the app
+demo. Full website/app i18n (EN/HI) later — currently the language pill
+persists and translates key labels only.
 
 ### Monitoring and re-execution rules (for Muse)
 

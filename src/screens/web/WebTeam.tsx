@@ -1,6 +1,7 @@
 // Converted faithfully from the supplied sample UI (6-47f7518c.html — Web Public Medical Team).
 // Content, branding and classes preserved exactly; controls wired locally (demo state, no backend).
 import { Icon } from '@iconify/react';
+import { LanguageToggle } from '../../components/WebExtras';
 import InitialsAvatar from '../../components/InitialsAvatar';
 
 export default function WebTeam({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
@@ -28,7 +29,7 @@ export default function WebTeam({ onNavigate, toast }: { onNavigate: (s: string)
           </nav>
 
           {/* CTA Action Buttons */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4"><LanguageToggle toast={toast} />
             <button className="hidden md:inline-flex px-4 py-2.5 rounded-xl border border-border font-sans font-semibold text-sm text-foreground hover:bg-muted transition-all" data-uxm-link="Web Staff Reception Workspace" onClick={() => onNavigate('staff')}>
               Staff Portal
             </button>
