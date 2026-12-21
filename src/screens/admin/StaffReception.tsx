@@ -28,7 +28,7 @@ export default function StaffReception({ onNavigate, toast, portal = 'staff' }: 
         <div>
           {/* Brand Logo */}
           <div className="p-5 border-b border-border flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-secondary flex items-center justify-center text-secondary-foreground"><Icon icon="lucide:activity" className="text-xl" /></div>
+            <div className={`w-9 h-9 rounded-lg ${portal === 'admin' ? 'bg-primary text-primary-foreground' : 'bg-secondary text-secondary-foreground'} flex items-center justify-center`}><Icon icon="lucide:activity" className="text-xl" /></div>
             <div>
               <h2 className="font-heading font-bold text-sm leading-tight text-foreground">{portal === 'admin' ? 'CareFlow Pro' : 'CareFlow Staff'}</h2>
               <p className="text-[10px] text-muted-foreground">{portal === 'admin' ? 'Clinic Admin Portal' : 'Staff Portal'}</p>

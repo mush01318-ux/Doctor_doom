@@ -1,5 +1,6 @@
 import type { FormEvent, MouseEvent } from 'react';
 import { Icon } from '@iconify/react';
+import InitialsAvatar from '../../components/InitialsAvatar';
 
 // Converted faithfully from the supplied sample UI (5-6db6fb52.html); persistent header/bottom-nav/status-bar chrome stripped for the parent shell, screen title/controls kept.
 export default function Appointments({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
@@ -396,7 +397,7 @@ export default function Appointments({ onNavigate, toast }: { onNavigate: (s: st
     <section className="space-y-2">
       <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-wider">1. Select Clinician</h4>
       <div className="bg-card rounded-xl border border-border p-3 flex items-center gap-3.5 shadow-sm">
-        <img src="https://uxmagic.blob.core.windows.net/public/agent-images/doctor-avatar-1-1797289775640-n8aqbrfnu2e.png" alt="Dr. Sarah Jenkins" className="w-14 h-14 rounded-lg object-cover border border-border" width="1024" height="1024" />
+        <InitialsAvatar name="Sarah Jenkins" className="w-14 h-14 rounded-lg border border-border" textClassName="text-lg" />
         <div className="flex-1">
           <div className="flex items-center justify-between">
             <h5 className="font-heading font-bold text-xs text-foreground">Dr. Sarah Jenkins</h5>

@@ -1,6 +1,7 @@
 // Converted faithfully from the supplied sample UI (6-47f7518c.html — Web Public Medical Team).
 // Content, branding and classes preserved exactly; controls wired locally (demo state, no backend).
 import { Icon } from '@iconify/react';
+import InitialsAvatar from '../../components/InitialsAvatar';
 
 export default function WebTeam({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
   void toast;
@@ -85,7 +86,7 @@ export default function WebTeam({ onNavigate, toast }: { onNavigate: (s: string)
             {/* Doctor Card 1 */}
             <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden hover:shadow-xl hover:translate-y-[-4px] transition-all flex flex-col">
               <div className="aspect-square overflow-hidden bg-muted relative">
-                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Dr. Sarah Jenkins" className="w-full h-full object-cover" />
+                <InitialsAvatar name="Dr. Sarah Jenkins" className="w-full h-full" textClassName="text-6xl" />
                 <span className="absolute top-3 right-3 px-3 py-1 bg-primary text-primary-foreground text-xs font-sans font-bold rounded-lg shadow-md">Chief Medical Officer</span>
               </div>
               <div className="p-6 flex-1 flex flex-col gap-4">
@@ -111,7 +112,7 @@ export default function WebTeam({ onNavigate, toast }: { onNavigate: (s: string)
             {/* Doctor Card 2 */}
             <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden hover:shadow-xl hover:translate-y-[-4px] transition-all flex flex-col">
               <div className="aspect-square overflow-hidden bg-muted relative">
-                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Dr. Alexander Mercer" className="w-full h-full object-cover" />
+                <InitialsAvatar name="Dr. Alexander Mercer" className="w-full h-full" textClassName="text-6xl" />
                 <span className="absolute top-3 right-3 px-3 py-1 bg-secondary text-secondary-foreground text-xs font-sans font-bold rounded-lg shadow-md">Director of Primary Care</span>
               </div>
               <div className="p-6 flex-1 flex flex-col gap-4">
@@ -137,7 +138,7 @@ export default function WebTeam({ onNavigate, toast }: { onNavigate: (s: string)
             {/* Doctor Card 3 */}
             <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden hover:shadow-xl hover:translate-y-[-4px] transition-all flex flex-col">
               <div className="aspect-square overflow-hidden bg-muted relative">
-                <img src="https://randomuser.me/api/portraits/men/12.jpg" alt="Dr. Michael Chen" className="w-full h-full object-cover" />
+                <InitialsAvatar name="Dr. Michael Chen" className="w-full h-full" textClassName="text-6xl" />
                 <span className="absolute top-3 right-3 px-3 py-1 bg-tertiary text-tertiary-foreground text-xs font-sans font-bold rounded-lg shadow-md">Pediatric Lead</span>
               </div>
               <div className="p-6 flex-1 flex flex-col gap-4">
@@ -163,7 +164,7 @@ export default function WebTeam({ onNavigate, toast }: { onNavigate: (s: string)
             {/* Doctor Card 4 */}
             <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden hover:shadow-xl hover:translate-y-[-4px] transition-all flex flex-col">
               <div className="aspect-square overflow-hidden bg-muted relative">
-                <img src="https://randomuser.me/api/portraits/women/12.jpg" alt="Dr. Emily Ross" className="w-full h-full object-cover" />
+                <InitialsAvatar name="Dr. Emily Ross" className="w-full h-full" textClassName="text-6xl" />
                 <span className="absolute top-3 right-3 px-3 py-1 bg-purple-600 text-white text-xs font-sans font-bold rounded-lg shadow-md">Mental Health Lead</span>
               </div>
               <div className="p-6 flex-1 flex flex-col gap-4">

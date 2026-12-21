@@ -4,6 +4,7 @@ import { useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { Icon } from '@iconify/react';
 import { AdminNav } from './PortalNav';
+import InitialsAvatar from '../../components/InitialsAvatar';
 
 export default function AdminStaff({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
   const [fields, setFields] = useState<Record<string, string>>({ search: "" });
@@ -71,7 +72,7 @@ export default function AdminStaff({ onNavigate, toast }: { onNavigate: (s: stri
                 <h3 className="font-heading font-bold text-2xl text-foreground mt-1">18</h3>
                 <p className="text-[10px] text-tertiary font-medium">98% attendance SLA met</p>
               </div>
-              <span className="w-10 h-10 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center"><Icon icon="lucide:clock" className="text-lg" /></span>
+              <span className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><Icon icon="lucide:clock" className="text-lg" /></span>
             </div>
             <div className="bg-card p-5 rounded-xl border border-border shadow-sm flex items-center justify-between">
               <div>
@@ -101,7 +102,7 @@ export default function AdminStaff({ onNavigate, toast }: { onNavigate: (s: stri
                   <tbody className="divide-y divide-border text-xs">
                     {/* Staff 1 */}
                     <tr className="hover:bg-muted/20 transition-all" style={matches("Dr. Sarah Jenkins sarah.j@careflow.com Doctor / Cardiology ID: STF-0012 On Duty Full Records", fields.search) ? undefined : { display: 'none' }}><td className="py-3.5 px-4 flex items-center gap-3">
-  <img src="https://uxmagic.blob.core.windows.net/public/agent-images/doctor-avatar-1-1797289775640-n8aqbrfnu2e.png" alt="Dr. Sarah Jenkins" className="w-8 h-8 rounded-full object-cover" />
+  <InitialsAvatar name="Sarah Jenkins" className="w-8 h-8 rounded-full" />
   <div>
     <p className="font-bold text-foreground">Dr. Sarah Jenkins</p>
     <p className="text-[10px] text-muted-foreground font-mono">sarah.j@careflow.com</p>
