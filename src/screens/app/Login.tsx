@@ -234,7 +234,7 @@ export default function Login({ onNavigate, toast }: { onNavigate: (s: string) =
 
     {/* Option Header */}
     <h2 className="text-xl font-heading font-bold text-foreground mb-2 tracking-tight">
-      Patient Portal Access
+      Patient App Access
     </h2>
     <p className="text-xs text-muted-foreground font-sans leading-relaxed max-w-[260px] text-pretty mb-8">
       Sign in securely to view your clinical records, schedule appointments, and request prescriptions.

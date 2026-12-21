@@ -35,7 +35,7 @@ export default function WebPricing({ onNavigate, toast }: { onNavigate: (s: stri
               </div>
               <p className="text-xs font-sans text-muted-foreground leading-relaxed text-pretty">Best for patients with existing comprehensive insurance who only need seasonal checkups or occasional clinical consultations.</p>
               <ul className="space-y-4 font-sans text-sm text-muted-foreground border-t border-border/60 pt-6">
-                <li className="flex items-center gap-3"><Icon icon="lucide:check" className="text-primary text-lg" /> Portal &amp; Health Feed Access</li>
+                <li className="flex items-center gap-3"><Icon icon="lucide:check" className="text-primary text-lg" /> App &amp; Health Feed Access</li>
                 <li className="flex items-center gap-3"><Icon icon="lucide:check" className="text-primary text-lg" /> Pay-per-visit Telehealth (₹499/visit)</li>
                 <li className="flex items-center gap-3"><Icon icon="lucide:check" className="text-primary text-lg" /> Secure Digital Health Records</li>
               </ul>
@@ -139,7 +139,7 @@ export default function WebPricing({ onNavigate, toast }: { onNavigate: (s: stri
             <GetAppButtons dark />
           </div>
           <div>
-            <h4 className="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wider">Public Portal</h4>
+            <h4 className="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wider">Website</h4>
             <ul className="space-y-3 text-sm font-sans text-muted-foreground">
               <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Web Public Home" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-home'))(); }}>Home</a></li>
               <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Web Public Services" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-services'))(); }}>Services</a></li>
@@ -148,9 +148,9 @@ export default function WebPricing({ onNavigate, toast }: { onNavigate: (s: stri
             </ul>
           </div>
           <div>
-            <h4 className="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wider">Portals</h4>
+            <h4 className="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wider">App &amp; Portals</h4>
             <ul className="space-y-3 text-sm font-sans text-muted-foreground">
-              <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Patient Mobile Login Options" onClick={(e) => { e.preventDefault(); (() => onNavigate('app'))(); }}>Patient Mobile App</a></li>
+              <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Patient Mobile Login Options" onClick={(e) => { e.preventDefault(); (() => onNavigate('app'))(); }}>Get the App</a></li>
               <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Web Staff Reception Workspace" onClick={(e) => { e.preventDefault(); (() => onNavigate('staff'))(); }}>Clinical Staff Dashboard</a></li>
               <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Web Admin KPI Dashboard" onClick={(e) => { e.preventDefault(); (() => onNavigate('admin'))(); }}>Admin KPI Console</a></li>
             </ul>

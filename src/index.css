@@ -151,7 +151,7 @@ html, body { overflow-x: clip; }
 .web-h2-sm { font-size: clamp(1.625rem, 1.35rem + 1.4vw, 2.25rem); } /* was text-3xl lg:text-4xl */
 
 /* Side drawer entrance */
-@keyframes web-drawer-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes web-drawer-in { from { transform: translateX(-100%); } to { transform: translateX(0); } }
 @keyframes web-overlay-in { from { opacity: 0; } to { opacity: 1; } }
 .web-drawer-panel { animation: web-drawer-in 0.25s ease-out; }
 .web-drawer-overlay { animation: web-overlay-in 0.25s ease-out; }
