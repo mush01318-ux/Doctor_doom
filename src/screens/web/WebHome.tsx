@@ -3,6 +3,7 @@
 import { Icon } from '@iconify/react';
 
 export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
+  void toast;
   return (
     <div className="min-h-screen w-full bg-background flex flex-col relative">
       {/* Header / Navigation */}
@@ -14,7 +15,7 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
             <span className="font-heading font-extrabold text-2xl tracking-tight text-foreground">CareFlow</span>
           </div>
           {/* Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-8"><a href="#" className="font-sans font-bold text-primary transition-colors hover:text-primary/80" data-uxm-link="Web Public Home" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-home'))(); }}>Home</a><a href="#" className="font-sans font-semibold text-muted-foreground hover:text-primary transition-colors" data-uxm-link="Web Public Services" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-services'))(); }}>Services</a><a href="#" className="font-sans font-semibold text-muted-foreground hover:text-primary transition-colors" data-uxm-link="Web Public Medical Team" onClick={(e) => { e.preventDefault(); (() => toast('Medical Team — no supplied screen in this set'))(); }}>Medical Team</a><a href="#" className="font-sans font-semibold text-muted-foreground hover:text-primary transition-colors" data-uxm-link="Web Public Pricing &amp; Insurance" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-pricing'))(); }}>Pricing &amp; Insurance</a><a href="#" className="font-sans font-semibold text-muted-foreground hover:text-primary transition-colors" data-uxm-link="Web Public Contact &amp; Support" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-contact'))(); }}>Contact &amp; Support</a></nav>
+          <nav className="hidden lg:flex items-center gap-8"><a href="#" className="font-sans font-bold text-primary transition-colors hover:text-primary/80" data-uxm-link="Web Public Home" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-home'))(); }}>Home</a><a href="#" className="font-sans font-semibold text-muted-foreground hover:text-primary transition-colors" data-uxm-link="Web Public Services" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-services'))(); }}>Services</a><a href="#" className="font-sans font-semibold text-muted-foreground hover:text-primary transition-colors" data-uxm-link="Web Public Medical Team" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-team'))(); }}>Medical Team</a><a href="#" className="font-sans font-semibold text-muted-foreground hover:text-primary transition-colors" data-uxm-link="Web Public Pricing &amp; Insurance" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-pricing'))(); }}>Pricing &amp; Insurance</a><a href="#" className="font-sans font-semibold text-muted-foreground hover:text-primary transition-colors" data-uxm-link="Web Public Contact &amp; Support" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-contact'))(); }}>Contact &amp; Support</a></nav>
           {/* CTA Action Buttons */}
           <div className="flex items-center gap-4"><button className="hidden md:inline-flex px-4 py-2.5 rounded-xl border border-border font-sans font-semibold text-sm text-foreground hover:bg-muted transition-all" data-uxm-link="Web Staff Reception Workspace" onClick={() => onNavigate('admin')}>Staff Portal</button><button className="px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-sans font-bold text-sm shadow-lg shadow-primary/10 hover:opacity-95 hover:shadow-xl transition-all flex items-center gap-2" data-uxm-link="Patient Mobile Login Options" onClick={() => onNavigate('app')}><Icon icon="lucide:user" className="text-lg" /> Patient Portal</button></div>
         </div>
@@ -89,7 +90,7 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
               <div className="w-12 h-12 rounded-xl bg-teal-50 flex items-center justify-center text-secondary"><Icon icon="lucide:calendar" className="text-2xl" /></div>
               <h3 className="text-xl font-heading font-bold text-foreground">On-Demand Booking</h3>
               <p className="font-sans text-muted-foreground leading-relaxed text-pretty text-sm">Instantly view doctor availability, schedule video consultations, or request walk-in check-ins directly from your computer or mobile device.</p>
-              <a href="#" className="inline-flex items-center gap-2 font-sans font-bold text-primary text-sm mt-auto hover:gap-3 transition-all" data-uxm-link="Web Public Medical Team" onClick={(e) => { e.preventDefault(); (() => toast('Medical Team — no supplied screen in this set'))(); }}>Meet our clinicians <Icon icon="lucide:arrow-right" className="text-sm" /></a>
+              <a href="#" className="inline-flex items-center gap-2 font-sans font-bold text-primary text-sm mt-auto hover:gap-3 transition-all" data-uxm-link="Web Public Medical Team" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-team'))(); }}>Meet our clinicians <Icon icon="lucide:arrow-right" className="text-sm" /></a>
             </div>
             {/* Feature 3 */}
             <div className="p-8 rounded-2xl border border-border bg-card shadow-sm hover:shadow-xl hover:translate-y-[-4px] transition-all flex flex-col gap-5">
@@ -156,7 +157,7 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
             <ul className="space-y-3 text-sm font-sans text-muted-foreground">
               <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Web Public Home" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-home'))(); }}>Home</a></li>
               <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Web Public Services" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-services'))(); }}>Services</a></li>
-              <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Web Public Medical Team" onClick={(e) => { e.preventDefault(); (() => toast('Medical Team — no supplied screen in this set'))(); }}>Medical Team</a></li>
+              <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Web Public Medical Team" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-team'))(); }}>Medical Team</a></li>
               <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Web Public Pricing &amp; Insurance" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-pricing'))(); }}>Pricing &amp; Insurance</a></li>
             </ul>
           </div>

@@ -14,6 +14,7 @@ import Settings from './screens/app/Settings';
 import Prescriptions from './screens/app/Prescriptions';
 import WebHome from './screens/web/WebHome';
 import WebServices from './screens/web/WebServices';
+import WebTeam from './screens/web/WebTeam';
 import WebPricing from './screens/web/WebPricing';
 import WebContact from './screens/web/WebContact';
 import AdminDashboard from './screens/admin/AdminDashboard';
@@ -27,7 +28,7 @@ import StaffInbox from './screens/admin/StaffInbox';
 // Root = selector (Web Public / Web Staff/Admin / App). Hash routes so
 // GitHub Pages deep-links work: #/web, #/admin, #/app (+ screen suffix).
 const APP_SCREENS = ['splash','login','otp','home','course','appointments','digest','medicine','orders','profile','settings','prescriptions'];
-const WEB_SCREENS: Record<string,string> = {'web-home':'home','web-services':'services','web-pricing':'pricing','web-contact':'contact'};
+const WEB_SCREENS: Record<string,string> = {'web-home':'home','web-services':'services','web-team':'team','web-pricing':'pricing','web-contact':'contact'};
 const ADMIN_SCREENS: Record<string,string> = {'admin-dashboard':'dashboard','admin-patients':'patients','admin-staff':'staff','admin-catalogue':'catalogue','staff-reception':'reception','staff-fulfillment':'fulfillment','staff-inbox':'inbox'};
 
 function routeFromHash(): string {
@@ -35,7 +36,7 @@ function routeFromHash(): string {
   if (!h) return 'selector';
   const [surface, screen] = h.split('/');
   if (surface === 'app') return APP_SCREENS.includes(screen) ? screen : 'splash';
-  if (surface === 'web') return 'web-' + (['home','services','pricing','contact'].includes(screen) ? screen : 'home');
+  if (surface === 'web') return 'web-' + (['home','services','team','pricing','contact'].includes(screen) ? screen : 'home');
   if (surface === 'admin') return Object.keys(ADMIN_SCREENS).find(k => ADMIN_SCREENS[k] === screen) || 'admin-dashboard';
   return 'selector';
 }
@@ -104,6 +105,7 @@ export default function App() {
   if (screen.startsWith('web-')) return (<>
     {screen === 'web-home' && <WebHome {...props} />}
     {screen === 'web-services' && <WebServices {...props} />}
+    {screen === 'web-team' && <WebTeam {...props} />}
     {screen === 'web-pricing' && <WebPricing {...props} />}
     {screen === 'web-contact' && <WebContact {...props} />}
     {toastMsg && <Toast msg={toastMsg} />}
