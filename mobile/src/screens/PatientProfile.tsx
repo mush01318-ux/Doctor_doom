@@ -4,6 +4,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { colors } from '../theme';
 import { Avatar, Card, Header, Pill, Toast, s, useToast } from '../components/common';
+import { GuideHighlight, type GuideHighlightId } from '../components/CoachMarkGuide';
 import type { Navigate } from '../navigation';
 import { tr, useLang } from '../i18n';
 
@@ -12,7 +13,9 @@ const VITALS = [
   { icon: 'scale' as const, label: 'Weight', value: '78 kg' },
   { icon: 'resize' as const, label: 'Height', value: '182 cm' },
 ];
-export default function PatientProfile({ navigate }: { navigate: Navigate }) {
+export default function PatientProfile({ navigate, guideHighlight }: {
+  navigate: Navigate; guideHighlight?: GuideHighlightId;
+}) {
   useLang();
   const toast = useToast();
   // Onboarding-captured profile (AsyncStorage) reflected here when present.
@@ -67,11 +70,13 @@ export default function PatientProfile({ navigate }: { navigate: Navigate }) {
     setNewAllergy('');
     toast.show(`${name} added to Active Allergies`);
   };
-  const row = (icon: string, title: string, sub: string, onPress: () => void) => (
-    <Pressable style={s.between} onPress={onPress}>
-      <View style={s.row}><View style={st.icon}><Ionicons name={icon} size={20} color={colors.primary} /></View>
-        <View><Text style={[s.body, { fontWeight: '700' }]}>{tr(title)}</Text><Text style={s.small}>{tr(sub)}</Text></View></View>
-      <Ionicons name="chevron-forward" size={18} color={colors.faint} /></Pressable>);
+  const row = (icon: string, title: string, sub: string, onPress: () => void, highlight?: GuideHighlightId) => (
+    <GuideHighlight active={!!highlight && guideHighlight === highlight} ringRadius={14}>
+      <Pressable style={s.between} onPress={onPress}>
+        <View style={s.row}><View style={st.icon}><Ionicons name={icon} size={20} color={colors.primary} /></View>
+          <View><Text style={[s.body, { fontWeight: '700' }]}>{tr(title)}</Text><Text style={s.small}>{tr(sub)}</Text></View></View>
+        <Ionicons name="chevron-forward" size={18} color={colors.faint} /></Pressable>
+    </GuideHighlight>);
   return <ScrollView style={s.page} contentContainerStyle={s.content}>
     <Header title="My Profile" />
     <Toast msg={toast.msg} />
@@ -117,9 +122,9 @@ export default function PatientProfile({ navigate }: { navigate: Navigate }) {
     </Card>
     <Text style={s.h2}>{tr('Allergies & Medical History')}</Text>
     <Card>
-      {row('alert-circle', 'Active Allergies', 'Tap to view and manage', () => setAllergyPopup(true))}
+      {row('alert-circle', 'Active Allergies', 'Tap to view and manage', () => setAllergyPopup(true), 'allergies')}
       <View style={st.divider} />
-      {row('pulse', 'Medical History', 'Tap to view and manage', () => setHistoryPopup(true))}
+      {row('pulse', 'Medical History', 'Tap to view and manage', () => setHistoryPopup(true), 'history')}
     </Card>
     <Text style={s.h2}>{tr('Account Settings')}</Text>
     <Card>

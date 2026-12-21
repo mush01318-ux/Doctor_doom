@@ -1,5 +1,6 @@
 import type { FormEvent, MouseEvent } from 'react';
 import { Icon } from '@iconify/react';
+import HealthTips from '../../components/HealthTips';
 
 // Converted faithfully from the supplied sample UI (3-1011b6e8.html); persistent header/bottom-nav/status-bar chrome stripped for the parent shell, screen title/controls kept.
 export default function Home({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
@@ -362,33 +363,8 @@ export default function Home({ onNavigate, toast }: { onNavigate: (s: string) =>
       </div>
     </div>
 
-    {/* Today's Health Tip Card */}
-    <div className="px-5 mt-6">
-      <div className="bg-card border border-border rounded-xl p-4 shadow-sm">
-        <div className="flex justify-between items-center mb-3">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-tertiary flex items-center gap-1">
-            <Icon icon="lucide:zap" className="text-xs" />
-            Today's Health Tip
-          </span>
-          <span className="text-[10px] text-muted-foreground">Updated Daily</span>
-        </div>
-        <div className="flex gap-4 items-start">
-          <div className="flex-1">
-            <h4 className="text-xs font-bold text-foreground leading-tight">Stay Hydrated!</h4>
-            <p className="text-[11px] text-muted-foreground mt-1 leading-relaxed">
-              Drinking 8-10 glasses of water daily boosts cognitive function, improves skin health, and speeds up clinical recovery.
-            </p>
-            <button className="text-primary text-[10px] font-bold mt-2 flex items-center gap-0.5 hover:underline cursor-pointer">
-              <span>Read Full Guide</span>
-              <Icon icon="lucide:arrow-right" className="text-xs" />
-            </button>
-          </div>
-          <div className="w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-slate-100 border border-border">
-            <img src="https://uxmagic.blob.core.windows.net/public/agent-images/wellness-tip-1797293780814-ph4xsyf8bxo.png" alt="Hydration wellness tip" className="w-full h-full object-cover" />
-          </div>
-        </div>
-      </div>
-    </div>
+    {/* Today's Health Tip carousel (12 tips, EN/HI) */}
+    <HealthTips />
 
     {/* Clinical Disclaimer */}
     <div className="px-5 mt-6 mb-4 text-center">

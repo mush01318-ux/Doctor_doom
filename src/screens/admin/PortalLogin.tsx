@@ -24,8 +24,8 @@ export default function PortalLogin({ portal, onNavigate }: {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-6 text-foreground font-sans">
-      <div className="w-full max-w-md bg-card border border-border rounded-2xl shadow-theme p-8">
+    <div className="min-h-screen bg-background flex items-center justify-center p-4 sm:p-6 text-foreground font-sans">
+      <div className="w-full max-w-md bg-card border border-border rounded-2xl shadow-theme p-5 sm:p-8">
         <div className="flex items-center gap-3 mb-1">
           <div className={`w-10 h-10 rounded-lg ${isAdmin ? 'bg-primary text-primary-foreground' : 'bg-secondary text-secondary-foreground'} flex items-center justify-center`}>
             <Icon icon="lucide:activity" className="text-xl" />
@@ -57,7 +57,7 @@ export default function PortalLogin({ portal, onNavigate }: {
           className={`w-full py-3 ${isAdmin ? 'bg-primary text-primary-foreground' : 'bg-secondary text-secondary-foreground'} text-sm font-semibold rounded-xl hover:opacity-90 transition-all cursor-pointer flex items-center justify-center gap-2`}>
           <Icon icon="lucide:shield" className="text-base" /> Sign In to {isAdmin ? 'Admin' : 'Staff'} Portal
         </button>
-        <button onClick={() => onNavigate('selector')} className="w-full mt-3 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground cursor-pointer">
+        <button onClick={() => onNavigate('selector')} className="w-full mt-3 py-2 min-h-10 text-xs font-semibold text-muted-foreground hover:text-foreground cursor-pointer">
           ← Back to portal selection
         </button>
         <p className="text-[11px] text-muted-foreground text-center mt-4">Secured by CareFlow Clinical Systems</p>

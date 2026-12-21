@@ -5,6 +5,7 @@ import { colors, radius } from '../theme';
 import { Avatar, Btn, Card, Pill, Progress, Toast, s, useToast } from '../components/common';
 import type { Navigate, ScreenKey } from '../navigation';
 import { tr, useLang } from '../i18n';
+import { HEALTH_TIPS, tipIndexForToday } from '../healthTips';
 
 const SERVICES: { label: string; icon: string; target: ScreenKey }[] = [
   { label: 'Book Appointment', icon: 'calendar', target: 'appointments' },
@@ -20,12 +21,25 @@ const SERVICES: { label: string; icon: string; target: ScreenKey }[] = [
 const STAGES = ['Placed', 'Packed', 'Dispatched', 'On the Way', 'Delivered'];
 
 export default function PatientMobileHomeDashboard({ navigate }: { navigate: Navigate }) {
-  useLang();
+  const lang = useLang();
   const toast = useToast();
   const [query, setQuery] = useState('');
   const [details, setDetails] = useState(false);
   const [stage, setStage] = useState(3);
   const [guide, setGuide] = useState(false);
+  // Health tips: opens on today's tip, ">" steps to the next, shuffle jumps
+  // to a random different tip. Text follows the app language (EN/HI).
+  const [tipIndex, setTipIndex] = useState(() => tipIndexForToday());
+  const tip = HEALTH_TIPS[tipIndex];
+  const nextTip = () => { setGuide(false); setTipIndex(i => (i + 1) % HEALTH_TIPS.length); };
+  const shuffleTip = () => {
+    setGuide(false);
+    setTipIndex(i => {
+      let n = Math.floor(Math.random() * HEALTH_TIPS.length);
+      if (n === i) n = (n + 1) % HEALTH_TIPS.length;
+      return n;
+    });
+  };
   const services = SERVICES.filter(x => x.label.toLowerCase().includes(query.toLowerCase()));
   return <ScrollView style={s.page} contentContainerStyle={s.content}>
     <TextInput style={s.input} placeholder={tr('Search doctors, medicines, guides...')} value={query} onChangeText={setQuery} />
@@ -50,10 +64,26 @@ export default function PatientMobileHomeDashboard({ navigate }: { navigate: Nav
       <Text style={st.tileLabel}>{tr(x.label)}</Text></Pressable>)}
       {services.length === 0 ? <Text style={s.muted}>No services match “{query}”.</Text> : null}</View>
     <Card>
-      <View style={s.between}><Text style={s.h2}>Today's Health Tip</Text><Pill label="Updated Daily" /></View>
-      <Text style={[s.body, { fontWeight: '700' }]}>{tr('Stay Hydrated!')}</Text>
-      <Text style={s.muted}>Drinking 8-10 glasses of water daily boosts cognitive function, improves skin health, and speeds up clinical recovery.</Text>
-      {guide ? <Text style={s.muted}>Keep a bottle at your desk, drink a glass before each meal, and check urine colour — pale yellow means you are on track.</Text> : null}
+      <View style={s.between}><Text style={s.h2}>{tr("Today's Health Tip")}</Text><Pill label="Updated Daily" /></View>
+      <Text style={[s.body, { fontWeight: '700' }]}>{tip.title[lang]}</Text>
+      <Text style={s.muted}>{tip.body[lang]}</Text>
+      {guide ? <Text style={s.muted}>{tip.guide[lang]}</Text> : null}
+      <View style={s.between}>
+        <View>
+          <View style={st.tipDots}>
+            {HEALTH_TIPS.map((t, i) => <View key={t.title.EN} style={[st.tipDot, i === tipIndex && st.tipDotOn]} />)}
+          </View>
+          <Text style={st.tipCounter}>{tipIndex + 1} / {HEALTH_TIPS.length}</Text>
+        </View>
+        <View style={s.row}>
+          <Pressable onPress={shuffleTip} accessibilityLabel={tr('Shuffle health tip')} style={st.tipBtn}>
+            <Ionicons name="shuffle" size={18} color={colors.primary} />
+          </Pressable>
+          <Pressable onPress={nextTip} accessibilityLabel={tr('Next health tip')} style={[st.tipBtn, st.tipBtnPrimary]}>
+            <Ionicons name="chevron-forward" size={20} color="#fff" />
+          </Pressable>
+        </View>
+      </View>
       <Btn label={guide ? 'Hide Guide' : 'Read Full Guide'} outline onPress={() => setGuide(!guide)} />
     </Card>
     <Text style={[s.small, { textAlign: 'center', lineHeight: 18 }]}>CareFlow Pro is a secure clinical companion. This dashboard is designed for patient engagement. In case of emergency, please dial emergency services immediately.</Text>
@@ -67,4 +97,10 @@ const st = StyleSheet.create({
   tile: { width: '30%', flexGrow: 1, backgroundColor: '#fff', borderWidth: 1, borderColor: colors.border, borderRadius: radius.lg, padding: 14, alignItems: 'center', gap: 8 },
   tileIcon: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.primaryLight, alignItems: 'center', justifyContent: 'center' },
   tileLabel: { fontSize: 12, fontWeight: '600', color: colors.text, textAlign: 'center' },
+  tipDots: { flexDirection: 'row', gap: 4, marginBottom: 4 },
+  tipDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.border },
+  tipDotOn: { width: 16, backgroundColor: colors.teal },
+  tipCounter: { fontSize: 11, color: colors.faint, fontWeight: '700' },
+  tipBtn: { width: 40, height: 40, borderRadius: 20, borderWidth: 1.5, borderColor: colors.primary, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
+  tipBtnPrimary: { backgroundColor: colors.primary },
 });

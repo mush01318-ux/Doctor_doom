@@ -129,3 +129,41 @@
       .text-tertiary { color: var(--tertiary-text, var(--tertiary)); }
       .text-accent { color: var(--accent-text, var(--accent)); }
       .text-destructive { color: var(--destructive-text, var(--destructive)); }
+
+/* ---- Web Public responsive scaling + header drawer (2026-12-21) ---- */
+/* No horizontal scroll from decorative/absolute elements; `clip` (unlike
+   `hidden`) does not break position: sticky headers. */
+html, body { overflow-x: clip; }
+
+@layer base {
+  /* Images never exceed their container (utilities like h-full still win). */
+  img, video { max-width: 100%; }
+  /* Long unbroken words (emails, Hindi compounds) wrap instead of
+     forcing horizontal overflow on the public pages. */
+  .web-page { overflow-wrap: break-word; }
+  .web-page svg { flex-shrink: 0; }
+}
+
+/* Fluid heading sizes: scale smoothly phone -> tablet -> desktop instead
+   of jumping at breakpoints. Maxima match the old lg: sizes. */
+.web-h1 { font-size: clamp(2rem, 1.35rem + 3.2vw, 3.75rem); }    /* was text-4xl lg:text-6xl */
+.web-h2 { font-size: clamp(1.75rem, 1.3rem + 2.2vw, 3rem); }     /* was text-3xl lg:text-5xl */
+.web-h2-sm { font-size: clamp(1.625rem, 1.35rem + 1.4vw, 2.25rem); } /* was text-3xl lg:text-4xl */
+
+/* Side drawer entrance */
+@keyframes web-drawer-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes web-overlay-in { from { opacity: 0; } to { opacity: 1; } }
+.web-drawer-panel { animation: web-drawer-in 0.25s ease-out; }
+.web-drawer-overlay { animation: web-overlay-in 0.25s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .web-drawer-panel, .web-drawer-overlay { animation: none; }
+}
+
+/* ---- All-surface responsive (2026-12-21): selector / portals / app ---- */
+@layer base {
+  /* Form controls never force overflow in narrow cards/toolbars. */
+  input, select, textarea { max-width: 100%; }
+  /* Momentum + thin scrollbars for intentional scroll-x regions
+     (admin tables, portal nav, chip rows). */
+  .overflow-x-auto { -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+}

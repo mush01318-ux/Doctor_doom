@@ -3,42 +3,30 @@
 import { useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { Icon } from '@iconify/react';
-import { LanguageToggle } from '../../components/WebExtras';
+import { GetAppButtons } from '../../components/WebExtras';
+import WebHeader from '../../components/WebHeader';
 
 export default function WebContact({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
   const [fields, setFields] = useState<Record<string, string>>({ firstName: "", lastName: "", email: "", subject: "", message: "" });
   const setField = (k: string) => (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setFields(f => ({ ...f, [k]: e.target.value }));
   return (
-    <div className="min-h-screen w-full bg-background flex flex-col relative">
-      {/* Header / Navigation */}
-      <header className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          {/* Logo */}
-          <div className="flex items-center gap-3 cursor-pointer" data-uxm-link="Web Public Home" onClick={() => onNavigate('web-home')}>
-            <div className="w-11 h-11 rounded-xl bg-primary flex items-center justify-center shadow-lg shadow-primary/20"><Icon icon="lucide:activity" className="text-primary-foreground text-2xl" /></div>
-            <span className="font-heading font-extrabold text-2xl tracking-tight text-foreground">CareFlow</span>
-          </div>
-          {/* Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-8"><a href="#" className="font-sans font-semibold text-muted-foreground hover:text-primary transition-colors" data-uxm-link="Web Public Home" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-home'))(); }}>Home</a><a href="#" className="font-sans font-semibold text-muted-foreground hover:text-primary transition-colors" data-uxm-link="Web Public Services" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-services'))(); }}>Services</a><a href="#" className="font-sans font-semibold text-muted-foreground hover:text-primary transition-colors" data-uxm-link="Web Public Medical Team" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-team'))(); }}>Medical Team</a><a href="#" className="font-sans font-semibold text-muted-foreground hover:text-primary transition-colors" data-uxm-link="Web Public Pricing &amp; Insurance" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-pricing'))(); }}>Pricing &amp; Insurance</a><a href="#" className="font-sans font-bold text-primary transition-colors hover:text-primary/80" data-uxm-link="Web Public Contact &amp; Support" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-contact'))(); }}>Contact &amp; Support</a></nav>
-          {/* CTA Action Buttons */}
-          <div className="flex items-center gap-4"><LanguageToggle toast={toast} /><button className="hidden md:inline-flex px-4 py-2.5 rounded-xl border border-border font-sans font-semibold text-sm text-foreground hover:bg-muted transition-all" data-uxm-link="Web Staff Reception Workspace" onClick={() => onNavigate('staff')}>Staff Portal</button><button className="px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-sans font-bold text-sm shadow-lg shadow-primary/10 hover:opacity-95 hover:shadow-xl transition-all flex items-center gap-2" data-uxm-link="Patient Mobile Login Options" onClick={() => onNavigate('app')}><Icon icon="lucide:user" className="text-lg" /> Patient Portal</button></div>
-        </div>
-      </header>
+    <div className="web-page min-h-screen w-full bg-background flex flex-col relative">
+      <WebHeader active="web-contact" onNavigate={onNavigate} toast={toast} />
       {/* Contact Hero */}
-      <section className="py-20 bg-gradient-to-b from-accent/30 to-background relative overflow-hidden">
+      <section className="py-12 sm:py-20 bg-gradient-to-b from-accent/30 to-background relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-accent/20 via-transparent to-transparent pointer-events-none"></div>
-        <div className="max-w-4xl mx-auto px-6 text-center flex flex-col gap-6 relative z-10">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center flex flex-col gap-6 relative z-10">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-accent-foreground font-sans font-bold text-xs tracking-wider uppercase mx-auto border border-accent/20 shadow-sm"><Icon icon="lucide:phone" className="text-sm text-primary" /> Always Here to Help</div>
-          <h1 className="text-4xl lg:text-6xl font-heading font-extrabold text-foreground tracking-tight leading-tight text-balance">Get in Touch with Our Team</h1>
+          <h1 className="web-h1 font-heading font-extrabold text-foreground tracking-tight leading-tight text-balance">Get in Touch with Our Team</h1>
           <p className="text-lg lg:text-xl font-sans text-foreground leading-relaxed text-pretty">Have questions about scheduling, insurance verification, or clinical operations? Send us a message and our administrative staff will assist you immediately.</p>
         </div>
       </section>
       {/* Contact Section Split */}
       <section className="py-12 bg-background">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           {/* Left Column: Form */}
-          <div className="lg:col-span-7 bg-card rounded-2xl border border-border p-8 shadow-sm hover:shadow-md transition-all">
+          <div className="lg:col-span-7 bg-card rounded-2xl border border-border p-5 sm:p-8 shadow-sm hover:shadow-md transition-all">
             <h2 className="text-2xl font-heading font-bold text-foreground mb-6">Send Us a Direct Message</h2>
             <form className="space-y-6" onSubmit={(e) => { e.preventDefault(); if (!fields.firstName.trim() || !fields.email.trim() || !fields.message.trim()) { toast('Please complete First Name, Email Address and Message'); return; } toast('Support request submitted — we will reply to ' + fields.email); setFields({ firstName: '', lastName: '', email: '', subject: '', message: '' }); }}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -54,7 +42,7 @@ export default function WebContact({ onNavigate, toast }: { onNavigate: (s: stri
           {/* Right Column: Contact Details & Map */}
           <div className="lg:col-span-5 flex flex-col gap-8">
             {/* Contact Info Card */}
-            <div className="bg-card rounded-2xl border border-border p-8 shadow-sm flex flex-col gap-6 hover:shadow-md transition-all">
+            <div className="bg-card rounded-2xl border border-border p-5 sm:p-8 shadow-sm flex flex-col gap-6 hover:shadow-md transition-all">
               <h3 className="text-xl font-heading font-bold text-foreground">Clinic Contact Details</h3>
               <div className="space-y-5 font-sans text-sm text-muted-foreground">
                 <div className="flex items-start gap-4">
@@ -97,7 +85,7 @@ export default function WebContact({ onNavigate, toast }: { onNavigate: (s: stri
       </section>
       {/* Real-time Backoffice Connection Alert */}
       <section className="py-12 bg-muted/40 border-t border-border">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="bg-card border border-border rounded-2xl p-6 lg:p-8 flex flex-col md:flex-row items-center justify-between gap-6 hover:shadow-md transition-all">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl bg-teal-50 flex items-center justify-center text-secondary shrink-0 animate-pulse"><Icon icon="lucide:refresh-cw" className="text-2xl" /></div>
@@ -111,14 +99,15 @@ export default function WebContact({ onNavigate, toast }: { onNavigate: (s: stri
         </div>
       </section>
       {/* Footer */}
-      <footer className="bg-foreground text-muted border-t border-border mt-auto py-16">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
+      <footer className="bg-foreground text-muted border-t border-border mt-auto py-10 sm:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8 lg:gap-12">
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-2">
               <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center shadow-md"><Icon icon="lucide:activity" className="text-primary-foreground text-xl" /></div>
               <span className="font-heading font-bold text-xl text-white">CareFlow</span>
             </div>
             <p className="text-sm font-sans text-muted-foreground text-pretty leading-relaxed">Comprehensive healthcare platform simplifying patient care, scheduling, and digital health records.</p>
+            <GetAppButtons dark />
           </div>
           <div>
             <h4 className="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wider">Public Portal</h4>
@@ -143,7 +132,7 @@ export default function WebContact({ onNavigate, toast }: { onNavigate: (s: stri
             <p className="text-sm font-sans text-muted-foreground font-bold text-white">Emergency Hotline: 911</p>
           </div>
         </div>
-        <div className="max-w-7xl mx-auto px-6 border-t border-muted/20 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 border-t border-muted/20 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
           <p>© 2025 CareFlow Inc. All rights reserved.</p>
           <p className="text-center sm:text-right text-pretty">Disclaimer: CareFlow does not provide direct medical advice. Always consult with a licensed physician in an emergency.</p>
         </div>

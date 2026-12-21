@@ -51,7 +51,7 @@ export default function LiveLecture({ onNavigate, toast }: { onNavigate: (s: str
                 <p className="text-[10px] text-muted-foreground">{l.detail}</p>
                 <div className="mt-2">
                   {l.live
-                    ? <button onClick={() => toast(`Joining “${l.title}” (demo stream)`)}
+                    ? <button data-guide="lecture-join" onClick={() => toast(`Joining “${l.title}” (demo stream)`)}
                         className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold py-1.5 px-3 rounded-lg flex items-center gap-1.5 transition-all cursor-pointer">
                         <Icon icon="lucide:video" className="text-sm" /><span>Join Live</span>
                       </button>

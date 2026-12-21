@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors } from '../theme';
 import { Btn, Card, Header, Pill, Toast, s, useToast } from '../components/common';
+import { GuideHighlight, type GuideHighlightId } from '../components/CoachMarkGuide';
 import type { Navigate } from '../navigation';
 import { tr, useLang } from '../i18n';
 
@@ -16,7 +17,9 @@ const LECTURES = [
   { id: 'up-3', title: 'Understanding Your Lab Reports', speaker: 'Dr. Alexander Mercer', when: 'Fri, 4:00 PM', live: false, detail: 'General Medicine • 35 min' },
 ];
 
-export default function LiveLecture({ navigate }: { navigate: Navigate }) {
+export default function LiveLecture({ navigate, guideHighlight }: {
+  navigate: Navigate; guideHighlight?: GuideHighlightId;
+}) {
   useLang();
   const toast = useToast();
   const [reminded, setReminded] = useState<string[]>([]);
@@ -43,7 +46,9 @@ export default function LiveLecture({ navigate }: { navigate: Navigate }) {
           </View>
         </View>
         {l.live
-          ? <Btn label="Join Live" onPress={() => toast.show(`Joining “${l.title}” (demo stream)`)} />
+          ? <GuideHighlight active={guideHighlight === 'join-live'} ringRadius={16}>
+              <Btn label="Join Live" onPress={() => toast.show(`Joining “${l.title}” (demo stream)`)} />
+            </GuideHighlight>
           : <Btn label={reminded.includes(l.id) ? 'Reminder Set ✓' : 'Remind Me'} outline onPress={() => toggleRemind(l.id, l.title)} />}
       </Card>
     ))}

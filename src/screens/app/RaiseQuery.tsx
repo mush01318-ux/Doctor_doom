@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import { Icon } from '@iconify/react';
+import { loadQueries, saveQueries, SEED_QUERIES } from '../../utils/queryStore';
+import type { PatientQuery } from '../../utils/queryStore';
 
-// Raise Query with Staff: local-state mock. Queries, staff replies and
-// status connect to the backend support module later (alp engagement/support).
-type Query = { id: string; category: string; subject: string; message: string; status: string; when: string };
+// Raise Query with Staff: demo mock shared with the Staff Inbox via
+// queryStore (same browser), so staff see the query and their reply
+// shows here. Real flow connects to the backend support module later
+// (alp engagement/support).
 const CATEGORIES = ['Appointment', 'Medicine Order', 'Prescription', 'Billing', 'Other'];
-const SEED: Query[] = [
-  { id: 'Q-1042', category: 'Medicine Order', subject: 'Delivery time for order #CF-8924', message: 'Please confirm the expected delivery time today.', status: 'Replied', when: 'Yesterday' },
-];
 
 export default function RaiseQuery({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
-  const [queries, setQueries] = useState<Query[]>(SEED);
+  const [queries, setQueries] = useState<PatientQuery[]>(loadQueries);
   const [category, setCategory] = useState(CATEGORIES[0]);
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
@@ -18,11 +18,13 @@ export default function RaiseQuery({ onNavigate, toast }: { onNavigate: (s: stri
 
   const submit = () => {
     if (!subject.trim() || !message.trim()) { toast('Please add a subject and message'); return; }
-    const q: Query = {
-      id: `Q-${1043 + queries.length - SEED.length}`, category,
+    const q: PatientQuery = {
+      id: `Q-${1043 + queries.length - SEED_QUERIES.length}`, category,
       subject: subject.trim(), message: message.trim(), status: 'Open', when: 'Just now',
     };
-    setQueries([q, ...queries]);
+    const next = [q, ...queries];
+    setQueries(next);
+    saveQueries(next);
     setSubject(''); setMessage('');
     toast('Query submitted — clinic staff will reply here');
   };
@@ -44,7 +46,7 @@ export default function RaiseQuery({ onNavigate, toast }: { onNavigate: (s: stri
         <div className="px-5 mt-6 space-y-6">
           <div className="space-y-2.5">
             <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">New Query</h3>
-            <div className="bg-card border border-border rounded-xl p-4 shadow-sm space-y-3">
+            <div data-guide="query-form" className="bg-card border border-border rounded-xl p-4 shadow-sm space-y-3">
               <div>
                 <label className="text-[11px] font-bold text-foreground" htmlFor="query-category">Category</label>
                 <select id="query-category" value={category} onChange={e => setCategory(e.target.value)}
@@ -80,7 +82,7 @@ export default function RaiseQuery({ onNavigate, toast }: { onNavigate: (s: stri
                     className="w-full text-left cursor-pointer">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[10px] font-bold text-muted-foreground">{q.id} • {q.category}</span>
-                      <span className={`${q.status === 'Open' ? 'bg-accent text-accent-foreground' : 'bg-secondary/10 text-secondary-foreground'} text-[9px] font-bold px-2 py-0.5 rounded-full`}>{q.status}</span>
+                      <span className={`${q.status === 'Open' ? 'bg-accent text-accent-foreground' : q.status === 'Replied' ? 'bg-secondary/10 text-secondary-foreground' : 'bg-tertiary/10 text-tertiary-foreground'} text-[9px] font-bold px-2 py-0.5 rounded-full inline-flex items-center gap-0.5`}>{q.status === 'Resolved' && <Icon icon="lucide:circle-check" className="text-[9px]" />}{q.status}</span>
                     </div>
                     <p className="text-xs font-bold text-foreground mt-1">{q.subject}</p>
                     <p className="text-[10px] text-muted-foreground mt-0.5">{q.when}</p>
@@ -91,14 +93,23 @@ export default function RaiseQuery({ onNavigate, toast }: { onNavigate: (s: stri
                         <p className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">You</p>
                         <p className="text-xs text-foreground mt-0.5">{q.message}</p>
                       </div>
+                      {q.assignedTo && (
+                        <p className="text-[10px] text-muted-foreground flex items-center gap-1">
+                          <Icon icon="lucide:user-check" className="text-[11px]" />
+                          <span>Assigned to</span><span className="font-semibold text-foreground">{q.assignedTo}</span>
+                        </p>
+                      )}
                       <div className="bg-primary/10 rounded-xl rounded-br-sm p-3 ml-6">
                         <p className="text-[9px] font-bold uppercase tracking-wider text-primary">Clinic Staff</p>
                         <p className="text-xs text-foreground mt-0.5">
-                          {q.status === 'Replied'
-                            ? 'Your order is out for delivery and should reach you by 4:00 PM today. Thank you for checking.'
-                            : 'Thanks for your query. Our staff will reply here shortly.'}
+                          {q.reply || 'Thanks for your query. Our staff will reply here shortly.'}
                         </p>
                       </div>
+                      {q.status === 'Resolved' && (
+                        <p className="text-[10px] font-semibold text-tertiary-foreground flex items-center gap-1">
+                          <Icon icon="lucide:circle-check" className="text-[11px]" /><span>This query is resolved</span>
+                        </p>
+                      )}
                     </div>
                   )}
                 </div>

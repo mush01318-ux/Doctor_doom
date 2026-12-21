@@ -24,7 +24,11 @@ const FEATURES = [
 const BLOOD = ['O-Positive', 'O-Negative', 'A-Positive', 'A-Negative', 'B-Positive', 'B-Negative', 'AB-Positive', 'AB-Negative'];
 const GENDERS = ['Female', 'Male', 'Other', 'Prefer not to say'];
 
-export default function Onboarding({ navigate }: { navigate: Navigate }) {
+export default function Onboarding({ navigate, onComplete }: {
+  navigate: Navigate;
+  /** Called after finishing/skipping — App starts the coach-mark guide once. */
+  onComplete?: () => void;
+}) {
   const lang = useLang();
   const toast = useToast();
   const [step, setStep] = useState(0);
@@ -54,6 +58,7 @@ export default function Onboarding({ navigate }: { navigate: Navigate }) {
     } catch { /* storage unavailable: continue to Home */ }
     toast.show(save ? 'Profile saved — welcome to CareFlow' : 'Welcome to CareFlow');
     navigate('home');
+    onComplete?.();
   };
 
   const chips = (options: string[], value: string, set: (v: string) => void) => (

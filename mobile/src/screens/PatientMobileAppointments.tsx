@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors, radius } from '../theme';
 import { Avatar, Btn, Card, Header, Pill, Toast, s, useToast } from '../components/common';
+import { GuideHighlight, type GuideHighlightId } from '../components/CoachMarkGuide';
 import type { Navigate } from '../navigation';
 import { tr, useLang } from '../i18n';
 
@@ -17,7 +18,9 @@ const DAYS = [['Mon','11'],['Tue','12'],['Wed','13'],['Thu','14'],['Fri','15'],[
 const SLOTS = ['09:00 AM','10:30 AM','11:00 AM','02:00 PM','03:30 PM','04:00 PM'];
 const REASONS = ['Routine Cardiovascular Checkup','Chest Pain / Discomfort Evaluation','Prescription Renewal','Follow-up Consultation'];
 
-export default function PatientMobileAppointments({ navigate }: { navigate: Navigate }) {
+export default function PatientMobileAppointments({ navigate, guideHighlight }: {
+  navigate: Navigate; guideHighlight?: GuideHighlightId;
+}) {
   useLang();
   const toast = useToast();
   const [mode, setMode] = useState<'list'|'book'>('list');
@@ -44,7 +47,9 @@ export default function PatientMobileAppointments({ navigate }: { navigate: Navi
       <Card style={{ backgroundColor: colors.primary }}>
         <Text style={{ color: '#fff', fontSize: 17, fontWeight: '800' }}>{tr('Need a checkup?')}</Text>
         <Text style={{ color: colors.primaryLight }}>{tr('Schedule a new consultation with our specialists')}</Text>
-        <Btn label="New Appointment" outline onPress={() => setMode('book')} />
+        <GuideHighlight active={guideHighlight === 'booking'} ringRadius={16}>
+          <Btn label="New Appointment" outline onPress={() => setMode('book')} />
+        </GuideHighlight>
       </Card>
       <View style={st.seg}>{(['Upcoming','Completed','Cancelled'] as const).map(t => <Pressable key={t} onPress={() => setTab(t)} style={[st.segBtn, tab === t && st.segOn]}>
         <Text style={[st.segText, tab === t && { color: '#fff' }]}>{t}</Text></Pressable>)}</View>
@@ -87,9 +92,11 @@ export default function PatientMobileAppointments({ navigate }: { navigate: Navi
         <View style={s.row}><Btn label="Cancel" outline onPress={() => setMode('list')} /><Btn label="Confirm Appointment" onPress={confirm} /></View>
       </Card>
     </>}
+    <View style={st.endLine} />
   </ScrollView>;
 }
 const st = StyleSheet.create({
+  endLine: { width: '80%', height: 1, alignSelf: 'center', backgroundColor: colors.border, opacity: 0.7, marginVertical: 24 },
   seg: { flexDirection: 'row', backgroundColor: colors.inputBg, borderRadius: radius.md, padding: 4, gap: 4 },
   segBtn: { flex: 1, paddingVertical: 9, borderRadius: 12, alignItems: 'center' },
   segOn: { backgroundColor: colors.primary },

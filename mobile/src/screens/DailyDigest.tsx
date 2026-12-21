@@ -22,7 +22,7 @@ export default function DailyDigest({ navigate }: { navigate: Navigate }) {
   const [liked, setLiked] = useState<number[]>([]);
   const [open, setOpen] = useState<number | null>(null);
   return <ScrollView style={s.page} contentContainerStyle={s.content}>
-    <Header title="Daily Digest" sub="Your personalized wellness & clinical feed" />
+    <Header title="Daily Activity" sub="Your personalized wellness & clinical feed" />
     <Toast msg={toast.msg} />
     <Card>
       <View style={s.between}><View><Text style={s.h2}>{tr('Daily Activity')}</Text><Text style={s.small}>Vitals synced 5 mins ago</Text></View><Pill label="On Track" tone="green" /></View>

@@ -17,6 +17,9 @@ import LiveLecture from './src/screens/LiveLecture';
 import RaiseQuery from './src/screens/RaiseQuery';
 import Onboarding from './src/screens/Onboarding';
 import { BottomNav, PatientHeader } from './src/components/common';
+import {
+  CoachMarkGuide, GUIDE_STEPS, hasSeenGuide, markGuideSeen,
+} from './src/components/CoachMarkGuide';
 import { colors } from './src/theme';
 import type { ScreenKey } from './src/navigation';
 import { initLang } from './src/i18n';
@@ -27,10 +30,22 @@ import { initLang } from './src/i18n';
 // the scroll area; Course Curator + Prescription History from Home Quick
 // Services, My Orders inside Medicine Store (Medicine tab stays active),
 // Settings from Profile, sign out -> Login. No dev switcher.
+// Coach-mark guide: App owns the step, navigates to each step's real screen
+// and passes guideHighlight so that screen rings the target control; the
+// overlay card (Next/Back/Skip + progress) renders above everything. Starts
+// once after first-login onboarding, and on Settings > Replay Guide.
 // Backend not connected; local state only.
 export default function App() {
   const [screen, setScreen] = useState<ScreenKey>('splash');
+  const [guideStep, setGuideStep] = useState<number | null>(null);
   useEffect(() => { initLang(); }, []);
+  const startGuide = () => { setGuideStep(0); setScreen(GUIDE_STEPS[0].screen); };
+  const goGuideStep = (i: number) => { setGuideStep(i); setScreen(GUIDE_STEPS[i].screen); };
+  const endGuide = () => { markGuideSeen(); setGuideStep(null); setScreen('home'); };
+  const onOnboardingComplete = async () => {
+    if (!(await hasSeenGuide())) startGuide();
+  };
+  const guideHighlight = guideStep !== null ? GUIDE_STEPS[guideStep].highlight : undefined;
   const main = screen !== 'splash' && screen !== 'login' && screen !== 'otp' && screen !== 'onboarding';
   return (
     <SafeAreaView style={styles.container}>
@@ -42,17 +57,21 @@ export default function App() {
         {screen === 'otp' && <PatientOtp navigate={setScreen} />}
         {screen === 'home' && <PatientMobileHomeDashboard navigate={setScreen} />}
         {screen === 'course' && <CourseCurator navigate={setScreen} />}
-        {screen === 'appointments' && <PatientMobileAppointments navigate={setScreen} />}
+        {screen === 'appointments' && <PatientMobileAppointments navigate={setScreen} guideHighlight={guideHighlight} />}
         {screen === 'digest' && <DailyDigest navigate={setScreen} />}
-        {screen === 'medicine-store' && <PatientMedicineStore navigate={setScreen} />}
+        {screen === 'medicine-store' && <PatientMedicineStore navigate={setScreen} guideHighlight={guideHighlight} />}
         {screen === 'orders' && <PatientOrders navigate={setScreen} />}
         {screen === 'prescriptions' && <PrescriptionHistory navigate={setScreen} />}
-        {screen === 'profile' && <PatientProfile navigate={setScreen} />}
-        {screen === 'settings' && <PatientSettings navigate={setScreen} />}
-        {screen === 'lecture' && <LiveLecture navigate={setScreen} />}
-        {screen === 'query' && <RaiseQuery navigate={setScreen} />}
-        {screen === 'onboarding' && <Onboarding navigate={setScreen} />}
+        {screen === 'profile' && <PatientProfile navigate={setScreen} guideHighlight={guideHighlight} />}
+        {screen === 'settings' && <PatientSettings navigate={setScreen} onReplayGuide={startGuide} />}
+        {screen === 'lecture' && <LiveLecture navigate={setScreen} guideHighlight={guideHighlight} />}
+        {screen === 'query' && <RaiseQuery navigate={setScreen} guideHighlight={guideHighlight} />}
+        {screen === 'onboarding' && <Onboarding navigate={setScreen} onComplete={onOnboardingComplete} />}
         {main && <BottomNav active={screen} navigate={setScreen} />}
+        {guideStep !== null && <CoachMarkGuide step={guideStep}
+          onBack={() => goGuideStep(Math.max(0, guideStep - 1))}
+          onNext={() => guideStep >= GUIDE_STEPS.length - 1 ? endGuide() : goGuideStep(guideStep + 1)}
+          onSkip={endGuide} />}
       </View>
     </SafeAreaView>
   );

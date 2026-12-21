@@ -205,7 +205,7 @@ export default function Digest({ onNavigate, toast }: { onNavigate: (s: string) 
     <div className="bg-card px-5 pt-4 pb-5 border-b border-border shadow-sm">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-lg font-heading font-bold text-foreground">Daily Digest</h1>
+          <h1 className="text-lg font-heading font-bold text-foreground">Daily Activity</h1>
           <p className="text-xs text-muted-foreground">Your personalized wellness &amp; clinical feed</p>
         </div>
         
@@ -227,10 +227,10 @@ export default function Digest({ onNavigate, toast }: { onNavigate: (s: string) 
         </div>
 
         {/* Metric Rings Layout */}
-        <div className="grid grid-cols-12 gap-4 items-center">
+        <div className="grid grid-cols-12 gap-3 sm:gap-4 items-center">
           {/* Left: Big Step Radial SVG */}
           <div className="col-span-5 flex flex-col items-center justify-center relative">
-            <div className="relative w-28 h-28 flex items-center justify-center">
+            <div className="relative w-24 min-[400px]:w-28 h-24 min-[400px]:h-28 flex items-center justify-center">
               {/* SVG Radial Progress */}
               <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
                 {/* Background circle */}

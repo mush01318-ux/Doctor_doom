@@ -4,6 +4,7 @@ import { useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { Icon } from '@iconify/react';
 import { AdminNav, StaffNav } from './PortalNav';
+import PatientQueriesCard from '../../components/PatientQueriesCard';
 
 export default function StaffReception({ onNavigate, toast, portal = 'staff' }: { onNavigate: (s: string) => void; toast: (m: string) => void; portal?: 'admin' | 'staff' }) {
   const [fields, setFields] = useState<Record<string, string>>({ speciality: "All Specialities", patientName: "", dob: "", gender: "Select", phone: "", clinician: "Select Clinician" });
@@ -22,9 +23,9 @@ export default function StaffReception({ onNavigate, toast, portal = 'staff' }: 
     setFields(f => ({ ...f, patientName: '', dob: '', gender: 'Select', phone: '', clinician: 'Select Clinician' }));
   };
   return (
-    <div className="min-h-screen w-full bg-background flex flex-row relative text-foreground font-sans overflow-hidden">
+    <div className="min-h-screen md:h-screen w-full bg-background flex flex-col md:flex-row relative text-foreground font-sans md:overflow-hidden">
       {/* Left Sidebar Navigation (Staff Role) */}
-      <aside className="w-64 bg-card border-r border-border flex flex-col justify-between shrink-0">
+      <aside className="w-full md:w-56 lg:w-64 bg-card border-b md:border-b-0 md:border-r border-border flex flex-col justify-between md:shrink-0">
         <div>
           {/* Brand Logo */}
           <div className="p-5 border-b border-border flex items-center gap-3">
@@ -39,7 +40,7 @@ export default function StaffReception({ onNavigate, toast, portal = 'staff' }: 
         </div>
         {/* Sidebar Footer / Staff Profile with Custom Avatar */}
         <div className="p-4 border-t border-border bg-muted/30">
-          <div className="flex items-center gap-3 mb-3">
+          <div className="hidden md:flex items-center gap-3 mb-3">
             {/* Custom Stylized Staff Avatar */}
             <div className="w-9 h-9 rounded-full bg-secondary/10 border border-secondary/20 flex items-center justify-center text-secondary-foreground font-bold text-xs">{portal === 'admin' ? 'DC' : 'SJ'}</div>
             <div className="flex-1 min-w-0">
@@ -47,52 +48,52 @@ export default function StaffReception({ onNavigate, toast, portal = 'staff' }: 
               <p className="text-[10px] text-muted-foreground truncate">{portal === 'admin' ? 'Super Administrator' : 'Lead Receptionist'}</p>
             </div>
           </div>
-          <button data-uxm-link="Patient Mobile Splash Screen" className="w-full py-2 bg-muted hover:bg-destructive/10 hover:text-destructive text-muted-foreground text-xs font-semibold rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer" onClick={() => onNavigate(portal === 'admin' ? 'admin-logout' : 'staff-logout')}><Icon icon="lucide:log-out" className="text-sm" /><span>Logout Session</span></button>
+          <button data-uxm-link="Patient Mobile Splash Screen" className="w-full py-2 min-h-10 bg-muted hover:bg-destructive/10 hover:text-destructive text-muted-foreground text-xs font-semibold rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer" onClick={() => onNavigate(portal === 'admin' ? 'admin-logout' : 'staff-logout')}><Icon icon="lucide:log-out" className="text-sm" /><span>Logout Session</span></button>
         </div>
       </aside>
       {/* Main Workspace */}
-      <main className="flex-1 bg-background flex flex-col overflow-y-auto">
+      <main className="flex-1 min-w-0 w-full min-h-0 bg-background flex flex-col md:overflow-y-auto">
         {/* Top Workspace Header */}
-        <header className="bg-card border-b border-border px-6 py-4 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+        <header className="bg-card border-b border-border px-4 sm:px-6 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-10 shadow-sm">
           <div>
             <h1 className="font-heading font-bold text-lg text-foreground">Reception Desk Queue Workspace</h1>
             <p className="text-xs text-muted-foreground">Manage today's active consultations, walk-ins, and check-in workflows.</p>
           </div>
           {/* Live Stats Counters & Language */}
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-4">
             {/* Language Selector */}
-            <div className="flex items-center gap-1.5 bg-muted px-3 py-1.5 rounded-lg border border-border cursor-pointer text-foreground hover:bg-accent transition-all shrink-0" onClick={() => { const next = lang === 'EN' ? 'HI' : 'EN'; setLang(next); toast(next === 'HI' ? 'भाषा: हिन्दी (demo)' : 'Language: English (demo)'); }}><Icon icon="lucide:globe" className="text-xs text-muted-foreground" /><span className="text-xs font-semibold">{lang}</span><Icon icon="lucide:chevron-down" className="text-[10px] text-muted-foreground" /></div>
-            <div className="text-center bg-muted/50 px-3 py-1.5 rounded-lg border border-border">
+            <div className="flex items-center gap-1.5 bg-muted px-3 py-2 min-h-10 rounded-lg border border-border cursor-pointer text-foreground hover:bg-accent transition-all shrink-0" onClick={() => { const next = lang === 'EN' ? 'HI' : 'EN'; setLang(next); toast(next === 'HI' ? 'भाषा: हिन्दी (demo)' : 'Language: English (demo)'); }}><Icon icon="lucide:globe" className="text-xs text-muted-foreground" /><span className="text-xs font-semibold">{lang}</span><Icon icon="lucide:chevron-down" className="text-[10px] text-muted-foreground" /></div>
+            <div className="text-center bg-muted/50 px-3 py-2 min-h-10 rounded-lg border border-border">
               <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider">Checked In</p>
               <p className="text-sm font-bold text-primary">12 Patients</p>
             </div>
-            <div className="text-center bg-muted/50 px-3 py-1.5 rounded-lg border border-border">
+            <div className="text-center bg-muted/50 px-3 py-2 min-h-10 rounded-lg border border-border">
               <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider">Waiting Room</p>
               <p className="text-sm font-bold text-amber-600">4 Patients</p>
             </div>
-            <div className="text-center bg-muted/50 px-3 py-1.5 rounded-lg border border-border">
+            <div className="text-center bg-muted/50 px-3 py-2 min-h-10 rounded-lg border border-border">
               <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider">Completed Today</p>
               <p className="text-sm font-bold text-tertiary">26 Patients</p>
             </div>
           </div>
         </header>
         {/* Workspace Split Layout */}
-        <div className="p-6 grid grid-cols-3 gap-6">
+        <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
           {/* Daily Appointment Queue & Tabbed Filter (2/3 width) */}
-          <div className="col-span-2 space-y-4">
+          <div className="lg:col-span-2 space-y-4">
             <div className="bg-card rounded-xl border border-border shadow-sm overflow-hidden">
               {/* Queue Header & Interactive Tabs */}
               <div className="px-5 py-4 border-b border-border space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="font-heading font-bold text-sm text-foreground">Active Patient Queue</h3>
-                  <div className="flex items-center gap-2"><span className="text-xs text-muted-foreground">Filter Specialty:</span><select className="bg-muted text-xs px-2.5 py-1.5 rounded-lg border border-transparent focus:border-primary focus:outline-none transition-all" value={fields.speciality} onChange={setField('speciality')}><option>All Specialities</option><option>Cardiology</option><option>Pediatrics</option><option>General Medicine</option></select></div>
+                  <div className="flex items-center gap-2"><span className="text-xs text-muted-foreground">Filter Specialty:</span><select className="bg-muted text-xs px-2.5 py-2 min-h-10 rounded-lg border border-transparent focus:border-primary focus:outline-none transition-all" value={fields.speciality} onChange={setField('speciality')}><option>All Specialities</option><option>Cardiology</option><option>Pediatrics</option><option>General Medicine</option></select></div>
                 </div>
                 {/* Interactive Queue Filter Tabs */}
-                <div className="flex gap-1.5 bg-muted p-1 rounded-lg"><button onClick={() => { setSelected(s => ({ ...s, queueTab: "All Scheduled (18)" })); toast("All Scheduled (18)"); }} className={selected.queueTab === "All Scheduled (18)" ? "flex-1 py-1.5 rounded-md text-xs font-semibold bg-card text-foreground shadow-sm hover:bg-card/90 transition-all cursor-pointer" : "flex-1 py-1.5 rounded-md text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-card/50 transition-all cursor-pointer"}>All Scheduled (18)</button><button onClick={() => { setSelected(s => ({ ...s, queueTab: "Waiting Room (4)" })); toast("Waiting Room (4)"); }} className={selected.queueTab === "Waiting Room (4)" ? "flex-1 py-1.5 rounded-md text-xs font-semibold bg-card text-foreground shadow-sm hover:bg-card/90 transition-all cursor-pointer" : "flex-1 py-1.5 rounded-md text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-card/50 transition-all cursor-pointer"}>Waiting Room (4)</button><button onClick={() => { setSelected(s => ({ ...s, queueTab: "Checked In (12)" })); toast("Checked In (12)"); }} className={selected.queueTab === "Checked In (12)" ? "flex-1 py-1.5 rounded-md text-xs font-semibold bg-card text-foreground shadow-sm hover:bg-card/90 transition-all cursor-pointer" : "flex-1 py-1.5 rounded-md text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-card/50 transition-all cursor-pointer"}>Checked In (12)</button><button onClick={() => { setSelected(s => ({ ...s, queueTab: "Completed (2)" })); toast("Completed (2)"); }} className={selected.queueTab === "Completed (2)" ? "flex-1 py-1.5 rounded-md text-xs font-semibold bg-card text-foreground shadow-sm hover:bg-card/90 transition-all cursor-pointer" : "flex-1 py-1.5 rounded-md text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-card/50 transition-all cursor-pointer"}>Completed (2)</button></div>
+                <div className="flex gap-1.5 bg-muted p-1 rounded-lg"><button onClick={() => { setSelected(s => ({ ...s, queueTab: "All Scheduled (18)" })); toast("All Scheduled (18)"); }} className={selected.queueTab === "All Scheduled (18)" ? "flex-1 py-2 min-h-10 rounded-md text-xs font-semibold bg-card text-foreground shadow-sm hover:bg-card/90 transition-all cursor-pointer" : "flex-1 py-2 min-h-10 rounded-md text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-card/50 transition-all cursor-pointer"}>All Scheduled (18)</button><button onClick={() => { setSelected(s => ({ ...s, queueTab: "Waiting Room (4)" })); toast("Waiting Room (4)"); }} className={selected.queueTab === "Waiting Room (4)" ? "flex-1 py-2 min-h-10 rounded-md text-xs font-semibold bg-card text-foreground shadow-sm hover:bg-card/90 transition-all cursor-pointer" : "flex-1 py-2 min-h-10 rounded-md text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-card/50 transition-all cursor-pointer"}>Waiting Room (4)</button><button onClick={() => { setSelected(s => ({ ...s, queueTab: "Checked In (12)" })); toast("Checked In (12)"); }} className={selected.queueTab === "Checked In (12)" ? "flex-1 py-2 min-h-10 rounded-md text-xs font-semibold bg-card text-foreground shadow-sm hover:bg-card/90 transition-all cursor-pointer" : "flex-1 py-2 min-h-10 rounded-md text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-card/50 transition-all cursor-pointer"}>Checked In (12)</button><button onClick={() => { setSelected(s => ({ ...s, queueTab: "Completed (2)" })); toast("Completed (2)"); }} className={selected.queueTab === "Completed (2)" ? "flex-1 py-2 min-h-10 rounded-md text-xs font-semibold bg-card text-foreground shadow-sm hover:bg-card/90 transition-all cursor-pointer" : "flex-1 py-2 min-h-10 rounded-md text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-card/50 transition-all cursor-pointer"}>Completed (2)</button></div>
               </div>
               {/* Queue Table */}
               <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
+                <table className="w-full min-w-[720px] text-left border-collapse">
                   <thead>
                     <tr className="bg-muted/50 text-[10px] font-bold text-muted-foreground uppercase tracking-wider border-b border-border"><th className="py-3 px-4">Q-No</th><th className="py-3 px-4">Patient Details</th><th className="py-3 px-4">Clinician</th><th className="py-3 px-4">Time</th><th className="py-3 px-4">Attendance Status</th><th className="py-3 px-4 text-right">Actions</th></tr>
                   </thead>
@@ -174,36 +175,13 @@ export default function StaffReception({ onNavigate, toast, portal = 'staff' }: 
                 <div><label className="block text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">Assign Clinician &amp; Specialty</label><select className="w-full bg-muted text-xs px-3 py-2 rounded-lg border border-transparent focus:border-primary focus:bg-card focus:outline-none transition-all" value={fields.clinician} onChange={setField('clinician')}><option>Select Clinician</option><option>Dr. Sarah Jenkins (Cardiology)</option><option>Dr. Marcus Vance (Pediatrics)</option></select></div>
                 <div>
                   <label className="block text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">Queue Priority</label>
-                  <div className="grid grid-cols-3 gap-2"><button type="button" onClick={() => { setSelected(s => ({ ...s, priority: "Routine" })); toast('Priority: Routine'); }} className={"py-1.5 rounded-lg border border-border bg-card text-center text-xs text-foreground hover:bg-accent transition-all cursor-pointer" + (selected.priority === "Routine" ? ' ring-2 ring-primary' : '')}>Routine</button><button type="button" onClick={() => { setSelected(s => ({ ...s, priority: "Urgent" })); toast('Priority: Urgent'); }} className={"py-1.5 rounded-lg border border-transparent bg-amber-500/10 text-amber-600 font-semibold text-center text-xs transition-all cursor-pointer" + (selected.priority === "Urgent" ? ' ring-2 ring-primary' : '')}>Urgent</button><button type="button" onClick={() => { setSelected(s => ({ ...s, priority: "Stat / Emerg" })); toast('Priority: Stat / Emerg'); }} className={"py-1.5 rounded-lg border border-transparent bg-red-500/10 text-red-500 font-semibold text-center text-xs transition-all cursor-pointer" + (selected.priority === "Stat / Emerg" ? ' ring-2 ring-primary' : '')}>Stat / Emerg</button></div>
+                  <div className="grid grid-cols-3 gap-2"><button type="button" onClick={() => { setSelected(s => ({ ...s, priority: "Routine" })); toast('Priority: Routine'); }} className={"py-2 min-h-10 rounded-lg border border-border bg-card text-center text-xs text-foreground hover:bg-accent transition-all cursor-pointer" + (selected.priority === "Routine" ? ' ring-2 ring-primary' : '')}>Routine</button><button type="button" onClick={() => { setSelected(s => ({ ...s, priority: "Urgent" })); toast('Priority: Urgent'); }} className={"py-2 min-h-10 rounded-lg border border-transparent bg-amber-500/10 text-amber-600 font-semibold text-center text-xs transition-all cursor-pointer" + (selected.priority === "Urgent" ? ' ring-2 ring-primary' : '')}>Urgent</button><button type="button" onClick={() => { setSelected(s => ({ ...s, priority: "Stat / Emerg" })); toast('Priority: Stat / Emerg'); }} className={"py-2 min-h-10 rounded-lg border border-transparent bg-red-500/10 text-red-500 font-semibold text-center text-xs transition-all cursor-pointer" + (selected.priority === "Stat / Emerg" ? ' ring-2 ring-primary' : '')}>Stat / Emerg</button></div>
                 </div>
                 <div className="pt-2"><button type="button" className="w-full py-2.5 bg-secondary text-secondary-foreground text-xs font-bold rounded-lg hover:bg-secondary/90 text-center transition-all shadow-sm cursor-pointer" onClick={() => submitRegistration()}>Register &amp; Add to Queue</button></div>
               </form>
             </div>
-            {/* Quick Patient Query Chat Inbox */}
-            <div className="bg-card rounded-xl border border-border shadow-sm p-5 space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="font-heading font-bold text-sm text-foreground">Patient Query Inbox</h3>
-                  <p className="text-xs text-muted-foreground mt-0.5">Clinical support questions requiring staff dispatch.</p>
-                </div>
-                <span className="bg-red-500/10 text-red-500 text-[10px] font-bold px-2 py-0.5 rounded-full">2 New</span>
-              </div>
-              {/* Messages list */}
-              <div className="space-y-3">
-                {/* Msg 1 */}
-                <div className="p-3 bg-muted/40 rounded-lg border border-border/50 hover:bg-muted/60 transition-all">
-                  <div className="flex justify-between items-center mb-1"><span className="font-bold text-xs text-foreground">Alexander Mercer</span><span className="text-[9px] text-muted-foreground">2m ago</span></div>
-                  <p className="text-[11px] text-muted-foreground leading-relaxed">"Can I reschedule my cardiovascular checkup to 3 PM today?"</p>
-                  <div className="mt-2 flex gap-1"><button className="bg-secondary text-secondary-foreground text-[9px] font-bold px-2 py-1 rounded hover:opacity-90 transition-all cursor-pointer" onClick={() => toast("Approved")}>Approve</button><button className="bg-muted hover:bg-accent text-foreground text-[9px] font-medium px-2 py-1 rounded transition-all cursor-pointer" onClick={() => toast("Reply box focused — type your reply")}>Reply</button></div>
-                </div>
-                {/* Msg 2 */}
-                <div className="p-3 bg-muted/40 rounded-lg border border-border/50 hover:bg-muted/60 transition-all">
-                  <div className="flex justify-between items-center mb-1"><span className="font-bold text-xs text-foreground">Clara Oswald</span><span className="text-[9px] text-muted-foreground">15m ago</span></div>
-                  <p className="text-[11px] text-muted-foreground leading-relaxed">"Is my Lipitor prescription order ready for walk-in pickup yet?"</p>
-                  <div className="mt-2 flex gap-1"><button className="bg-secondary text-secondary-foreground text-[9px] font-bold px-2 py-1 rounded hover:opacity-90 transition-all cursor-pointer" onClick={() => toast("Marked ready")}>Confirm Ready</button><button className="bg-muted hover:bg-accent text-foreground text-[9px] font-medium px-2 py-1 rounded transition-all cursor-pointer" onClick={() => toast("Reply box focused — type your reply")}>Reply</button></div>
-                </div>
-              </div>
-            </div>
+            {/* Patient Queries (live demo store; row click opens that thread in the inbox) */}
+            <PatientQueriesCard onNavigate={onNavigate} inboxKey={portal === 'admin' ? 'admin-inbox' : 'staff-inbox'} />
           </div>
         </div>
       </main>

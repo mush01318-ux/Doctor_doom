@@ -6,7 +6,11 @@ import { Card, Header, Toast, s, useToast } from '../components/common';
 import type { Navigate } from '../navigation';
 import { setLang, tr, useLang } from '../i18n';
 
-export default function PatientSettings({ navigate }: { navigate: Navigate }) {
+export default function PatientSettings({ navigate, onReplayGuide }: {
+  navigate: Navigate;
+  /** Starts the coach-mark guide; falls back to the onboarding wizard. */
+  onReplayGuide?: () => void;
+}) {
   useLang();
   const toast = useToast();
   const [push, setPush] = useState(true);
@@ -57,8 +61,8 @@ export default function PatientSettings({ navigate }: { navigate: Navigate }) {
       {link('Terms & Privacy Policy', 'Read CareFlow compliance & usage terms', 'Terms & Privacy Policy — CareFlow compliance document.')}
     </Card>
     <Card>
-      <Pressable style={s.between} onPress={() => navigate('onboarding')}>
-        <View style={{ flex: 1 }}><Text style={[s.body, { fontWeight: '700' }]}>{tr('Replay Guide')}</Text><Text style={s.small}>{tr('Replay the first-login onboarding guide')}</Text></View>
+      <Pressable style={s.between} onPress={() => onReplayGuide ? onReplayGuide() : navigate('onboarding')}>
+        <View style={{ flex: 1 }}><Text style={[s.body, { fontWeight: '700' }]}>{tr('Replay Guide')}</Text><Text style={s.small}>{tr('Replay the guided tour of the app')}</Text></View>
         <Ionicons name="chevron-forward" size={18} color={colors.faint} /></Pressable>
     </Card>
     <Card style={{ backgroundColor: colors.primaryLight }}>

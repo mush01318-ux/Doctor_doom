@@ -15,6 +15,7 @@ const ADMIN_ITEMS = [
   { key: 'admin-catalogue', icon: 'lucide:shopping-cart', label: 'Medicine Catalogue CMS' },
   { key: 'admin-reception', icon: 'lucide:list', label: 'Reception Queue' },
   { key: 'admin-fulfillment', icon: 'lucide:file', label: 'Order Fulfillment Board' },
+  { key: 'admin-inbox', icon: 'lucide:message-circle', label: 'Patient Query Inbox' },
   { key: 'admin-config', icon: 'lucide:settings', label: 'System Configuration' },
 ];
 const STAFF_ITEMS = [
@@ -29,17 +30,17 @@ function Nav({ items, active, onNavigate, toast, accent, extraLabel }: Props & {
   items: typeof ADMIN_ITEMS; accent: string; extraLabel?: string;
 }) {
   return (
-    <nav className="p-4 space-y-1">
+    <nav className="p-3 md:p-4 flex md:block gap-1 md:space-y-1 overflow-x-auto md:overflow-visible">
       {items.map(i => (
         <button key={i.key} onClick={() => onNavigate(i.key)}
-          className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs text-left cursor-pointer transition-all ${active === i.key
+          className={`w-auto md:w-full shrink-0 whitespace-nowrap min-h-10 flex items-center gap-2 md:gap-3 px-3 py-2.5 rounded-lg text-xs text-left cursor-pointer transition-all ${active === i.key
             ? `bg-accent ${accent} font-semibold`
             : 'text-muted-foreground hover:text-foreground hover:bg-muted font-medium'}`}>
           <Icon icon={i.icon} className="text-base" /><span>{i.label}</span>
         </button>
       ))}
       {extraLabel && <button onClick={() => toast(`${extraLabel} — no supplied screen in this set`)}
-        className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted text-xs font-medium transition-all text-left cursor-pointer">
+        className="w-auto md:w-full shrink-0 whitespace-nowrap min-h-10 flex items-center gap-2 md:gap-3 px-3 py-2.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted text-xs font-medium transition-all text-left cursor-pointer">
         <Icon icon="lucide:file" className="text-base" /><span>{extraLabel}</span>
       </button>}
     </nav>

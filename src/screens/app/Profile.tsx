@@ -374,7 +374,7 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
       <div className="space-y-2.5">
         <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Allergies &amp; Medical History</h3>
         <div className="bg-card border border-border rounded-xl divide-y divide-border shadow-sm overflow-hidden">
-          <button type="button" aria-label="View Active Allergies"
+          <button type="button" data-guide="profile-allergies" aria-label="View Active Allergies"
             onClick={(e) => { e.stopPropagation(); setAllergyPopup(true); }}
             className="w-full text-left p-3.5 flex items-center justify-between hover:bg-muted/10 transition-colors cursor-pointer">
             <div className="flex items-center gap-3">
@@ -388,7 +388,7 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
             </div>
             <Icon icon="lucide:chevron-right" className="text-sm text-muted-foreground" />
           </button>
-          <button type="button" aria-label="View Medical History"
+          <button type="button" data-guide="profile-history" aria-label="View Medical History"
             onClick={(e) => { e.stopPropagation(); setHistoryPopup(true); }}
             className="w-full text-left p-3.5 flex items-center justify-between hover:bg-muted/10 transition-colors cursor-pointer">
             <div className="flex items-center gap-3">

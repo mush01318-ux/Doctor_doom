@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors } from '../theme';
 import { Btn, Card, Header, Pill, Toast, s, useToast } from '../components/common';
+import { GuideHighlight, type GuideHighlightId } from '../components/CoachMarkGuide';
 import { tr, useLang } from '../i18n';
 import type { Navigate } from '../navigation';
 
@@ -14,7 +15,9 @@ const SEED: Query[] = [
   { id: 'Q-1042', category: 'Medicine Order', subject: 'Delivery time for order #CF-8924', message: 'Please confirm the expected delivery time today.', status: 'Replied', when: 'Yesterday' },
 ];
 
-export default function RaiseQuery({ navigate }: { navigate: Navigate }) {
+export default function RaiseQuery({ navigate, guideHighlight }: {
+  navigate: Navigate; guideHighlight?: GuideHighlightId;
+}) {
   useLang();
   const toast = useToast();
   const [queries, setQueries] = useState<Query[]>(SEED);
@@ -38,6 +41,7 @@ export default function RaiseQuery({ navigate }: { navigate: Navigate }) {
     <Header title="Raise Query with Staff" sub="Message the clinic support team" onBack={() => navigate('profile')} />
     <Toast msg={toast.msg} />
     <Text style={s.h2}>{tr('New Query')}</Text>
+    <GuideHighlight active={guideHighlight === 'raise-query'}>
     <Card>
       <Text style={s.label}>{tr('Category')}</Text>
       <View style={st.wrap}>
@@ -56,6 +60,7 @@ export default function RaiseQuery({ navigate }: { navigate: Navigate }) {
         placeholderTextColor={colors.faint} style={[s.input, { minHeight: 96, textAlignVertical: 'top' }]} multiline />
       <Btn label="Submit Query" onPress={submit} />
     </Card>
+    </GuideHighlight>
     <Text style={s.h2}>{tr('My Queries')}</Text>
     {queries.map(q => (
       <Card key={q.id}>

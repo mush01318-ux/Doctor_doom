@@ -31,6 +31,7 @@ import PortalLogin, { SESSION_KEYS } from './screens/admin/PortalLogin';
 import SystemConfiguration from './screens/admin/SystemConfiguration';
 import { redirectToStoreIfPhone } from './utils/appStore';
 import { applyTranslations, LANG_KEY, type Lang } from './i18n';
+import CoachGuide, { GUIDE_EVENT, GUIDE_PENDING_KEY } from './components/CoachGuide';
 
 // Root = selector (Web Public / Web Admin / Web Staff / App). Admin and
 // Staff are separate portals with different privileges: separate shells,
@@ -38,7 +39,7 @@ import { applyTranslations, LANG_KEY, type Lang } from './i18n';
 // real enforcement is backend RBAC/RLS. Hash routes for GitHub Pages.
 const APP_SCREENS = ['splash','login','otp','home','course','appointments','digest','medicine','orders','profile','settings','prescriptions','lecture','query','onboarding'];
 const WEB_SCREENS: Record<string,string> = {'web-home':'home','web-services':'services','web-team':'team','web-pricing':'pricing','web-contact':'contact'};
-const ADMIN_SCREENS: Record<string,string> = {'admin-login':'login','admin-dashboard':'dashboard','admin-patients':'patients','admin-staff':'staff','admin-catalogue':'catalogue','admin-reception':'reception','admin-fulfillment':'fulfillment','admin-config':'config'};
+const ADMIN_SCREENS: Record<string,string> = {'admin-login':'login','admin-dashboard':'dashboard','admin-patients':'patients','admin-staff':'staff','admin-catalogue':'catalogue','admin-reception':'reception','admin-fulfillment':'fulfillment','admin-inbox':'inbox','admin-config':'config'};
 const STAFF_SCREENS: Record<string,string> = {'staff-login':'login','staff-reception':'reception','staff-fulfillment':'fulfillment','staff-inbox':'inbox','staff-patients':'patients','staff-config':'config'};
 
 function routeFromHash(): string {
@@ -76,6 +77,7 @@ export default function App() {
   const [lang, setLang] = useState<Lang>(() => localStorage.getItem(LANG_KEY) === 'HI' ? 'HI' : 'EN');
   const [bell, setBell] = useState(true);
   const [toastMsg, setToastMsg] = useState('');
+  const [guideOpen, setGuideOpen] = useState(false);
   useEffect(() => {
     const on = () => { setScreen(routeFromHash()); window.scrollTo(0, 0); };
     window.addEventListener('hashchange', on);
@@ -85,6 +87,20 @@ export default function App() {
     const on = () => setLang(localStorage.getItem(LANG_KEY) === 'HI' ? 'HI' : 'EN');
     window.addEventListener('careflow-lang', on);
     return () => window.removeEventListener('careflow-lang', on);
+  }, []);
+  // Coach-mark guide: starts once after the onboarding wizard (pending flag
+  // set by Onboarding) and on Replay Guide from Settings (GUIDE_EVENT).
+  useEffect(() => {
+    if (screen === 'home' && localStorage.getItem(GUIDE_PENDING_KEY) === '1') {
+      localStorage.removeItem(GUIDE_PENDING_KEY);
+      const t = window.setTimeout(() => setGuideOpen(true), 400);
+      return () => window.clearTimeout(t);
+    }
+  }, [screen]);
+  useEffect(() => {
+    const on = () => setGuideOpen(true);
+    window.addEventListener(GUIDE_EVENT, on);
+    return () => window.removeEventListener(GUIDE_EVENT, on);
   }, []);
   // Hindi UI labels (app + website + selector; portals stay English).
   // Dictionary translation of rendered labels; names/brand unchanged.
@@ -116,10 +132,10 @@ export default function App() {
   const props = { onNavigate: navigate, toast };
 
   if (screen === 'selector') return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-6">
+    <div className="min-h-screen bg-background flex items-center justify-center p-4 sm:p-6">
       <div className="w-full max-w-5xl text-center">
         <div className="flex items-center justify-center gap-2 mb-2">
-          <span className="text-3xl font-heading font-extrabold text-foreground">CareFlow</span>
+          <span className="web-h2-sm font-heading font-extrabold text-foreground">CareFlow</span>
           <span className="bg-primary text-primary-foreground text-xs font-bold px-2 py-0.5 rounded-full">Pro</span>
         </div>
         <p className="text-muted-foreground mb-10">Your Trusted Clinical Companion</p>
@@ -131,7 +147,7 @@ export default function App() {
             { key: 'app', icon: 'lucide:smartphone', title: 'App', sub: 'Patient mobile app', badge: '' },
           ].map(o => (
             <button key={o.key} onClick={() => navigate(o.key)}
-              className="relative bg-card border border-border rounded-2xl shadow-theme p-8 cursor-pointer hover:border-primary hover:shadow-lg transition-all flex flex-col items-center gap-3">
+              className="relative bg-card border border-border rounded-2xl shadow-theme p-5 pt-10 sm:p-8 cursor-pointer min-h-10 hover:border-primary hover:shadow-lg transition-all flex flex-col items-center gap-3">
               {o.badge && <span className="absolute top-3 right-3 bg-accent text-accent-foreground text-[10px] font-bold px-2 py-0.5 rounded-full border border-border">{o.badge}</span>}
               <span className="w-14 h-14 rounded-full bg-accent flex items-center justify-center"><Icon icon={o.icon} className="text-2xl text-primary" /></span>
               <span className="font-heading font-bold text-foreground">{o.title}</span>
@@ -162,6 +178,7 @@ export default function App() {
     {screen === 'admin-catalogue' && <AdminCatalogue {...props} />}
     {screen === 'admin-reception' && <StaffReception {...props} portal="admin" />}
     {screen === 'admin-fulfillment' && <StaffFulfillment {...props} portal="admin" />}
+    {screen === 'admin-inbox' && <StaffInbox {...props} portal="admin" readOnly />}
     {screen === 'admin-config' && <SystemConfiguration {...props} portal="admin" />}
     {toastMsg && <Toast msg={toastMsg} />}
   </>);
@@ -196,7 +213,7 @@ export default function App() {
             </div>
             <div className="flex items-center gap-2">
               <button aria-label="Change language" onClick={() => { const n: Lang = lang === 'EN' ? 'HI' : 'EN'; localStorage.setItem(LANG_KEY, n); setLang(n); window.dispatchEvent(new Event('careflow-lang')); toast(n === 'HI' ? 'भाषा: हिन्दी' : 'Language: English'); }}
-                className="flex items-center gap-1 bg-muted px-2 py-1 rounded-full text-[10px] font-semibold text-foreground border border-border cursor-pointer hover:bg-accent transition-all shrink-0">
+                className="flex items-center gap-1 bg-muted px-2.5 py-1.5 min-h-10 rounded-full text-[11px] font-semibold text-foreground border border-border cursor-pointer hover:bg-accent transition-all shrink-0">
                 <Icon icon="lucide:globe" className="text-xs" /><span>{lang}</span><Icon icon="lucide:chevron-down" className="text-[8px]" />
               </button>
               <button aria-label="Notifications" onClick={() => { setBell(false); toast('No new notifications. Appointment today at 2:30 PM.'); }}
@@ -235,6 +252,7 @@ export default function App() {
             ))}
           </nav>
         )}
+        {guideOpen && <CoachGuide lang={lang} onNavigate={navigate} onClose={() => { setGuideOpen(false); navigate('home'); }} />}
         {toastMsg && <Toast msg={toastMsg} />}
       </div>
     </div>

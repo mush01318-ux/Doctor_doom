@@ -1,5 +1,6 @@
 import { useState, type FormEvent, type MouseEvent } from 'react';
 import { Icon } from '@iconify/react';
+import { GUIDE_EVENT } from '../../components/CoachGuide';
 
 // Converted faithfully from the supplied sample UI (9.html); persistent header/bottom-nav/status-bar chrome stripped for the parent shell, screen title/controls kept.
 export default function Settings({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
@@ -376,14 +377,14 @@ export default function Settings({ onNavigate, toast }: { onNavigate: (s: string
     </div>
 
     <div className="px-5 mt-6">
-      <button data-nav="onboarding" className="w-full text-left bg-card border border-border rounded-xl p-3.5 flex items-center justify-between hover:bg-muted/10 transition-colors cursor-pointer shadow-sm">
+      <button onClick={(e) => { e.stopPropagation(); window.dispatchEvent(new Event(GUIDE_EVENT)); }} className="w-full text-left bg-card border border-border rounded-xl p-3.5 flex items-center justify-between hover:bg-muted/10 transition-colors cursor-pointer shadow-sm">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
             <Icon icon="lucide:compass" className="text-base" />
           </div>
           <div>
             <p className="text-xs font-bold text-foreground">Replay Guide</p>
-            <p className="text-[10px] text-muted-foreground">Replay the first-login onboarding guide</p>
+            <p className="text-[10px] text-muted-foreground">Replay the visual guide to the app screens</p>
           </div>
         </div>
         <Icon icon="lucide:chevron-right" className="text-sm text-muted-foreground" />

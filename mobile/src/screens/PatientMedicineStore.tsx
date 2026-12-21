@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors, radius } from '../theme';
 import { Card, Header, Toast, s, useToast } from '../components/common';
+import { GuideHighlight, type GuideHighlightId } from '../components/CoachMarkGuide';
 import type { Navigate } from '../navigation';
 import { tr, useLang } from '../i18n';
 
@@ -22,7 +23,9 @@ const PRODUCTS = [
   { id: 8, name: 'Cough Syrup 150ml', detail: 'Sugar-free', price: 8.4, category: 'Cold & Flu', rx: false },
 ];
 
-export default function PatientMedicineStore({ navigate }: { navigate: Navigate }) {
+export default function PatientMedicineStore({ navigate, guideHighlight }: {
+  navigate: Navigate; guideHighlight?: GuideHighlightId;
+}) {
   useLang();
   const toast = useToast();
   const [query, setQuery] = useState('');
@@ -51,15 +54,17 @@ export default function PatientMedicineStore({ navigate }: { navigate: Navigate 
         <Pressable onPress={() => toast.show('Checkout is demo-only — backend connects later')} style={st.checkout}>
           <Text style={{ color: '#fff', fontWeight: '700', fontSize: 12 }}>{tr('Checkout')}</Text></Pressable></View>
     </Card> : null}
-    {items.map(p => <Card key={p.id}><View style={s.row}>
+    {items.map((p, i) => <Card key={p.id}><View style={s.row}>
       <View style={st.icon}><Ionicons name="medkit" size={20} color={colors.primary} /></View>
       <View style={{ flex: 1 }}>
         <Text style={[s.body, { fontWeight: '700' }]}>{p.name}</Text>
         <Text style={s.small}>{p.detail}{p.rx ? ' · Prescription required' : ''}</Text>
         <Text style={[s.body, { fontWeight: '800', marginTop: 3 }]}>${p.price.toFixed(2)}</Text>
       </View>
-      <Pressable onPress={() => add(p)} style={st.addBtn}>
-        <Text style={{ color: '#fff', fontWeight: '700', fontSize: 12 }}>{cart[p.id] ? `Add (${cart[p.id]})` : 'Add to Cart'}</Text></Pressable>
+      <GuideHighlight active={i === 0 && guideHighlight === 'add-to-cart'} ringRadius={999}>
+        <Pressable onPress={() => add(p)} style={st.addBtn}>
+          <Text style={{ color: '#fff', fontWeight: '700', fontSize: 12 }}>{cart[p.id] ? `Add (${cart[p.id]})` : tr('Add to Cart')}</Text></Pressable>
+      </GuideHighlight>
     </View></Card>)}
     {items.length === 0 ? <Text style={[s.muted, { textAlign: 'center' }]}>No medicines match your search.</Text> : null}
   </ScrollView>;
