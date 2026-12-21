@@ -211,7 +211,7 @@ export default function StaffInbox({ onNavigate, toast, portal = 'staff', readOn
             </div>
             {/* Chat History Scroll Area */}
             {appSelected ? (
-            <div className="flex-1 p-4 sm:p-6 overflow-y-auto space-y-1.5 bg-[#f1f5f9]">
+            <div className="flex-1 p-4 sm:p-6 overflow-y-auto space-y-1.5 bg-background">
               {appSelected.status === 'Resolved' && (
               <div className="flex items-center justify-center gap-1.5 text-[11px] font-semibold text-tertiary-foreground bg-white/90 shadow-sm rounded-lg px-3 py-2 mb-2">
                 <Icon icon="lucide:circle-check" className="text-sm" />
@@ -221,13 +221,13 @@ export default function StaffInbox({ onNavigate, toast, portal = 'staff', readOn
               <ChatBubbles messages={threadMessages(appSelected)} mine="staff" />
             </div>
             ) : (
-            <div className="flex-1 p-4 sm:p-6 overflow-y-auto space-y-1.5 bg-[#f1f5f9]">
+            <div className="flex-1 p-4 sm:p-6 overflow-y-auto space-y-1.5 bg-background">
               {/* Divider: Today */}
               <div className="flex items-center justify-center my-2"><span className="bg-muted px-3 py-1 rounded-full text-[9px] font-bold text-muted-foreground uppercase tracking-wider">Today, Oct 12</span></div>
               {/* Message Left (Patient) */}
               <div className="flex items-start gap-3 max-w-[88%] sm:max-w-[70%]">
                 <div className="w-7 h-7 rounded-full bg-primary/10 text-primary-foreground font-bold flex items-center justify-center text-[10px] shrink-0">AM</div>
-                <div className="bg-card p-3.5 rounded-xl rounded-tl-none border border-border shadow-sm">
+                <div className="bg-card p-3.5 rounded-2xl rounded-bl-md border border-border">
                   <p className="text-xs text-foreground leading-relaxed">Hello support team, I have a cardiology checkup scheduled with Dr. Sarah Jenkins at 10:30 AM tomorrow. However, I have an urgent business meeting that came up. Can I reschedule my cardiology checkup to 3:00 PM tomorrow instead?</p>
                   <span className="text-[9px] text-muted-foreground mt-1.5 block text-right">10:14 AM</span>
                 </div>
@@ -235,7 +235,7 @@ export default function StaffInbox({ onNavigate, toast, portal = 'staff', readOn
               {/* Message Right (Staff Response) */}
               <div className="flex items-start gap-3 max-w-[88%] sm:max-w-[70%] ml-auto flex-row-reverse">
                 <div className="w-7 h-7 rounded-full bg-secondary/10 text-secondary-foreground font-bold flex items-center justify-center text-[10px] shrink-0">SJ</div>
-                <div className="bg-[#e0f2fe] text-foreground p-3.5 rounded-xl rounded-tr-none shadow-sm">
+                <div className="bg-[#0284c7] text-white p-3.5 rounded-2xl rounded-br-md">
                   <p className="text-xs leading-relaxed">Hello Alexander! Let me check Dr. Jenkins' schedule for tomorrow afternoon. Yes, we do have a 3:00 PM consultation slot open. I've put a temporary hold on it for you. Would you like me to confirm this change?</p>
                   <span className="text-[9px] opacity-80 mt-1.5 block text-right">10:16 AM</span>
                 </div>
@@ -243,7 +243,7 @@ export default function StaffInbox({ onNavigate, toast, portal = 'staff', readOn
               {/* Message Left (Patient) */}
               <div className="flex items-start gap-3 max-w-[88%] sm:max-w-[70%]">
                 <div className="w-7 h-7 rounded-full bg-primary/10 text-primary-foreground font-bold flex items-center justify-center text-[10px] shrink-0">AM</div>
-                <div className="bg-card p-3.5 rounded-xl rounded-tl-none border border-border shadow-sm">
+                <div className="bg-card p-3.5 rounded-2xl rounded-bl-md border border-border">
                   <p className="text-xs text-foreground leading-relaxed">Yes please! Please confirm the 3:00 PM slot. Thank you so much for the quick help!</p>
                   <span className="text-[9px] text-muted-foreground mt-1.5 block text-right">10:17 AM</span>
                 </div>
@@ -265,7 +265,7 @@ export default function StaffInbox({ onNavigate, toast, portal = 'staff', readOn
                   <input type="text" placeholder={appSelected ? "Type your message here to reply to Alex..." : "Type your message here to reply to Alexander..."} className="w-full bg-white text-xs px-4 py-3 min-h-11 rounded-full border border-border focus:border-secondary focus:outline-none transition-all placeholder:text-muted-foreground" value={fields.reply} onChange={setField('reply')} />
                   <div className="absolute right-3 inset-y-0 flex items-center gap-2 text-muted-foreground"><button className="hover:text-foreground cursor-pointer" aria-label="Attach link" onClick={() => toast("Attach link")}><Icon icon="lucide:link" className="text-sm" /></button><button className="hover:text-foreground cursor-pointer" aria-label="Attach image" onClick={() => toast("Attach image")}><Icon icon="lucide:image" className="text-sm" /></button></div>
                 </div>
-                <button className="w-11 h-11 rounded-full bg-[#0284c7] text-white flex items-center justify-center shadow-md hover:scale-105 transition-transform cursor-pointer shrink-0" aria-label="Send" onClick={() => { if (appSelected) { sendAppReply(); return; } if (!fields.reply.trim()) { toast('Type a message first'); return; } toast('Reply sent to Alexander Mercer'); setFields(f => ({ ...f, reply: '' })); }}><Icon icon="lucide:send-horizontal" className="text-base" /></button>
+                <button className="w-11 h-11 rounded-2xl bg-[#0284c7] text-white flex items-center justify-center shadow-sm hover:bg-[#0369a1] transition-colors cursor-pointer shrink-0" aria-label="Send" onClick={() => { if (appSelected) { sendAppReply(); return; } if (!fields.reply.trim()) { toast('Type a message first'); return; } toast('Reply sent to Alexander Mercer'); setFields(f => ({ ...f, reply: '' })); }}><Icon icon="lucide:send-horizontal" className="text-base" /></button>
               </div>
             </div>
             )}
