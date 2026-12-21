@@ -25,6 +25,7 @@ import StaffReception from './screens/admin/StaffReception';
 import StaffFulfillment from './screens/admin/StaffFulfillment';
 import StaffInbox from './screens/admin/StaffInbox';
 import PortalLogin, { SESSION_KEYS } from './screens/admin/PortalLogin';
+import SystemConfiguration from './screens/admin/SystemConfiguration';
 
 // Root = selector (Web Public / Web Admin / Web Staff / App). Admin and
 // Staff are separate portals with different privileges: separate shells,
@@ -32,8 +33,8 @@ import PortalLogin, { SESSION_KEYS } from './screens/admin/PortalLogin';
 // real enforcement is backend RBAC/RLS. Hash routes for GitHub Pages.
 const APP_SCREENS = ['splash','login','otp','home','course','appointments','digest','medicine','orders','profile','settings','prescriptions'];
 const WEB_SCREENS: Record<string,string> = {'web-home':'home','web-services':'services','web-team':'team','web-pricing':'pricing','web-contact':'contact'};
-const ADMIN_SCREENS: Record<string,string> = {'admin-login':'login','admin-dashboard':'dashboard','admin-patients':'patients','admin-staff':'staff','admin-catalogue':'catalogue','admin-reception':'reception','admin-fulfillment':'fulfillment'};
-const STAFF_SCREENS: Record<string,string> = {'staff-login':'login','staff-reception':'reception','staff-fulfillment':'fulfillment','staff-inbox':'inbox','staff-patients':'patients'};
+const ADMIN_SCREENS: Record<string,string> = {'admin-login':'login','admin-dashboard':'dashboard','admin-patients':'patients','admin-staff':'staff','admin-catalogue':'catalogue','admin-reception':'reception','admin-fulfillment':'fulfillment','admin-config':'config'};
+const STAFF_SCREENS: Record<string,string> = {'staff-login':'login','staff-reception':'reception','staff-fulfillment':'fulfillment','staff-inbox':'inbox','staff-patients':'patients','staff-config':'config'};
 
 function routeFromHash(): string {
   const h = window.location.hash.replace(/^#\/?/, '');
@@ -137,6 +138,7 @@ export default function App() {
     {screen === 'admin-catalogue' && <AdminCatalogue {...props} />}
     {screen === 'admin-reception' && <StaffReception {...props} portal="admin" />}
     {screen === 'admin-fulfillment' && <StaffFulfillment {...props} portal="admin" />}
+    {screen === 'admin-config' && <SystemConfiguration {...props} portal="admin" />}
     {toastMsg && <Toast msg={toastMsg} />}
   </>);
 
@@ -146,6 +148,7 @@ export default function App() {
     {screen === 'staff-fulfillment' && <StaffFulfillment {...props} portal="staff" />}
     {screen === 'staff-inbox' && <StaffInbox {...props} />}
     {screen === 'staff-patients' && <AdminPatients {...props} portal="staff" />}
+    {screen === 'staff-config' && <SystemConfiguration {...props} portal="staff" />}
     {toastMsg && <Toast msg={toastMsg} />}
   </>);
 

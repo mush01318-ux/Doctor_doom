@@ -4,6 +4,7 @@ import { useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { Icon } from '@iconify/react';
 import { AdminNav, StaffNav } from './PortalNav';
+import InitialsAvatar from '../../components/InitialsAvatar';
 
 export default function AdminPatients({ onNavigate, toast, portal = 'admin' }: { onNavigate: (s: string) => void; toast: (m: string) => void; portal?: 'admin' | 'staff' }) {
   const adminOnly = (m: string) => portal === 'admin' ? toast(m) : toast('Admin only — staff portal has limited privileges');
@@ -22,7 +23,7 @@ export default function AdminPatients({ onNavigate, toast, portal = 'admin' }: {
         <div>
           {/* Brand Logo */}
           <div className="p-5 border-b border-border flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-primary-foreground"><Icon icon="lucide:activity" className="text-xl" /></div>
+            <div className={`w-9 h-9 rounded-lg ${portal === 'admin' ? 'bg-primary text-primary-foreground' : 'bg-secondary text-secondary-foreground'} flex items-center justify-center`}><Icon icon="lucide:activity" className="text-xl" /></div>
             <div>
               <h2 className="font-heading font-bold text-sm leading-tight text-foreground">{portal === 'admin' ? 'CareFlow Pro' : 'CareFlow Staff'}</h2>
               <p className="text-[10px] text-muted-foreground">{portal === 'admin' ? 'Clinic Admin Portal' : 'Staff Portal'}</p>
@@ -123,7 +124,7 @@ export default function AdminPatients({ onNavigate, toast, portal = 'admin' }: {
                   {/* Row 2 */}
                   <tr className="hover:bg-muted/20 transition-all" style={matches("Eleanor Vance PAT-8821 · eleanor.v@email.com 29 Yrs Female United Health ID: #UH-8120-X Marcus Vance +1 (555) 012-9904 HR: 68 bpm W: 62 kg Active", fields.search, fields.gender, fields.insurance) ? undefined : { display: 'none' }}><td className="py-3.5 px-5">
   <div className="flex items-center gap-3">
-    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Eleanor Vance" className="w-8 h-8 rounded-full object-cover" />
+    <InitialsAvatar name="Eleanor Vance" className="w-8 h-8 rounded-full" />
     <div>
       <p className="font-bold text-foreground">Eleanor Vance</p>
       <p className="text-[10px] text-muted-foreground font-mono">PAT-8821 · eleanor.v@email.com</p>

@@ -428,6 +428,19 @@ Blocked/ambiguous work is never pushed; report it instead.
   (`attempt=1`, `attempt=2`, …). When marking a row `❌ Bad`, the human
   writes here what must change on re-execution.
 
+### Scheduled instruction — backend-sourced data (added 2026-12-21)
+
+**To be implemented later, when the backend is wired — do not implement
+against mock data now.** Fetch locations, team data etc. from
+database/backend entries instead of hardcoded frontend content, once the
+`alp` Supabase backend is connected. Data to source from the backend:
+clinic/location details, medical team / doctors, services, pricing,
+medicine catalogue, and website/app content (digest posts, promotions).
+Until then these remain mock/local in the frontend. When implementing:
+read via Supabase (RLS-scoped, public views for website data), keep
+initials avatars (no external portrait photos), and remove the hardcoded
+copies so admin edits reflect everywhere.
+
 ### Monitoring and re-execution rules (for Muse)
 
 1. On every check, read this table and pick up, oldest instruction code

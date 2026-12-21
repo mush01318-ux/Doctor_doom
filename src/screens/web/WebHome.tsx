@@ -1,6 +1,7 @@
 // Converted faithfully from the supplied sample UI (1-88f95441.html — Web Public Home).
 // Content, branding and classes preserved exactly; controls wired locally (demo state, no backend).
 import { Icon } from '@iconify/react';
+import InitialsAvatar from '../../components/InitialsAvatar';
 
 export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
   void toast;
@@ -32,7 +33,7 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
             <div className="flex flex-col sm:flex-row gap-4 mt-2"><button className="px-8 py-4 rounded-xl bg-primary text-primary-foreground font-sans font-bold shadow-xl shadow-primary/20 hover:opacity-95 hover:translate-y-[-1px] transition-all flex items-center justify-center gap-2" data-uxm-link="Patient Mobile Login Options" onClick={() => onNavigate('app')}>Get Started Now <Icon icon="lucide:arrow-right" className="text-lg" /></button><button className="px-8 py-4 rounded-xl border border-border bg-card font-sans font-bold text-foreground hover:bg-muted hover:border-muted-foreground/20 transition-all flex items-center justify-center gap-2" data-uxm-link="Web Public Services" onClick={() => onNavigate('web-services')}>Explore Services</button></div>
             {/* Simple trust badge */}
             <div className="flex items-center gap-4 mt-4 pt-8 border-t border-border/60">
-              <div className="flex -space-x-3"><img className="w-11 h-11 rounded-full border-2 border-background object-cover shadow-sm" src="https://randomuser.me/api/portraits/men/32.jpg" alt="User Avatar" /><img className="w-11 h-11 rounded-full border-2 border-background object-cover shadow-sm" src="https://randomuser.me/api/portraits/women/44.jpg" alt="User Avatar" /><img className="w-11 h-11 rounded-full border-2 border-background object-cover shadow-sm" src="https://randomuser.me/api/portraits/men/12.jpg" alt="User Avatar" /></div>
+              <div className="flex -space-x-3"><InitialsAvatar name="Alex Carter" className="w-11 h-11 rounded-full border-2 border-background shadow-sm" textClassName="text-sm" /><InitialsAvatar name="Sarah Jenkins" className="w-11 h-11 rounded-full border-2 border-background shadow-sm" textClassName="text-sm" /><InitialsAvatar name="Michael Chen" className="w-11 h-11 rounded-full border-2 border-background shadow-sm" textClassName="text-sm" /></div>
               <p className="text-sm font-sans text-foreground">Trusted by over <strong className="text-foreground font-bold">12,000+</strong> patients and board-certified clinicians.</p>
             </div>
           </div>

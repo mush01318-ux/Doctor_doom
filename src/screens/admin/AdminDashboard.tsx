@@ -85,7 +85,7 @@ export default function AdminDashboard({ onNavigate, toast }: { onNavigate: (s: 
             </div>
             {/* Card 3: Total Patients */}
             <div className="bg-card p-4 rounded-xl border border-border shadow-sm flex flex-col justify-between">
-              <div className="flex items-center justify-between"><span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">Total Patients</span><span className="w-7 h-7 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center"><Icon icon="lucide:user" className="text-sm" /></span></div>
+              <div className="flex items-center justify-between"><span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">Total Patients</span><span className="w-7 h-7 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><Icon icon="lucide:user" className="text-sm" /></span></div>
               <div className="mt-2.5">
                 <h3 className="font-heading font-bold text-2xl text-foreground">3,850</h3>
                 <span className="text-[10px] text-tertiary font-semibold flex items-center gap-0.5 mt-0.5"><Icon icon="lucide:arrow-up-right" className="text-xs" /> +4.2% active</span>
