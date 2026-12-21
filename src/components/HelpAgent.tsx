@@ -48,8 +48,8 @@ export default function HelpAgent({ toast, onNavigate }: { toast: (m: string) =>
   return (
     <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[60] flex flex-col items-end gap-3">
       {open && (
-        <div role="dialog" aria-label="Can I help you?" className="w-[min(360px,calc(100vw-2rem))] max-h-[calc(100dvh-8rem)] overflow-y-auto bg-card border border-border rounded-3xl shadow-2xl p-5 flex flex-col gap-3">
-          <div className="flex items-start justify-between gap-3">
+        <div role="dialog" aria-label="Can I help you?" className="fixed inset-y-0 right-0 z-[70] h-dvh w-[min(420px,100vw)] bg-card border-l border-border shadow-2xl flex flex-col font-sans">
+          <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-border shrink-0">
             <div className="flex items-center gap-3">
               <span className="w-11 h-11 rounded-full bg-primary text-primary-foreground flex items-center justify-center shrink-0"><Icon icon="lucide:headset" className="text-xl" /></span>
               <div>
@@ -59,8 +59,8 @@ export default function HelpAgent({ toast, onNavigate }: { toast: (m: string) =>
             </div>
             <button aria-label="Close" onClick={() => setOpen(false)} className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-foreground hover:bg-muted cursor-pointer shrink-0"><Icon icon="lucide:x" className="text-base" /></button>
           </div>
-          {active && <QueryChat compact query={active} onChange={q => persist(queries.map(x => x.id === q.id ? q : x))} />}
-          <button onClick={startNew} className="text-xs font-bold text-primary hover:underline cursor-pointer self-center">New Query</button>
+          {active && <QueryChat query={active} onChange={q => persist(queries.map(x => x.id === q.id ? q : x))} />}
+          <div className="px-5 py-3 border-t border-border bg-card shrink-0 text-center"><button onClick={startNew} className="text-xs font-bold text-primary hover:underline cursor-pointer">New Query</button></div>
         </div>
       )}
       <div className="flex items-center gap-2.5">
