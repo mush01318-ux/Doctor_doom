@@ -1,13 +1,14 @@
 // Shared Web Public header (Home / Services / Medical Team / Pricing /
 // Contact). Ribbon: hamburger + logo + page nav (where it fits) + EN/HI
 // pill + Get the App CTA. NO portal links in the ribbon. Left drawer:
-// page nav, Get the App, and Admin /
+// page nav and language only (no action/app buttons in the drawer),
+// and Admin /
 // Staff portal logins pinned at the BOTTOM. There is no patient web
 // portal — patients use the app only ('app' -> phones go to their app
 // store via App.tsx/utils/appStore, desktop opens the app demo).
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@iconify/react';
-import { LanguageToggle, GetAppButtons } from './WebExtras';
+import { LanguageToggle } from './WebExtras';
 
 export type WebPage = 'web-home' | 'web-services' | 'web-team' | 'web-pricing' | 'web-contact';
 
@@ -41,7 +42,17 @@ export default function WebHeader({ active, onNavigate, toast }: {
       if (!page || !headerRef.current) return;
       page.style.setProperty('--web-ribbon-h', `${headerRef.current.offsetHeight}px`);
       const vh = window.visualViewport?.height ?? window.innerHeight;
+      const vw = window.visualViewport?.width ?? window.innerWidth;
       page.style.setProperty('--web-vh', `${vh}px`);
+      page.style.setProperty('--web-vw', `${vw}px`);
+      // Dynamic content scale + padding from the actual device viewport:
+      // smaller/shorter screens get proportionally tighter padding and
+      // type, larger screens cap out. No fixed section sizes.
+      const scale = Math.min(1.05, Math.max(0.72, Math.min(vw / 1280, vh / 800)));
+      page.style.setProperty('--web-scale', scale.toFixed(3));
+      page.style.setProperty('--web-pad-y', `${Math.round(72 * scale)}px`);
+      page.style.setProperty('--web-pad-x', `${Math.round(Math.min(48, Math.max(16, vw * 0.045)))}px`);
+      page.style.setProperty('--web-gap', `${Math.round(40 * scale)}px`);
     };
     apply();
     window.addEventListener('resize', apply);
@@ -110,7 +121,7 @@ export default function WebHeader({ active, onNavigate, toast }: {
         </div>
       </header>
 
-      {/* Left drawer: page nav + booking/query + app, portals at bottom */}
+      {/* Left drawer: page nav + language only, portals at bottom */}
       {open && (
         <div className="fixed inset-0 z-[70]" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="web-drawer-overlay absolute inset-0 bg-foreground/50 backdrop-blur-sm" onClick={() => setOpen(false)} />
@@ -145,11 +156,6 @@ export default function WebHeader({ active, onNavigate, toast }: {
                   </span>
                   <LanguageToggle toast={toast} />
                 </div>
-              </div>
-
-              {/* Booking/query access via Contact page + help agent, not drawer */}
-              <div className="border-t border-border pt-4 flex flex-col gap-3">
-                <GetAppButtons />
               </div>
 
               {/* Admin / Staff portals pinned at drawer bottom */}

@@ -153,9 +153,29 @@ html, body { overflow-x: clip; }
 /* Fluid section scaling: sections auto-scale with screen size (vw/clamp)
    instead of fixed large padding — small screens get compact sections,
    large screens cap at the original spacing. */
-.web-page { font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem); }
-.web-page > section { padding-block: clamp(2rem, 6vw, 5rem); }
-.web-page .max-w-7xl, .web-page .max-w-5xl, .web-page .max-w-4xl { width: min(100%, 80rem); }
+.web-page {
+  /* Runtime-measured by WebHeader from visualViewport (resize /
+     orientationchange): --web-vw/--web-vh/--web-scale/--web-pad-*.
+     Fallbacks below are fluid viewport units, never fixed section sizes. */
+  --web-scale: 1;
+  --web-pad-y: clamp(2rem, 6vw, 4.5rem);
+  --web-pad-x: clamp(1rem, 4.5vw, 3rem);
+  --web-gap: clamp(1.25rem, 3vw, 2.5rem);
+  font-size: calc(clamp(0.9375rem, 0.9rem + 0.2vw, 1rem) * var(--web-scale));
+}
+.web-page > section {
+  padding-block: var(--web-pad-y);
+  padding-inline: var(--web-pad-x);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+/* Inner containers: width follows the device viewport, side padding is
+   supplied dynamically by the section, content scales with --web-scale. */
+.web-page .max-w-7xl, .web-page .max-w-5xl, .web-page .max-w-4xl { width: min(100%, 80rem); margin-inline: auto; }
+.web-page > section .grid { gap: var(--web-gap); }
+.web-page > section p { font-size: calc(1em * var(--web-scale)); }
+.web-page .web-h2 { font-size: calc(clamp(1.75rem, 1.3rem + 2.2vw, 3rem) * var(--web-scale)); }
+.web-page .web-h2-sm { font-size: calc(clamp(1.625rem, 1.35rem + 1.4vw, 2.25rem) * var(--web-scale)); }
 
 /* Hero fits the first viewport on any device/orientation: dynamic viewport
    units (dvh/svh track mobile browser chrome + rotation), ribbon height
@@ -214,3 +234,26 @@ html, body { overflow-x: clip; }
      (admin tables, portal nav, chip rows). */
   .overflow-x-auto { -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
 }
+
+/* Dynamic sizing for ALL website sections (2026-12-21): every page
+   section, card, grid and footer scales from the runtime-measured
+   viewport vars (scale/pad/gap set by WebHeader
+   from visualViewport on resize/orientation), not just the hero.
+   Fallbacks are fluid vw/dvh clamps; no fixed section sizes. */
+.web-page > section:not(.web-hero) { min-height: 0; }
+.web-page > section h3 { font-size: calc(clamp(1.05rem, 1rem + 0.6vw, 1.5rem) * var(--web-scale)); line-height: 1.25; }
+.web-page > section li, .web-page > section td, .web-page > section th { font-size: calc(1em * var(--web-scale)); }
+.web-page > section img { max-height: 62dvh; object-fit: cover; }
+.web-page > section .grid { row-gap: var(--web-gap); column-gap: var(--web-gap); }
+.web-page > section .flex.flex-wrap { gap: calc(var(--web-gap) * 0.6); }
+/* Cards (padded bg-card blocks, not buttons): padding scales with device */
+.web-page > section div.bg-card[class*="p-"] { padding: calc(clamp(1rem, 3vw, 2rem) * var(--web-scale)); }
+.web-page > section button { padding-block: calc(0.8rem * var(--web-scale)); padding-inline: calc(clamp(1rem, 3vw, 2rem) * var(--web-scale)); }
+.web-page > footer {
+  padding-block: var(--web-pad-y);
+  padding-inline: var(--web-pad-x);
+  font-size: calc(0.95rem * var(--web-scale));
+  box-sizing: border-box; max-width: 100%;
+}
+.web-page > footer .grid { gap: var(--web-gap); }
+.web-page > footer h3, .web-page > footer h4 { font-size: calc(1.05rem * var(--web-scale)); }

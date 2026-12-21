@@ -40,13 +40,13 @@ export default function HelpAgent({ toast, onNavigate }: { toast: (m: string) =>
   // (Contact & Support form) instead of the agent.
   if (!enabled) return (
     <button type="button" onClick={() => onNavigate('web-contact')}
-      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[60] px-5 py-3 rounded-full bg-card border border-border shadow-xl font-sans font-bold text-sm text-foreground hover:bg-muted transition-all flex items-center gap-2 cursor-pointer">
+      className="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-[60] px-3.5 py-2 rounded-full bg-card/95 border border-border shadow-lg font-sans font-semibold text-xs text-foreground hover:bg-muted transition-all flex items-center gap-1.5 cursor-pointer">
       <Icon icon="lucide:message-square" className="text-base text-primary" />Ask Staff
     </button>
   );
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[60] flex flex-col items-end gap-3">
+    <div className="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-[60] flex flex-col items-end gap-2">
       {open && (
         <div role="dialog" aria-label="Can I help you?" className="fixed inset-y-0 right-0 z-[70] h-dvh w-[min(420px,100vw)] bg-card border-l border-border shadow-2xl flex flex-col font-sans">
           <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-border shrink-0">
@@ -63,14 +63,14 @@ export default function HelpAgent({ toast, onNavigate }: { toast: (m: string) =>
           <div className="px-5 py-3 border-t border-border bg-card shrink-0 text-center"><button onClick={startNew} className="text-xs font-bold text-primary hover:underline cursor-pointer">New Query</button></div>
         </div>
       )}
-      <div className="flex items-center gap-2.5">
-        {!open && <span className="hidden min-[420px]:block bg-card border border-border shadow-lg rounded-full px-4 py-2 font-sans font-semibold text-sm text-foreground">Can I help you?</span>}
-        <button aria-label="Can I help you?" aria-expanded={open} onClick={() => open ? setOpen(false) : openPanel()}
-          className="relative w-14 h-14 rounded-full bg-primary text-primary-foreground shadow-2xl shadow-primary/30 flex items-center justify-center cursor-pointer hover:scale-105 transition-transform shrink-0">
-          <Icon icon={open ? 'lucide:x' : 'lucide:headset'} className="text-2xl" />
-          {!open && <span className="absolute top-0.5 right-0.5 w-3.5 h-3.5 bg-tertiary rounded-full border-2 border-background" />}
-        </button>
-      </div>
+      <button aria-label="Can I help you?" aria-expanded={open} onClick={() => open ? setOpen(false) : openPanel()}
+        className="relative flex items-center gap-2 rounded-full bg-primary/95 text-primary-foreground pl-2 pr-3.5 py-1.5 shadow-lg shadow-primary/25 cursor-pointer hover:scale-[1.03] transition-transform shrink-0">
+        <span className="relative w-7 h-7 rounded-full bg-primary-foreground/20 flex items-center justify-center shrink-0">
+          <Icon icon={open ? 'lucide:x' : 'lucide:headset'} className="text-base" />
+          {!open && <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-tertiary rounded-full border-2 border-primary" />}
+        </span>
+        <span className="font-sans font-semibold text-xs whitespace-nowrap">Can I help you?</span>
+      </button>
     </div>
   );
 }
