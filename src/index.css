@@ -155,8 +155,47 @@ html, body { overflow-x: clip; }
    large screens cap at the original spacing. */
 .web-page { font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem); }
 .web-page > section { padding-block: clamp(2rem, 6vw, 5rem); }
-.web-page > section:first-of-type { padding-top: clamp(1.25rem, 3vw, 3.5rem); }
 .web-page .max-w-7xl, .web-page .max-w-5xl, .web-page .max-w-4xl { width: min(100%, 80rem); }
+
+/* Hero fits the first viewport on any device/orientation: dynamic viewport
+   units (dvh/svh track mobile browser chrome + rotation), ribbon height
+   measured at runtime into --web-ribbon-h by WebHeader (resize +
+   visualViewport listeners), content scaled by vw AND vh. No fixed hero
+   heights anywhere. The V arrow is pinned inside the hero, above the fold. */
+.web-page { --web-ribbon-h: 4rem; --web-vh: 100dvh; }
+@supports not (height: 100dvh) { .web-page { --web-vh: 100svh; } }
+@media (min-width: 40rem) { .web-page { --web-ribbon-h: 5rem; } }
+.web-page > section.web-hero {
+  height: calc(var(--web-vh) - var(--web-ribbon-h));
+  min-height: calc(var(--web-vh) - var(--web-ribbon-h));
+  max-height: calc(var(--web-vh) - var(--web-ribbon-h));
+  display: flex; align-items: center;
+  padding-top: clamp(0.5rem, 2.5dvh, 3.5rem);
+  padding-bottom: clamp(3.25rem, 8dvh, 5rem); /* room for the V arrow */
+  box-sizing: border-box;
+}
+.web-hero > div:not([aria-hidden]) { width: 100%; max-height: 100%; }
+.web-hero .web-h1 { font-size: clamp(1.5rem, min(1.35rem + 3.2vw, 6.4dvh), 3.75rem); line-height: 1.08; }
+.web-hero p { font-size: clamp(0.875rem, min(0.85rem + 0.55vw, 2.7dvh), 1.25rem); line-height: 1.45; }
+.web-hero .grid { gap: clamp(0.75rem, 2.4dvh, 4rem); }
+.web-hero .flex.flex-col { gap: clamp(0.625rem, 2.2dvh, 2rem); }
+.web-hero-image { height: clamp(7rem, 30dvh, 34rem); max-height: 52dvh; object-fit: cover; }
+.web-scroll-hint { bottom: max(0.75rem, env(safe-area-inset-bottom)); z-index: 30; }
+@media (min-width: 64rem) {
+  .web-hero-image { height: clamp(12rem, 52dvh, 34rem); }
+}
+@media (max-width: 63.99rem) {
+  /* Stacked hero (text over image) on short screens: compact buttons in a
+     row and a shorter image so everything stays inside the viewport. */
+  .web-hero .flex.flex-col.sm\:flex-row { flex-direction: row; }
+  .web-hero .flex.flex-col.sm\:flex-row > button { flex: 1 1 0; padding-inline: 0.75rem; padding-block: clamp(0.55rem, 1.6dvh, 1rem); }
+  .web-hero-image { height: clamp(6.5rem, 22dvh, 20rem); }
+}
+@media (max-height: 42rem) {
+  .web-hero { padding-top: 0.5rem; padding-bottom: 3.25rem; }
+  .web-hero .web-h1 { font-size: clamp(1.35rem, min(1.1rem + 2.6vw, 5.6dvh), 2.5rem); }
+  .web-hero-image { height: clamp(5.5rem, 20dvh, 14rem); }
+}
 
 /* Side drawer entrance */
 @keyframes web-drawer-in { from { transform: translateX(-100%); } to { transform: translateX(0); } }

@@ -5,7 +5,7 @@
 // Staff portal logins pinned at the BOTTOM. There is no patient web
 // portal — patients use the app only ('app' -> phones go to their app
 // store via App.tsx/utils/appStore, desktop opens the app demo).
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@iconify/react';
 import { LanguageToggle, GetAppButtons } from './WebExtras';
 
@@ -30,6 +30,29 @@ export default function WebHeader({ active, onNavigate, toast }: {
   toast: (m: string) => void;
 }) {
   const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+
+  // Dynamic viewport sizing: measure the actual ribbon height and the
+  // visual viewport, publish as CSS vars so the hero fits the first
+  // screen on any device/orientation/resize (no hardcoded heights).
+  useEffect(() => {
+    const apply = () => {
+      const page = headerRef.current?.closest('.web-page') as HTMLElement | null;
+      if (!page || !headerRef.current) return;
+      page.style.setProperty('--web-ribbon-h', `${headerRef.current.offsetHeight}px`);
+      const vh = window.visualViewport?.height ?? window.innerHeight;
+      page.style.setProperty('--web-vh', `${vh}px`);
+    };
+    apply();
+    window.addEventListener('resize', apply);
+    window.addEventListener('orientationchange', apply);
+    window.visualViewport?.addEventListener('resize', apply);
+    return () => {
+      window.removeEventListener('resize', apply);
+      window.removeEventListener('orientationchange', apply);
+      window.visualViewport?.removeEventListener('resize', apply);
+    };
+  }, []);
 
   // Close on Escape and lock body scroll while the drawer is open.
   useEffect(() => {
@@ -53,7 +76,7 @@ export default function WebHeader({ active, onNavigate, toast }: {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border">
+      <header ref={headerRef} className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
           {/* Hamburger (left drawer) + Logo */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0">
