@@ -17,7 +17,6 @@ const SERVICES: { label: string; icon: string; target: ScreenKey }[] = [
   { label: 'Prescriptions', icon: 'document-text', target: 'prescriptions' },
   { label: 'Daily Activity', icon: 'fitness', target: 'digest' },
   { label: 'Course Curator', icon: 'alarm', target: 'course' },
-  { label: 'Useful Tools', icon: 'construct', target: 'settings' },
 ];
 const STAGES = ['Placed', 'Packed', 'Dispatched', 'On the Way', 'Delivered'];
 

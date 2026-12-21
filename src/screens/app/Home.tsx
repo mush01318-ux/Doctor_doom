@@ -151,7 +151,7 @@ export default function Home({ onNavigate, toast }: { onNavigate: (s: string) =>
     if (/Call Courier|कूरियर को कॉल करें/.test(text)) { toast('Calling courier…'); return; }
     if (/^Reorder$/.test(text)) { btn.innerText = 'Added ✓'; toast('Items added to a new order'); return; }
     if (/Read Full|पूरा लेख पढ़ें|पूरी गाइड पढ़ें/.test(text)) { toast('Article opened'); return; }
-    if (/Live Lecture|Useful Tools/.test(text)) { toast(`${text} opened`); return; }
+    if (/Live Lecture/.test(text)) { toast(`${text} opened`); return; }
     if (/Daily Activity|दैनिक गतिविधि/.test(text)) { onNavigate('digest'); return; }
     if (/Instructions|निर्देश/.test(text)) {
       const card = btn.closest('div[class*="rounded-xl"]');
@@ -361,13 +361,6 @@ export default function Home({ onNavigate, toast }: { onNavigate: (s: string) =>
           <span className="text-[11px] font-semibold text-foreground leading-tight">Course Curator</span>
         </button>
 
-        {/* Useful Tools */}
-        <button className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group cursor-pointer">
-          <div className="w-10 h-10 rounded-full bg-muted text-foreground flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
-            <Icon icon="lucide:wrench" className="text-lg" />
-          </div>
-          <span className="text-[11px] font-semibold text-foreground leading-tight">Useful Tools</span>
-        </button>
       </div>
     </div>
 

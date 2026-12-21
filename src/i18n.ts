@@ -8,6 +8,7 @@ export const LANG_KEY = 'careflow_web_lang';
 export type Lang = 'EN' | 'HI';
 
 export const HI: Record<string, string> = {
+  'Clinic Assistant': 'क्लिनिक सहायक', 'online': 'ऑनलाइन', 'Type a message': 'संदेश लिखें', 'Select a category above': 'ऊपर श्रेणी चुनें', 'Type a short subject': 'संक्षिप्त विषय लिखें', 'Hello! I am the clinic assistant. What is your query about? Please select a category.': 'नमस्ते! मैं क्लिनिक सहायक हूँ। आपका प्रश्न किस बारे में है? कृपया श्रेणी चुनें।', 'Got it. Please give your query a short subject.': 'समझ गया। कृपया अपने प्रश्न का संक्षिप्त विषय बताएँ।', 'Thanks. Please describe your query in detail.': 'धन्यवाद। कृपया अपना प्रश्न विस्तार से बताएँ।', 'Almost done. What phone number can staff reach you on?': 'लगभग हो गया। स्टाफ किस फ़ोन नंबर पर आपसे संपर्क कर सकता है?', 'Your phone number': 'आपका फ़ोन नंबर', 'Thank you! Your query has been sent to clinic staff. You can continue chatting here.': 'धन्यवाद! आपका प्रश्न क्लिनिक स्टाफ को भेज दिया गया है। आप यहाँ चैट जारी रख सकते हैं।', 
   // Selector / website nav & key labels
   'Web Public': 'वेब पब्लिक', 'Web Admin': 'वेब एडमिन', 'Web Staff': 'वेब स्टाफ', 'App': 'ऐप',
   'Clinic website': 'क्लिनिक वेबसाइट', 'Admin portal — full privileges': 'एडमिन पोर्टल — पूर्ण अधिकार',
@@ -45,7 +46,7 @@ export const HI: Record<string, string> = {
   'Quick Services': 'त्वरित सेवाएँ', 'My Appointments': 'मेरे अपॉइंटमेंट',
   'Order Medicine': 'दवा ऑर्डर करें', 'My Orders': 'मेरे ऑर्डर', 'Live Lecture': 'लाइव व्याख्यान',
   'Prescriptions': 'प्रिस्क्रिप्शन', 'Daily Activity': 'दैनिक गतिविधि',
-  'Course Curator': 'कोर्स क्यूरेटर', 'Useful Tools': 'उपयोगी टूल',
+  'Course Curator': 'कोर्स क्यूरेटर',
   'Updated Daily': 'प्रतिदिन अपडेट',
   'Stay Hydrated!': 'हाइड्रेटेड रहें!', 'Read Full Guide': 'पूरी गाइड पढ़ें',
   // Login / OTP / splash

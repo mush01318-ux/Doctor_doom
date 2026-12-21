@@ -150,7 +150,7 @@ export default function Login({ onNavigate, toast }: { onNavigate: (s: string) =
     if (/Call Courier|कूरियर को कॉल करें/.test(text)) { toast('Calling courier…'); return; }
     if (/^Reorder$/.test(text)) { btn.innerText = 'Added ✓'; toast('Items added to a new order'); return; }
     if (/Read Full|पूरा लेख पढ़ें|पूरी गाइड पढ़ें/.test(text)) { toast('Article opened'); return; }
-    if (/Live Lecture|Useful Tools/.test(text)) { toast(`${text} opened`); return; }
+    if (/Live Lecture/.test(text)) { toast(`${text} opened`); return; }
     if (/Daily Activity|दैनिक गतिविधि/.test(text)) { onNavigate('digest'); return; }
     if (/Instructions|निर्देश/.test(text)) {
       const card = btn.closest('div[class*="rounded-xl"]');
