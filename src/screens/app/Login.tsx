@@ -50,7 +50,7 @@ export default function Login({ onNavigate, toast }: { onNavigate: (s: string) =
     const label = target.closest('label') as HTMLLabelElement | null;
     if (label && label.htmlFor) {
       const text = label.innerText.replace(/\s+/g, ' ').trim();
-      if (/Confirm Appointment/.test(text)) {
+      if (/Confirm Appointment|अपॉइंटमेंट की पुष्टि करें/.test(text)) {
         const inputs = Array.from(root.querySelectorAll('input[type="text"], input[type="tel"]')) as HTMLInputElement[];
         const empty = inputs.find((i) => !i.value.trim());
         if (empty) { e.preventDefault(); toast('Please complete patient information'); empty.focus(); return; }
@@ -100,7 +100,7 @@ export default function Login({ onNavigate, toast }: { onNavigate: (s: string) =
       }
       if (pill) {
         if (/^View All$/.test(pillText)) { toast('Showing all orders'); return; }
-        if (/^(English|हिन्दी)$/.test(pillText)) { toast('App Language: English (demo)'); return; }
+        if (/^(English|हिन्दी)$/.test(pillText)) { const n = localStorage.getItem('careflow_web_lang') === 'HI' ? 'EN' : 'HI'; localStorage.setItem('careflow_web_lang', n); window.dispatchEvent(new Event('careflow-lang')); toast(n === 'HI' ? 'भाषा: हिन्दी' : 'Language: English'); return; }
         selectInGroup(pill);
         toast(pillText.split('\n')[0].slice(0, 60) || 'Selected');
         return;
@@ -122,12 +122,12 @@ export default function Login({ onNavigate, toast }: { onNavigate: (s: string) =
     const text = btn.innerText.replace(/\s+/g, ' ').trim();
     const aria = btn.getAttribute('aria-label') || '';
     if (btn.dataset.nav) { onNavigate(btn.dataset.nav); return; }
-    if (/Order Medicine/.test(text)) { onNavigate('medicine'); return; }
-    if (/Order Refill/.test(text)) { toast('Refill added to your orders'); onNavigate('orders'); return; }
-    if (/Sign in with Email/.test(text)) { onNavigate('otp'); return; }
+    if (/Order Medicine|दवा ऑर्डर करें/.test(text)) { onNavigate('medicine'); return; }
+    if (/Order Refill|रिफ़िल ऑर्डर करें/.test(text)) { toast('Refill added to your orders'); onNavigate('orders'); return; }
+    if (/Sign in with Email|ईमेल से साइन इन करें/.test(text)) { onNavigate('otp'); return; }
     if (/Face ID|Biometric/.test(text)) { toast('Biometric sign-in (demo)'); onNavigate('home'); return; }
-    if (/Continue as Guest/.test(text)) { toast('Continuing as guest'); onNavigate('home'); return; }
-    if (/Sign Out/.test(text)) { toast('Signed out'); onNavigate('login'); return; }
+    if (/Continue as Guest|अतिथि के रूप में जारी रखें/.test(text)) { toast('Continuing as guest'); onNavigate('home'); return; }
+    if (/Sign Out|साइन आउट/.test(text)) { toast('Signed out'); onNavigate('login'); return; }
     if (aria === 'Notifications') { toast('No new notifications. Appointment today at 2:30 PM.'); return; }
     if (aria === 'Edit reminder') { toast('Edit reminder opened'); return; }
     if (aria === 'Share') {
@@ -138,34 +138,34 @@ export default function Login({ onNavigate, toast }: { onNavigate: (s: string) =
     if (aria === 'Previous' || aria === 'Next') { toast(aria === 'Previous' ? 'Previous week' : 'Next week'); return; }
     const link = btn.dataset.uxmLink;
     if (link && LINK_MAP[link]) { onNavigate(LINK_MAP[link]); return; }
-    if (/Mark as Taken/.test(text)) { btn.innerText = 'Taken ✓'; toast('Marked as taken'); return; }
-    if (/Taken/.test(text)) { toast('Already marked as taken'); return; }
-    if (/Snooze/.test(text)) { toast('Reminder snoozed for 15 minutes'); return; }
-    if (/Add New Medication Course/.test(text)) { toast('Add medication course opened'); return; }
-    if (/Weekly View/.test(text)) { toast('Weekly view'); return; }
-    if (/Cancel Visit/.test(text)) { btn.innerText = 'Cancelled'; toast('Visit cancelled'); return; }
-    if (/Cancelled/.test(text)) { toast('Visit already cancelled'); return; }
+    if (/Mark as Taken|ली गई के रूप में चिह्नित करें/.test(text)) { btn.innerText = 'Taken ✓'; toast('Marked as taken'); return; }
+    if (/Taken|ली गई/.test(text)) { toast('Already marked as taken'); return; }
+    if (/Snooze|स्नूज़ करें/.test(text)) { toast('Reminder snoozed for 15 minutes'); return; }
+    if (/Add New Medication Course|नया दवा कोर्स जोड़ें/.test(text)) { toast('Add medication course opened'); return; }
+    if (/Weekly View|साप्ताहिक दृश्य/.test(text)) { toast('Weekly view'); return; }
+    if (/Cancel Visit|विज़िट रद्द करें/.test(text)) { btn.innerText = 'Cancelled'; toast('Visit cancelled'); return; }
+    if (/Cancelled|रद्द किया गया/.test(text)) { toast('Visit already cancelled'); return; }
     if (/View Summary|View Details/.test(text)) { toast('Summary opened'); return; }
     if (/Track Live|Live Map Track/.test(text)) { toast('Live tracking opened'); return; }
-    if (/Call Courier/.test(text)) { toast('Calling courier…'); return; }
+    if (/Call Courier|कूरियर को कॉल करें/.test(text)) { toast('Calling courier…'); return; }
     if (/^Reorder$/.test(text)) { btn.innerText = 'Added ✓'; toast('Items added to a new order'); return; }
-    if (/Read Full/.test(text)) { toast('Article opened'); return; }
+    if (/Read Full|पूरा लेख पढ़ें|पूरी गाइड पढ़ें/.test(text)) { toast('Article opened'); return; }
     if (/Live Lecture|Useful Tools/.test(text)) { toast(`${text} opened`); return; }
-    if (/Daily Activity/.test(text)) { onNavigate('digest'); return; }
-    if (/Instructions/.test(text)) {
+    if (/Daily Activity|दैनिक गतिविधि/.test(text)) { onNavigate('digest'); return; }
+    if (/Instructions|निर्देश/.test(text)) {
       const card = btn.closest('div[class*="rounded-xl"]');
       const name = card?.querySelector('h3')?.innerText || 'Prescription';
       toast(`${name}: follow the dosage on the label`);
       return;
     }
-    if (/^(Active|Past & Expired)$/.test(text)) {
+    if (/^(Active|Past & Expired|सक्रिय|पुराने और समाप्त)$/.test(text)) {
       selectInGroup(btn);
       const cards = Array.from(root.querySelectorAll('h3')).map((h) => h.closest('div[class*="rounded-xl"]') as HTMLElement | null).filter(Boolean) as HTMLElement[];
       cards.forEach((c) => {
         const expired = /Expired/.test(c.innerText);
-        c.style.display = (text === 'Active' ? !expired : expired) ? '' : 'none';
+        c.style.display = ((text === 'Active' || text === 'सक्रिय') ? !expired : expired) ? '' : 'none';
       });
-      toast(text === 'Active' ? 'Showing active prescriptions' : 'Showing past & expired prescriptions');
+      toast((text === 'Active' || text === 'सक्रिय') ? 'Showing active prescriptions' : 'Showing past & expired prescriptions');
       return;
     }
     if (/^\d+$/.test(text)) { // like button
@@ -181,7 +181,7 @@ export default function Login({ onNavigate, toast }: { onNavigate: (s: string) =
   };
   const handleInput = (e: FormEvent<HTMLDivElement>) => {
     const input = e.target as HTMLInputElement;
-    if (!/search/i.test(input.placeholder || '')) return;
+    if (!/search|खोज/i.test(input.placeholder || '')) return;
     const q = input.value.trim().toLowerCase();
     const root = e.currentTarget;
     const candidates = Array.from(root.querySelectorAll('div[class*="bg-card"][class*="rounded"]')) as HTMLElement[];

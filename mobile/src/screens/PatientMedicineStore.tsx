@@ -4,6 +4,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors, radius } from '../theme';
 import { Card, Header, Toast, s, useToast } from '../components/common';
 import type { Navigate } from '../navigation';
+import { tr, useLang } from '../i18n';
 
 // Medicine Store — reached from the bottom-nav "Medicine" tab (carried over
 // from the previous build; dropped from the new sample set, kept per user
@@ -22,6 +23,7 @@ const PRODUCTS = [
 ];
 
 export default function PatientMedicineStore({ navigate }: { navigate: Navigate }) {
+  useLang();
   const toast = useToast();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
@@ -38,7 +40,7 @@ export default function PatientMedicineStore({ navigate }: { navigate: Navigate 
     <Header title="Medicine Store" sub="Order prescriptions & pharmacy essentials"
       right={<Pressable onPress={() => navigate('orders')} style={st.ordersBtn}>
         <Ionicons name="bag-handle" size={15} color="#fff" />
-        <Text style={{ color: '#fff', fontWeight: '700', fontSize: 12 }}>My Orders</Text></Pressable>} />
+        <Text style={{ color: '#fff', fontWeight: '700', fontSize: 12 }}>{tr('My Orders')}</Text></Pressable>} />
     <TextInput style={s.input} placeholder="Search medicines…" value={query} onChangeText={setQuery} />
     <View style={st.cats}>{CATEGORIES.map(c => <Pressable key={c} onPress={() => setCategory(c)}
       style={[st.cat, category === c && st.catOn]}>
@@ -47,7 +49,7 @@ export default function PatientMedicineStore({ navigate }: { navigate: Navigate 
     {cartCount > 0 ? <Card style={{ backgroundColor: colors.tealLight }}>
       <View style={s.between}><Text style={[s.body, { fontWeight: '700' }]}>{cartCount} item{cartCount > 1 ? 's' : ''} in cart</Text>
         <Pressable onPress={() => toast.show('Checkout is demo-only — backend connects later')} style={st.checkout}>
-          <Text style={{ color: '#fff', fontWeight: '700', fontSize: 12 }}>Checkout</Text></Pressable></View>
+          <Text style={{ color: '#fff', fontWeight: '700', fontSize: 12 }}>{tr('Checkout')}</Text></Pressable></View>
     </Card> : null}
     {items.map(p => <Card key={p.id}><View style={s.row}>
       <View style={st.icon}><Ionicons name="medkit" size={20} color={colors.primary} /></View>

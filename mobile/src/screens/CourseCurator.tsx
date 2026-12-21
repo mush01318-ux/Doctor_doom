@@ -4,6 +4,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors, radius } from '../theme';
 import { Btn, Card, Header, Pill, Progress, Toast, s, useToast } from '../components/common';
 import type { Navigate } from '../navigation';
+import { tr, useLang } from '../i18n';
 
 type Reminder = { name: string; status: 'Taken' | 'Due Now' | 'Upcoming'; detail: string; time: string; note?: string };
 const INITIAL: Reminder[] = [
@@ -14,6 +15,7 @@ const INITIAL: Reminder[] = [
 const WEEK: [string, string][] = [['M', '11'], ['T', '12'], ['W', '13'], ['T', '14'], ['F', '15'], ['S', '16'], ['S', '17']];
 
 export default function CourseCurator({ navigate }: { navigate: Navigate }) {
+  useLang();
   const toast = useToast();
   const [day, setDay] = useState('12');
   const [reminders, setReminders] = useState(INITIAL);
@@ -45,14 +47,14 @@ export default function CourseCurator({ navigate }: { navigate: Navigate }) {
     <View style={s.between}><Pill label="3 Active Courses" /><Text style={s.muted}>Today, Oct 12</Text></View>
     <Card>
       <Pressable style={s.between} onPress={() => toast.show('Weekly view — tap a day to see its reminders.')}>
-        <Text style={[s.body, { fontWeight: '700' }]}>Weekly View</Text>
+        <Text style={[s.body, { fontWeight: '700' }]}>{tr('Weekly View')}</Text>
         <Ionicons name="chevron-forward" size={18} color={colors.faint} /></Pressable>
       <View style={s.row}>{WEEK.map(([d, n]) => <Pressable key={n} onPress={() => setDay(n)} style={[st.day, day === n && st.dayOn]}>
         <Text style={[st.dayText, day === n && { color: '#fff' }]}>{d}</Text>
         <Text style={[st.dayNum, day === n && { color: '#fff' }]}>{n}</Text></Pressable>)}</View>
     </Card>
     <Card>
-      <Text style={s.h2}>Medication Adherence</Text>
+      <Text style={s.h2}>{tr('Medication Adherence')}</Text>
       <Text style={s.muted}>Your current adherence rate is <Text style={{ color: colors.teal, fontWeight: '800' }}>94%</Text> this week. Keep up the great work!</Text>
       <Progress pct={94} />
     </Card>
@@ -67,17 +69,17 @@ export default function CourseCurator({ navigate }: { navigate: Navigate }) {
         <Btn label="Mark as Taken" onPress={() => markTaken(r.name)} />
         <Btn label="Snooze 15m" outline onPress={() => snooze(r.name)} /></View> : null}
     </Card>)}
-    <Text style={s.h2}>Reminder Preferences</Text>
+    <Text style={s.h2}>{tr('Reminder Preferences')}</Text>
     <Card>
       {pref('Push Notifications', 'Receive instant screen alerts', push, setPush)}
       <View style={st.divider} />
       {pref('Refill Alerts', 'Remind when course has < 3 days left', refill, setRefill)}
     </Card>
     {adding ? <Card>
-      <Text style={s.h2}>Add New Medication Course</Text>
+      <Text style={s.h2}>{tr('Add New Medication Course')}</Text>
       <View><Text style={s.label}>Medication</Text>
         <TextInput style={s.input} value={newName} onChangeText={setNewName} placeholder="e.g. Vitamin D3 1000 IU" /></View>
-      <View><Text style={s.label}>Instructions</Text>
+      <View><Text style={s.label}>{tr('Instructions')}</Text>
         <TextInput style={s.input} value={newDetail} onChangeText={setNewDetail} placeholder="e.g. 1 Tablet • Take with breakfast" /></View>
       {error ? <Text style={{ color: colors.red, fontSize: 13 }}>{error}</Text> : null}
       <View style={s.row}><Btn label="Cancel" outline onPress={() => setAdding(false)} /><Btn label="Add Course" onPress={addCourse} /></View>

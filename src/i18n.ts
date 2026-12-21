@@ -1,0 +1,183 @@
+// Hindi (Devanagari) UI translation layer. Exact-phrase dictionary applied
+// to rendered text nodes / placeholders / aria-labels when language is HI;
+// original English is restored on EN. Names, brand (CareFlow), medicine and
+// doctor names are intentionally not translated. Language persists in
+// localStorage under the same key the website toggle uses, so app and
+// website stay in sync.
+export const LANG_KEY = 'careflow_web_lang';
+export type Lang = 'EN' | 'HI';
+
+export const HI: Record<string, string> = {
+  // Selector / website nav & key labels
+  'Web Public': 'वेब पब्लिक', 'Web Admin': 'वेब एडमिन', 'Web Staff': 'वेब स्टाफ', 'App': 'ऐप',
+  'Clinic website': 'क्लिनिक वेबसाइट', 'Admin portal — full privileges': 'एडमिन पोर्टल — पूर्ण अधिकार',
+  'Staff portal — reception & support': 'स्टाफ पोर्टल — रिसेप्शन और सहायता',
+  'Patient mobile app': 'रोगी मोबाइल ऐप', 'Tablet / Desktop only': 'केवल टैबलेट / डेस्कटॉप',
+  'Your Trusted Clinical Companion': 'आपका विश्वसनीय क्लिनिकल साथी',
+  'Secured by CareFlow Clinical Systems': 'CareFlow क्लिनिकल सिस्टम द्वारा सुरक्षित',
+  'Home': 'होम', 'Services': 'सेवाएँ', 'Medical Team': 'चिकित्सा टीम',
+  'Pricing & Insurance': 'मूल्य और बीमा', 'Contact & Support': 'संपर्क और सहायता',
+  'Staff Portal': 'स्टाफ पोर्टल', 'Patient Portal': 'रोगी पोर्टल', 'Get the app': 'ऐप प्राप्त करें',
+  'Get Started Now': 'अभी शुरू करें', 'Explore Services': 'सेवाएँ देखें',
+  'Your Health. Connected & Simplified.': 'आपका स्वास्थ्य। जुड़ा और सरल।',
+  'Next-Gen Clinical Platform': 'अगली पीढ़ी का क्लिनिकल प्लेटफ़ॉर्म',
+  'Live Telemetry': 'लाइव टेलीमेट्री', 'Just Now': 'अभी-अभी', 'Daily Steps': 'दैनिक कदम',
+  'Uptime Guarantee': 'अपटाइम गारंटी', 'Clinical Availability': 'क्लिनिकल उपलब्धता',
+  'Avg. Response Time': 'औसत प्रतिक्रिया समय', 'HIPAA Compliant': 'HIPAA अनुपालक',
+  'A Complete Ecosystem for Modern Care': 'आधुनिक देखभाल के लिए संपूर्ण पारिस्थितिकी तंत्र',
+  'Personalized Health Feed': 'व्यक्तिगत स्वास्थ्य फ़ीड', 'Learn about health feeds': 'स्वास्थ्य फ़ीड के बारे में जानें',
+  'Meet Our Expert Care Team': 'हमारी विशेषज्ञ देखभाल टीम से मिलें',
+  'Our Services': 'हमारी सेवाएँ', 'Pricing': 'मूल्य', 'Contact': 'संपर्क',
+  'Book Appointment': 'अपॉइंटमेंट बुक करें', 'Schedule': 'शेड्यूल', 'Log In': 'लॉग इन करें',
+  'Request Referral': 'रेफ़रल का अनुरोध करें',
+  // App nav / shell
+  'Appointment': 'अपॉइंटमेंट', 'Feed': 'फ़ीड', 'Medicine': 'दवा', 'Profile': 'प्रोफ़ाइल',
+  'Welcome back,': 'वापसी पर स्वागत है,', 'Notifications': 'सूचनाएँ', 'Change language': 'भाषा बदलें',
+  'Back': 'वापस', 'Back to Profile': 'प्रोफ़ाइल पर वापस', 'Close': 'बंद करें',
+  // Home
+  'Search doctors, medicines, guides...': 'डॉक्टर, दवाएँ, गाइड खोजें...',
+  'Upcoming Appointment': 'आगामी अपॉइंटमेंट', 'Confirmed': 'पुष्टि हो गई',
+  'View Details': 'विवरण देखें', 'Reschedule': 'पुनः शेड्यूल करें',
+  'Medicine Order Status': 'दवा ऑर्डर की स्थिति', 'Out for Delivery': 'डिलीवरी के लिए निकला',
+  'Track Live': 'लाइव ट्रैक करें', 'Placed': 'ऑर्डर किया', 'Packed': 'पैक किया',
+  'Dispatched': 'भेजा गया', 'On the Way': 'रास्ते में है', 'Delivered': 'डिलीवर हो गया',
+  'Quick Services': 'त्वरित सेवाएँ', 'My Appointments': 'मेरे अपॉइंटमेंट',
+  'Order Medicine': 'दवा ऑर्डर करें', 'My Orders': 'मेरे ऑर्डर', 'Live Lecture': 'लाइव व्याख्यान',
+  'Prescriptions': 'प्रिस्क्रिप्शन', 'Daily Activity': 'दैनिक गतिविधि',
+  'Course Curator': 'कोर्स क्यूरेटर', 'Useful Tools': 'उपयोगी टूल',
+  'Updated Daily': 'प्रतिदिन अपडेट',
+  'Stay Hydrated!': 'हाइड्रेटेड रहें!', 'Read Full Guide': 'पूरी गाइड पढ़ें',
+  // Login / OTP / splash
+  'Sign in with Email': 'ईमेल से साइन इन करें', 'Use Face ID / Biometrics': 'Face ID / बायोमेट्रिक्स का उपयोग करें',
+  'Continue as Guest / Walk-in': 'अतिथि के रूप में जारी रखें', 'Get Started': 'शुरू करें',
+  'Verify OTP': 'OTP सत्यापित करें', 'Resend OTP': 'OTP फिर भेजें', 'Enter OTP': 'OTP दर्ज करें',
+  // Appointments
+  'Appointments': 'अपॉइंटमेंट', 'New Appointment': 'नया अपॉइंटमेंट', 'Cancel Visit': 'विज़िट रद्द करें',
+  'Cancelled': 'रद्द किया गया', 'Confirm Appointment': 'अपॉइंटमेंट की पुष्टि करें',
+  'Patient Full Name': 'रोगी का पूरा नाम', 'Contact Phone Number': 'संपर्क फ़ोन नंबर',
+  'Reason for Visit': 'विज़िट का कारण', 'Follow-up Consultation': 'फ़ॉलो-अप परामर्श',
+  'Routine Cardiovascular Checkup': 'नियमित हृदय जाँच',
+  'Chest Pain / Discomfort Evaluation': 'छाती में दर्द / असुविधा का मूल्यांकन',
+  'Previous month': 'पिछला महीना', 'Cardiology': 'हृदय रोग', 'Completed': 'पूर्ण', 'Pending': 'लंबित',
+  'Today': 'आज', 'Yesterday': 'कल', 'Mon': 'सोम', 'Tue': 'मंगल', 'Wed': 'बुध', 'Thu': 'गुरु', 'Fri': 'शुक्र', 'Sat': 'शनि', 'Sun': 'रवि',
+  // Digest / feed
+  'Daily Digest': 'दैनिक डाइजेस्ट', 'Clinical Insights': 'क्लिनिकल जानकारी',
+  'Nutrition Tips': 'पोषण सुझाव', 'Special Promotions': 'विशेष ऑफ़र', 'Exclusive Offer': 'विशेष ऑफ़र',
+  'Claim Voucher': 'वाउचर प्राप्त करें', 'Read Full Article': 'पूरा लेख पढ़ें',
+  'Steps': 'कदम', 'Calories': 'कैलोरी', 'Active Time': 'सक्रिय समय', 'Distance': 'दूरी',
+  'Live Sync': 'लाइव सिंक', 'Free Virtual Nutrition Consultation': 'मुफ़्त वर्चुअल पोषण परामर्श',
+  // Medicine / orders
+  'Medicine Store': 'दवा स्टोर', 'Checkout': 'चेकआउट', 'Order History': 'ऑर्डर इतिहास',
+  'View All': 'सभी देखें', 'Reorder': 'फिर से ऑर्डर करें', 'Call Courier': 'कूरियर को कॉल करें',
+  'Live Map Track': 'लाइव मैप ट्रैक', 'Shipped': 'भेजा गया', 'Arrived': 'पहुँच गया',
+  'Total Amount Paid': 'कुल भुगतान राशि', 'Order Refill': 'रिफ़िल ऑर्डर करें',
+  // Course curator
+  'Smart Medication Reminders': 'स्मार्ट दवा अनुस्मारक', "Today's Reminders": 'आज के अनुस्मारक',
+  'Weekly View': 'साप्ताहिक दृश्य', 'Medication Adherence': 'दवा पालन',
+  'Mark as Taken': 'ली गई के रूप में चिह्नित करें', 'Taken': 'ली गई', 'Snooze': 'स्नूज़ करें',
+  'Due Now': 'अभी देय', 'Upcoming': 'आगामी', 'Add New Medication Course': 'नया दवा कोर्स जोड़ें',
+  'Reminder Preferences': 'अनुस्मारक प्राथमिकताएँ', 'Refill Alerts': 'रिफ़िल अलर्ट',
+  'Receive instant screen alerts': 'तुरंत स्क्रीन अलर्ट प्राप्त करें', 'Edit reminder': 'अनुस्मारक संपादित करें',
+  // Prescriptions
+  'Prescription History': 'प्रिस्क्रिप्शन इतिहास', 'Active': 'सक्रिय', 'Past & Expired': 'पुराने और समाप्त',
+  'Expired': 'समाप्त', 'Instructions': 'निर्देश', 'Prescription Renewal': 'प्रिस्क्रिप्शन नवीनीकरण',
+  'Prescription Verification': 'प्रिस्क्रिप्शन सत्यापन',
+  // Profile
+  'My Profile': 'मेरी प्रोफ़ाइल', 'Sign Out': 'साइन आउट', 'Next Visit': 'अगली विज़िट',
+  'Weight': 'वज़न', 'Height': 'ऊँचाई', 'Primary Medical Insurance': 'प्राथमिक चिकित्सा बीमा',
+  'POLICY NUMBER': 'पॉलिसी नंबर', 'CO-PAY STATUS': 'को-पे स्थिति',
+  'Clinical Records': 'क्लिनिकल रिकॉर्ड', 'Lab Test Results': 'लैब परीक्षण परिणाम',
+  'Vaccination Record': 'टीकाकरण रिकॉर्ड', 'Allergies & Medical History': 'एलर्जी और चिकित्सा इतिहास',
+  'Active Allergies': 'सक्रिय एलर्जी', 'Medical History': 'चिकित्सा इतिहास',
+  'Tap to view and manage': 'देखने और प्रबंधित करने के लिए टैप करें',
+  'No active allergies': 'कोई सक्रिय एलर्जी नहीं', 'No medical history recorded': 'कोई चिकित्सा इतिहास दर्ज नहीं',
+  'Add': 'जोड़ें', 'Add allergy (e.g. Dust)': 'एलर्जी जोड़ें (जैसे धूल)', 'New allergy': 'नई एलर्जी',
+  'Add condition': 'स्थिति जोड़ें', 'New condition': 'नई स्थिति', 'Condition detail': 'स्थिति विवरण',
+  'Detail (e.g. 2024)': 'विवरण (जैसे 2024)', 'Severity': 'गंभीरता',
+  'Mild': 'हल्की', 'Moderate': 'मध्यम', 'Severe': 'गंभीर',
+  'Account Settings': 'खाता सेटिंग्स', 'Settings & Preferences': 'सेटिंग्स और प्राथमिकताएँ',
+  'Notifications, biometrics, language, HIPAA settings': 'सूचनाएँ, बायोमेट्रिक्स, भाषा, HIPAA सेटिंग्स',
+  'Secure HIPAA Environment': 'सुरक्षित HIPAA वातावरण',
+  // Settings
+  'Manage your notifications, security, and data preferences': 'अपनी सूचनाएँ, सुरक्षा और डेटा प्राथमिकताएँ प्रबंधित करें',
+  'App Preferences': 'ऐप प्राथमिकताएँ', 'Push Notifications': 'पुश सूचनाएँ',
+  'Reminders for appointments & orders': 'अपॉइंटमेंट और ऑर्डर के लिए अनुस्मारक',
+  'Email Summaries': 'ईमेल सारांश', 'Weekly health reports & clinic newsletters': 'साप्ताहिक स्वास्थ्य रिपोर्ट और क्लिनिक न्यूज़लेटर',
+  'Face ID / Fingerprint': 'Face ID / फ़िंगरप्रिंट',
+  'Use biometrics to unlock the app': 'ऐप अनलॉक करने के लिए बायोमेट्रिक्स का उपयोग करें',
+  'Off: opens with existing session, no biometric gate': 'बंद: मौजूदा सत्र से खुलेगा, बायोमेट्रिक गेट नहीं',
+  'App Language': 'ऐप भाषा', 'Change default medical terminology': 'डिफ़ॉल्ट चिकित्सा शब्दावली बदलें',
+  'English': 'हिन्दी', 'Security & Privacy': 'सुरक्षा और गोपनीयता',
+  'Data Sharing & HIPAA': 'डेटा साझाकरण और HIPAA', 'Manage clinician access to your PHI': 'अपने PHI तक चिकित्सक पहुँच प्रबंधित करें',
+  'Change Password': 'पासवर्ड बदलें', 'Update your clinical account credentials': 'अपने क्लिनिकल खाता क्रेडेंशियल अपडेट करें',
+  'Help & Support': 'सहायता और समर्थन', 'Contact Support': 'सहायता से संपर्क करें',
+  'Get help with bookings or prescriptions': 'बुकिंग या प्रिस्क्रिप्शन में सहायता प्राप्त करें',
+  'Terms & Privacy Policy': 'नियम और गोपनीयता नीति', 'Read CareFlow compliance & usage terms': 'CareFlow अनुपालन और उपयोग नियम पढ़ें',
+  // Live lecture
+  'Live and upcoming sessions from your clinic team': 'आपकी क्लिनिक टीम के लाइव और आगामी सत्र',
+  'LIVE': 'लाइव', 'Join Live': 'लाइव जुड़ें', 'Remind Me': 'मुझे याद दिलाएँ', 'Reminder Set ✓': 'अनुस्मारक सेट ✓',
+  'Live now': 'अभी लाइव',
+  // Raise Query with Staff
+  'Raise Query with Staff': 'स्टाफ से प्रश्न पूछें', 'Message the clinic support team': 'क्लिनिक सहायता टीम को संदेश भेजें',
+  'New Query': 'नया प्रश्न', 'Category': 'श्रेणी', 'Subject': 'विषय', 'Message': 'संदेश',
+  'Brief subject': 'संक्षिप्त विषय', 'Describe your query': 'अपना प्रश्न बताएँ',
+  'Submit Query': 'प्रश्न भेजें', 'My Queries': 'मेरे प्रश्न', 'Open': 'खुला', 'Replied': 'उत्तर दिया गया',
+  'Medicine Order': 'दवा ऑर्डर', 'Prescription': 'प्रिस्क्रिप्शन', 'Billing': 'बिलिंग', 'Other': 'अन्य',
+  'You': 'आप', 'Clinic Staff': 'क्लिनिक स्टाफ', 'No queries yet': 'अभी कोई प्रश्न नहीं',
+  'View query thread': 'प्रश्न थ्रेड देखें',
+  // Onboarding guide
+  'Welcome to CareFlow': 'CareFlow में आपका स्वागत है',
+  'Your clinic, medicines and health records in one place. Here is what you can do:': 'आपका क्लिनिक, दवाएँ और स्वास्थ्य रिकॉर्ड एक ही जगह। आप यह कर सकते हैं:',
+  'Book and manage clinic visits': 'क्लिनिक विज़िट बुक और प्रबंधित करें',
+  'Order medicines and track delivery': 'दवाएँ ऑर्डर करें और डिलीवरी ट्रैक करें',
+  'Join live sessions with your clinic team': 'अपनी क्लिनिक टीम के लाइव सत्रों से जुड़ें',
+  'Health tips and clinic updates': 'स्वास्थ्य सुझाव और क्लिनिक अपडेट',
+  'Your Preferences': 'आपकी प्राथमिकताएँ',
+  'Choose your language and how you unlock the app.': 'अपनी भाषा और ऐप अनलॉक करने का तरीका चुनें।',
+  'Your Profile': 'आपकी प्रोफ़ाइल',
+  'This helps your clinic team care for you. You can update it later.': 'इससे आपकी क्लिनिक टीम को आपकी देखभाल में मदद मिलती है। आप इसे बाद में अपडेट कर सकते हैं।',
+  'Full Name': 'पूरा नाम', 'Date of Birth': 'जन्म तिथि', 'Gender': 'लिंग', 'Blood Group': 'रक्त समूह',
+  'Female': 'महिला', 'Male': 'पुरुष', 'Prefer not to say': 'बताना नहीं चाहते',
+  'Health & Emergency': 'स्वास्थ्य और आपातकाल',
+  'Allergies and history appear in your Profile. Separate entries with commas.': 'एलर्जी और इतिहास आपकी प्रोफ़ाइल में दिखेंगे। प्रविष्टियों को अल्पविराम से अलग करें।',
+  'Allergies': 'एलर्जी', 'Emergency Contact Name': 'आपातकालीन संपर्क नाम',
+  'Emergency Contact Phone': 'आपातकालीन संपर्क फ़ोन',
+  'Skip': 'छोड़ें', 'Next': 'आगे', 'Finish': 'समाप्त करें', 'Step': 'चरण',
+  'Replay Guide': 'गाइड फिर देखें', 'Replay the first-login onboarding guide': 'पहली लॉगिन ऑनबोर्डिंग गाइड फिर देखें',
+  'Emergency Contact': 'आपातकालीन संपर्क',
+
+};
+
+const originals = new WeakMap<Node, string>();
+const attrOriginals = new WeakMap<Element, Record<string, string>>();
+
+function translateTextNode(node: Text, lang: Lang) {
+  if (!originals.has(node)) originals.set(node, node.nodeValue || '');
+  const orig = originals.get(node) || '';
+  if (lang === 'EN') { if (node.nodeValue !== orig) node.nodeValue = orig; return; }
+  const trimmed = orig.trim();
+  const hi = HI[trimmed];
+  if (hi) {
+    const next = orig.replace(trimmed, hi);
+    if (node.nodeValue !== next) node.nodeValue = next;
+  }
+}
+
+export function applyTranslations(root: ParentNode, lang: Lang) {
+  const walker = document.createTreeWalker(root as Node, NodeFilter.SHOW_TEXT);
+  const nodes: Text[] = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode as Text);
+  nodes.forEach(n => translateTextNode(n, lang));
+  (root as Element).querySelectorAll?.('[placeholder],[aria-label],[title]').forEach(el => {
+    if (!attrOriginals.has(el)) attrOriginals.set(el, {});
+    const store = attrOriginals.get(el)!;
+    ['placeholder', 'aria-label', 'title'].forEach(attr => {
+      const val = el.getAttribute(attr);
+      if (val === null) return;
+      if (!(attr in store)) store[attr] = val;
+      const orig = store[attr];
+      const next = lang === 'HI' ? (HI[orig] || orig) : orig;
+      if (val !== next) el.setAttribute(attr, next);
+    });
+  });
+}

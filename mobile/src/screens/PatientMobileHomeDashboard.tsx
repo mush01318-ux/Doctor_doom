@@ -4,13 +4,14 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors, radius } from '../theme';
 import { Avatar, Btn, Card, Pill, Progress, Toast, s, useToast } from '../components/common';
 import type { Navigate, ScreenKey } from '../navigation';
+import { tr, useLang } from '../i18n';
 
 const SERVICES: { label: string; icon: string; target: ScreenKey }[] = [
   { label: 'Book Appointment', icon: 'calendar', target: 'appointments' },
   { label: 'My Appointments', icon: 'list', target: 'appointments' },
   { label: 'Order Medicine', icon: 'medkit', target: 'medicine-store' },
   { label: 'My Orders', icon: 'bag-handle', target: 'orders' },
-  { label: 'Live Lecture', icon: 'videocam', target: 'digest' },
+  { label: 'Live Lecture', icon: 'videocam', target: 'lecture' },
   { label: 'Prescriptions', icon: 'document-text', target: 'prescriptions' },
   { label: 'Daily Activity', icon: 'fitness', target: 'digest' },
   { label: 'Course Curator', icon: 'alarm', target: 'course' },
@@ -19,6 +20,7 @@ const SERVICES: { label: string; icon: string; target: ScreenKey }[] = [
 const STAGES = ['Placed', 'Packed', 'Dispatched', 'On the Way', 'Delivered'];
 
 export default function PatientMobileHomeDashboard({ navigate }: { navigate: Navigate }) {
+  useLang();
   const toast = useToast();
   const [query, setQuery] = useState('');
   const [details, setDetails] = useState(false);
@@ -26,30 +28,30 @@ export default function PatientMobileHomeDashboard({ navigate }: { navigate: Nav
   const [guide, setGuide] = useState(false);
   const services = SERVICES.filter(x => x.label.toLowerCase().includes(query.toLowerCase()));
   return <ScrollView style={s.page} contentContainerStyle={s.content}>
-    <TextInput style={s.input} placeholder="Search doctors, medicines, guides..." value={query} onChangeText={setQuery} />
+    <TextInput style={s.input} placeholder={tr('Search doctors, medicines, guides...')} value={query} onChangeText={setQuery} />
     <Toast msg={toast.msg} />
     <Card>
-      <View style={s.between}><Text style={s.h2}>Upcoming Appointment</Text><Pill label="Confirmed" tone="green" /></View>
+      <View style={s.between}><Text style={s.h2}>{tr('Upcoming Appointment')}</Text><Pill label="Confirmed" tone="green" /></View>
       <View style={s.row}><Avatar initials="SJ" /><View style={{ flex: 1 }}><Text style={[s.body, { fontWeight: '700' }]}>Dr. Sarah Jenkins</Text><Text style={s.muted}>Cardiology Clinic • Today, 2:30 PM</Text></View></View>
       {details ? <Text style={s.muted}>ID: APPT-9041 · Cardiology Dept · Arrive 15 minutes early with your insurance card and current prescriptions.</Text> : null}
       <View style={s.row}><Btn label={details ? 'Hide Details' : 'View Details'} outline onPress={() => setDetails(!details)} />
         <Btn label="Reschedule" onPress={() => navigate('appointments')} /></View>
     </Card>
     <Card>
-      <View style={s.between}><Text style={s.h2}>Medicine Order Status</Text><Pill label={STAGES[stage]} tone="amber" /></View>
+      <View style={s.between}><Text style={s.h2}>{tr('Medicine Order Status')}</Text><Pill label={STAGES[stage]} tone="amber" /></View>
       <Text style={s.muted}>Order #CF-8924 · 3 Prescribed Items • Total $42.50</Text>
       <Progress pct={(stage + 1) * 20} />
       <View style={s.between}>{STAGES.map((x, i) => <Text key={x} style={[st.stage, i <= stage && { color: colors.teal, fontWeight: '700' }]}>{x}</Text>)}</View>
       <Btn label={stage >= 4 ? 'Delivered ✓' : 'Track Live'} onPress={() => stage < 4 ? setStage(stage + 1) : navigate('orders')} />
     </Card>
-    <Text style={s.h2}>Quick Services</Text>
-    <View style={st.grid}>{services.map(x => <Pressable key={x.label} onPress={() => navigate(x.target)} style={st.tile}>
+    <Text style={s.h2}>{tr('Quick Services')}</Text>
+    <View style={st.grid}>{services.map(x => <Pressable key={tr(x.label)} onPress={() => navigate(x.target)} style={st.tile}>
       <View style={st.tileIcon}><Ionicons name={x.icon} size={22} color={colors.primary} /></View>
-      <Text style={st.tileLabel}>{x.label}</Text></Pressable>)}
+      <Text style={st.tileLabel}>{tr(x.label)}</Text></Pressable>)}
       {services.length === 0 ? <Text style={s.muted}>No services match “{query}”.</Text> : null}</View>
     <Card>
       <View style={s.between}><Text style={s.h2}>Today's Health Tip</Text><Pill label="Updated Daily" /></View>
-      <Text style={[s.body, { fontWeight: '700' }]}>Stay Hydrated!</Text>
+      <Text style={[s.body, { fontWeight: '700' }]}>{tr('Stay Hydrated!')}</Text>
       <Text style={s.muted}>Drinking 8-10 glasses of water daily boosts cognitive function, improves skin health, and speeds up clinical recovery.</Text>
       {guide ? <Text style={s.muted}>Keep a bottle at your desk, drink a glass before each meal, and check urine colour — pale yellow means you are on track.</Text> : null}
       <Btn label={guide ? 'Hide Guide' : 'Read Full Guide'} outline onPress={() => setGuide(!guide)} />

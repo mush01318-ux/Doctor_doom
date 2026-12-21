@@ -4,11 +4,39 @@ import { Icon } from '@iconify/react';
 
 // Converted faithfully from the supplied sample UI (8-76df34fe.html); persistent header/bottom-nav/status-bar chrome stripped for the parent shell, screen title/controls kept.
 export default function Profile({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
-  const [allergies, setAllergies] = useState<{ name: string; severity: string; cls: string }[]>([
-    { name: 'Penicillin', severity: 'Severe', cls: 'bg-destructive/10 text-destructive-foreground' },
-    { name: 'Peanuts', severity: 'Moderate', cls: 'bg-orange-500/10 text-orange-600' },
-    { name: 'Sulfa Drugs', severity: 'Mild', cls: 'bg-yellow-500/10 text-yellow-600' },
-  ]);
+  // Onboarding-captured profile (localStorage) reflected here when present.
+  const saved = (() => { try { return JSON.parse(localStorage.getItem('careflow_profile') || 'null'); } catch { return null; } })();
+  const profileName: string = saved?.name || 'Alex Carter';
+  const initials = profileName.split(/\s+/).map((w: string) => w[0]).slice(0, 2).join('').toUpperCase() || 'AC';
+  const bloodGroup: string = saved?.bloodGroup || 'O-Positive';
+  const age = saved?.dob ? Math.max(0, Math.floor((Date.now() - new Date(saved.dob).getTime()) / 31557600000)) : 34;
+  const [allergies, setAllergies] = useState<{ name: string; severity: string; cls: string }[]>(
+    Array.isArray(saved?.allergies) && saved.allergies.length
+      ? saved.allergies.map((name: string) => ({ name, severity: 'Mild', cls: 'bg-yellow-500/10 text-yellow-600' }))
+      : [
+        { name: 'Penicillin', severity: 'Severe', cls: 'bg-destructive/10 text-destructive-foreground' },
+        { name: 'Peanuts', severity: 'Moderate', cls: 'bg-orange-500/10 text-orange-600' },
+        { name: 'Sulfa Drugs', severity: 'Mild', cls: 'bg-yellow-500/10 text-yellow-600' },
+      ]);
+  const [history, setHistory] = useState<{ name: string; detail: string }[]>(
+    Array.isArray(saved?.medicalHistory) && saved.medicalHistory.length
+      ? saved.medicalHistory.map((name: string) => ({ name, detail: 'Active' }))
+      : [
+        { name: 'Asthma', detail: 'Diagnosed 2018' },
+        { name: 'Hypertension', detail: 'Controlled • Active' },
+        { name: 'Appendectomy', detail: 'Surgical • 2015' },
+      ]);
+  const [historyPopup, setHistoryPopup] = useState(false);
+  const [newCondition, setNewCondition] = useState('');
+  const [newDetail, setNewDetail] = useState('');
+  const addCondition = () => {
+    const name = newCondition.trim();
+    if (!name) { toast('Enter a condition name'); return; }
+    if (history.some(h => h.name.toLowerCase() === name.toLowerCase())) { toast('Condition already listed'); return; }
+    setHistory([...history, { name, detail: newDetail.trim() || 'Active' }]);
+    setNewCondition(''); setNewDetail('');
+    toast(`${name} added to Medical History`);
+  };
   const [allergyPopup, setAllergyPopup] = useState(false);
   const [newAllergy, setNewAllergy] = useState('');
   const [newSeverity, setNewSeverity] = useState('Mild');
@@ -69,7 +97,7 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
     const label = target.closest('label') as HTMLLabelElement | null;
     if (label && label.htmlFor) {
       const text = label.innerText.replace(/\s+/g, ' ').trim();
-      if (/Confirm Appointment/.test(text)) {
+      if (/Confirm Appointment|अपॉइंटमेंट की पुष्टि करें/.test(text)) {
         const inputs = Array.from(root.querySelectorAll('input[type="text"], input[type="tel"]')) as HTMLInputElement[];
         const empty = inputs.find((i) => !i.value.trim());
         if (empty) { e.preventDefault(); toast('Please complete patient information'); empty.focus(); return; }
@@ -119,7 +147,7 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
       }
       if (pill) {
         if (/^View All$/.test(pillText)) { toast('Showing all orders'); return; }
-        if (/^(English|हिन्दी)$/.test(pillText)) { toast('App Language: English (demo)'); return; }
+        if (/^(English|हिन्दी)$/.test(pillText)) { const n = localStorage.getItem('careflow_web_lang') === 'HI' ? 'EN' : 'HI'; localStorage.setItem('careflow_web_lang', n); window.dispatchEvent(new Event('careflow-lang')); toast(n === 'HI' ? 'भाषा: हिन्दी' : 'Language: English'); return; }
         selectInGroup(pill);
         toast(pillText.split('\n')[0].slice(0, 60) || 'Selected');
         return;
@@ -141,12 +169,12 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
     const text = btn.innerText.replace(/\s+/g, ' ').trim();
     const aria = btn.getAttribute('aria-label') || '';
     if (btn.dataset.nav) { onNavigate(btn.dataset.nav); return; }
-    if (/Order Medicine/.test(text)) { onNavigate('medicine'); return; }
-    if (/Order Refill/.test(text)) { toast('Refill added to your orders'); onNavigate('orders'); return; }
-    if (/Sign in with Email/.test(text)) { onNavigate('otp'); return; }
+    if (/Order Medicine|दवा ऑर्डर करें/.test(text)) { onNavigate('medicine'); return; }
+    if (/Order Refill|रिफ़िल ऑर्डर करें/.test(text)) { toast('Refill added to your orders'); onNavigate('orders'); return; }
+    if (/Sign in with Email|ईमेल से साइन इन करें/.test(text)) { onNavigate('otp'); return; }
     if (/Face ID|Biometric/.test(text)) { toast('Biometric sign-in (demo)'); onNavigate('home'); return; }
-    if (/Continue as Guest/.test(text)) { toast('Continuing as guest'); onNavigate('home'); return; }
-    if (/Sign Out/.test(text)) { toast('Signed out'); onNavigate('login'); return; }
+    if (/Continue as Guest|अतिथि के रूप में जारी रखें/.test(text)) { toast('Continuing as guest'); onNavigate('home'); return; }
+    if (/Sign Out|साइन आउट/.test(text)) { toast('Signed out'); onNavigate('login'); return; }
     if (aria === 'Notifications') { toast('No new notifications. Appointment today at 2:30 PM.'); return; }
     if (aria === 'Edit reminder') { toast('Edit reminder opened'); return; }
     if (aria === 'Share') {
@@ -157,34 +185,34 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
     if (aria === 'Previous' || aria === 'Next') { toast(aria === 'Previous' ? 'Previous week' : 'Next week'); return; }
     const link = btn.dataset.uxmLink;
     if (link && LINK_MAP[link]) { onNavigate(LINK_MAP[link]); return; }
-    if (/Mark as Taken/.test(text)) { btn.innerText = 'Taken ✓'; toast('Marked as taken'); return; }
-    if (/Taken/.test(text)) { toast('Already marked as taken'); return; }
-    if (/Snooze/.test(text)) { toast('Reminder snoozed for 15 minutes'); return; }
-    if (/Add New Medication Course/.test(text)) { toast('Add medication course opened'); return; }
-    if (/Weekly View/.test(text)) { toast('Weekly view'); return; }
-    if (/Cancel Visit/.test(text)) { btn.innerText = 'Cancelled'; toast('Visit cancelled'); return; }
-    if (/Cancelled/.test(text)) { toast('Visit already cancelled'); return; }
+    if (/Mark as Taken|ली गई के रूप में चिह्नित करें/.test(text)) { btn.innerText = 'Taken ✓'; toast('Marked as taken'); return; }
+    if (/Taken|ली गई/.test(text)) { toast('Already marked as taken'); return; }
+    if (/Snooze|स्नूज़ करें/.test(text)) { toast('Reminder snoozed for 15 minutes'); return; }
+    if (/Add New Medication Course|नया दवा कोर्स जोड़ें/.test(text)) { toast('Add medication course opened'); return; }
+    if (/Weekly View|साप्ताहिक दृश्य/.test(text)) { toast('Weekly view'); return; }
+    if (/Cancel Visit|विज़िट रद्द करें/.test(text)) { btn.innerText = 'Cancelled'; toast('Visit cancelled'); return; }
+    if (/Cancelled|रद्द किया गया/.test(text)) { toast('Visit already cancelled'); return; }
     if (/View Summary|View Details/.test(text)) { toast('Summary opened'); return; }
     if (/Track Live|Live Map Track/.test(text)) { toast('Live tracking opened'); return; }
-    if (/Call Courier/.test(text)) { toast('Calling courier…'); return; }
+    if (/Call Courier|कूरियर को कॉल करें/.test(text)) { toast('Calling courier…'); return; }
     if (/^Reorder$/.test(text)) { btn.innerText = 'Added ✓'; toast('Items added to a new order'); return; }
-    if (/Read Full/.test(text)) { toast('Article opened'); return; }
+    if (/Read Full|पूरा लेख पढ़ें|पूरी गाइड पढ़ें/.test(text)) { toast('Article opened'); return; }
     if (/Live Lecture|Useful Tools/.test(text)) { toast(`${text} opened`); return; }
-    if (/Daily Activity/.test(text)) { onNavigate('digest'); return; }
-    if (/Instructions/.test(text)) {
+    if (/Daily Activity|दैनिक गतिविधि/.test(text)) { onNavigate('digest'); return; }
+    if (/Instructions|निर्देश/.test(text)) {
       const card = btn.closest('div[class*="rounded-xl"]');
       const name = card?.querySelector('h3')?.innerText || 'Prescription';
       toast(`${name}: follow the dosage on the label`);
       return;
     }
-    if (/^(Active|Past & Expired)$/.test(text)) {
+    if (/^(Active|Past & Expired|सक्रिय|पुराने और समाप्त)$/.test(text)) {
       selectInGroup(btn);
       const cards = Array.from(root.querySelectorAll('h3')).map((h) => h.closest('div[class*="rounded-xl"]') as HTMLElement | null).filter(Boolean) as HTMLElement[];
       cards.forEach((c) => {
         const expired = /Expired/.test(c.innerText);
-        c.style.display = (text === 'Active' ? !expired : expired) ? '' : 'none';
+        c.style.display = ((text === 'Active' || text === 'सक्रिय') ? !expired : expired) ? '' : 'none';
       });
-      toast(text === 'Active' ? 'Showing active prescriptions' : 'Showing past & expired prescriptions');
+      toast((text === 'Active' || text === 'सक्रिय') ? 'Showing active prescriptions' : 'Showing past & expired prescriptions');
       return;
     }
     if (/^\d+$/.test(text)) { // like button
@@ -200,7 +228,7 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
   };
   const handleInput = (e: FormEvent<HTMLDivElement>) => {
     const input = e.target as HTMLInputElement;
-    if (!/search/i.test(input.placeholder || '')) return;
+    if (!/search|खोज/i.test(input.placeholder || '')) return;
     const q = input.value.trim().toLowerCase();
     const root = e.currentTarget;
     const candidates = Array.from(root.querySelectorAll('div[class*="bg-card"][class*="rounded"]')) as HTMLElement[];
@@ -222,28 +250,29 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
   <div className="flex-1 overflow-y-auto pb-24">
     {/* Profile Header */}
     <div className="bg-card px-5 pt-4 pb-6 border-b border-border shadow-sm">
-      <div className="flex items-center justify-between mb-4">
+      <div className="mb-4">
         <h1 className="text-lg font-heading font-bold text-foreground">My Profile</h1>
-        <button data-uxm-link="Patient Mobile Login Options" className="text-xs font-bold text-destructive hover:underline flex items-center gap-1">
-          <Icon icon="lucide:log-out" className="text-sm" />
-          <span>Sign Out</span>
-        </button>
       </div>
 
       {/* Patient Identity Card */}
       <div className="flex items-center gap-4">
+
         <div className="w-16 h-16 rounded-full border-2 border-primary bg-accent flex items-center justify-center relative shadow-md">
-          <span className="text-xl font-bold text-accent-foreground">AC</span>
+          <span className="text-xl font-bold text-accent-foreground">{initials}</span>
           <span className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-tertiary rounded-full border-2 border-card"></span>
         </div>
         <div className="space-y-1">
-          <h2 className="text-base font-heading font-bold text-foreground">Alex Carter</h2>
+          <h2 className="text-base font-heading font-bold text-foreground">{profileName}</h2>
           <p className="text-xs text-muted-foreground font-medium">Patient ID: PAT-9041</p>
           <div className="flex items-center gap-2">
-            <span className="bg-primary/10 text-primary-foreground text-[9px] font-bold px-2 py-0.5 rounded-full">Blood Type: O-Positive</span>
-            <span className="bg-secondary/10 text-secondary-foreground text-[9px] font-bold px-2 py-0.5 rounded-full">Age: 34</span>
+            <span className="bg-primary/10 text-primary-foreground text-[9px] font-bold px-2 py-0.5 rounded-full">Blood Type: {bloodGroup}</span>
+            <span className="bg-secondary/10 text-secondary-foreground text-[9px] font-bold px-2 py-0.5 rounded-full">Age: {age}</span>
           </div>
         </div>
+        <button data-uxm-link="Patient Mobile Login Options" aria-label="Sign Out" className="ml-auto shrink-0 text-xs font-bold text-destructive border border-border rounded-full px-3 py-1.5 hover:bg-destructive/10 flex items-center gap-1 cursor-pointer">
+          <Icon icon="lucide:log-out" className="text-sm" />
+          <span>Sign Out</span>
+        </button>
       </div>
     </div>
 
@@ -251,9 +280,9 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
     <div className="px-5 mt-5">
       <div className="grid grid-cols-3 gap-3">
         <div className="bg-card border border-border rounded-xl p-3 text-center shadow-sm">
-          <Icon icon="lucide:activity" className="text-lg text-primary mb-1" />
-          <p className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">Heart Rate</p>
-          <p className="text-sm font-bold text-foreground mt-0.5">72 bpm</p>
+          <Icon icon="lucide:calendar" className="text-lg text-primary mb-1" />
+          <p className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">Next Visit</p>
+          <p className="text-sm font-bold text-foreground mt-0.5">Today 2:30 PM</p>
         </div>
         <div className="bg-card border border-border rounded-xl p-3 text-center shadow-sm">
           <Icon icon="lucide:scale" className="text-lg text-secondary mb-1" />
@@ -292,6 +321,20 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
       </div>
     </div>
 
+    {saved?.emergencyName && (
+      <div className="px-5 mt-5">
+        <div className="bg-card border border-border rounded-xl p-3.5 shadow-sm flex items-center gap-3">
+          <div className="w-8 h-8 rounded-lg bg-destructive/10 text-destructive flex items-center justify-center shrink-0">
+            <Icon icon="lucide:phone" className="text-base" />
+          </div>
+          <div>
+            <p className="text-xs font-bold text-foreground">Emergency Contact</p>
+            <p className="text-[10px] text-muted-foreground">{saved.emergencyName}{saved.emergencyPhone ? ` • ${saved.emergencyPhone}` : ''}</p>
+          </div>
+        </div>
+      </div>
+    )}
+
     {/* Account, Clinical & App Settings List */}
     <div className="px-5 mt-6 space-y-5">
       {/* Section 1: Clinical Documents */}
@@ -318,7 +361,7 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
                 <Icon icon="lucide:shield" className="text-base" />
               </div>
               <div>
-                <p className="text-xs font-bold text-foreground">Vaccine Passport</p>
+                <p className="text-xs font-bold text-foreground">Vaccination Record</p>
                 <p className="text-[10px] text-muted-foreground">3 Registered Doses • Verified</p>
               </div>
             </div>
@@ -327,60 +370,38 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
         </div>
       </div>
 
-      {/* Section 1.5: Allergies & Medical History */}
+      {/* Section 1.5: Allergies & Medical History — buttons only, details in popups */}
       <div className="space-y-2.5">
         <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Allergies &amp; Medical History</h3>
-        <div className="bg-card border border-border rounded-xl p-4 space-y-4 shadow-sm">
-          {/* Allergies List — tap to open popup */}
-          <div className="cursor-pointer" role="button" aria-label="View Active Allergies"
-            onClick={(e) => { e.stopPropagation(); setAllergyPopup(true); }}>
-            <div className="flex items-center gap-2 mb-2">
-              <Icon icon="lucide:circle-alert" className="text-destructive text-sm" />
-              <h4 className="text-xs font-bold text-foreground">Active Allergies</h4>
-              <Icon icon="lucide:chevron-right" className="text-sm text-muted-foreground ml-auto" />
+        <div className="bg-card border border-border rounded-xl divide-y divide-border shadow-sm overflow-hidden">
+          <button type="button" aria-label="View Active Allergies"
+            onClick={(e) => { e.stopPropagation(); setAllergyPopup(true); }}
+            className="w-full text-left p-3.5 flex items-center justify-between hover:bg-muted/10 transition-colors cursor-pointer">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-destructive/10 text-destructive flex items-center justify-center">
+                <Icon icon="lucide:circle-alert" className="text-base" />
+              </div>
+              <div>
+                <p className="text-xs font-bold text-foreground">Active Allergies</p>
+                <p className="text-[10px] text-muted-foreground">Tap to view and manage</p>
+              </div>
             </div>
-            <div className="flex flex-wrap gap-1.5">
-              {allergies.map(a => (
-                <span key={a.name} className={`${a.cls} text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1`}>
-                  {a.name} <span className="text-[8px] opacity-75">({a.severity})</span>
-                </span>
-              ))}
-              {allergies.length === 0 && <span className="text-[10px] text-muted-foreground">No active allergies</span>}
+            <Icon icon="lucide:chevron-right" className="text-sm text-muted-foreground" />
+          </button>
+          <button type="button" aria-label="View Medical History"
+            onClick={(e) => { e.stopPropagation(); setHistoryPopup(true); }}
+            className="w-full text-left p-3.5 flex items-center justify-between hover:bg-muted/10 transition-colors cursor-pointer">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center">
+                <Icon icon="lucide:activity" className="text-base" />
+              </div>
+              <div>
+                <p className="text-xs font-bold text-foreground">Medical History</p>
+                <p className="text-[10px] text-muted-foreground">Tap to view and manage</p>
+              </div>
             </div>
-          </div>
-          
-          <hr className="border-border" />
-
-          {/* Medical History */}
-          <div>
-            <div className="flex items-center gap-2 mb-2">
-              <Icon icon="lucide:activity" className="text-secondary text-sm" />
-              <h4 className="text-xs font-bold text-foreground">Diagnosed Conditions</h4>
-            </div>
-            <ul className="space-y-2">
-              <li className="flex justify-between items-center text-[11px]">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 bg-secondary rounded-full"></span>
-                  <span className="font-medium text-foreground">Asthma</span>
-                </div>
-                <span className="text-muted-foreground">Diagnosed 2018</span>
-              </li>
-              <li className="flex justify-between items-center text-[11px]">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 bg-secondary rounded-full"></span>
-                  <span className="font-medium text-foreground">Hypertension</span>
-                </div>
-                <span className="text-muted-foreground">Controlled • Active</span>
-              </li>
-              <li className="flex justify-between items-center text-[11px]">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 bg-secondary rounded-full"></span>
-                  <span className="font-medium text-foreground">Appendectomy</span>
-                </div>
-                <span className="text-muted-foreground">Surgical • 2015</span>
-              </li>
-            </ul>
-          </div>
+            <Icon icon="lucide:chevron-right" className="text-sm text-muted-foreground" />
+          </button>
         </div>
       </div>
 
@@ -398,6 +419,18 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
               <div>
                 <p className="text-xs font-bold text-foreground">Settings &amp; Preferences</p>
                 <p className="text-[10px] text-muted-foreground">Notifications, biometrics, language, HIPAA settings</p>
+              </div>
+            </div>
+            <Icon icon="lucide:chevron-right" className="text-sm text-muted-foreground" />
+          </button>
+          <button data-nav="query" className="w-full text-left p-3.5 flex items-center justify-between hover:bg-muted/10 transition-colors cursor-pointer">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center">
+                <Icon icon="lucide:message-circle" className="text-base" />
+              </div>
+              <div>
+                <p className="text-xs font-bold text-foreground">Raise Query with Staff</p>
+                <p className="text-[10px] text-muted-foreground">Message the clinic support team</p>
               </div>
             </div>
             <Icon icon="lucide:chevron-right" className="text-sm text-muted-foreground" />
@@ -461,6 +494,53 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
             <option>Mild</option><option>Moderate</option><option>Severe</option>
           </select>
           <button onClick={addAllergy}
+            className="bg-primary text-primary-foreground text-xs font-bold px-4 py-2.5 rounded-xl cursor-pointer hover:opacity-90 transition-opacity shrink-0">
+            Add
+          </button>
+        </div>
+      </div>
+    </div>
+  )}
+  {historyPopup && (
+    <div className="fixed inset-0 z-[70] bg-black/50 flex items-center justify-center p-5"
+      onClick={(e) => { e.stopPropagation(); setHistoryPopup(false); }}>
+      <div className="relative w-full max-w-[380px] bg-card border border-border rounded-2xl shadow-lg p-5"
+        onClick={(e) => e.stopPropagation()}>
+        <button aria-label="Close" onClick={() => setHistoryPopup(false)}
+          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-muted flex items-center justify-center cursor-pointer hover:bg-accent transition-colors">
+          <Icon icon="lucide:x" className="text-base" />
+        </button>
+        <div className="flex items-center gap-2 mb-3 pr-10">
+          <Icon icon="lucide:activity" className="text-secondary text-base" />
+          <h4 className="text-sm font-heading font-bold text-foreground">Medical History</h4>
+        </div>
+        <ul className="space-y-2 mb-4">
+          {history.map(h => (
+            <li key={h.name} className="flex items-center justify-between gap-2 text-[11px]">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <span className="w-1.5 h-1.5 bg-secondary rounded-full shrink-0"></span>
+                <span className="font-medium text-foreground">{h.name}</span>
+                <span className="text-muted-foreground truncate">{h.detail}</span>
+              </div>
+              <button aria-label={`Remove ${h.name}`}
+                onClick={() => { setHistory(history.filter(x => x.name !== h.name)); toast(`${h.name} removed`); }}
+                className="w-6 h-6 rounded-full bg-muted flex items-center justify-center cursor-pointer hover:bg-destructive/10 hover:text-destructive transition-colors shrink-0">
+                <Icon icon="lucide:x" className="text-xs" />
+              </button>
+            </li>
+          ))}
+          {history.length === 0 && <li className="text-xs text-muted-foreground">No medical history recorded</li>}
+        </ul>
+        <div className="flex gap-2">
+          <input value={newCondition} onChange={(e) => setNewCondition(e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Enter') addCondition(); }}
+            placeholder="Add condition" aria-label="New condition"
+            className="flex-1 min-w-0 bg-muted border border-border rounded-xl px-3 py-2.5 text-xs text-foreground outline-none focus:border-primary" />
+          <input value={newDetail} onChange={(e) => setNewDetail(e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Enter') addCondition(); }}
+            placeholder="Detail (e.g. 2024)" aria-label="Condition detail"
+            className="w-28 min-w-0 bg-muted border border-border rounded-xl px-3 py-2.5 text-xs text-foreground outline-none focus:border-primary" />
+          <button onClick={addCondition}
             className="bg-primary text-primary-foreground text-xs font-bold px-4 py-2.5 rounded-xl cursor-pointer hover:opacity-90 transition-opacity shrink-0">
             Add
           </button>

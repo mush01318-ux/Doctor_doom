@@ -17,11 +17,14 @@ export default function Otp({ onNavigate, toast }: { onNavigate: (s: string) => 
     const t = window.setTimeout(() => setSeconds((s) => s - 1), 1000);
     return () => window.clearTimeout(t);
   }, [seconds]);
+  const afterLogin = () => {
+    toast('Signed in');
+    // First OTP login shows the onboarding guide once; returning logins go
+    // straight Home. Replay anytime from Settings.
+    onNavigate(localStorage.getItem('careflow_onboarded') === '1' ? 'home' : 'onboarding');
+  };
   const complete = (next: string[]) => {
-    if (next.every((d) => d)) {
-      toast('Signed in');
-      onNavigate('home');
-    }
+    if (next.every((d) => d)) afterLogin();
   };
   const setDigit = (i: number, v: string) => {
     const d = v.replace(/\D/g, '');
@@ -43,8 +46,7 @@ export default function Otp({ onNavigate, toast }: { onNavigate: (s: string) => 
   };
   const verify = () => {
     if (digits.some((d) => !d)) { setError('Please enter the complete 6-digit OTP.'); return; }
-    toast('Signed in');
-    onNavigate('home');
+    afterLogin();
   };
   const resend = () => {
     setSeconds(30);

@@ -4,6 +4,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors } from '../theme';
 import { Btn, Card, Header, Pill, Progress, Toast, s, useToast } from '../components/common';
 import type { Navigate } from '../navigation';
+import { tr, useLang } from '../i18n';
 
 const METRICS = [
   { icon: 'flame' as const, label: 'Calories', value: '450', unit: 'kcal', pct: 75, goal: 'Goal: 600' },
@@ -15,6 +16,7 @@ const ARTICLES = [
   { tag: 'Nutrition Tips', author: 'Nutritionist Team', when: 'Yesterday', title: 'The Power of Whole Foods: Building Balanced Meals', body: 'A balanced meal is essential for sustainable metabolic recovery. Learn how to incorporate essential fatty acids, clean proteins, and complex carbohydrates into your daily diet easily.', likes: 108 },
 ];
 export default function DailyDigest({ navigate }: { navigate: Navigate }) {
+  useLang();
   const toast = useToast();
   const [claimed, setClaimed] = useState(false);
   const [liked, setLiked] = useState<number[]>([]);
@@ -23,25 +25,25 @@ export default function DailyDigest({ navigate }: { navigate: Navigate }) {
     <Header title="Daily Digest" sub="Your personalized wellness & clinical feed" />
     <Toast msg={toast.msg} />
     <Card>
-      <View style={s.between}><View><Text style={s.h2}>Daily Activity</Text><Text style={s.small}>Vitals synced 5 mins ago</Text></View><Pill label="On Track" tone="green" /></View>
+      <View style={s.between}><View><Text style={s.h2}>{tr('Daily Activity')}</Text><Text style={s.small}>Vitals synced 5 mins ago</Text></View><Pill label="On Track" tone="green" /></View>
       <View style={s.row}><Ionicons name="footsteps" size={30} color={colors.teal} />
-        <Text style={{ fontSize: 34, fontWeight: '800', color: colors.text }}>8,420</Text><Text style={s.muted}>Steps</Text></View>
+        <Text style={{ fontSize: 34, fontWeight: '800', color: colors.text }}>8,420</Text><Text style={s.muted}>{tr('Steps')}</Text></View>
       <Progress pct={84} /><Text style={s.small}>Goal: 10,000 steps</Text>
-      <View style={s.row}>{METRICS.map(m => <View key={m.label} style={st.metric}>
+      <View style={s.row}>{METRICS.map(m => <View key={tr(m.label)} style={st.metric}>
         <Ionicons name={m.icon} size={18} color={colors.primary} />
         <Text style={st.metricVal}>{m.value} <Text style={s.small}>{m.unit}</Text></Text>
-        <Text style={s.small}>{m.label} · {m.pct}%</Text><Progress pct={m.pct} color={colors.primary} /><Text style={s.small}>{m.goal}</Text>
+        <Text style={s.small}>{tr(m.label)} · {m.pct}%</Text><Progress pct={m.pct} color={colors.primary} /><Text style={s.small}>{m.goal}</Text>
       </View>)}</View>
     </Card>
-    <Text style={s.h2}>Special Promotions</Text>
+    <Text style={s.h2}>{tr('Special Promotions')}</Text>
     <Card style={{ backgroundColor: colors.teal }}>
       <Pill label="Exclusive Offer" tone="green" />
-      <Text style={{ color: '#fff', fontSize: 18, fontWeight: '800' }}>Free Virtual Nutrition Consultation</Text>
+      <Text style={{ color: '#fff', fontSize: 18, fontWeight: '800' }}>{tr('Free Virtual Nutrition Consultation')}</Text>
       <Text style={{ color: colors.tealLight }}>Claim your complimentary 1-on-1 nutrition assessment with our clinical experts this week.</Text>
       <View style={s.between}><Text style={{ color: colors.tealLight, fontSize: 12 }}>Expires in 3 days</Text></View>
       <Btn label={claimed ? 'Voucher Claimed ✓' : 'Claim Voucher'} outline onPress={() => { setClaimed(true); toast.show('Voucher claimed — check your clinical inbox to book.'); }} />
     </Card>
-    <Text style={s.h2}>Latest Updates & Articles</Text>
+    <Text style={s.h2}>{tr('Latest Updates & Articles')}</Text>
     {ARTICLES.map((a, i) => <Card key={a.title}>
       <Pill label={a.tag} />
       <Text style={s.small}>{a.author} • {a.when}</Text>

@@ -4,6 +4,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors, radius } from '../theme';
 import { Avatar, Btn, Card, Header, Pill, Toast, s, useToast } from '../components/common';
 import type { Navigate } from '../navigation';
+import { tr, useLang } from '../i18n';
 
 type Appt = { id: string; status: string; initials: string; doctor: string; dept: string; date: string; time: string; group: 'Upcoming'|'Completed'|'Cancelled' };
 const INITIAL: Appt[] = [
@@ -17,6 +18,7 @@ const SLOTS = ['09:00 AM','10:30 AM','11:00 AM','02:00 PM','03:30 PM','04:00 PM'
 const REASONS = ['Routine Cardiovascular Checkup','Chest Pain / Discomfort Evaluation','Prescription Renewal','Follow-up Consultation'];
 
 export default function PatientMobileAppointments({ navigate }: { navigate: Navigate }) {
+  useLang();
   const toast = useToast();
   const [mode, setMode] = useState<'list'|'book'>('list');
   const [tab, setTab] = useState<'Upcoming'|'Completed'|'Cancelled'>('Upcoming');
@@ -36,12 +38,12 @@ export default function PatientMobileAppointments({ navigate }: { navigate: Navi
     <Header title={mode === 'list' ? 'My Appointments' : 'Book Appointment'}
       sub={mode === 'list' ? 'Track and manage your scheduled clinic visits' : 'Secure clinic reservation in 3 steps'} />
     <View style={st.seg}>{(['list','book'] as const).map(m => <Pressable key={m} onPress={() => setMode(m)} style={[st.segBtn, mode === m && st.segOn]}>
-      <Text style={[st.segText, mode === m && { color: '#fff' }]}>{m === 'list' ? 'My Appointments' : 'Book Appointment'}</Text></Pressable>)}</View>
+      <Text style={[st.segText, mode === m && { color: '#fff' }]}>{tr(m === 'list' ? 'My Appointments' : 'Book Appointment')}</Text></Pressable>)}</View>
     <Toast msg={toast.msg} />
     {mode === 'list' ? <>
       <Card style={{ backgroundColor: colors.primary }}>
-        <Text style={{ color: '#fff', fontSize: 17, fontWeight: '800' }}>Need a checkup?</Text>
-        <Text style={{ color: colors.primaryLight }}>Schedule a new consultation with our specialists</Text>
+        <Text style={{ color: '#fff', fontSize: 17, fontWeight: '800' }}>{tr('Need a checkup?')}</Text>
+        <Text style={{ color: colors.primaryLight }}>{tr('Schedule a new consultation with our specialists')}</Text>
         <Btn label="New Appointment" outline onPress={() => setMode('book')} />
       </Card>
       <View style={st.seg}>{(['Upcoming','Completed','Cancelled'] as const).map(t => <Pressable key={t} onPress={() => setTab(t)} style={[st.segBtn, tab === t && st.segOn]}>
@@ -61,24 +63,24 @@ export default function PatientMobileAppointments({ navigate }: { navigate: Navi
       </Card>)}
       {appts.filter(a => a.group === tab).length === 0 ? <Text style={s.muted}>No {tab.toLowerCase()} appointments.</Text> : null}
     </> : <>
-      <Text style={s.h2}>1. Select Clinician</Text>
+      <Text style={s.h2}>{tr('1. Select Clinician')}</Text>
       <Card><View style={s.row}><Avatar initials="SJ" size={56} /><View style={{ flex: 1 }}>
-        <Text style={[s.body, { fontWeight: '700' }]}>Dr. Sarah Jenkins</Text><Text style={s.muted}>Cardiology</Text>
+        <Text style={[s.body, { fontWeight: '700' }]}>Dr. Sarah Jenkins</Text><Text style={s.muted}>{tr('Cardiology')}</Text>
         <Text style={s.small}>MD, FACC · 12 Years Experience</Text>
         <Text style={s.small}>⭐ 4.9 (240 verified reviews)</Text></View><Ionicons name="checkmark-circle" size={24} color={colors.teal} /></View></Card>
-      <Text style={s.h2}>2. Choose Date & Time</Text>
+      <Text style={s.h2}>{tr('2. Choose Date & Time')}</Text>
       <Card><Text style={[s.body, { fontWeight: '700' }]}>October 2024</Text>
         <View style={s.row}>{DAYS.map(([d, n]) => <Pressable key={n} onPress={() => setDay(n)} style={[st.day, day === n && st.dayOn]}>
           <Text style={[st.dayText, day === n && { color: '#fff' }]}>{d}</Text><Text style={[st.dayNum, day === n && { color: '#fff' }]}>{n}</Text></Pressable>)}</View>
-        <Text style={s.label}>Available Slots (Tomorrow)</Text>
+        <Text style={s.label}>{tr('Available Slots (Tomorrow)')}</Text>
         <View style={st.wrap}>{SLOTS.map(x => <Pressable key={x} onPress={() => setSlot(x)} style={[st.slot, slot === x && st.dayOn]}>
           <Text style={[st.slotText, slot === x && { color: '#fff' }]}>{x}</Text></Pressable>)}</View></Card>
-      <Text style={s.h2}>3. Patient Information</Text>
+      <Text style={s.h2}>{tr('3. Patient Information')}</Text>
       <Card>
-        <View><Text style={s.label}>Patient Full Name</Text><TextInput style={s.input} value={name} onChangeText={setName} /></View>
-        <View><Text style={s.label}>Reason for Visit</Text><View style={st.wrap}>{REASONS.map(r => <Pressable key={r} onPress={() => setReason(r)} style={[st.slot, reason === r && st.dayOn]}>
+        <View><Text style={s.label}>{tr('Patient Full Name')}</Text><TextInput style={s.input} value={name} onChangeText={setName} /></View>
+        <View><Text style={s.label}>{tr('Reason for Visit')}</Text><View style={st.wrap}>{REASONS.map(r => <Pressable key={r} onPress={() => setReason(r)} style={[st.slot, reason === r && st.dayOn]}>
           <Text style={[st.slotText, reason === r && { color: '#fff' }]}>{r}</Text></Pressable>)}</View></View>
-        <View><Text style={s.label}>Contact Phone Number</Text>
+        <View><Text style={s.label}>{tr('Contact Phone Number')}</Text>
           <TextInput style={s.input} value={phone} onChangeText={setPhone} placeholder="+1 555 010 2030" keyboardType="phone-pad" /></View>
         <Text style={s.small}><Text style={{ fontWeight: '700' }}>Cancellation Policy:</Text> Rescheduling or cancelling is permitted up to 4 hours before the appointment. Late actions may incur a clinic service fee.</Text>
         {error ? <Text style={{ color: colors.red, fontSize: 13 }}>{error}</Text> : null}

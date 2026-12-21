@@ -4,6 +4,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors, radius } from '../theme';
 import { Btn, Card, Header, Pill, Toast, s, useToast } from '../components/common';
 import type { Navigate } from '../navigation';
+import { tr, useLang } from '../i18n';
 
 type Rx = { name: string; kind: string; status: 'Active' | 'Expired'; dose: string; doctor: string; issued: string; refills: string; instructions: string };
 const RX: Rx[] = [
@@ -13,6 +14,7 @@ const RX: Rx[] = [
 ];
 
 export default function PrescriptionHistory({ navigate }: { navigate: Navigate }) {
+  useLang();
   const toast = useToast();
   const [tab, setTab] = useState<'Active' | 'Past & Expired'>('Active');
   const [query, setQuery] = useState('');

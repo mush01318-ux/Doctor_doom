@@ -4,8 +4,10 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors } from '../theme';
 import { Brand, Btn, LangPill, s } from '../components/common';
 import type { Navigate } from '../navigation';
+import { tr, useLang } from '../i18n';
 
 export default function SplashScreen({ navigate }: { navigate: Navigate }) {
+  useLang();
   return <ScrollView style={s.page} contentContainerStyle={st.wrap}>
     <View style={st.blob} /><View style={st.blob2} />
     <View style={s.between}><Text style={{ fontWeight: '600' }}>09:41</Text>
@@ -13,7 +15,7 @@ export default function SplashScreen({ navigate }: { navigate: Navigate }) {
     <View style={st.center}>
       <View style={s.row}><Brand /><LangPill /></View>
       <View style={st.hero}><Ionicons name="medkit" size={110} color={colors.primary} /></View>
-      <Text style={st.title}>Your Trusted Clinical Companion</Text>
+      <Text style={st.title}>{tr('Your Trusted Clinical Companion')}</Text>
       <Text style={st.sub}>Book appointments, order prescriptions, track health metrics, and connect with your clinic seamlessly.</Text>
     </View>
     <Btn label="Get Started  →" onPress={() => navigate('login')} />
