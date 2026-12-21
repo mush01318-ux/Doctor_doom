@@ -92,9 +92,11 @@ export default function PatientMobileAppointments({ navigate, guideHighlight }: 
         <View style={s.row}><Btn label="Cancel" outline onPress={() => setMode('list')} /><Btn label="Confirm Appointment" onPress={confirm} /></View>
       </Card>
     </>}
+    <View style={st.endLine} />
   </ScrollView>;
 }
 const st = StyleSheet.create({
+  endLine: { width: '80%', height: 1, alignSelf: 'center', backgroundColor: colors.border, opacity: 0.7, marginVertical: 24 },
   seg: { flexDirection: 'row', backgroundColor: colors.inputBg, borderRadius: radius.md, padding: 4, gap: 4 },
   segBtn: { flex: 1, paddingVertical: 9, borderRadius: 12, alignItems: 'center' },
   segOn: { backgroundColor: colors.primary },

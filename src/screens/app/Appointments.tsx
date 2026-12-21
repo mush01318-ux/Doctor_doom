@@ -529,6 +529,9 @@ export default function Appointments({ onNavigate, toast }: { onNavigate: (s: st
     </div>
   </div>
 
+  {/* End of content */}
+  <div aria-hidden="true" className="mx-auto my-6 h-px w-[80vw] max-w-[80%] bg-border/70" />
+
   </div>
     </div>
   );
