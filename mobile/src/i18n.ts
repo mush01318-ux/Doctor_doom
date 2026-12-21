@@ -132,7 +132,7 @@ export const HI: Record<string, string> = {
   'Nutrition for Diabetes Care': 'मधुमेह देखभाल के लिए पोषण',
   'Understanding Your Lab Reports': 'अपनी लैब रिपोर्ट समझें',
   // Raise Query with Staff
-  'Raise Query with Staff': 'स्टाफ से प्रश्न पूछें', 'Message the clinic support team': 'क्लिनिक सहायता टीम को संदेश भेजें',
+  'Ask Staff': 'स्टाफ से पूछें', 'Raise Query with Staff': 'स्टाफ से प्रश्न पूछें', 'Message the clinic support team': 'क्लिनिक सहायता टीम को संदेश भेजें',
   'New Query': 'नया प्रश्न', 'Category': 'श्रेणी', 'Subject': 'विषय', 'Message': 'संदेश',
   'Brief subject': 'संक्षिप्त विषय', 'Describe your query': 'अपना प्रश्न बताएँ',
   'Submit Query': 'प्रश्न भेजें', 'My Queries': 'मेरे प्रश्न', 'Open': 'खुला', 'Replied': 'उत्तर दिया गया',

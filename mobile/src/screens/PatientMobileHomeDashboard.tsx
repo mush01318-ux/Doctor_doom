@@ -13,6 +13,7 @@ const SERVICES: { label: string; icon: string; target: ScreenKey }[] = [
   { label: 'Order Medicine', icon: 'medkit', target: 'medicine-store' },
   { label: 'My Orders', icon: 'bag-handle', target: 'orders' },
   { label: 'Live Lecture', icon: 'videocam', target: 'lecture' },
+  { label: 'Ask Staff', icon: 'chatbubble-ellipses', target: 'query' },
   { label: 'Prescriptions', icon: 'document-text', target: 'prescriptions' },
   { label: 'Daily Activity', icon: 'fitness', target: 'digest' },
   { label: 'Course Curator', icon: 'alarm', target: 'course' },
@@ -53,7 +54,7 @@ export default function PatientMobileHomeDashboard({ navigate }: { navigate: Nav
     </Card>
     <Card>
       <View style={s.between}><Text style={s.h2}>{tr('Medicine Order Status')}</Text><Pill label={STAGES[stage]} tone="amber" /></View>
-      <Text style={s.muted}>Order #CF-8924 · 3 Prescribed Items • Total $42.50</Text>
+      <Text style={s.muted}>Order #CF-8924 · 3 Prescribed Items • Total ₹425</Text>
       <Progress pct={(stage + 1) * 20} />
       <View style={s.between}>{STAGES.map((x, i) => <Text key={x} style={[st.stage, i <= stage && { color: colors.teal, fontWeight: '700' }]}>{x}</Text>)}</View>
       <Btn label={stage >= 4 ? 'Delivered ✓' : 'Track Live'} onPress={() => stage < 4 ? setStage(stage + 1) : navigate('orders')} />

@@ -31,12 +31,12 @@ export default function WebPricing({ onNavigate, toast }: { onNavigate: (s: stri
               <div>
                 <h3 className="font-heading font-bold text-xl text-foreground">Pay-As-You-Go</h3>
                 <p className="text-sm font-sans text-muted-foreground mt-1">Basic digital-only access</p>
-                <div className="mt-4 flex items-baseline gap-1"><span className="text-4xl sm:text-5xl font-heading font-extrabold text-foreground">$0</span><span className="text-sm font-sans text-muted-foreground">/ month</span></div>
+                <div className="mt-4 flex items-baseline gap-1"><span className="text-4xl sm:text-5xl font-heading font-extrabold text-foreground">₹0</span><span className="text-sm font-sans text-muted-foreground">/ month</span></div>
               </div>
               <p className="text-xs font-sans text-muted-foreground leading-relaxed text-pretty">Best for patients with existing comprehensive insurance who only need seasonal checkups or occasional clinical consultations.</p>
               <ul className="space-y-4 font-sans text-sm text-muted-foreground border-t border-border/60 pt-6">
                 <li className="flex items-center gap-3"><Icon icon="lucide:check" className="text-primary text-lg" /> Portal &amp; Health Feed Access</li>
-                <li className="flex items-center gap-3"><Icon icon="lucide:check" className="text-primary text-lg" /> Pay-per-visit Telehealth ($75/visit)</li>
+                <li className="flex items-center gap-3"><Icon icon="lucide:check" className="text-primary text-lg" /> Pay-per-visit Telehealth (₹499/visit)</li>
                 <li className="flex items-center gap-3"><Icon icon="lucide:check" className="text-primary text-lg" /> Secure Digital Health Records</li>
               </ul>
               <button className="w-full py-3.5 rounded-xl border border-border font-sans font-bold text-foreground hover:bg-muted hover:border-muted-foreground/30 transition-all mt-auto" data-uxm-link="Patient Mobile Login Options" onClick={() => onNavigate('app')}>Register Free Account</button>
@@ -47,7 +47,7 @@ export default function WebPricing({ onNavigate, toast }: { onNavigate: (s: stri
               <div>
                 <h3 className="font-heading font-bold text-xl text-foreground">CareFlow Premium</h3>
                 <p className="text-sm font-sans text-muted-foreground mt-1">Direct primary care membership</p>
-                <div className="mt-4 flex items-baseline gap-1"><span className="text-4xl sm:text-5xl font-heading font-extrabold text-foreground">$49</span><span className="text-sm font-sans text-muted-foreground">/ month</span></div>
+                <div className="mt-4 flex items-baseline gap-1"><span className="text-4xl sm:text-5xl font-heading font-extrabold text-foreground">₹499</span><span className="text-sm font-sans text-muted-foreground">/ month</span></div>
               </div>
               <p className="text-xs font-sans text-muted-foreground leading-relaxed text-pretty">Our gold standard plan. Includes unlimited virtual urgent care, priority appointments, and enhanced wellness telemetry monitoring.</p>
               <ul className="space-y-4 font-sans text-sm text-muted-foreground border-t border-border/60 pt-6">
@@ -63,7 +63,7 @@ export default function WebPricing({ onNavigate, toast }: { onNavigate: (s: stri
               <div>
                 <h3 className="font-heading font-bold text-xl text-foreground">CareFlow Family</h3>
                 <p className="text-sm font-sans text-muted-foreground mt-1">Complete family wellness coverage</p>
-                <div className="mt-4 flex items-baseline gap-1"><span className="text-4xl sm:text-5xl font-heading font-extrabold text-foreground">$119</span><span className="text-sm font-sans text-muted-foreground">/ month</span></div>
+                <div className="mt-4 flex items-baseline gap-1"><span className="text-4xl sm:text-5xl font-heading font-extrabold text-foreground">₹999</span><span className="text-sm font-sans text-muted-foreground">/ month</span></div>
               </div>
               <p className="text-xs font-sans text-muted-foreground leading-relaxed text-pretty">Comprehensive clinical care for up to 4 family members, with dedicated pediatric specialists and annual in-person physicals.</p>
               <ul className="space-y-4 font-sans text-sm text-muted-foreground border-t border-border/60 pt-6">

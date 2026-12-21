@@ -119,7 +119,7 @@ export const HI: Record<string, string> = {
   'LIVE': 'लाइव', 'Join Live': 'लाइव जुड़ें', 'Remind Me': 'मुझे याद दिलाएँ', 'Reminder Set ✓': 'अनुस्मारक सेट ✓',
   'Live now': 'अभी लाइव',
   // Raise Query with Staff
-  'Raise Query with Staff': 'स्टाफ से प्रश्न पूछें', 'Message the clinic support team': 'क्लिनिक सहायता टीम को संदेश भेजें',
+  'Ask Staff': 'स्टाफ से पूछें', 'Raise Query with Staff': 'स्टाफ से प्रश्न पूछें', 'Message the clinic support team': 'क्लिनिक सहायता टीम को संदेश भेजें',
   'New Query': 'नया प्रश्न', 'Category': 'श्रेणी', 'Subject': 'विषय', 'Message': 'संदेश',
   'Brief subject': 'संक्षिप्त विषय', 'Describe your query': 'अपना प्रश्न बताएँ',
   'Submit Query': 'प्रश्न भेजें', 'My Queries': 'मेरे प्रश्न', 'Open': 'खुला', 'Replied': 'उत्तर दिया गया',
@@ -237,7 +237,7 @@ export const HI: Record<string, string> = {
   'Pay-As-You-Go': 'उपयोग अनुसार भुगतान', 'Basic digital-only access': 'बुनियादी केवल-डिजिटल पहुँच', '/ month': '/ महीना',
   'Best for patients with existing comprehensive insurance who only need seasonal checkups or occasional clinical consultations.': 'मौजूदा व्यापक बीमा वाले रोगियों के लिए सर्वोत्तम, जिन्हें केवल मौसमी जाँच या कभी-कभार क्लिनिकल परामर्श चाहिए।',
   'Portal & Health Feed Access': 'पोर्टल और स्वास्थ्य फ़ीड पहुँच',
-  'Pay-per-visit Telehealth ($75/visit)': 'प्रति-विज़िट टेलीहेल्थ ($75/विज़िट)',
+  'Pay-per-visit Telehealth (₹499/visit)': 'प्रति-विज़िट टेलीहेल्थ (₹499/विज़िट)',
   'Secure Digital Health Records': 'सुरक्षित डिजिटल स्वास्थ्य रिकॉर्ड', 'Register Free Account': 'मुफ़्त खाता पंजीकृत करें',
   'Most Popular': 'सबसे लोकप्रिय', 'CareFlow Premium': 'CareFlow प्रीमियम',
   'Direct primary care membership': 'प्रत्यक्ष प्राथमिक देखभाल सदस्यता',

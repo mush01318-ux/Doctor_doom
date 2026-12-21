@@ -260,7 +260,7 @@ export default function Home({ onNavigate, toast }: { onNavigate: (s: string) =>
         <div className="flex justify-between items-center">
           <div>
             <h4 className="text-xs font-bold text-foreground">Order #CF-8924</h4>
-            <p className="text-[11px] text-muted-foreground mt-0.5">3 Prescribed Items • Total $42.50</p>
+            <p className="text-[11px] text-muted-foreground mt-0.5">3 Prescribed Items • Total ₹425</p>
           </div>
           <button data-uxm-link="Patient Mobile My Orders" className="flex items-center gap-1 bg-secondary/10 text-secondary-foreground text-[10px] font-bold px-2 py-1 rounded-md hover:bg-secondary/20 transition-all cursor-pointer">
             <Icon icon="lucide:circle-check" className="text-xs" />
@@ -327,6 +327,14 @@ export default function Home({ onNavigate, toast }: { onNavigate: (s: string) =>
             <Icon icon="lucide:video" className="text-lg" />
           </div>
           <span className="text-[11px] font-semibold text-foreground leading-tight">Live Lecture</span>
+        </button>
+
+        {/* Ask Staff / Raise Query */}
+        <button data-nav="query" className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group cursor-pointer">
+          <div className="w-10 h-10 rounded-full bg-muted text-foreground flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
+            <Icon icon="lucide:message-circle" className="text-lg" />
+          </div>
+          <span className="text-[11px] font-semibold text-foreground leading-tight">Ask Staff</span>
         </button>
 
         {/* My Prescription */}

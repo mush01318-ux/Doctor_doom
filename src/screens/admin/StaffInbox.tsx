@@ -172,13 +172,13 @@ export default function StaffInbox({ onNavigate, toast, portal = 'staff', readOn
                 <p className="text-[10px] text-muted-foreground truncate leading-relaxed">"Thank you for confirming. I can see my updated health vitals now."</p>
               </div>
               {/* Thread 4 */}
-              <div onClick={() => { setAppSelectedId(null); setSelected(s => ({ ...s, thread: "Marcus Sterling" })); toast("Conversation: Marcus Sterling"); }} className={selected.thread === "Marcus Sterling" ? "p-4 bg-accent/30 border-l-4 border-secondary flex flex-col gap-2 cursor-pointer hover:bg-accent/40 transition-all" : "p-4 flex flex-col gap-2 cursor-pointer hover:bg-muted/30 transition-all"} style={matches("Marcus Sterling Yesterday Billing Discrepancy Closed \"Payment of $150 reconciled successfully with Blue Shield.\"", fields.search) && (selected.threadTab === 'All' || selected.threadTab === 'Resolved') ? undefined : { display: 'none' }}>
+              <div onClick={() => { setAppSelectedId(null); setSelected(s => ({ ...s, thread: "Marcus Sterling" })); toast("Conversation: Marcus Sterling"); }} className={selected.thread === "Marcus Sterling" ? "p-4 bg-accent/30 border-l-4 border-secondary flex flex-col gap-2 cursor-pointer hover:bg-accent/40 transition-all" : "p-4 flex flex-col gap-2 cursor-pointer hover:bg-muted/30 transition-all"} style={matches("Marcus Sterling Yesterday Billing Discrepancy Closed \"Payment of ₹800 reconciled successfully with Blue Shield.\"", fields.search) && (selected.threadTab === 'All' || selected.threadTab === 'Resolved') ? undefined : { display: 'none' }}>
                 <div className="flex justify-between items-center"><span className="font-bold text-xs text-foreground">Marcus Sterling</span><span className="text-[9px] text-muted-foreground">Yesterday</span></div>
                 <div className="flex items-center justify-between">
                   <p className="text-[11px] font-semibold text-foreground truncate max-w-[55vw] lg:max-w-[180px]">Billing Discrepancy</p>
                   <span className="bg-muted text-muted-foreground text-[9px] font-semibold px-1.5 py-0.5 rounded-full">Closed</span>
                 </div>
-                <p className="text-[10px] text-muted-foreground truncate leading-relaxed">"Payment of $150 reconciled successfully with Blue Shield."</p>
+                <p className="text-[10px] text-muted-foreground truncate leading-relaxed">"Payment of ₹800 reconciled successfully with Blue Shield."</p>
               </div>
             </div>
           </div>
