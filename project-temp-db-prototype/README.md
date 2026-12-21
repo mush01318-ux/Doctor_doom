@@ -15,6 +15,8 @@ earnings off, hourly SQLite sync) were **proposed, not accepted** by the user �
 ```
 supabase/migrations/   0001 platform+identity · 0002 scheduling · 0003 clinical · 0004 pharmacy
                        0005 payments · 0006 engagement/support · 0007 RLS+storage · 0008 functions/RPCs
+                       0009 backend screening fixes · 0010 new UI features (allergies/history,
+                       onboarding, live lectures, guided support chat, guest claim, help-agent flag)
 seed/                  reference seed + sample/mock seed (never production)
 raw/                   source artifacts used to produce this (+ SOURCES.md)
 revisions/             REVISIONS.md — design history + decision log
@@ -32,7 +34,8 @@ Option A — Supabase CLI: copy `supabase/migrations/` into your Supabase projec
 `supabase/migrations/` (rename with timestamps if CLI requires), then `supabase db push`
 against the throwaway project. Then run `seed/0001_seed_reference.sql` in SQL editor;
 `seed/0002_seed_sample_mock.sql` only for demo data.
-Option B — SQL editor: paste migrations 0001→0008 in order, then seed.
+Option B — SQL editor: paste migrations 0001→0010 in order, then seed.
+Do NOT stop at 0008/0009 — 0009 carries screening authorisation fixes, 0010 the new-UI schema.
 
 Backend functions: `supabase functions deploy <name>` per function (throwaway project),
 set secrets per SECRETS.md (`supabase secrets set`), local serve with `.env.local` copy of
@@ -45,7 +48,7 @@ in 0007; verify policies in dashboard after applying.
 identity (users/patients/staff/roles/consents) · scheduling (doctors/appointments) ·
 clinical (prescriptions/records/vitals) · pharmacy (medicines/batches/ledger/reservations/orders) ·
 payments (payments/refunds/invoices/idempotency) · engagement (content/notifications) ·
-support (tickets) · platform (clinics/settings/audit/outbox). Stateful writes via RPCs (0008);
+support (tickets/chat) · lectures · platform (clinics/settings/audit/outbox). Stateful writes via RPCs (0008);
 side effects via outbox; kill switches in app_settings.
 
 ## Safety checklist pointer

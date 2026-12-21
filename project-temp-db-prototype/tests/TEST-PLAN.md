@@ -26,3 +26,22 @@ PITR restore to new project; SQLite export views (sync_*) row counts + checksum;
 ## Not yet automated
 These are checklists/scripts for manual/SQL-editor runs. CI automation (pgTAP or API tests)
 is production work, out of prototype scope.
+
+## Migration 0010 (new UI features)
+- Allergies/history: patient A CRUD own; B cannot read/update/delete A's; duplicate
+  allergy differing only by case/spacing rejected; severity/status checks enforced;
+  reception cannot read, pharmacist/admin can read allergies, treating doctor reads both.
+- Onboarding: patient updates own dob/gender/blood_group/onboarded_at/profile_completed;
+  cannot update another patient or cod_refusals/prepaid_only columns.
+- Lectures: signed-in user lists upcoming/live/ended but cannot select join_url column;
+  lecture_join_url raises before window/unregistered, returns URL registered in window;
+  duplicate registration rejected; patient cannot create/edit lectures, admin can.
+- Support chat: patient creates own ticket (forced open/unassigned by insert guard),
+  cannot assign/resolve own ticket (guard raises), may reopen/close; staff assign,
+  reply (status replied), resolve (resolved_at set), reopen clears resolved_at;
+  internal notes invisible to patient; read_at/delivered_at update only.
+- Guest claim: guest ticket/appointment (service-role created) invisible to anon and
+  other patients; after OTP login with same +91 phone, claim_guest_records() binds
+  both and clears claim hash; different phone claims nothing.
+- Settings: public_settings() includes help_agent_enabled + daily_activity_enabled;
+  toggling help_agent_enabled is owner/admin-write only.
