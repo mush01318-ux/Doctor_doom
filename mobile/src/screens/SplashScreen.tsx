@@ -12,8 +12,10 @@ export default function SplashScreen({ navigate }: { navigate: Navigate }) {
     <View style={st.blob} /><View style={st.blob2} />
     <View style={s.between}><Text style={{ fontWeight: '600' }}>09:41</Text>
       <View style={s.row}><Ionicons name="cellular" size={15} /><Ionicons name="wifi" size={15} /><Ionicons name="battery-full" size={18} /></View></View>
+    {/* Language selector — in content area below status bar, top-right */}
+    <View style={st.langRow}><LangPill /></View>
     <View style={st.center}>
-      <View style={s.row}><Brand /><LangPill /></View>
+      <Brand />
       <View style={st.hero}><Ionicons name="medkit" size={110} color={colors.primary} /></View>
       <Text style={st.title}>{tr('Your Trusted Clinical Companion')}</Text>
       <Text style={st.sub}>Book appointments, order prescriptions, track health metrics, and connect with your clinic seamlessly.</Text>
@@ -28,6 +30,7 @@ const st = StyleSheet.create({
   blob2: { position: 'absolute', bottom: -60, right: -70, width: 220, height: 220, borderRadius: 110, backgroundColor: colors.primaryLight, opacity: 0.7 },
   lang: { flexDirection: 'row', alignItems: 'center', gap: 3, backgroundColor: colors.inputBg, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 3, borderWidth: 1, borderColor: colors.border },
   langText: { fontSize: 10, fontWeight: '700' },
+  langRow: { flexDirection: 'row', justifyContent: 'flex-end', paddingHorizontal: 8, marginTop: -12 },
   center: { alignItems: 'center', gap: 16 },
   hero: { width: 230, height: 230, borderRadius: 115, backgroundColor: colors.primaryLight, alignItems: 'center', justifyContent: 'center', marginVertical: 12 },
   title: { fontSize: 27, fontWeight: '800', color: colors.text, textAlign: 'center', lineHeight: 34 },

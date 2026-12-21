@@ -206,18 +206,19 @@ export default function Splash({ onNavigate, toast }: { onNavigate: (s: string) 
   {/* Status Bar Spacer (Mobile Mockup Detail) */}
   <div className="w-full flex justify-between items-center text-xs text-muted-foreground font-sans px-2 pt-2 z-10">
     <span className="font-semibold">09:41</span>
-    <div className="flex items-center gap-3">
-      {/* Language Selector */}
-      <div className="flex items-center gap-1 bg-muted px-2 py-0.5 rounded-full text-[10px] font-semibold text-foreground border border-border cursor-pointer">
-        <Icon icon="lucide:globe" className="text-xs" />
-        <span>EN</span>
-        <Icon icon="lucide:chevron-down" className="text-[8px]" />
-      </div>
-      <div className="flex items-center gap-1.5">
-        <Icon icon="lucide:signal" className="text-sm" />
-        <Icon icon="lucide:wifi" className="text-sm" />
-        <Icon icon="lucide:battery" className="text-base" />
-      </div>
+    <div className="flex items-center gap-1.5">
+      <Icon icon="lucide:signal" className="text-sm" />
+      <Icon icon="lucide:wifi" className="text-sm" />
+      <Icon icon="lucide:battery" className="text-base" />
+    </div>
+  </div>
+
+  {/* Language Selector — in content area below status bar, top-right */}
+  <div className="w-full flex justify-end px-2 pt-3 z-10">
+    <div className="flex items-center gap-1 bg-muted px-2.5 py-1 rounded-full text-[11px] font-semibold text-foreground border border-border cursor-pointer">
+      <Icon icon="lucide:globe" className="text-xs" />
+      <span>EN</span>
+      <Icon icon="lucide:chevron-down" className="text-[8px]" />
     </div>
   </div>
 
