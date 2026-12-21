@@ -35,7 +35,7 @@ export default function PatientMedicineStore({ navigate }: { navigate: Navigate 
     toast.show(`${p.name} added to cart${p.rx ? ' — prescription check at checkout' : ''}`);
   };
   return <ScrollView style={s.page} contentContainerStyle={s.content}>
-    <Header onBack={() => navigate('home')} title="Medicine Store" sub="Order prescriptions & pharmacy essentials"
+    <Header title="Medicine Store" sub="Order prescriptions & pharmacy essentials"
       right={<Pressable onPress={() => navigate('orders')} style={st.ordersBtn}>
         <Ionicons name="bag-handle" size={15} color="#fff" />
         <Text style={{ color: '#fff', fontWeight: '700', fontSize: 12 }}>My Orders</Text></Pressable>} />

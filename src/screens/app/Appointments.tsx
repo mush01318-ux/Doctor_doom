@@ -206,9 +206,6 @@ export default function Appointments({ onNavigate, toast }: { onNavigate: (s: st
   {/* Header */}
   <header className="bg-card px-4 py-3 border-b border-border shadow-sm flex items-center justify-between peer-checked/book-new:[&_.appt-my]:hidden [&_.appt-book]:hidden peer-checked/book-new:[&_.appt-book]:block">
     <div className="flex items-center gap-3">
-      <button data-nav="home" aria-label="Back to Home" className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-accent transition-all cursor-pointer shrink-0">
-          <Icon icon="lucide:arrow-left" className="text-base" />
-        </button>
       <div>
         {/* Dynamic Title based on Active Main Tab */}
         <h3 className="appt-my font-heading font-bold text-sm text-foreground block">My Appointments</h3>
@@ -424,7 +421,7 @@ export default function Appointments({ onNavigate, toast }: { onNavigate: (s: st
         <div className="flex items-center justify-between mb-3">
           <span className="text-xs font-bold text-foreground">October 2024</span>
           <div className="flex gap-1">
-            <button className="w-6 h-6 rounded bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground" aria-label="Back">
+            <button className="w-6 h-6 rounded bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground" aria-label="Previous month">
               <Icon icon="lucide:arrow-left" className="text-xs" />
             </button>
             <button className="w-6 h-6 rounded bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground">

@@ -216,9 +216,6 @@ export default function Settings({ onNavigate, toast }: { onNavigate: (s: string
   <div className="flex-1 overflow-y-auto pb-24">
     {/* Header */}
     <div className="bg-card px-5 py-4 border-b border-border shadow-sm flex items-center gap-3">
-      <button data-uxm-link="Patient Mobile Profile" className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-accent transition-all" aria-label="Back">
-        <Icon icon="lucide:arrow-left" className="text-base" />
-      </button>
       <div>
         <h1 className="text-base font-heading font-bold text-foreground">Settings &amp; Preferences</h1>
         <p className="text-[10px] text-muted-foreground">Manage your notifications, security, and data preferences</p>

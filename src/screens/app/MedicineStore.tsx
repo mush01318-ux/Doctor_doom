@@ -34,9 +34,6 @@ export default function MedicineStore({ onNavigate, toast }: { onNavigate: (s: s
       <div className="flex-1 overflow-y-auto pb-24">
         <div className="bg-card px-5 py-4 border-b border-border flex items-center justify-between shadow-sm">
           <div className="flex items-center gap-3">
-            <button onClick={() => onNavigate('home')} aria-label="Back to Home" className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-accent transition-all cursor-pointer">
-              <Icon icon="lucide:chevron-left" className="text-lg" />
-            </button>
             <div>
               <h1 className="text-base font-heading font-bold text-foreground">Medicine Store</h1>
               <p className="text-[10px] text-muted-foreground">Order prescriptions &amp; pharmacy essentials</p>
