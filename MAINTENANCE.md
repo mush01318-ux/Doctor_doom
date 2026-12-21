@@ -147,7 +147,9 @@ a year**, not per iOS release:
 
 Web/portals: build + `docs/` rebuild + stale-asset deletion, selector
 routes, admin/staff login gates + separate sessions, privilege matrix
-spot-check (staff sees no financials/accounts/config), EN/HI pill,
+spot-check (staff sees no financials/accounts/catalogue/dashboard;
+System Configuration limited to workspace alert preferences + read-only
+clinic config, owner controls admin-only), EN/HI pill,
 initials avatars (no external portrait URLs).
 
 App: typecheck + bundles, OTP 6-box flow, biometric toggle default ON
