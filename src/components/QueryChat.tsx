@@ -1,4 +1,4 @@
-// WhatsApp-style patient chat with guided prompts. First messages are
+// Messaging-app structure (CareFlow palette, not WhatsApp theme): patient chat with guided prompts. First messages are
 // guided: staff bot asks category (quick-reply chips), then subject,
 // details, phone (website only) step-by-step in chat; then free chat
 // with staff. Thread + guided state live on the query in queryStore, so
@@ -20,7 +20,7 @@ export function ChatBubbles({ messages, mine }: { messages: ChatMessage[]; mine:
         return (
           <div key={m.id} className={`flex ${right ? 'justify-end' : 'justify-start'}`}>
             <div className={`max-w-[82%] px-3 py-2 shadow-sm text-[13px] leading-relaxed text-foreground ${
-              right ? 'bg-[#dcf8c6] rounded-xl rounded-tr-none'
+              right ? 'bg-[#e0f2fe] rounded-xl rounded-tr-none'
               : bot ? 'bg-white rounded-xl rounded-tl-none border-l-4 border-primary'
               : 'bg-white rounded-xl rounded-tl-none'}`}>
               {bot && <p className="text-[10px] font-bold text-primary mb-0.5">Clinic Assistant</p>}
@@ -93,10 +93,10 @@ export default function QueryChat({ query, onChange, compact }: {
 
   return (
     <div className="flex flex-col min-h-0 flex-1">
-      <div className="flex items-center gap-3 px-4 py-2.5 bg-[#075e54] text-white shrink-0">
+      <div className="flex items-center gap-3 px-4 py-2.5 bg-[#0284c7] text-white shrink-0">
         <span className="relative w-10 h-10 rounded-full bg-white/20 flex items-center justify-center shrink-0">
           <Icon icon="lucide:headset" className="text-xl" />
-          <span className="absolute bottom-0 right-0 w-3 h-3 bg-[#25d366] rounded-full border-2 border-[#075e54]" />
+          <span className="absolute bottom-0 right-0 w-3 h-3 bg-[#0d9488] rounded-full border-2 border-[#0284c7]" />
         </span>
         <div className="min-w-0">
           <p className="font-heading font-bold text-sm leading-tight">Clinic Staff</p>
@@ -104,7 +104,7 @@ export default function QueryChat({ query, onChange, compact }: {
         </div>
         <span className="ml-auto text-[10px] font-semibold bg-white/15 px-2 py-1 rounded-full shrink-0">{query.id}</span>
       </div>
-      <div ref={scrollRef} className={`flex-1 min-h-0 overflow-y-auto bg-[#e7dfd3] px-3 py-3 space-y-1.5 ${compact ? 'max-h-[46dvh]' : ''}`}>
+      <div ref={scrollRef} className={`flex-1 min-h-0 overflow-y-auto bg-[#f1f5f9] px-3 py-3 space-y-1.5 ${compact ? 'max-h-[46dvh]' : ''}`}>
         <ChatBubbles messages={messages} mine="patient" />
         {step === 'category' && (
           <div className="flex flex-wrap gap-2 pt-2 pl-1">
@@ -117,14 +117,14 @@ export default function QueryChat({ query, onChange, compact }: {
           </div>
         )}
       </div>
-      <div className="flex items-center gap-2 p-2.5 bg-[#f0f0f0] shrink-0">
+      <div className="flex items-center gap-2 p-2.5 bg-[#f8fafc] border-t border-border shrink-0">
         <input value={draft} onChange={e => setDraft(e.target.value)}
           onKeyDown={e => { if (e.key === 'Enter') send(); }}
           disabled={step === 'category'}
           placeholder={placeholder} aria-label="Type a message"
           className="flex-1 min-w-0 px-4 py-2.5 min-h-11 rounded-full bg-white border border-border text-sm text-foreground outline-none focus:border-primary disabled:opacity-60" />
         <button onClick={send} aria-label="Send" disabled={step === 'category'}
-          className="w-11 h-11 rounded-full bg-[#25d366] text-white flex items-center justify-center shadow-md hover:scale-105 transition-transform cursor-pointer shrink-0 disabled:opacity-50">
+          className="w-11 h-11 rounded-full bg-[#0284c7] text-white flex items-center justify-center shadow-md hover:scale-105 transition-transform cursor-pointer shrink-0 disabled:opacity-50">
           <Icon icon="lucide:send-horizontal" className="text-lg" />
         </button>
       </div>

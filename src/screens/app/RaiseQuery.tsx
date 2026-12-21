@@ -4,7 +4,7 @@ import { loadQueries, newGuidedQuery, saveQueries, threadMessages } from '../../
 import type { PatientQuery } from '../../utils/queryStore';
 import QueryChat from '../../components/QueryChat';
 
-// Raise Query with Staff: WhatsApp-style guided chat. Same thread as
+// Raise Query with Staff: Messaging-app structure (CareFlow palette, not WhatsApp theme): guided chat. Same thread as
 // website help agent + Staff Inbox via queryStore (same browser demo;
 // backend support module later).
 export default function RaiseQuery({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
