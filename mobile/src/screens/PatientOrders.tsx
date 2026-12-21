@@ -7,8 +7,8 @@ import { tr, useLang } from '../i18n';
 
 const STAGES = ['Placed', 'Packed', 'Shipped', 'On Way', 'Arrived'];
 const HISTORY = [
-  { id: '#CF-7103', date: 'Delivered on Oct 02, 2024', items: 'Amoxicillin 500mg (20 capsules) • Vitamin D3 (1 bottle)', total: '$28.90' },
-  { id: '#CF-6591', date: 'Delivered on Sep 15, 2024', items: 'Paracetamol 500mg (100 tablets)', total: '$12.00' },
+  { id: '#CF-7103', date: 'Delivered on Oct 02, 2024', items: 'Amoxicillin 500mg (20 capsules) • Vitamin D3 (1 bottle)', total: '₹289' },
+  { id: '#CF-6591', date: 'Delivered on Sep 15, 2024', items: 'Paracetamol 500mg (100 tablets)', total: '₹120' },
 ];
 export default function PatientOrders({ navigate }: { navigate: Navigate }) {
   useLang();
@@ -23,7 +23,7 @@ export default function PatientOrders({ navigate }: { navigate: Navigate }) {
       <Text style={s.muted}>Order #CF-8924</Text>
       <View style={s.between}><Text style={s.body}>💊 Lipitor 10mg Tablets</Text><Text style={s.muted}>x30 (1 Pack)</Text></View>
       <View style={s.between}><Text style={s.body}>🍊 Vitamin C 500mg</Text><Text style={s.muted}>x1 Bottle</Text></View>
-      <View style={s.between}><Text style={[s.body, { fontWeight: '700' }]}>{tr('Total Amount Paid')}</Text><Text style={[s.body, { fontWeight: '800' }]}>$42.50</Text></View>
+      <View style={s.between}><Text style={[s.body, { fontWeight: '700' }]}>{tr('Total Amount Paid')}</Text><Text style={[s.body, { fontWeight: '800' }]}>₹425</Text></View>
       <Progress pct={(stage + 1) * 20} />
       <View style={s.between}>{STAGES.map((x, i) => <Text key={x} style={[st.stage, i <= stage && { color: colors.teal, fontWeight: '700' }]}>{x}</Text>)}</View>
       <View style={s.row}>

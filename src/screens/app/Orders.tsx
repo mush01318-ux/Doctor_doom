@@ -247,7 +247,7 @@ export default function Orders({ onNavigate, toast }: { onNavigate: (s: string) 
           </div>
           <div className="border-t border-border/50 pt-2 flex justify-between items-center text-xs font-bold">
             <span className="text-foreground">Total Amount Paid</span>
-            <span className="text-primary-text">$42.50</span>
+            <span className="text-primary-text">₹425</span>
           </div>
         </div>
 
@@ -304,7 +304,7 @@ export default function Orders({ onNavigate, toast }: { onNavigate: (s: string) 
           Amoxicillin 500mg (20 capsules) • Vitamin D3 (1 bottle)
         </div>
         <div className="flex justify-between items-center pt-2 border-t border-border/40">
-          <span className="text-xs font-bold text-foreground">$28.90</span>
+          <span className="text-xs font-bold text-foreground">₹289</span>
           <button className="bg-muted hover:bg-accent text-foreground text-[10px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1 transition-all cursor-pointer">
             <Icon icon="lucide:refresh-cw" className="text-xs" />
             Reorder
@@ -328,7 +328,7 @@ export default function Orders({ onNavigate, toast }: { onNavigate: (s: string) 
           Paracetamol 500mg (100 tablets)
         </div>
         <div className="flex justify-between items-center pt-2 border-t border-border/40">
-          <span className="text-xs font-bold text-foreground">$12.00</span>
+          <span className="text-xs font-bold text-foreground">₹120</span>
           <button className="bg-muted hover:bg-accent text-foreground text-[10px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1 transition-all cursor-pointer">
             <Icon icon="lucide:refresh-cw" className="text-xs" />
             Reorder

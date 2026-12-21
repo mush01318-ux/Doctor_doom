@@ -7,14 +7,14 @@ import { Icon } from '@iconify/react';
 // "My Orders" button below visits the orders screen; Orders back returns here.
 const CATEGORIES = ['All', 'Prescription', 'Vitamins', 'Pain Relief', 'Cold & Flu'];
 const PRODUCTS = [
-  { id: 1, name: 'Lipitor 10mg Tablets', detail: '30 tablets · 1 pack', price: 24.5, category: 'Prescription', rx: true },
-  { id: 2, name: 'Amoxicillin 500mg', detail: '20 capsules', price: 18.9, category: 'Prescription', rx: true },
-  { id: 3, name: 'Vitamin C 500mg', detail: '1 bottle · 60 tablets', price: 9.99, category: 'Vitamins', rx: false },
-  { id: 4, name: 'Vitamin D3 1000 IU', detail: '1 bottle · 90 softgels', price: 12.5, category: 'Vitamins', rx: false },
-  { id: 5, name: 'Paracetamol 500mg', detail: '100 tablets', price: 6.0, category: 'Pain Relief', rx: false },
-  { id: 6, name: 'Ibuprofen 200mg', detail: '50 tablets', price: 7.75, category: 'Pain Relief', rx: false },
-  { id: 7, name: 'Cold & Flu Relief', detail: '24 caplets', price: 11.25, category: 'Cold & Flu', rx: false },
-  { id: 8, name: 'Cough Syrup 150ml', detail: 'Sugar-free', price: 8.4, category: 'Cold & Flu', rx: false },
+  { id: 1, name: 'Lipitor 10mg Tablets', detail: '30 tablets · 1 pack', price: 245, category: 'Prescription', rx: true },
+  { id: 2, name: 'Amoxicillin 500mg', detail: '20 capsules', price: 189, category: 'Prescription', rx: true },
+  { id: 3, name: 'Vitamin C 500mg', detail: '1 bottle · 60 tablets', price: 99, category: 'Vitamins', rx: false },
+  { id: 4, name: 'Vitamin D3 1000 IU', detail: '1 bottle · 90 softgels', price: 125, category: 'Vitamins', rx: false },
+  { id: 5, name: 'Paracetamol 500mg', detail: '100 tablets', price: 60, category: 'Pain Relief', rx: false },
+  { id: 6, name: 'Ibuprofen 200mg', detail: '50 tablets', price: 78, category: 'Pain Relief', rx: false },
+  { id: 7, name: 'Cold & Flu Relief', detail: '24 caplets', price: 112, category: 'Cold & Flu', rx: false },
+  { id: 8, name: 'Cough Syrup 150ml', detail: 'Sugar-free', price: 84, category: 'Cold & Flu', rx: false },
 ];
 
 export default function MedicineStore({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
@@ -68,7 +68,7 @@ export default function MedicineStore({ onNavigate, toast }: { onNavigate: (s: s
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-bold text-foreground leading-tight">{p.name}</p>
                   <p className="text-[11px] text-muted-foreground">{p.detail}{p.rx ? ' · Prescription required' : ''}</p>
-                  <p className="text-sm font-extrabold text-foreground mt-1">${p.price.toFixed(2)}</p>
+                  <p className="text-sm font-extrabold text-foreground mt-1">₹{p.price.toFixed(0)}</p>
                 </div>
                 <button data-guide={i === 0 ? 'medicine-add-cart' : undefined} onClick={() => add(p)} className="bg-primary text-primary-foreground text-[11px] font-bold px-3 py-2 rounded-full hover:opacity-90 transition-all cursor-pointer shrink-0">
                   {cart[p.id] ? `Add (${cart[p.id]})` : 'Add to Cart'}

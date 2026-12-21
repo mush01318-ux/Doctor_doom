@@ -13,14 +13,14 @@ import { tr, useLang } from '../i18n';
 // returns here and the Medicine tab stays active.
 const CATEGORIES = ['All', 'Prescription', 'Vitamins', 'Pain Relief', 'Cold & Flu'];
 const PRODUCTS = [
-  { id: 1, name: 'Lipitor 10mg Tablets', detail: '30 tablets · 1 pack', price: 24.5, category: 'Prescription', rx: true },
-  { id: 2, name: 'Amoxicillin 500mg', detail: '20 capsules', price: 18.9, category: 'Prescription', rx: true },
-  { id: 3, name: 'Vitamin C 500mg', detail: '1 bottle · 60 tablets', price: 9.99, category: 'Vitamins', rx: false },
-  { id: 4, name: 'Vitamin D3 1000 IU', detail: '1 bottle · 90 softgels', price: 12.5, category: 'Vitamins', rx: false },
-  { id: 5, name: 'Paracetamol 500mg', detail: '100 tablets', price: 6.0, category: 'Pain Relief', rx: false },
-  { id: 6, name: 'Ibuprofen 200mg', detail: '50 tablets', price: 7.75, category: 'Pain Relief', rx: false },
-  { id: 7, name: 'Cold & Flu Relief', detail: '24 caplets', price: 11.25, category: 'Cold & Flu', rx: false },
-  { id: 8, name: 'Cough Syrup 150ml', detail: 'Sugar-free', price: 8.4, category: 'Cold & Flu', rx: false },
+  { id: 1, name: 'Lipitor 10mg Tablets', detail: '30 tablets · 1 pack', price: 245, category: 'Prescription', rx: true },
+  { id: 2, name: 'Amoxicillin 500mg', detail: '20 capsules', price: 189, category: 'Prescription', rx: true },
+  { id: 3, name: 'Vitamin C 500mg', detail: '1 bottle · 60 tablets', price: 99, category: 'Vitamins', rx: false },
+  { id: 4, name: 'Vitamin D3 1000 IU', detail: '1 bottle · 90 softgels', price: 125, category: 'Vitamins', rx: false },
+  { id: 5, name: 'Paracetamol 500mg', detail: '100 tablets', price: 60, category: 'Pain Relief', rx: false },
+  { id: 6, name: 'Ibuprofen 200mg', detail: '50 tablets', price: 78, category: 'Pain Relief', rx: false },
+  { id: 7, name: 'Cold & Flu Relief', detail: '24 caplets', price: 112, category: 'Cold & Flu', rx: false },
+  { id: 8, name: 'Cough Syrup 150ml', detail: 'Sugar-free', price: 84, category: 'Cold & Flu', rx: false },
 ];
 
 export default function PatientMedicineStore({ navigate, guideHighlight }: {
@@ -59,7 +59,7 @@ export default function PatientMedicineStore({ navigate, guideHighlight }: {
       <View style={{ flex: 1 }}>
         <Text style={[s.body, { fontWeight: '700' }]}>{p.name}</Text>
         <Text style={s.small}>{p.detail}{p.rx ? ' · Prescription required' : ''}</Text>
-        <Text style={[s.body, { fontWeight: '800', marginTop: 3 }]}>${p.price.toFixed(2)}</Text>
+        <Text style={[s.body, { fontWeight: '800', marginTop: 3 }]}>₹{p.price.toFixed(0)}</Text>
       </View>
       <GuideHighlight active={i === 0 && guideHighlight === 'add-to-cart'} ringRadius={999}>
         <Pressable onPress={() => add(p)} style={st.addBtn}>
