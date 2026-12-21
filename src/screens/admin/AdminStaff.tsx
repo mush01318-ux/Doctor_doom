@@ -15,9 +15,9 @@ export default function AdminStaff({ onNavigate, toast }: { onNavigate: (s: stri
   const matches = (text: string, ...terms: string[]) =>
     terms.every(t => !t || t.startsWith('All ') || text.toLowerCase().includes(t.toLowerCase()));
   return (
-    <div className="min-h-screen w-full bg-background flex flex-row relative text-foreground font-sans overflow-hidden">
+    <div className="min-h-screen md:h-screen w-full bg-background flex flex-col md:flex-row relative text-foreground font-sans md:overflow-hidden">
       {/* Left Sidebar Navigation */}
-      <aside className="w-64 bg-card border-r border-border flex flex-col justify-between shrink-0">
+      <aside className="w-full md:w-56 lg:w-64 bg-card border-b md:border-b-0 md:border-r border-border flex flex-col justify-between md:shrink-0">
         <div>
           {/* Brand Logo */}
           <div className="p-5 border-b border-border flex items-center gap-3">
@@ -32,32 +32,32 @@ export default function AdminStaff({ onNavigate, toast }: { onNavigate: (s: stri
         </div>
         {/* Sidebar Footer */}
         <div className="p-4 border-t border-border bg-muted/30">
-          <div className="flex items-center gap-3 mb-3">
+          <div className="hidden md:flex items-center gap-3 mb-3">
             <div className="w-9 h-9 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary-foreground font-bold text-xs">DC</div>
             <div className="flex-1 min-w-0">
               <h4 className="text-xs font-bold text-foreground truncate">Dr. Carter</h4>
               <p className="text-[10px] text-muted-foreground truncate">Super Administrator</p>
             </div>
           </div>
-          <button data-uxm-link="Patient Mobile Splash Screen" className="w-full py-2 bg-muted hover:bg-destructive/10 hover:text-destructive text-muted-foreground text-xs font-semibold rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer" onClick={() => onNavigate('admin-logout')}><Icon icon="lucide:log-out" className="text-sm" /><span>Logout Session</span></button>
+          <button data-uxm-link="Patient Mobile Splash Screen" className="w-full py-2 min-h-10 bg-muted hover:bg-destructive/10 hover:text-destructive text-muted-foreground text-xs font-semibold rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer" onClick={() => onNavigate('admin-logout')}><Icon icon="lucide:log-out" className="text-sm" /><span>Logout Session</span></button>
         </div>
       </aside>
       {/* Main Workspace */}
-      <main className="flex-1 bg-background flex flex-col overflow-y-auto">
+      <main className="flex-1 min-w-0 w-full min-h-0 bg-background flex flex-col md:overflow-y-auto">
         {/* Header */}
-        <header className="bg-card border-b border-border px-6 py-4 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+        <header className="bg-card border-b border-border px-4 sm:px-6 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-10 shadow-sm">
           <div>
             <h1 className="font-heading font-bold text-lg text-foreground">Staff Accounts &amp; RBAC Control Panel</h1>
             <p className="text-xs text-muted-foreground">Manage clinical staff credentials, roles, and role-based access control permissions.</p>
           </div>
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5 bg-muted px-3 py-1.5 rounded-lg border border-border cursor-pointer text-foreground hover:bg-accent transition-all" onClick={() => { const next = lang === 'EN' ? 'HI' : 'EN'; setLang(next); toast(next === 'HI' ? 'भाषा: हिन्दी (demo)' : 'Language: English (demo)'); }}><Icon icon="lucide:globe" className="text-xs text-muted-foreground" /><span className="text-xs font-semibold">{lang}</span><Icon icon="lucide:chevron-down" className="text-[10px] text-muted-foreground" /></div>
-            <button className="px-3.5 py-1.5 bg-primary text-primary-foreground text-xs font-semibold rounded-lg hover:bg-primary/90 flex items-center gap-2 transition-all shadow-sm cursor-pointer" onClick={() => toast("Add staff account form opened")}><Icon icon="lucide:plus" className="text-sm" /><span>Add New Staff Account</span></button>
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+            <div className="flex items-center gap-1.5 bg-muted px-3 py-2 min-h-10 rounded-lg border border-border cursor-pointer text-foreground hover:bg-accent transition-all" onClick={() => { const next = lang === 'EN' ? 'HI' : 'EN'; setLang(next); toast(next === 'HI' ? 'भाषा: हिन्दी (demo)' : 'Language: English (demo)'); }}><Icon icon="lucide:globe" className="text-xs text-muted-foreground" /><span className="text-xs font-semibold">{lang}</span><Icon icon="lucide:chevron-down" className="text-[10px] text-muted-foreground" /></div>
+            <button className="px-3.5 py-2 min-h-10 bg-primary text-primary-foreground text-xs font-semibold rounded-lg hover:bg-primary/90 flex items-center gap-2 transition-all shadow-sm cursor-pointer" onClick={() => toast("Add staff account form opened")}><Icon icon="lucide:plus" className="text-sm" /><span>Add New Staff Account</span></button>
           </div>
         </header>
-        <div className="p-6 space-y-6">
+        <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
           {/* Top Overview Stats */}
-          <div className="grid grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
             <div className="bg-card p-5 rounded-xl border border-border shadow-sm flex items-center justify-between">
               <div>
                 <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Total Staff Accounts</p>
@@ -84,18 +84,18 @@ export default function AdminStaff({ onNavigate, toast }: { onNavigate: (s: stri
             </div>
           </div>
           {/* Split View: Staff Accounts (Left) & Role Configurator (Right) */}
-          <div className="grid grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
             {/* Staff List Table (2/3 width) */}
-            <div className="col-span-2 bg-card rounded-xl border border-border shadow-sm overflow-hidden">
+            <div className="lg:col-span-2 bg-card rounded-xl border border-border shadow-sm overflow-hidden">
               <div className="px-5 py-4 border-b border-border flex items-center justify-between">
                 <div>
                   <h3 className="font-heading font-bold text-sm text-foreground">Staff Roster</h3>
                   <p className="text-xs text-muted-foreground">Manage active credentials, security tokens, and shifts.</p>
                 </div>
-                <input type="text" placeholder="Search staff..." className="bg-muted text-xs px-3 py-1.5 rounded-lg border border-transparent focus:border-primary focus:bg-card focus:outline-none transition-all" value={fields.search} onChange={setField('search')} />
+                <input type="text" placeholder="Search staff..." className="bg-muted text-xs px-3 py-2 min-h-10 rounded-lg border border-transparent focus:border-primary focus:bg-card focus:outline-none transition-all" value={fields.search} onChange={setField('search')} />
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
+                <table className="w-full min-w-[720px] text-left border-collapse">
                   <thead>
                     <tr className="bg-muted/50 text-[10px] font-bold text-muted-foreground uppercase tracking-wider border-b border-border"><th className="py-3 px-4">Staff Member</th><th className="py-3 px-4">Role &amp; Specialty</th><th className="py-3 px-4">Duty Status</th><th className="py-3 px-4">HIPAA Access</th><th className="py-3 px-4 text-right">Actions</th></tr>
                   </thead>

@@ -56,8 +56,8 @@ export default function Otp({ onNavigate, toast }: { onNavigate: (s: string) => 
     toast('New OTP sent (demo)');
   };
   return (
-    <div className="min-h-screen w-full bg-background flex flex-col relative font-sans text-foreground p-6">
-      <button onClick={() => onNavigate('login')} className="flex items-center gap-1 text-sm font-bold text-primary cursor-pointer self-start">
+    <div className="min-h-screen w-full bg-background flex flex-col relative font-sans text-foreground p-5 sm:p-6">
+      <button onClick={() => onNavigate('login')} className="flex items-center gap-1 text-sm font-bold text-primary cursor-pointer self-start min-h-10">
         <Icon icon="lucide:chevron-left" className="text-lg" /> Back
       </button>
       <div className="flex-1 flex flex-col justify-center max-w-[340px] w-full mx-auto">
@@ -75,7 +75,7 @@ export default function Otp({ onNavigate, toast }: { onNavigate: (s: string) => 
                 if (e.key === 'Backspace' && !digits[i] && i > 0) refs.current[i - 1]?.focus();
                 if (e.key === 'Enter') verify();
               }}
-              className="w-12 h-14 text-center text-xl font-extrabold bg-card border-2 border-border focus:border-primary rounded-xl outline-none text-foreground" />
+              className="flex-1 min-w-0 max-w-12 h-14 text-center text-xl font-extrabold bg-card border-2 border-border focus:border-primary rounded-xl outline-none text-foreground" />
           ))}
         </div>
         {error && <p className="text-sm font-semibold text-destructive mt-3">{error}</p>}

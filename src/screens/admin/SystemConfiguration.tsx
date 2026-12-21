@@ -18,7 +18,7 @@ function Toggle({ on, onClick, disabled }: { on: boolean; onClick: () => void; d
 
 function Row({ icon, title, sub, children }: { icon: string; title: string; sub: string; children: React.ReactNode }) {
   return (
-    <div className="flex items-center justify-between gap-4 py-3.5 border-b border-border/60 last:border-0">
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3.5 border-b border-border/60 last:border-0">
       <div className="flex items-center gap-3 min-w-0">
         <span className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0"><Icon icon={icon} className="text-base" /></span>
         <div className="min-w-0">
@@ -33,7 +33,7 @@ function Row({ icon, title, sub, children }: { icon: string; title: string; sub:
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="bg-card rounded-xl border border-border shadow-sm p-5">
+    <section className="bg-card rounded-xl border border-border shadow-sm p-4 sm:p-5">
       <h3 className="font-heading font-bold text-sm text-foreground mb-1">{title}</h3>
       {children}
     </section>
@@ -54,13 +54,13 @@ export default function SystemConfiguration({ onNavigate, toast, portal = 'admin
   const adminOnly = () => toast('Admin only — system configuration is managed by the clinic administrator');
   const [fields, setFields] = useState({ clinicName: 'CareFlow Clinic', slotMinutes: '15', paymentHold: '15', reservationGradeA: '5', reservationOther: '10' });
   const setF = (k: string) => (e: React.ChangeEvent<HTMLInputElement>) => setFields(f => ({ ...f, [k]: e.target.value }));
-  const inputCls = 'w-24 px-2.5 py-1.5 bg-muted border border-border rounded-lg text-xs font-semibold text-foreground text-right';
+  const inputCls = 'w-20 sm:w-24 px-2.5 py-2 min-h-10 bg-muted border border-border rounded-lg text-xs font-semibold text-foreground text-right';
   const accent = isAdmin ? 'bg-primary' : 'bg-secondary';
   const accentFg = isAdmin ? 'text-primary-foreground' : 'text-secondary-foreground';
 
   return (
-    <div className="min-h-screen w-full bg-background flex flex-row relative text-foreground font-sans overflow-hidden">
-      <aside className="w-64 bg-card border-r border-border flex flex-col justify-between shrink-0">
+    <div className="min-h-screen md:h-screen w-full bg-background flex flex-col md:flex-row relative text-foreground font-sans md:overflow-hidden">
+      <aside className="w-full md:w-56 lg:w-64 bg-card border-b md:border-b-0 md:border-r border-border flex flex-col justify-between md:shrink-0">
         <div>
           <div className="p-5 border-b border-border flex items-center gap-3">
             <div className={`w-9 h-9 rounded-lg ${accent} flex items-center justify-center ${accentFg}`}><Icon icon="lucide:activity" className="text-xl" /></div>
@@ -74,32 +74,32 @@ export default function SystemConfiguration({ onNavigate, toast, portal = 'admin
             : <StaffNav active="staff-config" onNavigate={onNavigate} toast={toast} />}
         </div>
         <div className="p-4 border-t border-border bg-muted/30">
-          <div className="flex items-center gap-3 mb-3">
+          <div className="hidden md:flex items-center gap-3 mb-3">
             <div className={`w-9 h-9 rounded-full ${isAdmin ? 'bg-primary/10 border-primary/20' : 'bg-secondary/10 border-secondary/20'} border flex items-center justify-center font-bold text-xs`}>{isAdmin ? 'DC' : 'SJ'}</div>
             <div className="flex-1 min-w-0">
               <h4 className="text-xs font-bold text-foreground truncate">{isAdmin ? 'Dr. Carter' : 'Sarah Jenkins'}</h4>
               <p className="text-[10px] text-muted-foreground truncate">{isAdmin ? 'Super Administrator' : 'Lead Receptionist'}</p>
             </div>
           </div>
-          <button className="w-full py-2 bg-muted hover:bg-destructive/10 hover:text-destructive text-muted-foreground text-xs font-semibold rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer" onClick={() => onNavigate(isAdmin ? 'admin-logout' : 'staff-logout')}><Icon icon="lucide:log-out" className="text-sm" /><span>Logout Session</span></button>
+          <button className="w-full py-2 min-h-10 bg-muted hover:bg-destructive/10 hover:text-destructive text-muted-foreground text-xs font-semibold rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer" onClick={() => onNavigate(isAdmin ? 'admin-logout' : 'staff-logout')}><Icon icon="lucide:log-out" className="text-sm" /><span>Logout Session</span></button>
         </div>
       </aside>
-      <main className="flex-1 bg-background flex flex-col overflow-y-auto">
-        <header className="bg-card border-b border-border px-6 py-4 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+      <main className="flex-1 min-w-0 w-full min-h-0 bg-background flex flex-col md:overflow-y-auto">
+        <header className="bg-card border-b border-border px-4 sm:px-6 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-10 shadow-sm">
           <div>
             <h1 className="font-heading font-bold text-lg text-foreground">System Configuration</h1>
             <p className="text-xs text-muted-foreground">{isAdmin
               ? 'Clinic settings, payment and pharmacy switches, scheduling and notifications.'
               : 'Your workspace preferences. Clinic-wide settings are managed by the administrator.'}</p>
           </div>
-          <button className={`px-3.5 py-1.5 ${accent} ${accentFg} text-xs font-semibold rounded-lg hover:opacity-90 flex items-center gap-2 transition-all shadow-sm cursor-pointer`}
+          <button className={`px-3.5 py-2 min-h-10 ${accent} ${accentFg} text-xs font-semibold rounded-lg hover:opacity-90 flex items-center gap-2 transition-all shadow-sm cursor-pointer`}
             onClick={() => toast('Configuration saved (demo — local state only)')}><Icon icon="lucide:check" className="text-sm" /><span>Save Changes</span></button>
         </header>
-        <div className="p-6 space-y-6 max-w-3xl">
+        <div className="p-4 sm:p-6 space-y-4 sm:space-y-6 max-w-3xl">
           {isAdmin ? (<>
             <Card title="Clinic Settings">
               <Row icon="lucide:building" title="Clinic Name" sub="Shown on the public website and patient app">
-                <input aria-label="Clinic name" className={`${inputCls} w-44 text-left`} value={fields.clinicName} onChange={setF('clinicName')} />
+                <input aria-label="Clinic name" className={`${inputCls} w-36 sm:w-44 text-left`} value={fields.clinicName} onChange={setF('clinicName')} />
               </Row>
               <Row icon="lucide:clock" title="Appointment Slot Length" sub="Minutes per consultation slot">
                 <span className="flex items-center gap-1.5"><input aria-label="Slot length minutes" type="number" min="5" max="60" className={inputCls} value={fields.slotMinutes} onChange={setF('slotMinutes')} /><span className="text-[11px] text-muted-foreground">min</span></span>

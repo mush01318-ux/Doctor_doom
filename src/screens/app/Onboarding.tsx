@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Icon } from '@iconify/react';
+import { GUIDE_PENDING_KEY } from '../../components/CoachGuide';
 
 // First-login onboarding guide: feature intro, profile capture, language and
 // biometric choices. Local-state mock — profile data persists in
@@ -49,6 +50,8 @@ export default function Onboarding({ onNavigate, toast }: { onNavigate: (s: stri
       localStorage.setItem('careflow_biometric_enabled', String(biometric));
     }
     localStorage.setItem(ONBOARDED_KEY, '1');
+    // Profile-fill wizard done -> visual coach-mark guide over the real screens.
+    localStorage.setItem(GUIDE_PENDING_KEY, '1');
     toast(save ? 'Profile saved — welcome to CareFlow' : 'Welcome to CareFlow');
     onNavigate('home');
   };

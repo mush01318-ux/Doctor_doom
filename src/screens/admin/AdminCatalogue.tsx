@@ -17,9 +17,9 @@ export default function AdminCatalogue({ onNavigate, toast }: { onNavigate: (s: 
   const matches = (text: string, ...terms: string[]) =>
     terms.every(t => !t || t.startsWith('All ') || text.toLowerCase().includes(t.toLowerCase()));
   return (
-    <div className="min-h-screen w-full bg-background flex flex-row relative text-foreground font-sans overflow-hidden">
+    <div className="min-h-screen md:h-screen w-full bg-background flex flex-col md:flex-row relative text-foreground font-sans md:overflow-hidden">
       {/* Left Sidebar Navigation */}
-      <aside className="w-64 bg-card border-r border-border flex flex-col justify-between shrink-0">
+      <aside className="w-full md:w-56 lg:w-64 bg-card border-b md:border-b-0 md:border-r border-border flex flex-col justify-between md:shrink-0">
         <div>
           {/* Brand Logo */}
           <div className="p-5 border-b border-border flex items-center gap-3">
@@ -34,7 +34,7 @@ export default function AdminCatalogue({ onNavigate, toast }: { onNavigate: (s: 
         </div>
         {/* Sidebar Footer / Admin Profile with Custom Avatar */}
         <div className="p-4 border-t border-border bg-muted/30">
-          <div className="flex items-center gap-3 mb-3">
+          <div className="hidden md:flex items-center gap-3 mb-3">
             {/* Custom Stylized Initials-Based Admin Avatar */}
             <div className="w-9 h-9 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary-foreground font-bold text-xs">DC</div>
             <div className="flex-1 min-w-0">
@@ -43,28 +43,28 @@ export default function AdminCatalogue({ onNavigate, toast }: { onNavigate: (s: 
             </div>
           </div>
           {/* Quick Role Toggle Button to Staff View */}
-          <button data-uxm-link="Patient Mobile Splash Screen" className="w-full py-2 bg-muted hover:bg-destructive/10 hover:text-destructive text-muted-foreground text-xs font-semibold rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer" onClick={() => onNavigate('admin-logout')}><Icon icon="lucide:log-out" className="text-sm" /><span>Logout Session</span></button>
+          <button data-uxm-link="Patient Mobile Splash Screen" className="w-full py-2 min-h-10 bg-muted hover:bg-destructive/10 hover:text-destructive text-muted-foreground text-xs font-semibold rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer" onClick={() => onNavigate('admin-logout')}><Icon icon="lucide:log-out" className="text-sm" /><span>Logout Session</span></button>
         </div>
       </aside>
       {/* Main Workspace */}
-      <main className="flex-1 bg-background flex flex-col overflow-y-auto">
+      <main className="flex-1 min-w-0 w-full min-h-0 bg-background flex flex-col md:overflow-y-auto">
         {/* Top Workspace Header */}
-        <header className="bg-card border-b border-border px-6 py-4 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+        <header className="bg-card border-b border-border px-4 sm:px-6 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-10 shadow-sm">
           <div>
             <h1 className="font-heading font-bold text-lg text-foreground">Medicine Catalogue CMS</h1>
             <p className="text-xs text-muted-foreground">Manage centralized pharmacy inventory, stock levels, categories, and pricing.</p>
           </div>
           {/* Actions */}
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             {/* Language Selector */}
-            <div className="flex items-center gap-1.5 bg-muted px-3 py-1.5 rounded-lg border border-border cursor-pointer text-foreground hover:bg-accent transition-all" onClick={() => { const next = lang === 'EN' ? 'HI' : 'EN'; setLang(next); toast(next === 'HI' ? 'भाषा: हिन्दी (demo)' : 'Language: English (demo)'); }}><Icon icon="lucide:globe" className="text-xs text-muted-foreground" /><span className="text-xs font-semibold">{lang}</span><Icon icon="lucide:chevron-down" className="text-[10px] text-muted-foreground" /></div>
-            <button className="px-3.5 py-1.5 bg-primary text-primary-foreground text-xs font-semibold rounded-lg hover:bg-primary/90 flex items-center gap-2 transition-all shadow-sm cursor-pointer" onClick={() => toast("Add medicine SKU form opened")}><Icon icon="lucide:plus" className="text-sm" /><span>Add New Medicine SKU</span></button>
+            <div className="flex items-center gap-1.5 bg-muted px-3 py-2 min-h-10 rounded-lg border border-border cursor-pointer text-foreground hover:bg-accent transition-all" onClick={() => { const next = lang === 'EN' ? 'HI' : 'EN'; setLang(next); toast(next === 'HI' ? 'भाषा: हिन्दी (demo)' : 'Language: English (demo)'); }}><Icon icon="lucide:globe" className="text-xs text-muted-foreground" /><span className="text-xs font-semibold">{lang}</span><Icon icon="lucide:chevron-down" className="text-[10px] text-muted-foreground" /></div>
+            <button className="px-3.5 py-2 min-h-10 bg-primary text-primary-foreground text-xs font-semibold rounded-lg hover:bg-primary/90 flex items-center gap-2 transition-all shadow-sm cursor-pointer" onClick={() => toast("Add medicine SKU form opened")}><Icon icon="lucide:plus" className="text-sm" /><span>Add New Medicine SKU</span></button>
           </div>
         </header>
         {/* Main Content Area */}
-        <div className="p-6 space-y-6">
+        <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
           {/* Summary Metrics Grid */}
-          <div className="grid grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {/* Card 1: Total SKUs */}
             <div className="bg-card p-4 rounded-xl border border-border shadow-sm flex items-center gap-4">
               <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0"><Icon icon="lucide:layers" className="text-lg" /></div>
@@ -101,14 +101,14 @@ export default function AdminCatalogue({ onNavigate, toast }: { onNavigate: (s: 
           {/* Search and Filter Bar */}
           <div className="bg-card p-4 rounded-xl border border-border shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="relative w-full md:w-96"><span className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-muted-foreground"><Icon icon="lucide:search" className="text-sm" /></span><input type="text" placeholder="Search pharmacy catalogue by SKU, drug name, substance..." className="w-full pl-9 pr-4 py-2 bg-muted text-xs rounded-lg border border-transparent focus:border-primary focus:bg-card focus:outline-none transition-all" value={fields.search} onChange={setField('search')} /></div>
-            <div className="flex items-center gap-2 w-full md:w-auto justify-end">{/* Category Filter Pills */}<button onClick={() => { setSelected(s => ({ ...s, category: "All Categories" })); toast("All Categories"); }} className={selected.category === "All Categories" ? "px-3 py-1.5 bg-primary text-primary-foreground text-xs font-semibold rounded-lg shadow-sm cursor-pointer" : "px-3 py-1.5 bg-muted text-foreground text-xs font-medium rounded-lg hover:bg-accent transition-all cursor-pointer"}>All Categories</button><button onClick={() => { setSelected(s => ({ ...s, category: "Prescriptions" })); toast("Prescriptions"); }} className={selected.category === "Prescriptions" ? "px-3 py-1.5 bg-primary text-primary-foreground text-xs font-semibold rounded-lg shadow-sm cursor-pointer" : "px-3 py-1.5 bg-muted text-foreground text-xs font-medium rounded-lg hover:bg-accent transition-all cursor-pointer"}>Prescriptions</button><button onClick={() => { setSelected(s => ({ ...s, category: "Pain Relief" })); toast("Pain Relief"); }} className={selected.category === "Pain Relief" ? "px-3 py-1.5 bg-primary text-primary-foreground text-xs font-semibold rounded-lg shadow-sm cursor-pointer" : "px-3 py-1.5 bg-muted text-foreground text-xs font-medium rounded-lg hover:bg-accent transition-all cursor-pointer"}>Pain Relief</button><button onClick={() => { setSelected(s => ({ ...s, category: "Vitamins" })); toast("Vitamins"); }} className={selected.category === "Vitamins" ? "px-3 py-1.5 bg-primary text-primary-foreground text-xs font-semibold rounded-lg shadow-sm cursor-pointer" : "px-3 py-1.5 bg-muted text-foreground text-xs font-medium rounded-lg hover:bg-accent transition-all cursor-pointer"}>Vitamins</button><button className="px-3 py-1.5 bg-muted text-foreground text-xs font-medium rounded-lg hover:bg-accent transition-all cursor-pointer flex items-center gap-1" onClick={() => toast("More catalogue filters opened")}><Icon icon="lucide:funnel" className="text-xs" /> More Filters</button></div>
+            <div className="flex flex-wrap items-center gap-2 w-full md:w-auto md:justify-end">{/* Category Filter Pills */}<button onClick={() => { setSelected(s => ({ ...s, category: "All Categories" })); toast("All Categories"); }} className={selected.category === "All Categories" ? "px-3 py-2 min-h-10 bg-primary text-primary-foreground text-xs font-semibold rounded-lg shadow-sm cursor-pointer" : "px-3 py-2 min-h-10 bg-muted text-foreground text-xs font-medium rounded-lg hover:bg-accent transition-all cursor-pointer"}>All Categories</button><button onClick={() => { setSelected(s => ({ ...s, category: "Prescriptions" })); toast("Prescriptions"); }} className={selected.category === "Prescriptions" ? "px-3 py-2 min-h-10 bg-primary text-primary-foreground text-xs font-semibold rounded-lg shadow-sm cursor-pointer" : "px-3 py-2 min-h-10 bg-muted text-foreground text-xs font-medium rounded-lg hover:bg-accent transition-all cursor-pointer"}>Prescriptions</button><button onClick={() => { setSelected(s => ({ ...s, category: "Pain Relief" })); toast("Pain Relief"); }} className={selected.category === "Pain Relief" ? "px-3 py-2 min-h-10 bg-primary text-primary-foreground text-xs font-semibold rounded-lg shadow-sm cursor-pointer" : "px-3 py-2 min-h-10 bg-muted text-foreground text-xs font-medium rounded-lg hover:bg-accent transition-all cursor-pointer"}>Pain Relief</button><button onClick={() => { setSelected(s => ({ ...s, category: "Vitamins" })); toast("Vitamins"); }} className={selected.category === "Vitamins" ? "px-3 py-2 min-h-10 bg-primary text-primary-foreground text-xs font-semibold rounded-lg shadow-sm cursor-pointer" : "px-3 py-2 min-h-10 bg-muted text-foreground text-xs font-medium rounded-lg hover:bg-accent transition-all cursor-pointer"}>Vitamins</button><button className="px-3 py-2 min-h-10 bg-muted text-foreground text-xs font-medium rounded-lg hover:bg-accent transition-all cursor-pointer flex items-center gap-1" onClick={() => toast("More catalogue filters opened")}><Icon icon="lucide:funnel" className="text-xs" /> More Filters</button></div>
           </div>
           {/* Medicine Catalogue Table */}
           <div className="bg-card rounded-xl border border-border shadow-sm overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
+              <table className="w-full min-w-[720px] text-left border-collapse">
                 <thead>
-                  <tr className="bg-muted/50 text-[10px] font-bold text-muted-foreground uppercase tracking-wider border-b border-border"><th className="py-3 px-5">Medicine Name &amp; Strength</th><th className="py-3 px-5">SKU / Code</th><th className="py-3 px-5">Category</th><th className="py-3 px-5">Stock Level</th><th className="py-3 px-5">Unit Price</th><th className="py-3 px-5">Safety Threshold</th><th className="py-3 px-5">Status</th><th className="py-3 px-5 text-right">Actions</th></tr>
+                  <tr className="bg-muted/50 text-[10px] font-bold text-muted-foreground uppercase tracking-wider border-b border-border"><th className="py-3 px-3 sm:px-5">Medicine Name &amp; Strength</th><th className="py-3 px-3 sm:px-5">SKU / Code</th><th className="py-3 px-3 sm:px-5">Category</th><th className="py-3 px-3 sm:px-5">Stock Level</th><th className="py-3 px-3 sm:px-5">Unit Price</th><th className="py-3 px-3 sm:px-5">Safety Threshold</th><th className="py-3 px-3 sm:px-5">Status</th><th className="py-3 px-3 sm:px-5 text-right">Actions</th></tr>
                 </thead>
                 <tbody className="divide-y divide-border text-xs">
                   {/* Item 1 */}
@@ -165,7 +165,7 @@ export default function AdminCatalogue({ onNavigate, toast }: { onNavigate: (s: 
             {/* Table Pagination */}
             <div className="px-5 py-4 bg-muted/30 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
               <span>Showing 1 to 4 of 348 SKUs</span>
-              <div className="flex gap-2"><button className="px-3 py-1.5 bg-muted rounded-lg border border-border hover:bg-accent hover:text-foreground transition-all cursor-pointer" onClick={() => { const p = Math.max(1, Number(selected.page) - 1); setSelected(s => ({ ...s, page: String(p) })); toast('Page ' + p); }}>Previous</button><button onClick={() => { setSelected(s => ({ ...s, page: "1" })); toast("Page 1"); }} className={selected.page === "1" ? "px-3 py-1.5 bg-primary text-primary-foreground rounded-lg font-semibold cursor-pointer" : "px-3 py-1.5 bg-muted rounded-lg border border-border hover:bg-accent hover:text-foreground transition-all cursor-pointer"}>1</button><button onClick={() => { setSelected(s => ({ ...s, page: "2" })); toast("Page 2"); }} className={selected.page === "2" ? "px-3 py-1.5 bg-primary text-primary-foreground rounded-lg font-semibold cursor-pointer" : "px-3 py-1.5 bg-muted rounded-lg border border-border hover:bg-accent hover:text-foreground transition-all cursor-pointer"}>2</button><button onClick={() => { setSelected(s => ({ ...s, page: "3" })); toast("Page 3"); }} className={selected.page === "3" ? "px-3 py-1.5 bg-primary text-primary-foreground rounded-lg font-semibold cursor-pointer" : "px-3 py-1.5 bg-muted rounded-lg border border-border hover:bg-accent hover:text-foreground transition-all cursor-pointer"}>3</button><button className="px-3 py-1.5 bg-muted rounded-lg border border-border hover:bg-accent hover:text-foreground transition-all cursor-pointer" onClick={() => { const p = Math.min(3, Number(selected.page) + 1); setSelected(s => ({ ...s, page: String(p) })); toast('Page ' + p); }}>Next</button></div>
+              <div className="flex gap-2"><button className="px-3 py-2 min-h-10 bg-muted rounded-lg border border-border hover:bg-accent hover:text-foreground transition-all cursor-pointer" onClick={() => { const p = Math.max(1, Number(selected.page) - 1); setSelected(s => ({ ...s, page: String(p) })); toast('Page ' + p); }}>Previous</button><button onClick={() => { setSelected(s => ({ ...s, page: "1" })); toast("Page 1"); }} className={selected.page === "1" ? "px-3 py-2 min-h-10 bg-primary text-primary-foreground rounded-lg font-semibold cursor-pointer" : "px-3 py-2 min-h-10 bg-muted rounded-lg border border-border hover:bg-accent hover:text-foreground transition-all cursor-pointer"}>1</button><button onClick={() => { setSelected(s => ({ ...s, page: "2" })); toast("Page 2"); }} className={selected.page === "2" ? "px-3 py-2 min-h-10 bg-primary text-primary-foreground rounded-lg font-semibold cursor-pointer" : "px-3 py-2 min-h-10 bg-muted rounded-lg border border-border hover:bg-accent hover:text-foreground transition-all cursor-pointer"}>2</button><button onClick={() => { setSelected(s => ({ ...s, page: "3" })); toast("Page 3"); }} className={selected.page === "3" ? "px-3 py-2 min-h-10 bg-primary text-primary-foreground rounded-lg font-semibold cursor-pointer" : "px-3 py-2 min-h-10 bg-muted rounded-lg border border-border hover:bg-accent hover:text-foreground transition-all cursor-pointer"}>3</button><button className="px-3 py-2 min-h-10 bg-muted rounded-lg border border-border hover:bg-accent hover:text-foreground transition-all cursor-pointer" onClick={() => { const p = Math.min(3, Number(selected.page) + 1); setSelected(s => ({ ...s, page: String(p) })); toast('Page ' + p); }}>Next</button></div>
             </div>
           </div>
         </div>

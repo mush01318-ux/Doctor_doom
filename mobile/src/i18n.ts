@@ -63,7 +63,7 @@ export const HI: Record<string, string> = {
   'Previous month': 'पिछला महीना', 'Cardiology': 'हृदय रोग', 'Completed': 'पूर्ण', 'Pending': 'लंबित',
   'Today': 'आज', 'Yesterday': 'कल', 'Mon': 'सोम', 'Tue': 'मंगल', 'Wed': 'बुध', 'Thu': 'गुरु', 'Fri': 'शुक्र', 'Sat': 'शनि', 'Sun': 'रवि',
   // Digest / feed
-  'Daily Digest': 'दैनिक डाइजेस्ट', 'Clinical Insights': 'क्लिनिकल जानकारी',
+  'Clinical Insights': 'क्लिनिकल जानकारी',
   'Nutrition Tips': 'पोषण सुझाव', 'Special Promotions': 'विशेष ऑफ़र', 'Exclusive Offer': 'विशेष ऑफ़र',
   'Claim Voucher': 'वाउचर प्राप्त करें', 'Read Full Article': 'पूरा लेख पढ़ें',
   'Steps': 'कदम', 'Calories': 'कैलोरी', 'Active Time': 'सक्रिय समय', 'Distance': 'दूरी',
@@ -159,6 +159,35 @@ export const HI: Record<string, string> = {
   'Skip': 'छोड़ें', 'Next': 'आगे', 'Finish': 'समाप्त करें', 'Step': 'चरण',
   'Replay Guide': 'गाइड फिर देखें', 'Replay the first-login onboarding guide': 'पहली लॉगिन ऑनबोर्डिंग गाइड फिर देखें',
   'Emergency Contact': 'आपातकालीन संपर्क',
+  // Coach-mark guide (components/CoachMarkGuide.tsx)
+  'App guide': 'ऐप गाइड', 'Skip guide': 'गाइड छोड़ें', 'Look for': 'देखें',
+  'Add your allergies': 'अपनी एलर्जी जोड़ें',
+  'In Profile, tap Active Allergies, choose Mild, Moderate or Severe, type the allergy and tap Add. Your clinic team sees this before prescribing.':
+    'प्रोफ़ाइल में सक्रिय एलर्जी पर टैप करें, हल्की, मध्यम या गंभीर चुनें, एलर्जी लिखें और जोड़ें पर टैप करें। दवा लिखने से पहले आपकी क्लिनिक टीम इसे देखती है।',
+  'Active Allergies row': 'सक्रिय एलर्जी पंक्ति',
+  'Add your medical history': 'अपना चिकित्सा इतिहास जोड़ें',
+  'Tap Medical History, enter a condition and a short detail (for example the year), then tap Add. Remove any entry with the × on its row.':
+    'चिकित्सा इतिहास पर टैप करें, स्थिति और संक्षिप्त विवरण (जैसे वर्ष) दर्ज करें, फिर जोड़ें पर टैप करें। किसी प्रविष्टि को उसकी पंक्ति के × से हटाएँ।',
+  'Medical History row': 'चिकित्सा इतिहास पंक्ति',
+  'Book an appointment': 'अपॉइंटमेंट बुक करें',
+  'Tap New Appointment, pick your clinician, choose a day and an available time slot, add your details and Confirm Appointment.':
+    'नया अपॉइंटमेंट पर टैप करें, चिकित्सक चुनें, दिन और उपलब्ध समय स्लॉट चुनें, अपना विवरण जोड़ें और अपॉइंटमेंट की पुष्टि करें।',
+  'New Appointment button': 'नया अपॉइंटमेंट बटन',
+  'Order medicines': 'दवाएँ ऑर्डर करें',
+  'Tap Add to Cart on any medicine. Prescription items are checked at checkout, and My Orders (top right) tracks delivery.':
+    'किसी भी दवा पर कार्ट में जोड़ें टैप करें। प्रिस्क्रिप्शन वस्तुओं की जाँच चेकआउट पर होती है, और मेरे ऑर्डर (ऊपर दाएँ) से डिलीवरी ट्रैक होती है।',
+  'Add to Cart button': 'कार्ट में जोड़ें बटन',
+  'Raise a query with staff': 'स्टाफ से प्रश्न पूछें',
+  'Pick a category, add a subject and message, then Submit Query. Staff replies appear in My Queries below.':
+    'श्रेणी चुनें, विषय और संदेश जोड़ें, फिर प्रश्न भेजें। स्टाफ के उत्तर नीचे मेरे प्रश्न में दिखेंगे।',
+  'New Query form': 'नया प्रश्न फ़ॉर्म',
+  'Join a live lecture': 'लाइव व्याख्यान से जुड़ें',
+  'Tap Join Live on a session that is live now, or Remind Me on upcoming lectures so you do not miss them.':
+    'अभी लाइव सत्र पर लाइव जुड़ें टैप करें, या आगामी व्याख्यानों पर मुझे याद दिलाएँ ताकि आप उन्हें न चूकें।',
+  'Join Live button': 'लाइव जुड़ें बटन',
+  'Replay the guided tour of the app': 'ऐप का निर्देशित दौरा फिर देखें',
+  // Health tips carousel (tips themselves carry EN/HI in healthTips.ts)
+  'Next health tip': 'अगली स्वास्थ्य सलाह', 'Shuffle health tip': 'यादृच्छिक स्वास्थ्य सलाह',
 
 };
 

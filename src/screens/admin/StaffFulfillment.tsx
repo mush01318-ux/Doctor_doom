@@ -17,9 +17,9 @@ export default function StaffFulfillment({ onNavigate, toast, portal = 'staff' }
   const matches = (text: string, ...terms: string[]) =>
     terms.every(t => !t || t.startsWith('All ') || text.toLowerCase().includes(t.toLowerCase()));
   return (
-    <div className="min-h-screen w-full bg-background flex flex-row relative text-foreground font-sans overflow-hidden">
+    <div className="min-h-screen md:h-screen w-full bg-background flex flex-col md:flex-row relative text-foreground font-sans md:overflow-hidden">
       {/* Left Sidebar Navigation (Staff Role) */}
-      <aside className="w-64 bg-card border-r border-border flex flex-col justify-between shrink-0">
+      <aside className="w-full md:w-56 lg:w-64 bg-card border-b md:border-b-0 md:border-r border-border flex flex-col justify-between md:shrink-0">
         <div>
           {/* Brand Logo */}
           <div className="p-5 border-b border-border flex items-center gap-3">
@@ -34,7 +34,7 @@ export default function StaffFulfillment({ onNavigate, toast, portal = 'staff' }
         </div>
         {/* Sidebar Footer / Staff Profile with Custom Avatar */}
         <div className="p-4 border-t border-border bg-muted/30">
-          <div className="flex items-center gap-3 mb-3">
+          <div className="hidden md:flex items-center gap-3 mb-3">
             {/* Custom Stylized Staff Avatar */}
             <div className="w-9 h-9 rounded-full bg-secondary/10 border border-secondary/20 flex items-center justify-center text-secondary-foreground font-bold text-xs">{portal === 'admin' ? 'DC' : 'SJ'}</div>
             <div className="flex-1 min-w-0">
@@ -42,39 +42,39 @@ export default function StaffFulfillment({ onNavigate, toast, portal = 'staff' }
               <p className="text-[10px] text-muted-foreground truncate">{portal === 'admin' ? 'Super Administrator' : 'Lead Receptionist'}</p>
             </div>
           </div>
-          <button data-uxm-link="Patient Mobile Splash Screen" className="w-full py-2 bg-muted hover:bg-destructive/10 hover:text-destructive text-muted-foreground text-xs font-semibold rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer" onClick={() => onNavigate(portal === 'admin' ? 'admin-logout' : 'staff-logout')}><Icon icon="lucide:log-out" className="text-sm" /><span>Logout Session</span></button>
+          <button data-uxm-link="Patient Mobile Splash Screen" className="w-full py-2 min-h-10 bg-muted hover:bg-destructive/10 hover:text-destructive text-muted-foreground text-xs font-semibold rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer" onClick={() => onNavigate(portal === 'admin' ? 'admin-logout' : 'staff-logout')}><Icon icon="lucide:log-out" className="text-sm" /><span>Logout Session</span></button>
         </div>
       </aside>
       {/* Main Workspace */}
-      <main className="flex-1 bg-background flex flex-col overflow-y-auto">
+      <main className="flex-1 min-w-0 w-full min-h-0 bg-background flex flex-col md:overflow-y-auto">
         {/* Top Workspace Header */}
-        <header className="bg-card border-b border-border px-6 py-4 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+        <header className="bg-card border-b border-border px-4 sm:px-6 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-10 shadow-sm">
           <div>
             <h1 className="font-heading font-bold text-lg text-foreground">Web Staff Order Fulfillment View</h1>
             <p className="text-xs text-muted-foreground">Process, package, and track patient prescription &amp; medicine orders.</p>
           </div>
           {/* Live Stats Counters & Language */}
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-4">
             {/* Language Selector */}
-            <div className="flex items-center gap-1.5 bg-muted px-3 py-1.5 rounded-lg border border-border cursor-pointer text-foreground hover:bg-accent transition-all shrink-0" onClick={() => { const next = lang === 'EN' ? 'HI' : 'EN'; setLang(next); toast(next === 'HI' ? 'भाषा: हिन्दी (demo)' : 'Language: English (demo)'); }}><Icon icon="lucide:globe" className="text-xs text-muted-foreground" /><span className="text-xs font-semibold">{lang}</span><Icon icon="lucide:chevron-down" className="text-[10px] text-muted-foreground" /></div>
-            <div className="text-center bg-muted/50 px-3 py-1.5 rounded-lg border border-border">
+            <div className="flex items-center gap-1.5 bg-muted px-3 py-2 min-h-10 rounded-lg border border-border cursor-pointer text-foreground hover:bg-accent transition-all shrink-0" onClick={() => { const next = lang === 'EN' ? 'HI' : 'EN'; setLang(next); toast(next === 'HI' ? 'भाषा: हिन्दी (demo)' : 'Language: English (demo)'); }}><Icon icon="lucide:globe" className="text-xs text-muted-foreground" /><span className="text-xs font-semibold">{lang}</span><Icon icon="lucide:chevron-down" className="text-[10px] text-muted-foreground" /></div>
+            <div className="text-center bg-muted/50 px-3 py-2 min-h-10 rounded-lg border border-border">
               <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider">Total Received</p>
               <p className="text-sm font-bold text-primary">48 Orders</p>
             </div>
-            <div className="text-center bg-muted/50 px-3 py-1.5 rounded-lg border border-border">
+            <div className="text-center bg-muted/50 px-3 py-2 min-h-10 rounded-lg border border-border">
               <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider">Pending Pack</p>
               <p className="text-sm font-bold text-amber-600">8 Orders</p>
             </div>
-            <div className="text-center bg-muted/50 px-3 py-1.5 rounded-lg border border-border">
+            <div className="text-center bg-muted/50 px-3 py-2 min-h-10 rounded-lg border border-border">
               <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider">Out for Delivery</p>
               <p className="text-sm font-bold text-tertiary">14 Orders</p>
             </div>
           </div>
         </header>
         {/* Content Area */}
-        <div className="p-6 space-y-6">
+        <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
           {/* Fulfillment Status Filter Cards */}
-          <div className="grid grid-cols-4 gap-4">{/* Tab 1: All Orders */}<button onClick={() => { setSelected(s => ({ ...s, status: "All Orders" })); toast("All Orders"); }} className={selected.status === "All Orders" ? "bg-card p-4 rounded-xl border-2 border-secondary shadow-sm text-left flex flex-col justify-between cursor-pointer" : "bg-card p-4 rounded-xl border border-border hover:border-secondary/50 shadow-sm text-left flex flex-col justify-between transition-all cursor-pointer"}>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">{/* Tab 1: All Orders */}<button onClick={() => { setSelected(s => ({ ...s, status: "All Orders" })); toast("All Orders"); }} className={selected.status === "All Orders" ? "bg-card p-4 rounded-xl border-2 border-secondary shadow-sm text-left flex flex-col justify-between cursor-pointer" : "bg-card p-4 rounded-xl border border-border hover:border-secondary/50 shadow-sm text-left flex flex-col justify-between transition-all cursor-pointer"}>
   <div className="flex items-center justify-between w-full"><span className="text-xs font-bold text-foreground">All Orders</span><span className="w-6 h-6 rounded bg-secondary/10 text-secondary-foreground flex items-center justify-center font-mono text-xs font-bold">48</span></div>
   <p className="text-[10px] text-muted-foreground mt-2">Active pipeline overview</p>
 </button>{/* Tab 2: Pending Verification */}<button onClick={() => { setSelected(s => ({ ...s, status: "Pending Prescription" })); toast("Pending Prescription"); }} className={selected.status === "Pending Prescription" ? "bg-card p-4 rounded-xl border-2 border-secondary shadow-sm text-left flex flex-col justify-between cursor-pointer" : "bg-card p-4 rounded-xl border border-border hover:border-secondary/50 shadow-sm text-left flex flex-col justify-between transition-all cursor-pointer"}>
@@ -95,9 +95,9 @@ export default function StaffFulfillment({ onNavigate, toast, portal = 'staff' }
           {/* Order Fulfillment Board Table */}
           <div className="bg-card rounded-xl border border-border shadow-sm overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
+              <table className="w-full min-w-[720px] text-left border-collapse">
                 <thead>
-                  <tr className="bg-muted/50 text-[10px] font-bold text-muted-foreground uppercase tracking-wider border-b border-border"><th className="py-3 px-5">Order ID &amp; Date</th><th className="py-3 px-5">Patient Details</th><th className="py-3 px-5">Prescribed Medicines</th><th className="py-3 px-5">Billing / Total</th><th className="py-3 px-5">Fulfillment Status</th><th className="py-3 px-5">Courier &amp; Method</th><th className="py-3 px-5 text-right">Actions</th></tr>
+                  <tr className="bg-muted/50 text-[10px] font-bold text-muted-foreground uppercase tracking-wider border-b border-border"><th className="py-3 px-3 sm:px-5">Order ID &amp; Date</th><th className="py-3 px-3 sm:px-5">Patient Details</th><th className="py-3 px-3 sm:px-5">Prescribed Medicines</th><th className="py-3 px-3 sm:px-5">Billing / Total</th><th className="py-3 px-3 sm:px-5">Fulfillment Status</th><th className="py-3 px-3 sm:px-5">Courier &amp; Method</th><th className="py-3 px-3 sm:px-5 text-right">Actions</th></tr>
                 </thead>
                 <tbody className="divide-y divide-border text-xs">
                   {/* Order 1 */}
@@ -184,7 +184,7 @@ export default function StaffFulfillment({ onNavigate, toast, portal = 'staff' }
             {/* Table Pagination */}
             <div className="px-5 py-4 bg-muted/30 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
               <span>Showing 1 to 3 of 48 Active Orders</span>
-              <div className="flex gap-2"><button className="px-3 py-1.5 bg-muted rounded-lg border border-border hover:bg-accent hover:text-foreground transition-all cursor-pointer" onClick={() => { const p = Math.max(1, Number(selected.page) - 1); setSelected(s => ({ ...s, page: String(p) })); toast('Page ' + p); }}>Previous</button><button onClick={() => { setSelected(s => ({ ...s, page: "1" })); toast("Page 1"); }} className={selected.page === "1" ? "px-3 py-1.5 bg-secondary text-secondary-foreground rounded-lg font-semibold cursor-pointer" : "px-3 py-1.5 bg-muted rounded-lg border border-border hover:bg-accent hover:text-foreground transition-all cursor-pointer"}>1</button><button onClick={() => { setSelected(s => ({ ...s, page: "2" })); toast("Page 2"); }} className={selected.page === "2" ? "px-3 py-1.5 bg-secondary text-secondary-foreground rounded-lg font-semibold cursor-pointer" : "px-3 py-1.5 bg-muted rounded-lg border border-border hover:bg-accent hover:text-foreground transition-all cursor-pointer"}>2</button><button className="px-3 py-1.5 bg-muted rounded-lg border border-border hover:bg-accent hover:text-foreground transition-all cursor-pointer" onClick={() => { const p = Math.min(2, Number(selected.page) + 1); setSelected(s => ({ ...s, page: String(p) })); toast('Page ' + p); }}>Next</button></div>
+              <div className="flex gap-2"><button className="px-3 py-2 min-h-10 bg-muted rounded-lg border border-border hover:bg-accent hover:text-foreground transition-all cursor-pointer" onClick={() => { const p = Math.max(1, Number(selected.page) - 1); setSelected(s => ({ ...s, page: String(p) })); toast('Page ' + p); }}>Previous</button><button onClick={() => { setSelected(s => ({ ...s, page: "1" })); toast("Page 1"); }} className={selected.page === "1" ? "px-3 py-2 min-h-10 bg-secondary text-secondary-foreground rounded-lg font-semibold cursor-pointer" : "px-3 py-2 min-h-10 bg-muted rounded-lg border border-border hover:bg-accent hover:text-foreground transition-all cursor-pointer"}>1</button><button onClick={() => { setSelected(s => ({ ...s, page: "2" })); toast("Page 2"); }} className={selected.page === "2" ? "px-3 py-2 min-h-10 bg-secondary text-secondary-foreground rounded-lg font-semibold cursor-pointer" : "px-3 py-2 min-h-10 bg-muted rounded-lg border border-border hover:bg-accent hover:text-foreground transition-all cursor-pointer"}>2</button><button className="px-3 py-2 min-h-10 bg-muted rounded-lg border border-border hover:bg-accent hover:text-foreground transition-all cursor-pointer" onClick={() => { const p = Math.min(2, Number(selected.page) + 1); setSelected(s => ({ ...s, page: String(p) })); toast('Page ' + p); }}>Next</button></div>
             </div>
           </div>
         </div>

@@ -226,7 +226,7 @@ export default function Appointments({ onNavigate, toast }: { onNavigate: (s: st
         <h4 className="font-heading font-bold text-sm text-white">Need a checkup?</h4>
         <p className="text-[11px] text-white/80">Schedule a new consultation with our specialists</p>
       </div>
-      <label htmlFor="tab-book-new" className="relative z-10 bg-card text-primary hover:bg-slate-50 text-xs font-bold py-2 px-3.5 rounded-lg flex items-center gap-1 shadow-sm cursor-pointer transition-all active:scale-95 shrink-0">
+      <label htmlFor="tab-book-new" data-guide="appt-new" className="relative z-10 bg-card text-primary hover:bg-slate-50 text-xs font-bold py-2 px-3.5 rounded-lg flex items-center gap-1 shadow-sm cursor-pointer transition-all active:scale-95 shrink-0">
         <Icon icon="lucide:plus" className="text-xs" />
         <span>New Appointment</span>
       </label>

@@ -60,7 +60,7 @@ export default function MedicineStore({ onNavigate, toast }: { onNavigate: (s: s
             </div>
           )}
           <div className="space-y-3">
-            {items.map((p) => (
+            {items.map((p, i) => (
               <div key={p.id} className="bg-card rounded-xl border border-border p-4 shadow-sm flex items-center gap-3">
                 <div className="w-11 h-11 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
                   <Icon icon="lucide:pill" className="text-lg" />
@@ -70,7 +70,7 @@ export default function MedicineStore({ onNavigate, toast }: { onNavigate: (s: s
                   <p className="text-[11px] text-muted-foreground">{p.detail}{p.rx ? ' · Prescription required' : ''}</p>
                   <p className="text-sm font-extrabold text-foreground mt-1">${p.price.toFixed(2)}</p>
                 </div>
-                <button onClick={() => add(p)} className="bg-primary text-primary-foreground text-[11px] font-bold px-3 py-2 rounded-full hover:opacity-90 transition-all cursor-pointer shrink-0">
+                <button data-guide={i === 0 ? 'medicine-add-cart' : undefined} onClick={() => add(p)} className="bg-primary text-primary-foreground text-[11px] font-bold px-3 py-2 rounded-full hover:opacity-90 transition-all cursor-pointer shrink-0">
                   {cart[p.id] ? `Add (${cart[p.id]})` : 'Add to Cart'}
                 </button>
               </div>
