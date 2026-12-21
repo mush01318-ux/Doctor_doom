@@ -447,7 +447,7 @@ website/selector are redirected to their store, desktop opens the app
 demo. Full website/app i18n (EN/HI) later — currently the language pill
 persists and translates key labels only.
 
-### Architecture decision + scheduled adaptation — bifurcated React, sensitive sections to native from beta-2 (added 2026-12-21)
+### Architecture decision + scheduled adaptation — bifurcated React, sensitive sections to native post-alpha (added 2026-12-21, timing corrected 2026-12-21)
 
 **Target architecture (decided 2026-12-21): bifurcated React.**
 - **Shared logic, one TypeScript package:** API client, auth/session,
@@ -471,8 +471,8 @@ persists and translates key labels only.
   mock/pre-wiring; extract the shared logic package when wiring the
   backend.
 
-**Scheduled adaptation — post-beta, starting beta-2:** after the beta
-release, cautiously move sensitive sections to the safer native end in
+**Scheduled adaptation — post-alpha (alpha→beta transition):** after
+the alpha release, cautiously move sensitive sections to the safer native end in
 phases. No big-bang; each phase ships with a typed interface, a
 fallback, and tests before the next begins.
 - **Phase 1 — credentials:** refresh token + device private key in
