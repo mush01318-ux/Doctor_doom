@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors, radius, shadow } from '../theme';
 import type { Navigate, ScreenKey } from '../navigation';
+import { toggleLang, tr, useLang } from '../i18n';
 
 export function useToast() {
   const [msg, setMsg] = useState('');
@@ -17,28 +18,31 @@ export function Brand() {
     <Text style={s.brandText}>CareFlow <Text style={{ color: colors.primary }}>Pro</Text></Text></View>;
 }
 export function LangPill() {
-  const [lang, setLang] = useState<'EN'|'HI'>('EN');
-  return <Pressable onPress={() => setLang(lang === 'EN' ? 'HI' : 'EN')} accessibilityLabel="Change language" style={s.lang}>
+  const lang = useLang();
+  return <Pressable onPress={() => toggleLang()} accessibilityLabel="Change language" style={s.lang}>
     <Ionicons name="globe-outline" size={12} color={colors.text} />
     <Text style={s.langText}>{lang}</Text>
     <Ionicons name="chevron-down" size={9} color={colors.text} /></Pressable>;
 }
 export function Header({ title, sub, right, onBack }: { title: string; sub?: string; right?: React.ReactNode; onBack?: () => void }) {
+  useLang();
   return <View style={s.header}>
     {onBack ? <Pressable onPress={onBack} accessibilityLabel="Back" style={s.backBtn}><Ionicons name="chevron-back" size={20} color={colors.text} /></Pressable> : null}
-    <View style={{ flex: 1 }}><Text style={s.h1}>{title}</Text>{sub ? <Text style={s.sub}>{sub}</Text> : null}</View>{right}</View>;
+    <View style={{ flex: 1 }}><Text style={s.h1}>{tr(title)}</Text>{sub ? <Text style={s.sub}>{tr(sub)}</Text> : null}</View>{right}</View>;
 }
 export function Card({ children, style }: { children: React.ReactNode; style?: object }) {
   return <View style={[s.card, style]}>{children}</View>;
 }
 export function Btn({ label, onPress, outline, danger }: { label: string; onPress: () => void; outline?: boolean; danger?: boolean }) {
+  useLang();
   return <Pressable onPress={onPress} style={[s.btn, outline && s.btnOutline, danger && s.btnDanger]}>
-    <Text style={[s.btnText, outline && { color: colors.primary }, danger && { color: colors.red }]}>{label}</Text></Pressable>;
+    <Text style={[s.btnText, outline && { color: colors.primary }, danger && { color: colors.red }]}>{tr(label)}</Text></Pressable>;
 }
 export function Pill({ label, tone }: { label: string; tone?: 'green'|'amber'|'red'|'sky' }) {
+  useLang();
   const bg = tone === 'green' ? '#dcfce7' : tone === 'amber' ? colors.amberBg : tone === 'red' ? '#fee2e2' : colors.primaryLight;
   const fg = tone === 'green' ? colors.green : tone === 'amber' ? colors.amber : tone === 'red' ? colors.red : colors.primary;
-  return <View style={[s.pill, { backgroundColor: bg }]}><Text style={[s.pillText, { color: fg }]}>{label}</Text></View>;
+  return <View style={[s.pill, { backgroundColor: bg }]}><Text style={[s.pillText, { color: fg }]}>{tr(label)}</Text></View>;
 }
 export function Avatar({ initials, size = 48 }: { initials: string; size?: number }) {
   return <View style={[s.avatar, { width: size, height: size, borderRadius: size / 2 }]}><Text style={s.avatarText}>{initials}</Text></View>;
@@ -54,11 +58,12 @@ const TABS: { key: ScreenKey; label: string; icon: string }[] = [
   { key: 'profile', label: 'Profile', icon: 'person' },
 ];
 export function BottomNav({ active, navigate }: { active: ScreenKey; navigate: Navigate }) {
+  useLang();
   return <View style={s.nav}>{TABS.map(t => {
-    const on = active === t.key || (t.key === 'profile' && active === 'settings') || (t.key === 'home' && (active === 'course' || active === 'prescriptions')) || (t.key === 'medicine-store' && active === 'orders');
+    const on = active === t.key || (t.key === 'profile' && (active === 'settings' || active === 'query')) || (t.key === 'home' && (active === 'course' || active === 'prescriptions' || active === 'lecture')) || (t.key === 'medicine-store' && active === 'orders');
     return <Pressable key={t.key} onPress={() => navigate(t.key)} style={s.navItem}>
       <Ionicons name={t.icon} size={22} color={on ? colors.primary : colors.faint} />
-      <Text style={[s.navLabel, on && { color: colors.primary, fontWeight: '700' }]}>{t.label}</Text></Pressable>;
+      <Text style={[s.navLabel, on && { color: colors.primary, fontWeight: '700' }]}>{tr(t.label)}</Text></Pressable>;
   })}</View>;
 }
 export const s = StyleSheet.create({
@@ -103,10 +108,11 @@ export const s = StyleSheet.create({
 });
 
 export function PatientHeader() {
+  useLang();
   const [bell, setBell] = useState(true);
   return <View style={s.chrome}>
     <View style={s.row}><Avatar initials="AC" size={44} />
-      <View><Text style={s.muted}>Welcome back,</Text><Text style={s.h2}>Alex Carter</Text></View></View>
+      <View><Text style={s.muted}>{tr('Welcome back,')}</Text><Text style={s.h2}>Alex Carter</Text></View></View>
     <View style={s.row}><LangPill />
       <Pressable onPress={() => setBell(false)} accessibilityLabel="Notifications" style={s.bellBtn}>
         <Ionicons name="notifications-outline" size={22} color={colors.text} />

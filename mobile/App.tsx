@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import { SafeAreaView, StatusBar, StyleSheet, View } from 'react-native';
 import SplashScreen from './src/screens/SplashScreen';
@@ -13,9 +13,13 @@ import PatientOtp from './src/screens/PatientOtp';
 import PrescriptionHistory from './src/screens/PrescriptionHistory';
 import PatientProfile from './src/screens/PatientProfile';
 import PatientSettings from './src/screens/PatientSettings';
+import LiveLecture from './src/screens/LiveLecture';
+import RaiseQuery from './src/screens/RaiseQuery';
+import Onboarding from './src/screens/Onboarding';
 import { BottomNav, PatientHeader } from './src/components/common';
 import { colors } from './src/theme';
 import type { ScreenKey } from './src/navigation';
+import { initLang } from './src/i18n';
 
 // Simple state navigation (no navigation library yet):
 // Splash -> Login -> Home; AC/Welcome header on Home only + fixed bottom nav
@@ -26,7 +30,8 @@ import type { ScreenKey } from './src/navigation';
 // Backend not connected; local state only.
 export default function App() {
   const [screen, setScreen] = useState<ScreenKey>('splash');
-  const main = screen !== 'splash' && screen !== 'login' && screen !== 'otp';
+  useEffect(() => { initLang(); }, []);
+  const main = screen !== 'splash' && screen !== 'login' && screen !== 'otp' && screen !== 'onboarding';
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="dark-content" />
@@ -44,6 +49,9 @@ export default function App() {
         {screen === 'prescriptions' && <PrescriptionHistory navigate={setScreen} />}
         {screen === 'profile' && <PatientProfile navigate={setScreen} />}
         {screen === 'settings' && <PatientSettings navigate={setScreen} />}
+        {screen === 'lecture' && <LiveLecture navigate={setScreen} />}
+        {screen === 'query' && <RaiseQuery navigate={setScreen} />}
+        {screen === 'onboarding' && <Onboarding navigate={setScreen} />}
         {main && <BottomNav active={screen} navigate={setScreen} />}
       </View>
     </SafeAreaView>

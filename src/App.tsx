@@ -12,6 +12,9 @@ import Orders from './screens/app/Orders';
 import Profile from './screens/app/Profile';
 import Settings from './screens/app/Settings';
 import Prescriptions from './screens/app/Prescriptions';
+import LiveLecture from './screens/app/LiveLecture';
+import RaiseQuery from './screens/app/RaiseQuery';
+import Onboarding from './screens/app/Onboarding';
 import WebHome from './screens/web/WebHome';
 import WebServices from './screens/web/WebServices';
 import WebTeam from './screens/web/WebTeam';
@@ -27,12 +30,13 @@ import StaffInbox from './screens/admin/StaffInbox';
 import PortalLogin, { SESSION_KEYS } from './screens/admin/PortalLogin';
 import SystemConfiguration from './screens/admin/SystemConfiguration';
 import { redirectToStoreIfPhone } from './utils/appStore';
+import { applyTranslations, LANG_KEY, type Lang } from './i18n';
 
 // Root = selector (Web Public / Web Admin / Web Staff / App). Admin and
 // Staff are separate portals with different privileges: separate shells,
 // nav and route namespaces (#/admin/…, #/staff/…). Mock separation only —
 // real enforcement is backend RBAC/RLS. Hash routes for GitHub Pages.
-const APP_SCREENS = ['splash','login','otp','home','course','appointments','digest','medicine','orders','profile','settings','prescriptions'];
+const APP_SCREENS = ['splash','login','otp','home','course','appointments','digest','medicine','orders','profile','settings','prescriptions','lecture','query','onboarding'];
 const WEB_SCREENS: Record<string,string> = {'web-home':'home','web-services':'services','web-team':'team','web-pricing':'pricing','web-contact':'contact'};
 const ADMIN_SCREENS: Record<string,string> = {'admin-login':'login','admin-dashboard':'dashboard','admin-patients':'patients','admin-staff':'staff','admin-catalogue':'catalogue','admin-reception':'reception','admin-fulfillment':'fulfillment','admin-config':'config'};
 const STAFF_SCREENS: Record<string,string> = {'staff-login':'login','staff-reception':'reception','staff-fulfillment':'fulfillment','staff-inbox':'inbox','staff-patients':'patients','staff-config':'config'};
@@ -69,7 +73,7 @@ const NAV = [
 
 export default function App() {
   const [screen, setScreen] = useState(routeFromHash);
-  const [lang, setLang] = useState<'EN'|'HI'>('EN');
+  const [lang, setLang] = useState<Lang>(() => localStorage.getItem(LANG_KEY) === 'HI' ? 'HI' : 'EN');
   const [bell, setBell] = useState(true);
   const [toastMsg, setToastMsg] = useState('');
   useEffect(() => {
@@ -77,6 +81,22 @@ export default function App() {
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
+  useEffect(() => {
+    const on = () => setLang(localStorage.getItem(LANG_KEY) === 'HI' ? 'HI' : 'EN');
+    window.addEventListener('careflow-lang', on);
+    return () => window.removeEventListener('careflow-lang', on);
+  }, []);
+  // Hindi UI labels (app + website + selector; portals stay English).
+  // Dictionary translation of rendered labels; names/brand unchanged.
+  useEffect(() => {
+    if (screen.startsWith('admin-') || screen.startsWith('staff-')) return;
+    let applying = false;
+    const apply = () => { if (applying) return; applying = true; applyTranslations(document.body, lang); applying = false; };
+    apply();
+    const obs = new MutationObserver(() => apply());
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+    return () => obs.disconnect();
+  }, [lang, screen]);
   const navigate = (key: string) => {
     if (key === 'admin-logout') { sessionStorage.removeItem(SESSION_KEYS.admin); window.location.hash = '#/admin/login'; return; }
     if (key === 'staff-logout') { sessionStorage.removeItem(SESSION_KEYS.staff); window.location.hash = '#/staff/login'; return; }
@@ -156,9 +176,9 @@ export default function App() {
     {toastMsg && <Toast msg={toastMsg} />}
   </>);
 
-  const main = !['splash','login','otp'].includes(screen);
-  const active = screen === 'orders' ? 'medicine' : screen === 'settings' ? 'profile'
-    : ['course','prescriptions'].includes(screen) ? 'home' : screen;
+  const main = !['splash','login','otp','onboarding'].includes(screen);
+  const active = screen === 'orders' ? 'medicine' : ['settings','query'].includes(screen) ? 'profile'
+    : ['course','prescriptions','lecture','query','onboarding'].includes(screen) ? 'home' : screen;
   return (
     <div className="min-h-screen bg-slate-200">
       <div className="mx-auto w-full max-w-[430px] shadow-2xl bg-background relative min-h-screen">
@@ -175,7 +195,7 @@ export default function App() {
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <button aria-label="Change language" onClick={() => { const n = lang === 'EN' ? 'HI' : 'EN'; setLang(n); toast(n === 'HI' ? 'भाषा: हिन्दी (demo)' : 'Language: English (demo)'); }}
+              <button aria-label="Change language" onClick={() => { const n: Lang = lang === 'EN' ? 'HI' : 'EN'; localStorage.setItem(LANG_KEY, n); setLang(n); window.dispatchEvent(new Event('careflow-lang')); toast(n === 'HI' ? 'भाषा: हिन्दी' : 'Language: English'); }}
                 className="flex items-center gap-1 bg-muted px-2 py-1 rounded-full text-[10px] font-semibold text-foreground border border-border cursor-pointer hover:bg-accent transition-all shrink-0">
                 <Icon icon="lucide:globe" className="text-xs" /><span>{lang}</span><Icon icon="lucide:chevron-down" className="text-[8px]" />
               </button>
@@ -200,6 +220,9 @@ export default function App() {
           {screen === 'profile' && <Profile {...props} />}
           {screen === 'settings' && <Settings {...props} />}
           {screen === 'prescriptions' && <Prescriptions {...props} />}
+          {screen === 'lecture' && <LiveLecture {...props} />}
+          {screen === 'query' && <RaiseQuery {...props} />}
+          {screen === 'onboarding' && <Onboarding {...props} />}
         </div>
         {main && (
           <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-card border-t border-border py-2 px-4 flex justify-between items-center z-50 shadow-lg">

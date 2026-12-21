@@ -4,8 +4,10 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors } from '../theme';
 import { Brand, Btn, Card, Toast, s, useToast } from '../components/common';
 import type { Navigate } from '../navigation';
+import { tr, useLang } from '../i18n';
 
 export default function PatientLogin({ navigate }: { navigate: Navigate }) {
+  useLang();
   const toast = useToast();
   const [emailMode, setEmailMode] = useState(false);
   const [email, setEmail] = useState('');
@@ -15,7 +17,7 @@ export default function PatientLogin({ navigate }: { navigate: Navigate }) {
     setError(''); navigate('otp');
   };
   return <ScrollView style={s.page} contentContainerStyle={[s.content, { paddingBottom: 32 }]}>
-    <Pressable onPress={() => navigate('splash')} style={s.row}><Ionicons name="arrow-back" size={18} color={colors.primary} /><Text style={{ color: colors.primary, fontWeight: '700' }}>Back</Text></Pressable>
+    <Pressable onPress={() => navigate('splash')} style={s.row}><Ionicons name="arrow-back" size={18} color={colors.primary} /><Text style={{ color: colors.primary, fontWeight: '700' }}>{tr('Back')}</Text></Pressable>
     <View style={{ alignItems: 'center', gap: 14, marginVertical: 12 }}><Brand />
       <Text style={st.title}>Patient Portal Access</Text>
       <Text style={[s.muted, { textAlign: 'center', lineHeight: 20 }]}>Sign in securely to view your clinical records, schedule appointments, and request prescriptions.</Text></View>
