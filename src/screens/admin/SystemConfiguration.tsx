@@ -4,6 +4,7 @@
 import { useState } from 'react';
 import { Icon } from '@iconify/react';
 import { AdminNav, StaffNav } from './PortalNav';
+import { isHelpAgentEnabled, setHelpAgentEnabled } from '../../config/features';
 
 type Props = { onNavigate: (s: string) => void; toast: (m: string) => void; portal?: 'admin' | 'staff' };
 
@@ -46,6 +47,7 @@ export default function SystemConfiguration({ onNavigate, toast, portal = 'admin
     consultationOnlinePayment: false, pharmacy: true, checkoutFreeze: false, cod: true,
     whatsappOtp: true, smsFallback: true, reminders: true, orderUpdates: true,
     queueAlerts: true, fulfillmentAlerts: true, inboxAlerts: true, autoPrintLabels: false,
+    helpAgent: isHelpAgentEnabled(),
   });
   const flip = (k: string, label: string) => () => {
     setT(s => ({ ...s, [k]: !s[k] }));
@@ -128,6 +130,11 @@ export default function SystemConfiguration({ onNavigate, toast, portal = 'admin
                 <span className="flex items-center gap-1.5"><input aria-label="Other reservation minutes" type="number" min="1" max="30" className={inputCls} value={fields.reservationOther} onChange={setF('reservationOther')} /><span className="text-[11px] text-muted-foreground">min</span></span>
               </Row>
             </Card>
+            <Card title="Website Features">
+              <Row icon="lucide:headset" title="Help agent (website)" sub="Floating 'Can I help you?' button on the public website">
+                <Toggle on={t.helpAgent} onClick={() => { const next = !t.helpAgent; setT(s => ({ ...s, helpAgent: next })); setHelpAgentEnabled(next); toast(`Help agent (website) ${next ? 'enabled' : 'disabled'} (demo — localStorage; backend app_settings later)`); }} />
+              </Row>
+            </Card>
             <Card title="Notifications & Authentication">
               <Row icon="lucide:message-circle" title="WhatsApp OTP Login" sub="Primary patient login channel">
                 <Toggle on={t.whatsappOtp} onClick={flip('whatsappOtp', 'WhatsApp OTP')} />
@@ -162,6 +169,9 @@ export default function SystemConfiguration({ onNavigate, toast, portal = 'admin
                 <button className="text-[11px] font-bold text-muted-foreground cursor-pointer hover:text-foreground" onClick={adminOnly}>Admin only</button>
               </Row>
               <Row icon="lucide:pill" title="Pharmacy / Checkout / COD Switches" sub="Managed by administrator">
+                <button className="text-[11px] font-bold text-muted-foreground cursor-pointer hover:text-foreground" onClick={adminOnly}>Admin only</button>
+              </Row>
+              <Row icon="lucide:headset" title="Help agent (website)" sub="Managed by administrator">
                 <button className="text-[11px] font-bold text-muted-foreground cursor-pointer hover:text-foreground" onClick={adminOnly}>Admin only</button>
               </Row>
               <Row icon="lucide:clock" title="Slot & Payment-hold Settings" sub="Managed by administrator">
