@@ -126,7 +126,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-200">
       <div className="mx-auto w-full max-w-[430px] shadow-2xl bg-background relative min-h-screen">
-        {main && (
+        {screen === 'home' && (
           <header className="sticky top-0 z-50 bg-card px-5 py-3 border-b border-border shadow-sm flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-full border-2 border-primary bg-accent flex items-center justify-center relative shadow-sm">

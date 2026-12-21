@@ -18,7 +18,7 @@ import { colors } from './src/theme';
 import type { ScreenKey } from './src/navigation';
 
 // Simple state navigation (no navigation library yet):
-// Splash -> Login -> Home; persistent AC/Welcome header + fixed bottom nav
+// Splash -> Login -> Home; AC/Welcome header on Home only + fixed bottom nav
 // (Home/Appointment/Feed/Medicine/Profile) on all post-login screens, outside
 // the scroll area; Course Curator + Prescription History from Home Quick
 // Services, My Orders inside Medicine Store (Medicine tab stays active),
@@ -31,7 +31,7 @@ export default function App() {
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="dark-content" />
       <View style={{ flex: 1 }}>
-        {main && <PatientHeader />}
+        {screen === 'home' && <PatientHeader />}
         {screen === 'splash' && <SplashScreen navigate={setScreen} />}
         {screen === 'login' && <PatientLogin navigate={setScreen} />}
         {screen === 'otp' && <PatientOtp navigate={setScreen} />}

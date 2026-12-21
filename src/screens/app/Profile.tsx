@@ -1,8 +1,27 @@
+import { useState } from 'react';
 import type { FormEvent, MouseEvent } from 'react';
 import { Icon } from '@iconify/react';
 
 // Converted faithfully from the supplied sample UI (8-76df34fe.html); persistent header/bottom-nav/status-bar chrome stripped for the parent shell, screen title/controls kept.
 export default function Profile({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
+  const [allergies, setAllergies] = useState<{ name: string; severity: string; cls: string }[]>([
+    { name: 'Penicillin', severity: 'Severe', cls: 'bg-destructive/10 text-destructive-foreground' },
+    { name: 'Peanuts', severity: 'Moderate', cls: 'bg-orange-500/10 text-orange-600' },
+    { name: 'Sulfa Drugs', severity: 'Mild', cls: 'bg-yellow-500/10 text-yellow-600' },
+  ]);
+  const [allergyPopup, setAllergyPopup] = useState(false);
+  const [newAllergy, setNewAllergy] = useState('');
+  const [newSeverity, setNewSeverity] = useState('Mild');
+  const addAllergy = () => {
+    const name = newAllergy.trim();
+    if (!name) { toast('Enter an allergy name'); return; }
+    if (allergies.some(a => a.name.toLowerCase() === name.toLowerCase())) { toast('Allergy already listed'); return; }
+    const cls = newSeverity === 'Severe' ? 'bg-destructive/10 text-destructive-foreground'
+      : newSeverity === 'Moderate' ? 'bg-orange-500/10 text-orange-600' : 'bg-yellow-500/10 text-yellow-600';
+    setAllergies([...allergies, { name, severity: newSeverity, cls }]);
+    setNewAllergy('');
+    toast(`${name} added to Active Allergies`);
+  };
   // Generic local wiring for the converted sample markup: navigation via
   // data-uxm-link / data-nav, toggles, tabs/selection groups, search
   // filtering and toast feedback. No dead controls; backend connects later.
@@ -312,22 +331,21 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
       <div className="space-y-2.5">
         <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Allergies &amp; Medical History</h3>
         <div className="bg-card border border-border rounded-xl p-4 space-y-4 shadow-sm">
-          {/* Allergies List */}
-          <div>
+          {/* Allergies List — tap to open popup */}
+          <div className="cursor-pointer" role="button" aria-label="View Active Allergies"
+            onClick={(e) => { e.stopPropagation(); setAllergyPopup(true); }}>
             <div className="flex items-center gap-2 mb-2">
               <Icon icon="lucide:circle-alert" className="text-destructive text-sm" />
               <h4 className="text-xs font-bold text-foreground">Active Allergies</h4>
+              <Icon icon="lucide:chevron-right" className="text-sm text-muted-foreground ml-auto" />
             </div>
             <div className="flex flex-wrap gap-1.5">
-              <span className="bg-destructive/10 text-destructive-foreground text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
-                Penicillin <span className="text-[8px] opacity-75">(Severe)</span>
-              </span>
-              <span className="bg-orange-500/10 text-orange-600 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
-                Peanuts <span className="text-[8px] opacity-75">(Moderate)</span>
-              </span>
-              <span className="bg-yellow-500/10 text-yellow-600 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
-                Sulfa Drugs <span className="text-[8px] opacity-75">(Mild)</span>
-              </span>
+              {allergies.map(a => (
+                <span key={a.name} className={`${a.cls} text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1`}>
+                  {a.name} <span className="text-[8px] opacity-75">({a.severity})</span>
+                </span>
+              ))}
+              {allergies.length === 0 && <span className="text-[10px] text-muted-foreground">No active allergies</span>}
             </div>
           </div>
           
@@ -404,6 +422,52 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
   </div>
 
   </div>
+
+  {allergyPopup && (
+    <div className="fixed inset-0 z-[70] bg-black/50 flex items-center justify-center p-5"
+      onClick={(e) => { e.stopPropagation(); setAllergyPopup(false); }}>
+      <div className="relative w-full max-w-[380px] bg-card border border-border rounded-2xl shadow-lg p-5"
+        onClick={(e) => e.stopPropagation()}>
+        <button aria-label="Close" onClick={() => setAllergyPopup(false)}
+          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-muted flex items-center justify-center cursor-pointer hover:bg-accent transition-colors">
+          <Icon icon="lucide:x" className="text-base" />
+        </button>
+        <div className="flex items-center gap-2 mb-3 pr-10">
+          <Icon icon="lucide:circle-alert" className="text-destructive text-base" />
+          <h4 className="text-sm font-heading font-bold text-foreground">Active Allergies</h4>
+        </div>
+        <ul className="space-y-2 mb-4">
+          {allergies.map(a => (
+            <li key={a.name} className="flex items-center justify-between gap-2">
+              <span className={`${a.cls} text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1`}>
+                {a.name} <span className="text-[9px] opacity-75">({a.severity})</span>
+              </span>
+              <button aria-label={`Remove ${a.name}`}
+                onClick={() => { setAllergies(allergies.filter(x => x.name !== a.name)); toast(`${a.name} removed`); }}
+                className="w-6 h-6 rounded-full bg-muted flex items-center justify-center cursor-pointer hover:bg-destructive/10 hover:text-destructive transition-colors shrink-0">
+                <Icon icon="lucide:x" className="text-xs" />
+              </button>
+            </li>
+          ))}
+          {allergies.length === 0 && <li className="text-xs text-muted-foreground">No active allergies</li>}
+        </ul>
+        <div className="flex gap-2">
+          <input value={newAllergy} onChange={(e) => setNewAllergy(e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Enter') addAllergy(); }}
+            placeholder="Add allergy (e.g. Dust)" aria-label="New allergy"
+            className="flex-1 min-w-0 bg-muted border border-border rounded-xl px-3 py-2.5 text-xs text-foreground outline-none focus:border-primary" />
+          <select value={newSeverity} onChange={(e) => setNewSeverity(e.target.value)} aria-label="Severity"
+            className="bg-muted border border-border rounded-xl px-2 py-2.5 text-xs font-semibold text-foreground outline-none cursor-pointer">
+            <option>Mild</option><option>Moderate</option><option>Severe</option>
+          </select>
+          <button onClick={addAllergy}
+            className="bg-primary text-primary-foreground text-xs font-bold px-4 py-2.5 rounded-xl cursor-pointer hover:opacity-90 transition-opacity shrink-0">
+            Add
+          </button>
+        </div>
+      </div>
+    </div>
+  )}
     </div>
   );
 }
