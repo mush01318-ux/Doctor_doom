@@ -18,7 +18,7 @@ export const HI: Record<string, string> = {
   'Home': 'होम', 'Services': 'सेवाएँ', 'Medical Team': 'चिकित्सा टीम',
   'Pricing & Insurance': 'मूल्य और बीमा', 'Contact & Support': 'संपर्क और सहायता',
   'Staff Portal': 'स्टाफ पोर्टल', 'Get the app': 'ऐप प्राप्त करें',
-  'Admin Portal': 'एडमिन पोर्टल', 'Get the App': 'ऐप प्राप्त करें', 'Raise a Query': 'प्रश्न पूछें', 'Website': 'वेबसाइट', 'App & Portals': 'ऐप और पोर्टल', 'Menu': 'मेनू', 'Open menu': 'मेनू खोलें', 'Close menu': 'मेनू बंद करें',
+  'Admin Portal': 'एडमिन पोर्टल', 'Get the App': 'ऐप प्राप्त करें', 'Raise a Query': 'प्रश्न पूछें', 'Scroll down': 'नीचे स्क्रॉल करें', 'Website': 'वेबसाइट', 'App & Portals': 'ऐप और पोर्टल', 'Menu': 'मेनू', 'Open menu': 'मेनू खोलें', 'Close menu': 'मेनू बंद करें',
   'Get Started Now': 'अभी शुरू करें', 'Explore Services': 'सेवाएँ देखें',
   'Your Health. Connected & Simplified.': 'आपका स्वास्थ्य। जुड़ा और सरल।',
   'Next-Gen Clinical Platform': 'अगली पीढ़ी का क्लिनिकल प्लेटफ़ॉर्म',

@@ -1,7 +1,7 @@
 // Converted faithfully from the supplied sample UI (1-88f95441.html — Web Public Home).
 // Content, branding and classes preserved exactly; controls wired locally (demo state, no backend).
 import { Icon } from '@iconify/react';
-import { GetAppButtons } from '../../components/WebExtras';
+import { GetAppButtons, ScrollHint } from '../../components/WebExtras';
 import WebHeader from '../../components/WebHeader';
 import InitialsAvatar from '../../components/InitialsAvatar';
 
@@ -10,7 +10,7 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
     <div className="web-page min-h-screen w-full bg-background flex flex-col relative">
       <WebHeader active="web-home" onNavigate={onNavigate} toast={toast} />
       {/* Hero Section */}
-      <section className="pt-6 pb-12 sm:pt-10 sm:pb-16 lg:pt-14 lg:pb-20 bg-gradient-to-b from-accent/40 via-background to-background relative overflow-hidden">
+      <section className="pt-6 pb-16 sm:pt-10 sm:pb-20 lg:pt-14 lg:pb-24 bg-gradient-to-b from-accent/40 via-background to-background relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-accent/30 via-transparent to-transparent pointer-events-none"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center relative z-10">
           {/* Hero Content */}
@@ -52,6 +52,7 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
             </div>
           </div>
         </div>
+              <ScrollHint />
       </section>
       {/* Platform Stats */}
       <section className="py-12 border-y border-border bg-muted/40 backdrop-blur-sm">

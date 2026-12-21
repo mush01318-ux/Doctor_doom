@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { Icon } from '@iconify/react';
-import { GetAppButtons } from '../../components/WebExtras';
+import { GetAppButtons, ScrollHint } from '../../components/WebExtras';
 import WebHeader from '../../components/WebHeader';
 
 export default function WebPricing({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
@@ -21,6 +21,7 @@ export default function WebPricing({ onNavigate, toast }: { onNavigate: (s: stri
           <h1 className="web-h1 font-heading font-extrabold text-foreground tracking-tight leading-tight text-balance">Transparent Clinical Pricing</h1>
           <p className="text-lg lg:text-xl font-sans text-foreground leading-relaxed text-pretty">Choose a direct primary care membership that fits your lifestyle, or pay-as-you-go for individual clinical services. We partner with major insurance carriers to minimize your out-of-pocket expenses.</p>
         </div>
+              <ScrollHint />
       </section>
       {/* Pricing Cards Grid */}
       <section className="py-16">

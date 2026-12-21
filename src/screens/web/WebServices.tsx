@@ -1,7 +1,7 @@
 // Converted faithfully from the supplied sample UI (2-751c4bc5.html — Web Public Services).
 // Content, branding and classes preserved exactly; controls wired locally (demo state, no backend).
 import { Icon } from '@iconify/react';
-import { GetAppButtons } from '../../components/WebExtras';
+import { GetAppButtons, ScrollHint } from '../../components/WebExtras';
 import WebHeader from '../../components/WebHeader';
 
 export default function WebServices({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
@@ -16,6 +16,7 @@ export default function WebServices({ onNavigate, toast }: { onNavigate: (s: str
           <h1 className="web-h1 font-heading font-extrabold text-foreground tracking-tight leading-tight text-balance">World-Class Medical Services</h1>
           <p className="text-lg lg:text-xl font-sans text-foreground leading-relaxed text-pretty">From virtual urgent care to comprehensive clinical monitoring, we deliver exceptional care built around your life. Discover our clinical programs and digital health integrations.</p>
         </div>
+              <ScrollHint />
       </section>
       {/* Services Grid */}
       <section className="py-10 sm:py-16 bg-background">

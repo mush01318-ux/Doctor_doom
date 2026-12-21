@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { Icon } from '@iconify/react';
-import { GetAppButtons } from '../../components/WebExtras';
+import { GetAppButtons, ScrollHint } from '../../components/WebExtras';
 import WebHeader from '../../components/WebHeader';
 
 export default function WebContact({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
@@ -25,6 +25,7 @@ export default function WebContact({ onNavigate, toast }: { onNavigate: (s: stri
           <h1 className="web-h1 font-heading font-extrabold text-foreground tracking-tight leading-tight text-balance">Get in Touch with Our Team</h1>
           <p className="text-lg lg:text-xl font-sans text-foreground leading-relaxed text-pretty">Have questions about scheduling, insurance verification, or clinical operations? Send us a message and our administrative staff will assist you immediately.</p>
         </div>
+              <ScrollHint />
       </section>
       {/* Contact Section Split */}
       <section className="py-12 bg-background">
