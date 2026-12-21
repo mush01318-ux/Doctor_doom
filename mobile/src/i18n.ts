@@ -23,7 +23,6 @@ export const HI: Record<string, string> = {
   'Staff Portal': 'स्टाफ पोर्टल', 'Get the app': 'ऐप प्राप्त करें',
   'Get Started Now': 'अभी शुरू करें', 'Explore Services': 'सेवाएँ देखें',
   'Your Health. Connected & Simplified.': 'आपका स्वास्थ्य। जुड़ा और सरल।',
-  'Next-Gen Clinical Platform': 'अगली पीढ़ी का क्लिनिकल प्लेटफ़ॉर्म',
   'Live Telemetry': 'लाइव टेलीमेट्री', 'Just Now': 'अभी-अभी', 'Daily Steps': 'दैनिक कदम',
   'Uptime Guarantee': 'अपटाइम गारंटी', 'Clinical Availability': 'क्लिनिकल उपलब्धता',
   'Avg. Response Time': 'औसत प्रतिक्रिया समय', 'HIPAA Compliant': 'HIPAA अनुपालक',
