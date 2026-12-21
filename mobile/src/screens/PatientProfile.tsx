@@ -41,6 +41,18 @@ export default function PatientProfile({ navigate }: { navigate: Navigate }) {
       <View style={st.divider} />
       {row('shield-checkmark', 'Vaccine Passport', '3 Registered Doses • Verified', () => toast.show('Vaccine passport verified — 3 doses on record.'))}
     </Card>
+    <Text style={s.h2}>Allergies & Medical History</Text>
+    <Card>
+      <Text style={[s.body, { fontWeight: '700' }]}>Active Allergies</Text>
+      <View style={s.between}><Text style={s.body}>Penicillin</Text><Pill label="(Severe)" tone="red" /></View>
+      <View style={s.between}><Text style={s.body}>Peanuts</Text><Pill label="(Moderate)" tone="amber" /></View>
+      <View style={s.between}><Text style={s.body}>Sulfa Drugs</Text><Pill label="(Mild)" /></View>
+      <View style={st.divider} />
+      <Text style={[s.body, { fontWeight: '700' }]}>Diagnosed Conditions</Text>
+      <View style={s.between}><Text style={s.body}>Asthma</Text><Text style={s.small}>Diagnosed 2018</Text></View>
+      <View style={s.between}><Text style={s.body}>Hypertension</Text><Text style={s.small}>Controlled • Active</Text></View>
+      <View style={s.between}><Text style={s.body}>Appendectomy</Text><Text style={s.small}>Surgical • 2015</Text></View>
+    </Card>
     <Text style={s.h2}>Account Settings</Text>
     <Card>{row('settings', 'Settings & Preferences', 'Notifications, biometrics, language, HIPAA settings', () => navigate('settings'))}</Card>
     <Card style={{ backgroundColor: colors.primaryLight }}>

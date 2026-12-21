@@ -11,9 +11,9 @@ const SERVICES: { label: string; icon: string; target: ScreenKey }[] = [
   { label: 'Order Medicine', icon: 'medkit', target: 'medicine-store' },
   { label: 'My Orders', icon: 'bag-handle', target: 'orders' },
   { label: 'Live Lecture', icon: 'videocam', target: 'digest' },
-  { label: 'Prescriptions', icon: 'document-text', target: 'profile' },
+  { label: 'Prescriptions', icon: 'document-text', target: 'prescriptions' },
   { label: 'Daily Activity', icon: 'fitness', target: 'digest' },
-  { label: 'Safety Guide', icon: 'shield-checkmark', target: 'digest' },
+  { label: 'Course Curator', icon: 'alarm', target: 'course' },
   { label: 'Useful Tools', icon: 'construct', target: 'settings' },
 ];
 const STAGES = ['Placed', 'Packed', 'Dispatched', 'On the Way', 'Delivered'];
@@ -21,13 +21,12 @@ const STAGES = ['Placed', 'Packed', 'Dispatched', 'On the Way', 'Delivered'];
 export default function PatientMobileHomeDashboard({ navigate }: { navigate: Navigate }) {
   const toast = useToast();
   const [query, setQuery] = useState('');
-  const [bell, setBell] = useState(true);
   const [details, setDetails] = useState(false);
   const [stage, setStage] = useState(3);
   const [guide, setGuide] = useState(false);
   const services = SERVICES.filter(x => x.label.toLowerCase().includes(query.toLowerCase()));
   return <ScrollView style={s.page} contentContainerStyle={s.content}>
-    <TextInput style={s.input} placeholder="Search services…" value={query} onChangeText={setQuery} />
+    <TextInput style={s.input} placeholder="Search doctors, medicines, guides..." value={query} onChangeText={setQuery} />
     <Toast msg={toast.msg} />
     <Card>
       <View style={s.between}><Text style={s.h2}>Upcoming Appointment</Text><Pill label="Confirmed" tone="green" /></View>
