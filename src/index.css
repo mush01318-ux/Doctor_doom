@@ -144,24 +144,20 @@ html, body { overflow-x: clip; }
   .web-page svg { flex-shrink: 0; }
 }
 
-/* Fluid heading sizes: scale smoothly phone -> tablet -> desktop instead
-   of jumping at breakpoints. Maxima match the old lg: sizes. */
-.web-h1 { font-size: clamp(2rem, 1.35rem + 3.2vw, 3.75rem); }    /* was text-4xl lg:text-6xl */
-.web-h2 { font-size: clamp(1.75rem, 1.3rem + 2.2vw, 3rem); }     /* was text-3xl lg:text-5xl */
-.web-h2-sm { font-size: clamp(1.625rem, 1.35rem + 1.4vw, 2.25rem); } /* was text-3xl lg:text-4xl */
+/* Fluid heading sizes: modest clamp, readable minima (body >= 15px).
+   No JS scale factor: multiplying font sizes by a viewport ratio shrank
+   body text twice over (page font-size x paragraph font-size). */
+.web-h1 { font-size: clamp(1.75rem, 1.2rem + 3vw, 3.75rem); }    /* was text-4xl lg:text-6xl */
+.web-h2 { font-size: clamp(1.625rem, 1.25rem + 2vw, 3rem); }     /* was text-3xl lg:text-5xl */
+.web-h2-sm { font-size: clamp(1.5rem, 1.25rem + 1.25vw, 2.25rem); } /* was text-3xl lg:text-4xl */
 
-/* Fluid section scaling: sections auto-scale with screen size (vw/clamp)
-   instead of fixed large padding — small screens get compact sections,
-   large screens cap at the original spacing. */
+/* Normal responsive sections: fluid padding only, content keeps its
+   natural size and grids collapse at breakpoints. No transform scale,
+   no font shrink below readable sizes. */
 .web-page {
-  /* Runtime-measured by WebHeader from visualViewport (resize /
-     orientationchange): --web-vw/--web-vh/--web-scale/--web-pad-*.
-     Fallbacks below are fluid viewport units, never fixed section sizes. */
-  --web-scale: 1;
-  --web-pad-y: clamp(2rem, 6vw, 4.5rem);
-  --web-pad-x: clamp(1rem, 4.5vw, 3rem);
-  --web-gap: clamp(1.25rem, 3vw, 2.5rem);
-  font-size: calc(clamp(0.9375rem, 0.9rem + 0.2vw, 1rem) * var(--web-scale));
+  --web-pad-y: clamp(2.5rem, 6vw, 4.5rem);
+  --web-pad-x: clamp(1rem, 5vw, 4rem);
+  font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem); /* 15-16px */
 }
 .web-page > section {
   padding-block: var(--web-pad-y);
@@ -169,52 +165,60 @@ html, body { overflow-x: clip; }
   box-sizing: border-box;
   max-width: 100%;
 }
-/* Inner containers: width follows the device viewport, side padding is
-   supplied dynamically by the section, content scales with --web-scale. */
-.web-page .max-w-7xl, .web-page .max-w-5xl, .web-page .max-w-4xl { width: min(100%, 80rem); margin-inline: auto; }
-.web-page > section .grid { gap: var(--web-gap); }
-.web-page > section p { font-size: calc(1em * var(--web-scale)); }
-.web-page .web-h2 { font-size: calc(clamp(1.75rem, 1.3rem + 2.2vw, 3rem) * var(--web-scale)); }
-.web-page .web-h2-sm { font-size: calc(clamp(1.625rem, 1.35rem + 1.4vw, 2.25rem) * var(--web-scale)); }
+/* Section supplies the side padding; inner containers must not add
+   their own px-* on top (double padding squeezed the content). */
+.web-page > section .max-w-7xl, .web-page > section .max-w-5xl,
+.web-page > section .max-w-4xl, .web-page > footer .max-w-7xl {
+  width: min(100%, 80rem); margin-inline: auto; padding-inline: 0;
+}
+.web-page > section h3 { font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem); line-height: 1.25; }
 
-/* Hero fits the first viewport on any device/orientation: dynamic viewport
-   units (dvh/svh track mobile browser chrome + rotation), ribbon height
-   measured at runtime into --web-ribbon-h by WebHeader (resize +
-   visualViewport listeners), content scaled by vw AND vh. No fixed hero
-   heights anywhere. The V arrow is pinned inside the hero, above the fold. */
-.web-page { --web-ribbon-h: 4rem; --web-vh: 100dvh; }
-@supports not (height: 100dvh) { .web-page { --web-vh: 100svh; } }
+/* Hero = exactly the first viewport below the sticky ribbon.
+   Why vh "did not work" here: the hero carried Tailwind py-12/py-20
+   (and pt/pb on Home) around content taller than the screen, so its
+   natural height exceeded 100vh and the absolutely-positioned V arrow
+   sat below the fold; later height+min-height+max-height with
+   overflow-hidden just clipped the overflow instead of fitting it.
+   Fix: svh (small viewport height, tracks mobile browser chrome;
+   dvh declared first as fallback for engines without svh), padding
+   included via border-box, content sized to fit, arrow pinned inside. */
+.web-page { --web-ribbon-h: 4rem; }
 @media (min-width: 40rem) { .web-page { --web-ribbon-h: 5rem; } }
 .web-page > section.web-hero {
-  height: calc(var(--web-vh) - var(--web-ribbon-h));
-  min-height: calc(var(--web-vh) - var(--web-ribbon-h));
-  max-height: calc(var(--web-vh) - var(--web-ribbon-h));
+  height: calc(100dvh - var(--web-ribbon-h));
+  height: calc(100svh - var(--web-ribbon-h));
   display: flex; align-items: center;
-  padding-top: clamp(0.5rem, 2.5dvh, 3.5rem);
-  padding-bottom: clamp(3.25rem, 8dvh, 5rem); /* room for the V arrow */
+  padding-top: clamp(0.75rem, 3svh, 2.5rem);
+  padding-bottom: clamp(3.5rem, 7svh, 4.5rem); /* room for the V arrow */
+  padding-inline: clamp(1rem, 5vw, 4rem);
   box-sizing: border-box;
 }
-.web-hero > div:not([aria-hidden]) { width: 100%; max-height: 100%; }
-.web-hero .web-h1 { font-size: clamp(1.5rem, min(1.35rem + 3.2vw, 6.4dvh), 3.75rem); line-height: 1.08; }
-.web-hero p { font-size: clamp(0.875rem, min(0.85rem + 0.55vw, 2.7dvh), 1.25rem); line-height: 1.45; }
-.web-hero .grid { gap: clamp(0.75rem, 2.4dvh, 4rem); }
-.web-hero .flex.flex-col { gap: clamp(0.625rem, 2.2dvh, 2rem); }
-.web-hero-image { height: clamp(7rem, 30dvh, 34rem); max-height: 52dvh; object-fit: cover; }
+.web-hero > div:not([aria-hidden]) { width: 100%; min-height: 0; }
+.web-hero .grid { gap: clamp(1rem, 3vw, 4rem); }
+.web-hero .flex.flex-col { gap: clamp(0.75rem, 2svh, 2rem); }
+.web-hero .web-h1 { line-height: 1.1; }
+.web-hero p { font-size: clamp(0.9375rem, 0.9rem + 0.4vw, 1.25rem); line-height: 1.5; }
+/* Image keeps its aspect: width-driven, height auto, capped by svh.
+   Forcing a dvh height alongside w-full + aspect-[4/3] was what
+   squeezed/cropped the graphic. object-fit: cover, never stretch. */
+.web-hero-image {
+  width: 100%; height: auto; aspect-ratio: 4 / 3;
+  max-height: 36svh; object-fit: cover;
+}
 .web-scroll-hint { bottom: max(0.75rem, env(safe-area-inset-bottom)); z-index: 30; }
 @media (min-width: 64rem) {
-  .web-hero-image { height: clamp(12rem, 52dvh, 34rem); }
+  .web-hero-image { max-height: 52svh; }
 }
 @media (max-width: 63.99rem) {
-  /* Stacked hero (text over image) on short screens: compact buttons in a
-     row and a shorter image so everything stays inside the viewport. */
+  /* Stacked hero: buttons in a row so text + image fit one viewport. */
   .web-hero .flex.flex-col.sm\:flex-row { flex-direction: row; }
-  .web-hero .flex.flex-col.sm\:flex-row > button { flex: 1 1 0; padding-inline: 0.75rem; padding-block: clamp(0.55rem, 1.6dvh, 1rem); }
-  .web-hero-image { height: clamp(6.5rem, 22dvh, 20rem); }
+  .web-hero .flex.flex-col.sm\:flex-row > button { flex: 1 1 0; padding-inline: 0.75rem; padding-block: 0.75rem; }
 }
-@media (max-height: 42rem) {
-  .web-hero { padding-top: 0.5rem; padding-bottom: 3.25rem; }
-  .web-hero .web-h1 { font-size: clamp(1.35rem, min(1.1rem + 2.6vw, 5.6dvh), 2.5rem); }
-  .web-hero-image { height: clamp(5.5rem, 20dvh, 14rem); }
+@media (max-height: 44rem) {
+  /* Short screens (small phones, landscape): compact, still readable. */
+  .web-page > section.web-hero { padding-top: 0.75rem; padding-bottom: 3.25rem; }
+  .web-hero .web-h1 { font-size: clamp(1.5rem, 1.1rem + 2.5vw, 2.25rem); }
+  .web-hero-image { max-height: 20svh; }
 }
 
 /* Side drawer entrance */
@@ -235,25 +239,11 @@ html, body { overflow-x: clip; }
   .overflow-x-auto { -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
 }
 
-/* Dynamic sizing for ALL website sections (2026-12-21): every page
-   section, card, grid and footer scales from the runtime-measured
-   viewport vars (scale/pad/gap set by WebHeader
-   from visualViewport on resize/orientation), not just the hero.
-   Fallbacks are fluid vw/dvh clamps; no fixed section sizes. */
-.web-page > section:not(.web-hero) { min-height: 0; }
-.web-page > section h3 { font-size: calc(clamp(1.05rem, 1rem + 0.6vw, 1.5rem) * var(--web-scale)); line-height: 1.25; }
-.web-page > section li, .web-page > section td, .web-page > section th { font-size: calc(1em * var(--web-scale)); }
-.web-page > section img { max-height: 62dvh; object-fit: cover; }
-.web-page > section .grid { row-gap: var(--web-gap); column-gap: var(--web-gap); }
-.web-page > section .flex.flex-wrap { gap: calc(var(--web-gap) * 0.6); }
-/* Cards (padded bg-card blocks, not buttons): padding scales with device */
-.web-page > section div.bg-card[class*="p-"] { padding: calc(clamp(1rem, 3vw, 2rem) * var(--web-scale)); }
-.web-page > section button { padding-block: calc(0.8rem * var(--web-scale)); padding-inline: calc(clamp(1rem, 3vw, 2rem) * var(--web-scale)); }
+/* Footer: same fluid padding as sections, readable type, no scaling. */
 .web-page > footer {
   padding-block: var(--web-pad-y);
   padding-inline: var(--web-pad-x);
-  font-size: calc(0.95rem * var(--web-scale));
+  font-size: 0.9375rem;
   box-sizing: border-box; max-width: 100%;
 }
-.web-page > footer .grid { gap: var(--web-gap); }
-.web-page > footer h3, .web-page > footer h4 { font-size: calc(1.05rem * var(--web-scale)); }
+.web-page > footer h3, .web-page > footer h4 { font-size: 1.0625rem; }

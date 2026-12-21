@@ -33,35 +33,22 @@ export default function WebHeader({ active, onNavigate, toast }: {
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
-  // Dynamic viewport sizing: measure the actual ribbon height and the
-  // visual viewport, publish as CSS vars so the hero fits the first
-  // screen on any device/orientation/resize (no hardcoded heights).
+  // Measure only the actual ribbon height so the hero can be
+  // calc(100svh - ribbon) in CSS. No JS content scaling: a viewport
+  // scale factor multiplied into font sizes shrank text below readable
+  // and distorted layout; sections use normal responsive CSS instead.
   useEffect(() => {
     const apply = () => {
       const page = headerRef.current?.closest('.web-page') as HTMLElement | null;
       if (!page || !headerRef.current) return;
       page.style.setProperty('--web-ribbon-h', `${headerRef.current.offsetHeight}px`);
-      const vh = window.visualViewport?.height ?? window.innerHeight;
-      const vw = window.visualViewport?.width ?? window.innerWidth;
-      page.style.setProperty('--web-vh', `${vh}px`);
-      page.style.setProperty('--web-vw', `${vw}px`);
-      // Dynamic content scale + padding from the actual device viewport:
-      // smaller/shorter screens get proportionally tighter padding and
-      // type, larger screens cap out. No fixed section sizes.
-      const scale = Math.min(1.05, Math.max(0.72, Math.min(vw / 1280, vh / 800)));
-      page.style.setProperty('--web-scale', scale.toFixed(3));
-      page.style.setProperty('--web-pad-y', `${Math.round(72 * scale)}px`);
-      page.style.setProperty('--web-pad-x', `${Math.round(Math.min(48, Math.max(16, vw * 0.045)))}px`);
-      page.style.setProperty('--web-gap', `${Math.round(40 * scale)}px`);
     };
     apply();
     window.addEventListener('resize', apply);
     window.addEventListener('orientationchange', apply);
-    window.visualViewport?.addEventListener('resize', apply);
     return () => {
       window.removeEventListener('resize', apply);
       window.removeEventListener('orientationchange', apply);
-      window.visualViewport?.removeEventListener('resize', apply);
     };
   }, []);
 
