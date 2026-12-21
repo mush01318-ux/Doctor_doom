@@ -45,6 +45,11 @@ export default function WebHeader({ active, onNavigate, toast }: {
   }, [open]);
 
   const go = (key: string) => { setOpen(false); onNavigate(key); };
+  // Homogeneous drawer rows: same typography, height, icon, divider rhythm
+  const rowCls = (activeRow = false) =>
+    `flex items-center gap-3 px-3 h-11 rounded-xl font-sans text-sm transition-colors cursor-pointer text-left w-full ${activeRow ? 'bg-accent text-primary font-bold' : 'font-semibold text-foreground hover:bg-muted hover:text-primary'}`;
+  const rowIcon = 'text-lg text-primary shrink-0 w-5 text-center';
+  const sectionLabel = 'text-[11px] font-sans font-bold uppercase tracking-wider text-muted-foreground px-3 mb-1.5';
 
   return (
     <>
@@ -98,37 +103,45 @@ export default function WebHeader({ active, onNavigate, toast }: {
               </button>
             </div>
 
-            <div className="px-5 py-5 flex flex-col gap-6 flex-1">
+            <div className="px-5 py-5 flex flex-col gap-5 flex-1">
               {/* Page nav */}
-              <nav aria-label="Menu" className="flex flex-col gap-1.5">
+              <nav aria-label="Menu" className="flex flex-col gap-1">
                 {NAV.map(n => (
                   <button key={n.key} data-uxm-link={n.link} aria-current={active === n.key ? 'page' : undefined} onClick={() => go(n.key)}
-                    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl font-sans text-sm transition-colors cursor-pointer text-left ${active === n.key
-                      ? 'bg-accent text-primary font-bold'
-                      : 'font-semibold text-muted-foreground hover:bg-muted hover:text-primary'}`}>
-                    <Icon icon={n.icon} className="text-lg shrink-0" />{n.label}
+                    className={rowCls(active === n.key)}>
+                    <Icon icon={n.icon} className={rowIcon} />{n.label}
                   </button>
                 ))}
               </nav>
 
+              <div className="border-t border-border pt-4">
+                <p className={sectionLabel}>Language</p>
+                <div className="px-3 h-11 flex items-center justify-between">
+                  <span className="flex items-center gap-3 font-sans text-sm font-semibold text-foreground">
+                    <Icon icon="lucide:globe" className={rowIcon} />English / हिन्दी
+                  </span>
+                  <LanguageToggle toast={toast} />
+                </div>
+              </div>
+
               {/* Booking + queries stay available on the website */}
-              <div className="border-t border-border pt-5 flex flex-col gap-3">
-                <button className="w-full px-5 py-3 rounded-xl bg-primary text-primary-foreground font-sans font-bold text-sm shadow-lg shadow-primary/10 hover:opacity-95 transition-all flex items-center justify-center gap-2 cursor-pointer" data-uxm-link="Web Public Contact & Support" onClick={() => go('web-contact')}>
+              <div className="border-t border-border pt-4 flex flex-col gap-3">
+                <button className="w-full px-5 h-11 rounded-xl bg-primary text-primary-foreground font-sans font-bold text-sm shadow-lg shadow-primary/10 hover:opacity-95 transition-all flex items-center justify-center gap-2 cursor-pointer" data-uxm-link="Web Public Contact & Support" onClick={() => go('web-contact')}>
                   <Icon icon="lucide:calendar" className="text-lg" />Book Appointment
                 </button>
-                <button className="w-full px-5 py-3 rounded-xl border border-border font-sans font-bold text-sm text-foreground hover:bg-muted transition-all flex items-center justify-center gap-2 cursor-pointer" data-uxm-link="Web Public Contact & Support" onClick={() => go('web-contact')}>
+                <button className="w-full px-5 h-11 rounded-xl border border-border font-sans font-bold text-sm text-foreground hover:bg-muted transition-all flex items-center justify-center gap-2 cursor-pointer" data-uxm-link="Web Public Contact & Support" onClick={() => go('web-contact')}>
                   <Icon icon="lucide:message-square" className="text-lg" />Raise a Query
                 </button>
                 <GetAppButtons />
               </div>
 
               {/* Admin / Staff portals pinned at drawer bottom */}
-              <nav aria-label="Portals" className="mt-auto border-t border-border pt-5 flex flex-col gap-1.5">
-                <p className="text-xs font-sans font-bold uppercase tracking-wider text-muted-foreground px-3 mb-1">Portals</p>
+              <nav aria-label="Portals" className="mt-auto border-t border-border pt-4 flex flex-col gap-1">
+                <p className={sectionLabel}>Portals</p>
                 {PORTALS.map(p => (
                   <button key={p.key} data-uxm-link={p.link} onClick={() => go(p.key)}
-                    className="flex items-center gap-3 px-3 py-2.5 rounded-xl font-sans font-semibold text-sm text-foreground hover:bg-muted hover:text-primary transition-colors cursor-pointer text-left">
-                    <Icon icon={p.icon} className="text-lg text-primary shrink-0" />{p.label}
+                    className={rowCls()}>
+                    <Icon icon={p.icon} className={rowIcon} />{p.label}
                     <Icon icon="lucide:arrow-up-right" className="text-sm text-muted-foreground ml-auto shrink-0" />
                   </button>
                 ))}
