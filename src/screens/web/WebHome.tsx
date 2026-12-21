@@ -1,10 +1,12 @@
 // Converted faithfully from the supplied sample UI (1-88f95441.html — Web Public Home).
 // Content, branding and classes preserved exactly; controls wired locally (demo state, no backend).
 import { Icon } from '@iconify/react';
+import { LanguageToggle, GetAppButtons, useWebLang } from '../../components/WebExtras';
 import InitialsAvatar from '../../components/InitialsAvatar';
 
 export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
-  void toast;
+  const [lang] = useWebLang();
+  const hi = lang === 'HI';
   return (
     <div className="min-h-screen w-full bg-background flex flex-col relative">
       {/* Header / Navigation */}
@@ -16,9 +18,9 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
             <span className="font-heading font-extrabold text-2xl tracking-tight text-foreground">CareFlow</span>
           </div>
           {/* Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-8"><a href="#" className="font-sans font-bold text-primary transition-colors hover:text-primary/80" data-uxm-link="Web Public Home" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-home'))(); }}>Home</a><a href="#" className="font-sans font-semibold text-muted-foreground hover:text-primary transition-colors" data-uxm-link="Web Public Services" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-services'))(); }}>Services</a><a href="#" className="font-sans font-semibold text-muted-foreground hover:text-primary transition-colors" data-uxm-link="Web Public Medical Team" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-team'))(); }}>Medical Team</a><a href="#" className="font-sans font-semibold text-muted-foreground hover:text-primary transition-colors" data-uxm-link="Web Public Pricing &amp; Insurance" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-pricing'))(); }}>Pricing &amp; Insurance</a><a href="#" className="font-sans font-semibold text-muted-foreground hover:text-primary transition-colors" data-uxm-link="Web Public Contact &amp; Support" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-contact'))(); }}>Contact &amp; Support</a></nav>
+          <nav className="hidden lg:flex items-center gap-8"><a href="#" className="font-sans font-bold text-primary transition-colors hover:text-primary/80" data-uxm-link="Web Public Home" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-home'))(); }}>{hi ? 'होम' : 'Home'}</a><a href="#" className="font-sans font-semibold text-muted-foreground hover:text-primary transition-colors" data-uxm-link="Web Public Services" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-services'))(); }}>{hi ? 'सेवाएँ' : 'Services'}</a><a href="#" className="font-sans font-semibold text-muted-foreground hover:text-primary transition-colors" data-uxm-link="Web Public Medical Team" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-team'))(); }}>{hi ? 'चिकित्सा टीम' : 'Medical Team'}</a><a href="#" className="font-sans font-semibold text-muted-foreground hover:text-primary transition-colors" data-uxm-link="Web Public Pricing &amp; Insurance" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-pricing'))(); }}>{hi ? 'मूल्य और बीमा' : 'Pricing & Insurance'}</a><a href="#" className="font-sans font-semibold text-muted-foreground hover:text-primary transition-colors" data-uxm-link="Web Public Contact &amp; Support" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-contact'))(); }}>{hi ? 'संपर्क और सहायता' : 'Contact & Support'}</a></nav>
           {/* CTA Action Buttons */}
-          <div className="flex items-center gap-4"><button className="hidden md:inline-flex px-4 py-2.5 rounded-xl border border-border font-sans font-semibold text-sm text-foreground hover:bg-muted transition-all" data-uxm-link="Web Staff Reception Workspace" onClick={() => onNavigate('staff')}>Staff Portal</button><button className="px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-sans font-bold text-sm shadow-lg shadow-primary/10 hover:opacity-95 hover:shadow-xl transition-all flex items-center gap-2" data-uxm-link="Patient Mobile Login Options" onClick={() => onNavigate('app')}><Icon icon="lucide:user" className="text-lg" /> Patient Portal</button></div>
+          <div className="flex items-center gap-4"><LanguageToggle toast={toast} /><button className="hidden md:inline-flex px-4 py-2.5 rounded-xl border border-border font-sans font-semibold text-sm text-foreground hover:bg-muted transition-all" data-uxm-link="Web Staff Reception Workspace" onClick={() => onNavigate('staff')}>Staff Portal</button><button className="px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-sans font-bold text-sm shadow-lg shadow-primary/10 hover:opacity-95 hover:shadow-xl transition-all flex items-center gap-2" data-uxm-link="Patient Mobile Login Options" onClick={() => onNavigate('app')}><Icon icon="lucide:user" className="text-lg" /> Patient Portal</button></div>
         </div>
       </header>
       {/* Hero Section */}
@@ -28,9 +30,10 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
           {/* Hero Content */}
           <div className="lg:col-span-6 flex flex-col gap-8 text-left">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-accent-foreground font-sans font-bold text-xs tracking-wider uppercase w-fit shadow-sm border border-accent/20"><Icon icon="lucide:zap" className="text-sm text-primary" /> Next-Gen Clinical Platform</div>
-            <h1 className="text-4xl lg:text-6xl font-heading font-extrabold text-foreground leading-[1.1] tracking-tight text-balance">Your Health. Connected &amp; Simplified.</h1>
+            <h1 className="text-4xl lg:text-6xl font-heading font-extrabold text-foreground leading-[1.1] tracking-tight text-balance">{hi ? 'आपका स्वास्थ्य। जुड़ा और सरल।' : 'Your Health. Connected & Simplified.'}</h1>
             <p className="text-lg lg:text-xl font-sans text-foreground leading-relaxed text-pretty">Welcome to CareFlow. Manage doctor appointments, track real-time activity metrics, coordinate clinical support, and access immediate clinical guidance—all through a single immersive portal.</p>
-            <div className="flex flex-col sm:flex-row gap-4 mt-2"><button className="px-8 py-4 rounded-xl bg-primary text-primary-foreground font-sans font-bold shadow-xl shadow-primary/20 hover:opacity-95 hover:translate-y-[-1px] transition-all flex items-center justify-center gap-2" data-uxm-link="Patient Mobile Login Options" onClick={() => onNavigate('app')}>Get Started Now <Icon icon="lucide:arrow-right" className="text-lg" /></button><button className="px-8 py-4 rounded-xl border border-border bg-card font-sans font-bold text-foreground hover:bg-muted hover:border-muted-foreground/20 transition-all flex items-center justify-center gap-2" data-uxm-link="Web Public Services" onClick={() => onNavigate('web-services')}>Explore Services</button></div>
+            <div className="flex flex-col sm:flex-row gap-4 mt-2"><button className="px-8 py-4 rounded-xl bg-primary text-primary-foreground font-sans font-bold shadow-xl shadow-primary/20 hover:opacity-95 hover:translate-y-[-1px] transition-all flex items-center justify-center gap-2" data-uxm-link="Patient Mobile Login Options" onClick={() => onNavigate('app')}>{hi ? 'अभी शुरू करें' : 'Get Started Now'} <Icon icon="lucide:arrow-right" className="text-lg" /></button><button className="px-8 py-4 rounded-xl border border-border bg-card font-sans font-bold text-foreground hover:bg-muted hover:border-muted-foreground/20 transition-all flex items-center justify-center gap-2" data-uxm-link="Web Public Services" onClick={() => onNavigate('web-services')}>{hi ? 'सेवाएँ देखें' : 'Explore Services'}</button></div>
+            <GetAppButtons />
             {/* Simple trust badge */}
             <div className="flex items-center gap-4 mt-4 pt-8 border-t border-border/60">
               <div className="flex -space-x-3"><InitialsAvatar name="Alex Carter" className="w-11 h-11 rounded-full border-2 border-background shadow-sm" textClassName="text-sm" /><InitialsAvatar name="Sarah Jenkins" className="w-11 h-11 rounded-full border-2 border-background shadow-sm" textClassName="text-sm" /><InitialsAvatar name="Michael Chen" className="w-11 h-11 rounded-full border-2 border-background shadow-sm" textClassName="text-sm" /></div>
@@ -152,6 +155,7 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
               <span className="font-heading font-bold text-xl text-white">CareFlow</span>
             </div>
             <p className="text-sm font-sans text-muted-foreground text-pretty leading-relaxed">Comprehensive healthcare platform simplifying patient care, scheduling, and digital health records.</p>
+            <GetAppButtons dark />
           </div>
           <div>
             <h4 className="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wider">Public Portal</h4>
