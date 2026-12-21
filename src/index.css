@@ -150,6 +150,14 @@ html, body { overflow-x: clip; }
 .web-h2 { font-size: clamp(1.75rem, 1.3rem + 2.2vw, 3rem); }     /* was text-3xl lg:text-5xl */
 .web-h2-sm { font-size: clamp(1.625rem, 1.35rem + 1.4vw, 2.25rem); } /* was text-3xl lg:text-4xl */
 
+/* Fluid section scaling: sections auto-scale with screen size (vw/clamp)
+   instead of fixed large padding — small screens get compact sections,
+   large screens cap at the original spacing. */
+.web-page { font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem); }
+.web-page > section { padding-block: clamp(2rem, 6vw, 5rem); }
+.web-page > section:first-of-type { padding-top: clamp(1.25rem, 3vw, 3.5rem); }
+.web-page .max-w-7xl, .web-page .max-w-5xl, .web-page .max-w-4xl { width: min(100%, 80rem); }
+
 /* Side drawer entrance */
 @keyframes web-drawer-in { from { transform: translateX(-100%); } to { transform: translateX(0); } }
 @keyframes web-overlay-in { from { opacity: 0; } to { opacity: 1; } }

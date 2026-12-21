@@ -58,14 +58,14 @@ export default function WebContact({ onNavigate, toast }: { onNavigate: (s: stri
                   <div className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center text-primary shrink-0 mt-0.5"><Icon icon="lucide:map-pin" className="text-lg" /></div>
                   <div>
                     <strong className="text-foreground text-base block">Main Clinic Address</strong>
-                    <p className="mt-1 leading-relaxed">100 Medical Plaza, Suite 400<br />San Francisco, CA 94102</p>
+                    <p className="mt-1 leading-relaxed">CareFlow Clinic, MG Road<br />Bengaluru, Karnataka 560001</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
                   <div className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center text-primary shrink-0 mt-0.5"><Icon icon="lucide:phone" className="text-lg" /></div>
                   <div>
                     <strong className="text-foreground text-base block">General Enquiries</strong>
-                    <p className="mt-1 leading-relaxed">+1 (555) 019-2834</p>
+                    <p className="mt-1 leading-relaxed">+91 98765 43210</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -82,12 +82,12 @@ export default function WebContact({ onNavigate, toast }: { onNavigate: (s: stri
               <div className="w-10 h-10 rounded-xl bg-destructive/10 flex items-center justify-center text-destructive shrink-0"><Icon icon="lucide:circle-alert" className="text-xl" /></div>
               <div className="text-left">
                 <h4 className="font-heading font-bold text-destructive-text text-sm">Immediate Medical Emergency?</h4>
-                <p className="font-sans text-xs text-muted-foreground mt-1 leading-relaxed">CareFlow website messages and app queries are not monitored for life-threatening emergencies. If you are experiencing a medical emergency, please call <strong className="text-destructive-text">911</strong> immediately.</p>
+                <p className="font-sans text-xs text-muted-foreground mt-1 leading-relaxed">CareFlow website messages and app queries are not monitored for life-threatening emergencies. If you are experiencing a medical emergency, please call <strong className="text-destructive-text">108</strong> immediately.</p>
               </div>
             </div>
             {/* Map Placeholder */}
             <div className="bg-muted rounded-2xl border border-border overflow-hidden h-48 relative flex items-center justify-center">
-              <div className="absolute inset-0 bg-slate-200 opacity-50 flex flex-col gap-1 items-center justify-center"><Icon icon="lucide:map-pin" className="text-primary text-3xl animate-bounce" /><span className="text-xs font-sans text-muted-foreground font-bold uppercase tracking-wider">San Francisco Medical Center</span></div>
+              <div className="absolute inset-0 bg-slate-200 opacity-50 flex flex-col gap-1 items-center justify-center"><Icon icon="lucide:map-pin" className="text-primary text-3xl animate-bounce" /><span className="text-xs font-sans text-muted-foreground font-bold uppercase tracking-wider">Bengaluru Medical Center</span></div>
             </div>
           </div>
         </div>
@@ -137,8 +137,8 @@ export default function WebContact({ onNavigate, toast }: { onNavigate: (s: stri
           </div>
           <div>
             <h4 className="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wider">Contact &amp; Emergency</h4>
-            <p className="text-sm font-sans text-muted-foreground mb-3 leading-relaxed">100 Medical Plaza, Suite 400<br />San Francisco, CA 94102</p>
-            <p className="text-sm font-sans text-muted-foreground font-bold text-white">Emergency Hotline: 911</p>
+            <p className="text-sm font-sans text-muted-foreground mb-3 leading-relaxed">CareFlow Clinic, MG Road<br />Bengaluru, Karnataka 560001</p>
+            <p className="text-sm font-sans text-muted-foreground font-bold text-white">Emergency Hotline: 108</p>
           </div>
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 border-t border-muted/20 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">

@@ -19,11 +19,6 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
             <h1 className="web-h1 font-heading font-extrabold text-foreground leading-[1.1] tracking-tight text-balance">Your Health. Connected & Simplified.</h1>
             <p className="text-lg lg:text-xl font-sans text-foreground leading-relaxed text-pretty">Welcome to CareFlow. Manage doctor appointments, track real-time activity metrics, coordinate clinical support, and access immediate clinical guidance—all through the CareFlow patient app.</p>
             <div className="flex flex-col sm:flex-row gap-4 mt-2"><button className="px-8 py-4 rounded-xl bg-primary text-primary-foreground font-sans font-bold shadow-xl shadow-primary/20 hover:opacity-95 hover:translate-y-[-1px] transition-all flex items-center justify-center gap-2" data-uxm-link="Patient Mobile Login Options" onClick={() => onNavigate('app')}>Get the App <Icon icon="lucide:arrow-right" className="text-lg" /></button><button className="px-8 py-4 rounded-xl border border-border bg-card font-sans font-bold text-foreground hover:bg-muted hover:border-muted-foreground/20 transition-all flex items-center justify-center gap-2" data-uxm-link="Web Public Services" onClick={() => onNavigate('web-services')}>Explore Services</button></div>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <button className="px-6 py-3 rounded-xl border border-primary/30 bg-accent/50 font-sans font-bold text-primary hover:bg-accent transition-all flex items-center justify-center gap-2" data-uxm-link="Web Public Contact & Support" onClick={() => onNavigate('web-contact')}><Icon icon="lucide:calendar" className="text-lg" />Book Appointment</button>
-              <button className="px-6 py-3 rounded-xl border border-border bg-card font-sans font-bold text-foreground hover:bg-muted transition-all flex items-center justify-center gap-2" data-uxm-link="Web Public Contact & Support" onClick={() => onNavigate('web-contact')}><Icon icon="lucide:message-square" className="text-lg" />Raise a Query</button>
-            </div>
-            <GetAppButtons />
             {/* Simple trust badge */}
             <div className="flex items-center gap-4 mt-4 pt-8 border-t border-border/60">
               <div className="flex -space-x-3"><InitialsAvatar name="Alex Carter" className="w-11 h-11 rounded-full border-2 border-background shadow-sm" textClassName="text-sm" /><InitialsAvatar name="Sarah Jenkins" className="w-11 h-11 rounded-full border-2 border-background shadow-sm" textClassName="text-sm" /><InitialsAvatar name="Michael Chen" className="w-11 h-11 rounded-full border-2 border-background shadow-sm" textClassName="text-sm" /></div>
@@ -124,7 +119,7 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
                 </div>
               </div>
             </div>
-            <div className="mt-2 flex flex-col gap-4"><GetAppButtons /><div><button className="px-8 py-3.5 rounded-xl bg-primary text-primary-foreground font-sans font-bold shadow-lg shadow-primary/15 hover:opacity-95 transition-all" data-uxm-link="Patient Mobile Login Options" onClick={() => onNavigate('app')}>Try Mobile Demo</button></div></div>
+            <div className="mt-2"><GetAppButtons /></div>
           </div>
         </div>
       </section>
@@ -167,8 +162,8 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
           </div>
           <div>
             <h4 className="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wider">Contact &amp; Emergency</h4>
-            <p className="text-sm font-sans text-muted-foreground mb-3 leading-relaxed">100 Medical Plaza, Suite 400<br />San Francisco, CA 94102</p>
-            <p className="text-sm font-sans text-muted-foreground font-bold text-white">Emergency Hotline: 911</p>
+            <p className="text-sm font-sans text-muted-foreground mb-3 leading-relaxed">CareFlow Clinic, MG Road<br />Bengaluru, Karnataka 560001</p>
+            <p className="text-sm font-sans text-muted-foreground font-bold text-white">Emergency Hotline: 108</p>
           </div>
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 border-t border-muted/20 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">

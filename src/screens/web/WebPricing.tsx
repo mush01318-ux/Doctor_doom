@@ -158,8 +158,8 @@ export default function WebPricing({ onNavigate, toast }: { onNavigate: (s: stri
           </div>
           <div>
             <h4 className="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wider">Contact &amp; Emergency</h4>
-            <p className="text-sm font-sans text-muted-foreground mb-3 leading-relaxed">100 Medical Plaza, Suite 400<br />San Francisco, CA 94102</p>
-            <p className="text-sm font-sans text-muted-foreground font-bold text-white">Emergency Hotline: 911</p>
+            <p className="text-sm font-sans text-muted-foreground mb-3 leading-relaxed">CareFlow Clinic, MG Road<br />Bengaluru, Karnataka 560001</p>
+            <p className="text-sm font-sans text-muted-foreground font-bold text-white">Emergency Hotline: 108</p>
           </div>
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 border-t border-muted/20 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
