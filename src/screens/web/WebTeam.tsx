@@ -1,7 +1,7 @@
 // Converted faithfully from the supplied sample UI (6-47f7518c.html — Web Public Medical Team).
 // Content, branding and classes preserved exactly; controls wired locally (demo state, no backend).
 import { Icon } from '@iconify/react';
-import { GetAppButtons } from '../../components/WebExtras';
+import { GetAppButtons, ScrollHint } from '../../components/WebExtras';
 import WebHeader from '../../components/WebHeader';
 import InitialsAvatar from '../../components/InitialsAvatar';
 
@@ -25,6 +25,7 @@ export default function WebTeam({ onNavigate, toast }: { onNavigate: (s: string)
             Our clinical directors, medical researchers, and digital health developers work in absolute synergy to deliver premium, responsive telemedicine and in-person guidance.
           </p>
         </div>
+              <ScrollHint />
       </section>
 
       {/* Group Showcase Image */}
