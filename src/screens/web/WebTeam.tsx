@@ -165,7 +165,7 @@ export default function WebTeam({ onNavigate, toast }: { onNavigate: (s: string)
         <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col gap-6 items-center">
           <h2 className="web-h2-sm font-heading font-extrabold text-foreground tracking-tight">Want to Consult with a Specialist?</h2>
           <p className="font-sans text-muted-foreground max-w-xl text-pretty leading-relaxed text-base">
-            Our clinic staff handles direct referrals immediately. Submit a query via our public contact portal or log in to schedule a secure video consultation.
+            Our clinic staff handles direct referrals immediately. Submit a query via our contact form, book an appointment on this website, or get the app to schedule a secure video consultation.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 mt-2">
             <button className="px-8 py-3.5 rounded-xl bg-primary text-primary-foreground font-sans font-bold shadow-lg shadow-primary/15 hover:opacity-95 transition-all" data-uxm-link="Web Public Contact &amp; Support" onClick={() => onNavigate('web-contact')}>
@@ -194,7 +194,7 @@ export default function WebTeam({ onNavigate, toast }: { onNavigate: (s: string)
             <GetAppButtons dark />
           </div>
           <div>
-            <h4 className="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wider">Public Portal</h4>
+            <h4 className="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wider">Website</h4>
             <ul className="space-y-3 text-sm font-sans text-muted-foreground">
               <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Web Public Home" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-home'))(); }}>Home</a></li>
               <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Web Public Services" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-services'))(); }}>Services</a></li>
@@ -203,9 +203,9 @@ export default function WebTeam({ onNavigate, toast }: { onNavigate: (s: string)
             </ul>
           </div>
           <div>
-            <h4 className="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wider">Portals</h4>
+            <h4 className="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wider">App &amp; Portals</h4>
             <ul className="space-y-3 text-sm font-sans text-muted-foreground">
-              <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Patient Mobile Login Options" onClick={(e) => { e.preventDefault(); (() => onNavigate('app'))(); }}>Patient Mobile App</a></li>
+              <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Patient Mobile Login Options" onClick={(e) => { e.preventDefault(); (() => onNavigate('app'))(); }}>Get the App</a></li>
               <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Web Staff Reception Workspace" onClick={(e) => { e.preventDefault(); (() => onNavigate('staff'))(); }}>Clinical Staff Dashboard</a></li>
               <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Web Admin KPI Dashboard" onClick={(e) => { e.preventDefault(); (() => onNavigate('admin'))(); }}>Admin KPI Console</a></li>
             </ul>

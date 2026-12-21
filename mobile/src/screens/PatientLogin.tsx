@@ -19,7 +19,7 @@ export default function PatientLogin({ navigate }: { navigate: Navigate }) {
   return <ScrollView style={s.page} contentContainerStyle={[s.content, { paddingBottom: 32 }]}>
     <Pressable onPress={() => navigate('splash')} style={s.row}><Ionicons name="arrow-back" size={18} color={colors.primary} /><Text style={{ color: colors.primary, fontWeight: '700' }}>{tr('Back')}</Text></Pressable>
     <View style={{ alignItems: 'center', gap: 14, marginVertical: 12 }}><Brand />
-      <Text style={st.title}>Patient Portal Access</Text>
+      <Text style={st.title}>Patient App Access</Text>
       <Text style={[s.muted, { textAlign: 'center', lineHeight: 20 }]}>Sign in securely to view your clinical records, schedule appointments, and request prescriptions.</Text></View>
     <Toast msg={toast.msg} />
     {emailMode ? <Card>

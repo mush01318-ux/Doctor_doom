@@ -8,6 +8,10 @@ import WebHeader from '../../components/WebHeader';
 
 export default function WebContact({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
   const [fields, setFields] = useState<Record<string, string>>({ firstName: "", lastName: "", email: "", subject: "", message: "" });
+  // Website booking + queries: both stay available here (patients use the
+  // app for everything else). Choosing one prefills the subject.
+  const [mode, setMode] = useState<'booking' | 'query'>('query');
+  const chooseMode = (m: 'booking' | 'query') => { setMode(m); setFields(f => ({ ...f, subject: m === 'booking' ? 'Appointment booking' : 'Query for clinic staff' })); };
   const setField = (k: string) => (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setFields(f => ({ ...f, [k]: e.target.value }));
   return (
@@ -27,7 +31,11 @@ export default function WebContact({ onNavigate, toast }: { onNavigate: (s: stri
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           {/* Left Column: Form */}
           <div className="lg:col-span-7 bg-card rounded-2xl border border-border p-5 sm:p-8 shadow-sm hover:shadow-md transition-all">
-            <h2 className="text-2xl font-heading font-bold text-foreground mb-6">Send Us a Direct Message</h2>
+            <h2 className="text-2xl font-heading font-bold text-foreground mb-6">Book an Appointment or Raise a Query</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+              <button type="button" aria-pressed={mode === 'booking'} onClick={() => chooseMode('booking')} className={`px-5 py-3.5 rounded-xl font-sans font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer ${mode === 'booking' ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/15' : 'border border-border text-foreground hover:bg-muted'}`}><Icon icon="lucide:calendar" className="text-lg" />Book Appointment</button>
+              <button type="button" aria-pressed={mode === 'query'} onClick={() => chooseMode('query')} className={`px-5 py-3.5 rounded-xl font-sans font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer ${mode === 'query' ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/15' : 'border border-border text-foreground hover:bg-muted'}`}><Icon icon="lucide:message-square" className="text-lg" />Raise a Query</button>
+            </div>
             <form className="space-y-6" onSubmit={(e) => { e.preventDefault(); if (!fields.firstName.trim() || !fields.email.trim() || !fields.message.trim()) { toast('Please complete First Name, Email Address and Message'); return; } toast('Support request submitted — we will reply to ' + fields.email); setFields({ firstName: '', lastName: '', email: '', subject: '', message: '' }); }}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="flex flex-col gap-2"><label className="text-xs font-sans font-bold text-foreground uppercase tracking-wider">First Name</label><input type="text" placeholder="Alex" className="w-full h-12 px-4 rounded-xl border border-input bg-card font-sans text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary" value={fields.firstName} onChange={setField('firstName')} /></div>
@@ -73,7 +81,7 @@ export default function WebContact({ onNavigate, toast }: { onNavigate: (s: stri
               <div className="w-10 h-10 rounded-xl bg-destructive/10 flex items-center justify-center text-destructive shrink-0"><Icon icon="lucide:circle-alert" className="text-xl" /></div>
               <div className="text-left">
                 <h4 className="font-heading font-bold text-destructive-text text-sm">Immediate Medical Emergency?</h4>
-                <p className="font-sans text-xs text-muted-foreground mt-1 leading-relaxed">CareFlow public portals and messages are not monitored for life-threatening emergencies. If you are experiencing a medical emergency, please call <strong className="text-destructive-text">911</strong> immediately.</p>
+                <p className="font-sans text-xs text-muted-foreground mt-1 leading-relaxed">CareFlow website messages and app queries are not monitored for life-threatening emergencies. If you are experiencing a medical emergency, please call <strong className="text-destructive-text">911</strong> immediately.</p>
               </div>
             </div>
             {/* Map Placeholder */}
@@ -110,7 +118,7 @@ export default function WebContact({ onNavigate, toast }: { onNavigate: (s: stri
             <GetAppButtons dark />
           </div>
           <div>
-            <h4 className="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wider">Public Portal</h4>
+            <h4 className="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wider">Website</h4>
             <ul className="space-y-3 text-sm font-sans text-muted-foreground">
               <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Web Public Home" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-home'))(); }}>Home</a></li>
               <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Web Public Services" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-services'))(); }}>Services</a></li>
@@ -119,9 +127,9 @@ export default function WebContact({ onNavigate, toast }: { onNavigate: (s: stri
             </ul>
           </div>
           <div>
-            <h4 className="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wider">Portals</h4>
+            <h4 className="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wider">App &amp; Portals</h4>
             <ul className="space-y-3 text-sm font-sans text-muted-foreground">
-              <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Patient Mobile Login Options" onClick={(e) => { e.preventDefault(); (() => onNavigate('app'))(); }}>Patient Mobile App</a></li>
+              <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Patient Mobile Login Options" onClick={(e) => { e.preventDefault(); (() => onNavigate('app'))(); }}>Get the App</a></li>
               <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Web Staff Reception Workspace" onClick={(e) => { e.preventDefault(); (() => onNavigate('staff'))(); }}>Clinical Staff Dashboard</a></li>
               <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Web Admin KPI Dashboard" onClick={(e) => { e.preventDefault(); (() => onNavigate('admin'))(); }}>Admin KPI Console</a></li>
             </ul>

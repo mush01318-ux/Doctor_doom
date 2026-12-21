@@ -10,15 +10,19 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
     <div className="web-page min-h-screen w-full bg-background flex flex-col relative">
       <WebHeader active="web-home" onNavigate={onNavigate} toast={toast} />
       {/* Hero Section */}
-      <section className="py-12 sm:py-20 lg:py-28 bg-gradient-to-b from-accent/40 via-background to-background relative overflow-hidden">
+      <section className="pt-6 pb-12 sm:pt-10 sm:pb-16 lg:pt-14 lg:pb-20 bg-gradient-to-b from-accent/40 via-background to-background relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-accent/30 via-transparent to-transparent pointer-events-none"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center relative z-10">
           {/* Hero Content */}
           <div className="lg:col-span-6 flex flex-col gap-8 text-left">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-accent-foreground font-sans font-bold text-xs tracking-wider uppercase w-fit shadow-sm border border-accent/20"><Icon icon="lucide:zap" className="text-sm text-primary" /> Next-Gen Clinical Platform</div>
             <h1 className="web-h1 font-heading font-extrabold text-foreground leading-[1.1] tracking-tight text-balance">Your Health. Connected & Simplified.</h1>
-            <p className="text-lg lg:text-xl font-sans text-foreground leading-relaxed text-pretty">Welcome to CareFlow. Manage doctor appointments, track real-time activity metrics, coordinate clinical support, and access immediate clinical guidance—all through a single immersive portal.</p>
-            <div className="flex flex-col sm:flex-row gap-4 mt-2"><button className="px-8 py-4 rounded-xl bg-primary text-primary-foreground font-sans font-bold shadow-xl shadow-primary/20 hover:opacity-95 hover:translate-y-[-1px] transition-all flex items-center justify-center gap-2" data-uxm-link="Patient Mobile Login Options" onClick={() => onNavigate('app')}>Get Started Now <Icon icon="lucide:arrow-right" className="text-lg" /></button><button className="px-8 py-4 rounded-xl border border-border bg-card font-sans font-bold text-foreground hover:bg-muted hover:border-muted-foreground/20 transition-all flex items-center justify-center gap-2" data-uxm-link="Web Public Services" onClick={() => onNavigate('web-services')}>Explore Services</button></div>
+            <p className="text-lg lg:text-xl font-sans text-foreground leading-relaxed text-pretty">Welcome to CareFlow. Manage doctor appointments, track real-time activity metrics, coordinate clinical support, and access immediate clinical guidance—all through the CareFlow patient app.</p>
+            <div className="flex flex-col sm:flex-row gap-4 mt-2"><button className="px-8 py-4 rounded-xl bg-primary text-primary-foreground font-sans font-bold shadow-xl shadow-primary/20 hover:opacity-95 hover:translate-y-[-1px] transition-all flex items-center justify-center gap-2" data-uxm-link="Patient Mobile Login Options" onClick={() => onNavigate('app')}>Get the App <Icon icon="lucide:arrow-right" className="text-lg" /></button><button className="px-8 py-4 rounded-xl border border-border bg-card font-sans font-bold text-foreground hover:bg-muted hover:border-muted-foreground/20 transition-all flex items-center justify-center gap-2" data-uxm-link="Web Public Services" onClick={() => onNavigate('web-services')}>Explore Services</button></div>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <button className="px-6 py-3 rounded-xl border border-primary/30 bg-accent/50 font-sans font-bold text-primary hover:bg-accent transition-all flex items-center justify-center gap-2" data-uxm-link="Web Public Contact & Support" onClick={() => onNavigate('web-contact')}><Icon icon="lucide:calendar" className="text-lg" />Book Appointment</button>
+              <button className="px-6 py-3 rounded-xl border border-border bg-card font-sans font-bold text-foreground hover:bg-muted transition-all flex items-center justify-center gap-2" data-uxm-link="Web Public Contact & Support" onClick={() => onNavigate('web-contact')}><Icon icon="lucide:message-square" className="text-lg" />Raise a Query</button>
+            </div>
             <GetAppButtons />
             {/* Simple trust badge */}
             <div className="flex items-center gap-4 mt-4 pt-8 border-t border-border/60">
@@ -72,7 +76,7 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
             <div className="p-5 sm:p-8 rounded-2xl border border-border bg-card shadow-sm hover:shadow-xl hover:translate-y-[-4px] transition-all flex flex-col gap-5">
               <div className="w-12 h-12 rounded-xl bg-accent flex items-center justify-center text-primary"><Icon icon="lucide:layers" className="text-2xl" /></div>
               <h3 className="text-xl font-heading font-bold text-foreground">Personalized Health Feed</h3>
-              <p className="font-sans text-muted-foreground leading-relaxed text-pretty text-sm">Say goodbye to static medical portals. Our interactive health feed displays steps, calories, active duration, custom clinic announcements, and tailored medical guidance.</p>
+              <p className="font-sans text-muted-foreground leading-relaxed text-pretty text-sm">Say goodbye to static paperwork. Our interactive health feed displays steps, calories, active duration, custom clinic announcements, and tailored medical guidance.</p>
               <a href="#" className="inline-flex items-center gap-2 font-sans font-bold text-primary text-sm mt-auto hover:gap-3 transition-all" data-uxm-link="Web Public Services" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-services'))(); }}>Learn about health feeds <Icon icon="lucide:arrow-right" className="text-sm" /></a>
             </div>
             {/* Feature 2 */}
@@ -92,34 +96,34 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
           </div>
         </div>
       </section>
-      {/* Interactive Telemetry Showcase */}
+      {/* App Introduction */}
       <section className="py-12 sm:py-20 lg:py-28 bg-muted/30 border-t border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Visual Mockup */}
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-3xl border border-border shadow-2xl bg-card transition-all hover:scale-[1.01]"><img src="https://uxmagic.blob.core.windows.net/public/agent-images/web-telemetry-1797773839914-039l0rha7l1c.png" alt="Smartwatch displaying health metrics" className="w-full aspect-[4/3] object-cover" width="1536" height="1024" /></div>
+            <div className="overflow-hidden rounded-3xl border border-border shadow-2xl bg-card transition-all hover:scale-[1.01]"><img src="https://uxmagic.blob.core.windows.net/public/agent-images/web-telemetry-1797773839914-039l0rha7l1c.png" alt="CareFlow patient app on a phone" className="w-full aspect-[4/3] object-cover" width="1536" height="1024" /></div>
           </div>
           {/* Core Copy */}
           <div className="lg:col-span-6 flex flex-col gap-8 text-left">
-            <h2 className="web-h2-sm font-heading font-extrabold text-foreground tracking-tight">Immersive Patient Engagement</h2>
-            <p className="font-sans text-muted-foreground text-lg leading-relaxed text-pretty">Our platform integrates with native mobile sensors and wearable devices to build a living health digest. Track active vitals, check clinical updates, and enjoy seamless communication with your medical team.</p>
+            <h2 className="web-h2-sm font-heading font-extrabold text-foreground tracking-tight">Meet the CareFlow App</h2>
+            <p className="font-sans text-muted-foreground text-lg leading-relaxed text-pretty">Patients use the CareFlow app — there is no patient web portal. Book appointments, order medicines, view prescriptions and reports, join live lectures, follow your daily activity and health tips, and raise queries with clinic staff, all from your phone in English or Hindi.</p>
             <div className="space-y-5">
               <div className="flex items-start gap-4">
                 <div className="w-7 h-7 rounded-full bg-accent flex items-center justify-center text-primary mt-1 shrink-0 shadow-sm"><Icon icon="lucide:check" className="text-sm" /></div>
                 <div>
-                  <h4 className="font-heading font-bold text-foreground text-base">Real-time Telemetry Tracking</h4>
-                  <p className="font-sans text-sm text-muted-foreground mt-0.5">Keep tabs on steps, active calories, and clinical telemetry values.</p>
+                  <h4 className="font-heading font-bold text-foreground text-base">Appointments, Medicines &amp; Prescriptions</h4>
+                  <p className="font-sans text-sm text-muted-foreground mt-0.5">Book and reschedule visits, order medicines with prescription upload, and keep your prescriptions and vaccination record in one place.</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
                 <div className="w-7 h-7 rounded-full bg-accent flex items-center justify-center text-primary mt-1 shrink-0 shadow-sm"><Icon icon="lucide:check" className="text-sm" /></div>
                 <div>
-                  <h4 className="font-heading font-bold text-foreground text-base">Dynamic Platform Promotions</h4>
-                  <p className="font-sans text-sm text-muted-foreground mt-0.5">Receive updates about seasonal flu clinics, wellness seminars, and insurance changes.</p>
+                  <h4 className="font-heading font-bold text-foreground text-base">Live Lectures, Daily Activity &amp; Staff Queries</h4>
+                  <p className="font-sans text-sm text-muted-foreground mt-0.5">Join live lectures, track daily activity and health tips, and message clinic staff directly when you need help.</p>
                 </div>
               </div>
             </div>
-            <div className="mt-4"><button className="px-8 py-3.5 rounded-xl bg-primary text-primary-foreground font-sans font-bold shadow-lg shadow-primary/15 hover:opacity-95 transition-all" data-uxm-link="Patient Mobile Login Options" onClick={() => onNavigate('app')}>Try Mobile Demo</button></div>
+            <div className="mt-2 flex flex-col gap-4"><GetAppButtons /><div><button className="px-8 py-3.5 rounded-xl bg-primary text-primary-foreground font-sans font-bold shadow-lg shadow-primary/15 hover:opacity-95 transition-all" data-uxm-link="Patient Mobile Login Options" onClick={() => onNavigate('app')}>Try Mobile Demo</button></div></div>
           </div>
         </div>
       </section>
@@ -144,7 +148,7 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
             <GetAppButtons dark />
           </div>
           <div>
-            <h4 className="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wider">Public Portal</h4>
+            <h4 className="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wider">Website</h4>
             <ul className="space-y-3 text-sm font-sans text-muted-foreground">
               <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Web Public Home" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-home'))(); }}>Home</a></li>
               <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Web Public Services" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-services'))(); }}>Services</a></li>
@@ -153,9 +157,9 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
             </ul>
           </div>
           <div>
-            <h4 className="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wider">Portals</h4>
+            <h4 className="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wider">App &amp; Portals</h4>
             <ul className="space-y-3 text-sm font-sans text-muted-foreground">
-              <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Patient Mobile Login Options" onClick={(e) => { e.preventDefault(); (() => onNavigate('app'))(); }}>Patient Mobile App</a></li>
+              <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Patient Mobile Login Options" onClick={(e) => { e.preventDefault(); (() => onNavigate('app'))(); }}>Get the App</a></li>
               <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Web Staff Reception Workspace" onClick={(e) => { e.preventDefault(); (() => onNavigate('staff'))(); }}>Clinical Staff Dashboard</a></li>
               <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Web Admin KPI Dashboard" onClick={(e) => { e.preventDefault(); (() => onNavigate('admin'))(); }}>Admin KPI Console</a></li>
             </ul>

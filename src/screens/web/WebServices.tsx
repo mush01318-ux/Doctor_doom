@@ -55,7 +55,7 @@ export default function WebServices({ onNavigate, toast }: { onNavigate: (s: str
             <div className="p-5 sm:p-8 rounded-2xl border border-border bg-card shadow-sm hover:shadow-xl hover:translate-y-[-4px] transition-all flex flex-col gap-5">
               <div className="w-12 h-12 rounded-xl bg-purple-50 flex items-center justify-center text-purple-600 shadow-sm"><Icon icon="lucide:file-text" className="text-2xl" /></div>
               <h3 className="text-xl font-heading font-bold text-foreground">Specialized Diagnostic Labs</h3>
-              <p className="font-sans text-sm text-muted-foreground leading-relaxed text-pretty">Order routine blood work, metabolic panels, and health screenings. Lab requisitions are handled digitally and results sync immediately to your patient portal.</p>
+              <p className="font-sans text-sm text-muted-foreground leading-relaxed text-pretty">Order routine blood work, metabolic panels, and health screenings. Lab requisitions are handled digitally and results sync immediately to the CareFlow app.</p>
               <ul className="space-y-2 mt-2 text-xs font-sans text-muted-foreground">
                 <li className="flex items-center gap-2"><Icon icon="lucide:check" className="text-purple-600 text-sm" /> In-app lab result visualization</li>
                 <li className="flex items-center gap-2"><Icon icon="lucide:check" className="text-purple-600 text-sm" /> Direct physician commentary &amp; reviews</li>
@@ -149,7 +149,7 @@ export default function WebServices({ onNavigate, toast }: { onNavigate: (s: str
         <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col gap-6 items-center relative z-10">
           <h2 className="web-h2-sm font-heading font-extrabold tracking-tight">Need Custom Specialty Consultations?</h2>
           <p className="font-sans text-primary-foreground/90 max-w-xl text-pretty leading-relaxed">Our administrative receptionists are online and ready to route your requests to specialized cardiologists, dermatologists, or pediatricians.</p>
-          <div className="flex flex-col sm:flex-row gap-4 mt-2"><button className="px-8 py-3.5 rounded-xl bg-card text-card-foreground font-sans font-bold shadow-md hover:bg-muted transition-all" data-uxm-link="Web Public Contact &amp; Support" onClick={() => onNavigate('web-contact')}>Contact Clinic Support</button><button className="px-8 py-3.5 rounded-xl border border-primary-foreground/30 font-sans font-bold text-primary-foreground hover:bg-primary-foreground/10 transition-all" data-uxm-link="Patient Mobile Login Options" onClick={() => onNavigate('app')}>Access Patient Portal</button></div>
+          <div className="flex flex-col sm:flex-row gap-4 mt-2"><button className="px-8 py-3.5 rounded-xl bg-card text-card-foreground font-sans font-bold shadow-md hover:bg-muted transition-all" data-uxm-link="Web Public Contact &amp; Support" onClick={() => onNavigate('web-contact')}>Contact Clinic Support</button><button className="px-8 py-3.5 rounded-xl border border-primary-foreground/30 font-sans font-bold text-primary-foreground hover:bg-primary-foreground/10 transition-all" data-uxm-link="Patient Mobile Login Options" onClick={() => onNavigate('app')}>Get the App</button></div>
         </div>
       </section>
       {/* Footer */}
@@ -164,7 +164,7 @@ export default function WebServices({ onNavigate, toast }: { onNavigate: (s: str
             <GetAppButtons dark />
           </div>
           <div>
-            <h4 className="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wider">Public Portal</h4>
+            <h4 className="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wider">Website</h4>
             <ul className="space-y-3 text-sm font-sans text-muted-foreground">
               <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Web Public Home" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-home'))(); }}>Home</a></li>
               <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Web Public Services" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-services'))(); }}>Services</a></li>
@@ -173,9 +173,9 @@ export default function WebServices({ onNavigate, toast }: { onNavigate: (s: str
             </ul>
           </div>
           <div>
-            <h4 className="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wider">Portals</h4>
+            <h4 className="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wider">App &amp; Portals</h4>
             <ul className="space-y-3 text-sm font-sans text-muted-foreground">
-              <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Patient Mobile Login Options" onClick={(e) => { e.preventDefault(); (() => onNavigate('app'))(); }}>Patient Mobile App</a></li>
+              <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Patient Mobile Login Options" onClick={(e) => { e.preventDefault(); (() => onNavigate('app'))(); }}>Get the App</a></li>
               <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Web Staff Reception Workspace" onClick={(e) => { e.preventDefault(); (() => onNavigate('staff'))(); }}>Clinical Staff Dashboard</a></li>
               <li><a href="#" className="hover:text-primary hover:underline transition-colors" data-uxm-link="Web Admin KPI Dashboard" onClick={(e) => { e.preventDefault(); (() => onNavigate('admin'))(); }}>Admin KPI Console</a></li>
             </ul>

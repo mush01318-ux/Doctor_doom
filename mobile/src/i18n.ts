@@ -19,7 +19,7 @@ export const HI: Record<string, string> = {
   'Secured by CareFlow Clinical Systems': 'CareFlow क्लिनिकल सिस्टम द्वारा सुरक्षित',
   'Home': 'होम', 'Services': 'सेवाएँ', 'Medical Team': 'चिकित्सा टीम',
   'Pricing & Insurance': 'मूल्य और बीमा', 'Contact & Support': 'संपर्क और सहायता',
-  'Staff Portal': 'स्टाफ पोर्टल', 'Patient Portal': 'रोगी पोर्टल', 'Get the app': 'ऐप प्राप्त करें',
+  'Staff Portal': 'स्टाफ पोर्टल', 'Get the app': 'ऐप प्राप्त करें',
   'Get Started Now': 'अभी शुरू करें', 'Explore Services': 'सेवाएँ देखें',
   'Your Health. Connected & Simplified.': 'आपका स्वास्थ्य। जुड़ा और सरल।',
   'Next-Gen Clinical Platform': 'अगली पीढ़ी का क्लिनिकल प्लेटफ़ॉर्म',

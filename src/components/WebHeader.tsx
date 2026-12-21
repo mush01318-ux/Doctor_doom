@@ -1,11 +1,10 @@
 // Shared Web Public header (Home / Services / Medical Team / Pricing /
-// Contact). Ribbon is deliberately reduced: logo + EN/HI pill + primary
-// CTA + hamburger. Secondary page nav lives in the side drawer; the three
-// portal redirects sit as small links in the ribbon on xl screens (where
-// there is room) and at the top of the drawer at every width.
-// Portal routing goes through onNavigate: 'app' -> patient app (phones are
-// sent to their app store by App.tsx via utils/appStore), 'admin' ->
-// #/admin/login, 'staff' -> #/staff/login.
+// Contact). Ribbon: hamburger + logo + page nav (where it fits) + EN/HI
+// pill + Get the App CTA. NO portal links in the ribbon. Left drawer:
+// page nav, Book Appointment / Raise a Query, Get the App, and Admin /
+// Staff portal logins pinned at the BOTTOM. There is no patient web
+// portal — patients use the app only ('app' -> phones go to their app
+// store via App.tsx/utils/appStore, desktop opens the app demo).
 import { useEffect, useState } from 'react';
 import { Icon } from '@iconify/react';
 import { LanguageToggle, GetAppButtons } from './WebExtras';
@@ -21,7 +20,6 @@ const NAV: { key: WebPage; label: string; icon: string; link: string }[] = [
 ];
 
 const PORTALS: { key: string; label: string; icon: string; link: string }[] = [
-  { key: 'app', label: 'Patient Portal', icon: 'lucide:user', link: 'Patient Mobile Login Options' },
   { key: 'admin', label: 'Admin Portal', icon: 'lucide:layout-dashboard', link: 'Web Admin KPI Dashboard' },
   { key: 'staff', label: 'Staff Portal', icon: 'lucide:clipboard-list', link: 'Web Staff Reception Workspace' },
 ];
@@ -52,41 +50,43 @@ export default function WebHeader({ active, onNavigate, toast }: {
     <>
       <header className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
-          {/* Logo */}
-          <div className="flex items-center gap-2 sm:gap-3 cursor-pointer shrink-0 min-w-0" data-uxm-link="Web Public Home" onClick={() => go('web-home')}>
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-primary flex items-center justify-center shadow-lg shadow-primary/20 shrink-0"><Icon icon="lucide:activity" className="text-primary-foreground text-xl sm:text-2xl" /></div>
-            <span className="font-heading font-extrabold text-lg sm:text-2xl tracking-tight text-foreground">CareFlow</span>
+          {/* Hamburger (left drawer) + Logo */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0">
+            <button aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}
+              className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl border border-border flex items-center justify-center text-foreground hover:bg-muted transition-all cursor-pointer shrink-0">
+              <Icon icon="lucide:menu" className="text-xl" />
+            </button>
+            <div className="flex items-center gap-2 sm:gap-3 cursor-pointer min-w-0" data-uxm-link="Web Public Home" onClick={() => go('web-home')}>
+              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-primary flex items-center justify-center shadow-lg shadow-primary/20 shrink-0"><Icon icon="lucide:activity" className="text-primary-foreground text-xl sm:text-2xl" /></div>
+              <span className="font-heading font-extrabold text-lg sm:text-2xl tracking-tight text-foreground">CareFlow</span>
+            </div>
           </div>
 
-          {/* Portal redirects — small links, only where the ribbon has room */}
-          <nav aria-label="Portals" className="hidden xl:flex items-center gap-6">
-            {PORTALS.map(p => (
-              <button key={p.key} data-uxm-link={p.link} onClick={() => go(p.key)}
-                className="font-sans font-semibold text-sm text-muted-foreground hover:text-primary transition-colors cursor-pointer whitespace-nowrap">
-                {p.label}
+          {/* Page nav retained in ribbon where it fits (no portal links) */}
+          <nav aria-label="Menu" className="hidden lg:flex items-center gap-5 xl:gap-7">
+            {NAV.map(n => (
+              <button key={n.key} data-uxm-link={n.link} aria-current={active === n.key ? 'page' : undefined} onClick={() => go(n.key)}
+                className={`font-sans text-sm transition-colors cursor-pointer whitespace-nowrap ${active === n.key ? 'text-primary font-bold' : 'font-semibold text-muted-foreground hover:text-primary'}`}>
+                {n.label}
               </button>
             ))}
           </nav>
 
-          {/* Language pill + primary CTA + hamburger */}
+          {/* Language pill + Get the App CTA */}
           <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <LanguageToggle toast={toast} />
             <button className="px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-primary text-primary-foreground font-sans font-bold text-xs sm:text-sm shadow-lg shadow-primary/10 hover:opacity-95 hover:shadow-xl transition-all flex items-center gap-1.5 sm:gap-2 whitespace-nowrap cursor-pointer" data-uxm-link="Patient Mobile Login Options" onClick={() => go('app')}>
-              <Icon icon="lucide:arrow-right" className="text-base sm:text-lg hidden min-[400px]:block" />Get Started
-            </button>
-            <button aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}
-              className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl border border-border flex items-center justify-center text-foreground hover:bg-muted transition-all cursor-pointer shrink-0">
-              <Icon icon="lucide:menu" className="text-xl" />
+              <Icon icon="lucide:smartphone" className="text-base sm:text-lg hidden min-[400px]:block" />Get the App
             </button>
           </div>
         </div>
       </header>
 
-      {/* Side drawer: portals on top, then page nav */}
+      {/* Left drawer: page nav + booking/query + app, portals at bottom */}
       {open && (
         <div className="fixed inset-0 z-[70]" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="web-drawer-overlay absolute inset-0 bg-foreground/50 backdrop-blur-sm" onClick={() => setOpen(false)} />
-          <aside className="web-drawer-panel absolute right-0 top-0 h-full w-[min(320px,88vw)] bg-background shadow-2xl flex flex-col overflow-y-auto">
+          <aside className="web-drawer-panel absolute left-0 top-0 h-full w-[min(320px,88vw)] bg-background shadow-2xl flex flex-col overflow-y-auto">
             <div className="flex items-center justify-between gap-3 px-5 h-16 sm:h-20 border-b border-border shrink-0">
               <div className="flex items-center gap-2.5 cursor-pointer" data-uxm-link="Web Public Home" onClick={() => go('web-home')}>
                 <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shadow-lg shadow-primary/20 shrink-0"><Icon icon="lucide:activity" className="text-primary-foreground text-xl" /></div>
@@ -98,21 +98,9 @@ export default function WebHeader({ active, onNavigate, toast }: {
               </button>
             </div>
 
-            <div className="px-5 py-5 flex flex-col gap-6">
-              {/* Portal redirects */}
-              <nav aria-label="Portals" className="flex flex-col gap-1.5">
-                <p className="text-xs font-sans font-bold uppercase tracking-wider text-muted-foreground px-3 mb-1">Portals</p>
-                {PORTALS.map(p => (
-                  <button key={p.key} data-uxm-link={p.link} onClick={() => go(p.key)}
-                    className="flex items-center gap-3 px-3 py-2.5 rounded-xl font-sans font-semibold text-sm text-foreground hover:bg-muted hover:text-primary transition-colors cursor-pointer text-left">
-                    <Icon icon={p.icon} className="text-lg text-primary shrink-0" />{p.label}
-                    <Icon icon="lucide:arrow-up-right" className="text-sm text-muted-foreground ml-auto shrink-0" />
-                  </button>
-                ))}
-              </nav>
-
-              {/* Page nav (secondary links moved out of the ribbon) */}
-              <nav aria-label="Menu" className="flex flex-col gap-1.5 border-t border-border pt-5">
+            <div className="px-5 py-5 flex flex-col gap-6 flex-1">
+              {/* Page nav */}
+              <nav aria-label="Menu" className="flex flex-col gap-1.5">
                 {NAV.map(n => (
                   <button key={n.key} data-uxm-link={n.link} aria-current={active === n.key ? 'page' : undefined} onClick={() => go(n.key)}
                     className={`flex items-center gap-3 px-3 py-2.5 rounded-xl font-sans text-sm transition-colors cursor-pointer text-left ${active === n.key
@@ -123,12 +111,28 @@ export default function WebHeader({ active, onNavigate, toast }: {
                 ))}
               </nav>
 
-              <div className="border-t border-border pt-5 flex flex-col gap-5">
+              {/* Booking + queries stay available on the website */}
+              <div className="border-t border-border pt-5 flex flex-col gap-3">
                 <button className="w-full px-5 py-3 rounded-xl bg-primary text-primary-foreground font-sans font-bold text-sm shadow-lg shadow-primary/10 hover:opacity-95 transition-all flex items-center justify-center gap-2 cursor-pointer" data-uxm-link="Web Public Contact & Support" onClick={() => go('web-contact')}>
                   <Icon icon="lucide:calendar" className="text-lg" />Book Appointment
                 </button>
+                <button className="w-full px-5 py-3 rounded-xl border border-border font-sans font-bold text-sm text-foreground hover:bg-muted transition-all flex items-center justify-center gap-2 cursor-pointer" data-uxm-link="Web Public Contact & Support" onClick={() => go('web-contact')}>
+                  <Icon icon="lucide:message-square" className="text-lg" />Raise a Query
+                </button>
                 <GetAppButtons />
               </div>
+
+              {/* Admin / Staff portals pinned at drawer bottom */}
+              <nav aria-label="Portals" className="mt-auto border-t border-border pt-5 flex flex-col gap-1.5">
+                <p className="text-xs font-sans font-bold uppercase tracking-wider text-muted-foreground px-3 mb-1">Portals</p>
+                {PORTALS.map(p => (
+                  <button key={p.key} data-uxm-link={p.link} onClick={() => go(p.key)}
+                    className="flex items-center gap-3 px-3 py-2.5 rounded-xl font-sans font-semibold text-sm text-foreground hover:bg-muted hover:text-primary transition-colors cursor-pointer text-left">
+                    <Icon icon={p.icon} className="text-lg text-primary shrink-0" />{p.label}
+                    <Icon icon="lucide:arrow-up-right" className="text-sm text-muted-foreground ml-auto shrink-0" />
+                  </button>
+                ))}
+              </nav>
             </div>
           </aside>
         </div>
