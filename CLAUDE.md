@@ -557,3 +557,34 @@ Update entry rules:
   what is still open), not just "done".
 - Blocked or failed attempts are logged too, with the reason and what is
   needed to unblock them.
+
+### Scheduled instruction — app request log + offline support (added 2026-12-21)
+
+**Request gateway (DB migration 0011 on `alp`):** every write/sensitive
+action is first logged in `app_requests`, then decided by user +
+privileges before execution. Tier 1 (payments, refunds, Rx, exports,
+config, role changes) always log+decide synchronously, online only.
+Tier 2 (booking, order intent, query) may arrive from the offline queue.
+Tier 3 reads are not logged. Payload hash only, never PHI payload.
+**Retention 1 day:** entries older than 1 day are cleared (batched
+cleanup, hourly pg_cron); the hash-chained audit log + PITR remain the
+long-term record. **Excluded from SQLite snapshot sync** — sync stays
+operational-core only, never import the entire database each cycle.
+**Batch hydration:** dashboards/queues read via cursor pagination
+(`list_app_requests`, limit hard-capped 50, status/action filters) —
+never hydrate the full table.
+
+**Offline support for short internet outages (implement when wiring
+backend):** patient app keeps an encrypted read cache (catalogue,
+doctors, slots snapshot, own appointments/orders/Rx index) with a
+"Data as of … IST" staleness banner; writes queue locally encrypted
+with idempotency key + client timestamp, shown as Pending, auto-retry
+with backoff on reconnect. Server rechecks slot/stock/privilege at
+execution (freeze-at-checkout stays server-side); conflicts notify the
+user with alternatives, never silent double-book/oversell. No offline
+payment (order intent held, payment on reconnect) and no Tier 1
+offline. Queued booking/order intent expires after 30 minutes.
+Queries/chat queue in order with guided state preserved. Staff/admin
+use the SQLite snapshot (read-only operational core, appointments
+priority, staleness banner); outage actions recorded locally and
+conflict-checked on return.
