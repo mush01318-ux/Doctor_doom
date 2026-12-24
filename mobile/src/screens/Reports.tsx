@@ -68,6 +68,18 @@ export default function Reports({ navigate }: { navigate: Navigate }) {
       </Card>
     ) : (<>
       <Text style={s.muted}>{tr('Your verified clinic reports. Attach them as validating documents when updating allergies or medical history.')}</Text>
+      <Pressable onPress={() => navigate('scans')}>
+        <Card><View style={s.between}>
+          <View style={[s.row, { flex: 1, minWidth: 0 }]}>
+            <Ionicons name="scan" size={22} color={colors.primary} />
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <Text style={[s.body, { fontWeight: '700' }]}>{tr('X-Ray & Scan Reports')}</Text>
+              <Text style={s.small}>X-ray, CT, MRI and ultrasound</Text>
+            </View>
+          </View>
+          <Ionicons name="chevron-forward" size={18} color={colors.faint} />
+        </View></Card>
+      </Pressable>
       {REPORTS.map(r => (
         <Pressable key={r.id} onPress={() => setSelected(r)}>
           <Card>

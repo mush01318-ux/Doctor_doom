@@ -142,6 +142,7 @@ export default function PatientProfile({ navigate, guideHighlight }: {
     <Text style={s.h2}>{tr('Clinical Records')}</Text>
     <Card>
       {row('flask', 'Reports & Lab Test Results', 'Rheumatology Panel (CRP/ESR) • Completed Oct 10', () => navigate('reports'))}
+      {row('scan', 'X-Ray & Scan Reports', 'Knee X-Ray • Completed Oct 10', () => navigate('scans'))}
       <View style={st.divider} />
       {row('shield-checkmark', 'Vaccination Record', '3 Registered Doses • Verified', () => toast.show('Vaccination record verified — 3 doses on record.'))}
     </Card>
@@ -246,7 +247,7 @@ const st = StyleSheet.create({
   icon: { width: 42, height: 42, borderRadius: 12, backgroundColor: colors.primaryLight, alignItems: 'center', justifyContent: 'center' },
   divider: { height: 1, backgroundColor: colors.border },
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end', padding: 8 },
-  sheet: { height: '92%', width: '100%', maxWidth: 760, alignSelf: 'center', backgroundColor: colors.card, borderRadius: 24, borderWidth: 1, borderColor: colors.border, padding: 20, gap: 12 },
+  sheet: { height: '92%', width: '100%', maxWidth: 430, alignSelf: 'center', backgroundColor: colors.card, borderRadius: 24, borderWidth: 1, borderColor: colors.border, padding: 20, gap: 12 },
   entry: { borderWidth: 1, borderColor: colors.border, borderRadius: 16, padding: 14, gap: 8 },
   manageBtn: { borderWidth: 1, borderColor: colors.border, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8, backgroundColor: '#fff' },
   removeReqBtn: { borderWidth: 1, borderColor: colors.border, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 7 },

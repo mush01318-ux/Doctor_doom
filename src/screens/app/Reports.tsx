@@ -96,6 +96,15 @@ export default function Reports({ onNavigate, toast }: { onNavigate: (s: string)
         </button>
         <h1 className="text-lg font-heading font-bold">Reports &amp; Lab Test Results</h1>
         <p className="text-xs text-muted-foreground mt-1 mb-4">Your verified clinic reports. Attach them as validating documents when updating allergies or medical history.</p>
+        <button onClick={() => onNavigate('scans')}
+          className="w-full box-border text-left bg-card border border-border rounded-2xl p-4 shadow-sm mb-4 cursor-pointer flex items-center justify-between gap-3">
+          <span className="flex items-center gap-3 min-w-0">
+            <span className="w-10 h-10 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center shrink-0"><Icon icon="lucide:scan" className="text-lg" /></span>
+            <span className="min-w-0"><span className="block text-sm font-bold">X-Ray &amp; Scan Reports</span>
+            <span className="block text-[11px] text-muted-foreground">X-ray, CT, MRI and ultrasound</span></span>
+          </span>
+          <Icon icon="lucide:chevron-right" className="text-sm text-muted-foreground shrink-0" />
+        </button>
         <div className="space-y-3">
           {REPORTS.map(r => (
             <button key={r.id} onClick={() => setSelected(r)}
