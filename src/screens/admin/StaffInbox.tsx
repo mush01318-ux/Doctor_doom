@@ -106,7 +106,7 @@ export default function StaffInbox({ onNavigate, toast, portal = 'staff', readOn
         <header className="bg-card border-b border-border px-4 sm:px-6 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-10 shadow-sm shrink-0">
           <div>
             <h1 className="font-heading font-bold text-lg text-foreground">{isAdmin ? 'Patient Query Inbox' : 'Web Staff Patient Query Inbox'}</h1>
-            <p className="text-xs text-muted-foreground">{isReadOnly ? 'Read-only oversight of patient queries — replies, assignment and resolution stay with staff.' : 'Resolve real-time clinical support tickets, appointment rescheduling, and prescription inquiries.'}</p>
+            <p className="text-xs text-muted-foreground">{isReadOnly ? 'Read-only oversight of patient queries — replies, assignment and resolution stay with staff.' : 'Resolve real-time rheumatology &amp; orthopaedics support tickets, appointment rescheduling, and prescription inquiries.'}</p>
           </div>
           {/* Actions & Language */}
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
@@ -146,31 +146,31 @@ export default function StaffInbox({ onNavigate, toast, portal = 'staff', readOn
                 </div>
               ))}
               {/* Thread 1: Active Selection */}
-              <div onClick={() => { setAppSelectedId(null); setSelected(s => ({ ...s, thread: "Alexander Mercer" })); toast("Conversation: Alexander Mercer"); }} className={selected.thread === "Alexander Mercer" ? "p-4 bg-accent/30 border-l-4 border-secondary flex flex-col gap-2 cursor-pointer hover:bg-accent/40 transition-all" : "p-4 flex flex-col gap-2 cursor-pointer hover:bg-muted/30 transition-all"} style={matches("Alexander Mercer 2m ago Cardiovascular Reschedule Query New \"Can I reschedule my cardiovascular checkup to 3 PM today?\"", fields.search) && (selected.threadTab === 'All' || selected.threadTab === 'Open') ? undefined : { display: 'none' }}>
+              <div onClick={() => { setAppSelectedId(null); setSelected(s => ({ ...s, thread: "Alexander Mercer" })); toast("Conversation: Alexander Mercer"); }} className={selected.thread === "Alexander Mercer" ? "p-4 bg-accent/30 border-l-4 border-secondary flex flex-col gap-2 cursor-pointer hover:bg-accent/40 transition-all" : "p-4 flex flex-col gap-2 cursor-pointer hover:bg-muted/30 transition-all"} style={matches("Alexander Mercer 2m ago Rheumatology Reschedule Query New \"Can I reschedule my rheumatology follow-up to 3 PM today?\"", fields.search) && (selected.threadTab === 'All' || selected.threadTab === 'Open') ? undefined : { display: 'none' }}>
                 <div className="flex justify-between items-center"><span className="font-bold text-xs text-foreground">Alexander Mercer</span><span className="text-[9px] text-muted-foreground">2m ago</span></div>
                 <div className="flex items-center justify-between">
-                  <p className="text-[11px] font-semibold text-foreground truncate max-w-[55vw] lg:max-w-[180px]">Cardiovascular Reschedule Query</p>
+                  <p className="text-[11px] font-semibold text-foreground truncate max-w-[55vw] lg:max-w-[180px]">Rheumatology Reschedule Query</p>
                   <span className="bg-red-500 text-white text-[8px] font-bold px-1.5 py-0.5 rounded-full">New</span>
                 </div>
-                <p className="text-[10px] text-muted-foreground truncate leading-relaxed">"Can I reschedule my cardiovascular checkup to 3 PM today?"</p>
+                <p className="text-[10px] text-muted-foreground truncate leading-relaxed">"Can I reschedule my rheumatology follow-up to 3 PM today?"</p>
               </div>
               {/* Thread 2 */}
-              <div onClick={() => { setAppSelectedId(null); setSelected(s => ({ ...s, thread: "Clara Oswald" })); toast("Conversation: Clara Oswald"); }} className={selected.thread === "Clara Oswald" ? "p-4 bg-accent/30 border-l-4 border-secondary flex flex-col gap-2 cursor-pointer hover:bg-accent/40 transition-all" : "p-4 flex flex-col gap-2 cursor-pointer hover:bg-muted/30 transition-all"} style={matches("Clara Oswald 15m ago Prescription Pickup Status In Progress \"Is my Lipitor prescription order ready for walk-in pickup yet?\"", fields.search) && (selected.threadTab === 'All' || selected.threadTab === 'Open') ? undefined : { display: 'none' }}>
+              <div onClick={() => { setAppSelectedId(null); setSelected(s => ({ ...s, thread: "Clara Oswald" })); toast("Conversation: Clara Oswald"); }} className={selected.thread === "Clara Oswald" ? "p-4 bg-accent/30 border-l-4 border-secondary flex flex-col gap-2 cursor-pointer hover:bg-accent/40 transition-all" : "p-4 flex flex-col gap-2 cursor-pointer hover:bg-muted/30 transition-all"} style={matches("Clara Oswald 15m ago Prescription Pickup Status In Progress \"Is my methotrexate prescription order ready for walk-in pickup yet?\"", fields.search) && (selected.threadTab === 'All' || selected.threadTab === 'Open') ? undefined : { display: 'none' }}>
                 <div className="flex justify-between items-center"><span className="font-bold text-xs text-foreground">Clara Oswald</span><span className="text-[9px] text-muted-foreground">15m ago</span></div>
                 <div className="flex items-center justify-between">
                   <p className="text-[11px] font-semibold text-foreground truncate max-w-[55vw] lg:max-w-[180px]">Prescription Pickup Status</p>
                   <span className="bg-amber-500/10 text-amber-600 text-[9px] font-semibold px-1.5 py-0.5 rounded-full">In Progress</span>
                 </div>
-                <p className="text-[10px] text-muted-foreground truncate leading-relaxed">"Is my Lipitor prescription order ready for walk-in pickup yet?"</p>
+                <p className="text-[10px] text-muted-foreground truncate leading-relaxed">"Is my methotrexate prescription order ready for walk-in pickup yet?"</p>
               </div>
               {/* Thread 3 */}
-              <div onClick={() => { setAppSelectedId(null); setSelected(s => ({ ...s, thread: "Alex Carter" })); toast("Conversation: Alex Carter"); }} className={selected.thread === "Alex Carter" ? "p-4 bg-accent/30 border-l-4 border-secondary flex flex-col gap-2 cursor-pointer hover:bg-accent/40 transition-all" : "p-4 flex flex-col gap-2 cursor-pointer hover:bg-muted/30 transition-all"} style={matches("Alex Carter 2h ago Vitals Tracking Issue Replied \"Thank you for confirming. I can see my updated health vitals now.\"", fields.search) && (selected.threadTab === 'All' || selected.threadTab === 'Replied') ? undefined : { display: 'none' }}>
+              <div onClick={() => { setAppSelectedId(null); setSelected(s => ({ ...s, thread: "Alex Carter" })); toast("Conversation: Alex Carter"); }} className={selected.thread === "Alex Carter" ? "p-4 bg-accent/30 border-l-4 border-secondary flex flex-col gap-2 cursor-pointer hover:bg-accent/40 transition-all" : "p-4 flex flex-col gap-2 cursor-pointer hover:bg-muted/30 transition-all"} style={matches("Alex Carter 2h ago Joint Pain Tracking Issue Replied \"Thank you for confirming. I can see my updated joint pain scores now.\"", fields.search) && (selected.threadTab === 'All' || selected.threadTab === 'Replied') ? undefined : { display: 'none' }}>
                 <div className="flex justify-between items-center"><span className="font-bold text-xs text-foreground">Alex Carter</span><span className="text-[9px] text-muted-foreground">2h ago</span></div>
                 <div className="flex items-center justify-between">
-                  <p className="text-[11px] font-semibold text-foreground truncate max-w-[55vw] lg:max-w-[180px]">Vitals Tracking Issue</p>
+                  <p className="text-[11px] font-semibold text-foreground truncate max-w-[55vw] lg:max-w-[180px]">Joint Pain Tracking Issue</p>
                   <span className="bg-tertiary/10 text-tertiary-foreground text-[9px] font-semibold px-1.5 py-0.5 rounded-full">Replied</span>
                 </div>
-                <p className="text-[10px] text-muted-foreground truncate leading-relaxed">"Thank you for confirming. I can see my updated health vitals now."</p>
+                <p className="text-[10px] text-muted-foreground truncate leading-relaxed">"Thank you for confirming. I can see my updated joint pain scores now."</p>
               </div>
               {/* Thread 4 */}
               <div onClick={() => { setAppSelectedId(null); setSelected(s => ({ ...s, thread: "Marcus Sterling" })); toast("Conversation: Marcus Sterling"); }} className={selected.thread === "Marcus Sterling" ? "p-4 bg-accent/30 border-l-4 border-secondary flex flex-col gap-2 cursor-pointer hover:bg-accent/40 transition-all" : "p-4 flex flex-col gap-2 cursor-pointer hover:bg-muted/30 transition-all"} style={matches("Marcus Sterling Yesterday Billing Discrepancy Closed \"Payment of ₹800 reconciled successfully with Blue Shield.\"", fields.search) && (selected.threadTab === 'All' || selected.threadTab === 'Resolved') ? undefined : { display: 'none' }}>
@@ -228,7 +228,7 @@ export default function StaffInbox({ onNavigate, toast, portal = 'staff', readOn
               <div className="flex items-start gap-3 max-w-[88%] sm:max-w-[70%]">
                 <div className="w-7 h-7 rounded-full bg-primary/10 text-primary-foreground font-bold flex items-center justify-center text-[10px] shrink-0">AM</div>
                 <div className="bg-card p-3.5 rounded-2xl rounded-bl-md border border-border">
-                  <p className="text-xs text-foreground leading-relaxed">Hello support team, I have a cardiology checkup scheduled with Dr. Sarah Jenkins at 10:30 AM tomorrow. However, I have an urgent business meeting that came up. Can I reschedule my cardiology checkup to 3:00 PM tomorrow instead?</p>
+                  <p className="text-xs text-foreground leading-relaxed">Hello support team, I have a rheumatology checkup scheduled with Dr. Sarah Jenkins at 10:30 AM tomorrow. However, I have an urgent business meeting that came up. Can I reschedule my rheumatology checkup to 3:00 PM tomorrow instead?</p>
                   <span className="text-[9px] text-muted-foreground mt-1.5 block text-right">10:14 AM</span>
                 </div>
               </div>

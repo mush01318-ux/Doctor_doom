@@ -43,9 +43,9 @@ export default function PatientProfile({ navigate, guideHighlight }: {
     { name: 'Sulfa Drugs', severity: 'Mild', tone: 'sky' },
   ]);
   const [history, setHistory] = useState<{ name: string; detail: string }[]>([
-    { name: 'Asthma', detail: 'Diagnosed 2018' },
-    { name: 'Hypertension', detail: 'Controlled • Active' },
-    { name: 'Appendectomy', detail: 'Surgical • 2015' },
+    { name: 'Rheumatoid Arthritis', detail: 'Diagnosed 2019' },
+    { name: 'Knee Osteoarthritis', detail: 'Grade 3 • Active' },
+    { name: 'Knee Arthroscopy', detail: 'Surgical • 2021' },
   ]);
   const [historyPopup, setHistoryPopup] = useState(false);
   const [newCondition, setNewCondition] = useState('');
@@ -116,7 +116,7 @@ export default function PatientProfile({ navigate, guideHighlight }: {
     ) : null}
     <Text style={s.h2}>{tr('Clinical Records')}</Text>
     <Card>
-      {row('flask', 'Lab Test Results', 'Cardiology Panel • Completed Oct 10', () => toast.show('Lab results open in your clinical inbox.'))}
+      {row('flask', 'Lab Test Results', 'Rheumatology Panel (CRP/ESR) • Completed Oct 10', () => toast.show('Lab results open in your clinical inbox.'))}
       <View style={st.divider} />
       {row('shield-checkmark', 'Vaccination Record', '3 Registered Doses • Verified', () => toast.show('Vaccination record verified — 3 doses on record.'))}
     </Card>

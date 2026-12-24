@@ -8,9 +8,9 @@ import { tr, useLang } from '../i18n';
 
 type Rx = { name: string; kind: string; status: 'Active' | 'Expired'; dose: string; doctor: string; issued: string; refills: string; instructions: string };
 const RX: Rx[] = [
-  { name: 'Amoxicillin 500mg', kind: 'Antibiotic • Oral Capsule', status: 'Active', dose: '1 capsule 3x daily for 10 days', doctor: 'Dr. Sarah Jenkins', issued: 'Issued Oct 12, 2024', refills: '2 refills left', instructions: 'Take 1 capsule three times daily, 1 hour after meals. Complete the full 10-day course even if you feel better.' },
-  { name: 'Albuterol Inhaler', kind: 'Bronchodilator • 90mcg Inhaler', status: 'Active', dose: '2 puffs every 4-6 hours as needed', doctor: 'Dr. Alexander Mercer', issued: 'Issued Sep 05, 2024', refills: '1 refill left', instructions: 'Shake well before use. Take 2 puffs every 4-6 hours as needed for wheezing or shortness of breath.' },
-  { name: 'Prednisone 10mg', kind: 'Corticosteroid • Oral Tablet', status: 'Expired', dose: '2 tablets daily with food for 5 days', doctor: 'Dr. Sarah Jenkins', issued: 'Issued Jun 15, 2024', refills: '0 refills left', instructions: 'Take 2 tablets daily with food for 5 days. Do not stop abruptly without consulting your clinician.' },
+  { name: 'Methotrexate 7.5mg', kind: 'DMARD • Weekly Tablet', status: 'Active', dose: '1 tablet once weekly, same day each week', doctor: 'Dr. Sarah Jenkins', issued: 'Issued Oct 12, 2024', refills: '2 refills left', instructions: 'Take once a week only — never daily. Take folic acid as prescribed and attend regular blood tests.' },
+  { name: 'Calcium + Vitamin D3', kind: 'Bone Health • Oral Tablet', status: 'Active', dose: '1 tablet daily after lunch', doctor: 'Dr. Alexander Mercer', issued: 'Issued Sep 05, 2024', refills: '1 refill left', instructions: 'Take after lunch for bone strength. Keep up weight-bearing exercise and sunlight exposure as advised.' },
+  { name: 'Prednisolone 5mg', kind: 'Corticosteroid • Oral Tablet', status: 'Expired', dose: '2 tablets daily with food for 5 days', doctor: 'Dr. Sarah Jenkins', issued: 'Issued Jun 15, 2024', refills: '0 refills left', instructions: 'Take 2 tablets daily with food for 5 days. Do not stop abruptly without consulting your clinician.' },
 ];
 
 export default function PrescriptionHistory({ navigate }: { navigate: Navigate }) {

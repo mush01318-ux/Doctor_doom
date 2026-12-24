@@ -258,7 +258,7 @@ export default function Settings({ onNavigate, toast }: { onNavigate: (s: string
               </div>
               <div>
                 <p className="text-xs font-bold text-foreground">Email Summaries</p>
-                <p className="text-[10px] text-muted-foreground">Weekly health reports &amp; clinic newsletters</p>
+                <p className="text-[10px] text-muted-foreground">Weekly rehab progress &amp; joint-health newsletters</p>
               </div>
             </div>
             <div className="w-9 h-5.5 bg-muted rounded-full relative p-0.5 cursor-pointer flex items-center justify-start transition-all">
@@ -351,7 +351,7 @@ export default function Settings({ onNavigate, toast }: { onNavigate: (s: string
               </div>
               <div>
                 <p className="text-xs font-bold text-foreground">Contact Support</p>
-                <p className="text-[10px] text-muted-foreground">Get help with bookings or prescriptions</p>
+                <p className="text-[10px] text-muted-foreground">Get help with bookings, prescriptions or physiotherapy</p>
               </div>
             </div>
             <Icon icon="lucide:chevron-right" className="text-sm text-muted-foreground" />

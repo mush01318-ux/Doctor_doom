@@ -15,16 +15,16 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
       ? saved.allergies.map((name: string) => ({ name, severity: 'Mild', cls: 'bg-yellow-500/10 text-yellow-600' }))
       : [
         { name: 'Penicillin', severity: 'Severe', cls: 'bg-destructive/10 text-destructive-foreground' },
-        { name: 'Peanuts', severity: 'Moderate', cls: 'bg-orange-500/10 text-orange-600' },
+        { name: 'Ibuprofen (NSAID)', severity: 'Moderate', cls: 'bg-orange-500/10 text-orange-600' },
         { name: 'Sulfa Drugs', severity: 'Mild', cls: 'bg-yellow-500/10 text-yellow-600' },
       ]);
   const [history, setHistory] = useState<{ name: string; detail: string }[]>(
     Array.isArray(saved?.medicalHistory) && saved.medicalHistory.length
       ? saved.medicalHistory.map((name: string) => ({ name, detail: 'Active' }))
       : [
-        { name: 'Asthma', detail: 'Diagnosed 2018' },
-        { name: 'Hypertension', detail: 'Controlled • Active' },
-        { name: 'Appendectomy', detail: 'Surgical • 2015' },
+        { name: 'Rheumatoid Arthritis', detail: 'Diagnosed 2018' },
+        { name: 'Knee Osteoarthritis', detail: 'Right knee • Active' },
+        { name: 'Knee Arthroscopy', detail: 'Surgical • 2015' },
       ]);
   const [historyPopup, setHistoryPopup] = useState(false);
   const [newCondition, setNewCondition] = useState('');
@@ -349,7 +349,7 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
               </div>
               <div>
                 <p className="text-xs font-bold text-foreground">Lab Test Results</p>
-                <p className="text-[10px] text-muted-foreground">Cardiology Panel • Completed Oct 10</p>
+                <p className="text-[10px] text-muted-foreground">Arthritis Panel (RF, Anti-CCP, ESR, CRP) • Completed Oct 10</p>
               </div>
             </div>
             <Icon icon="lucide:download" className="text-sm text-muted-foreground hover:text-primary" />
@@ -361,8 +361,8 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
                 <Icon icon="lucide:shield" className="text-base" />
               </div>
               <div>
-                <p className="text-xs font-bold text-foreground">Vaccination Record</p>
-                <p className="text-[10px] text-muted-foreground">3 Registered Doses • Verified</p>
+                <p className="text-xs font-bold text-foreground">X-Ray &amp; Scan Reports</p>
+                <p className="text-[10px] text-muted-foreground">Knee X-Ray • Completed Oct 10</p>
               </div>
             </div>
             <Icon icon="lucide:chevron-right" className="text-sm text-muted-foreground" />
@@ -487,7 +487,7 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
         <div className="flex gap-2">
           <input value={newAllergy} onChange={(e) => setNewAllergy(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter') addAllergy(); }}
-            placeholder="Add allergy (e.g. Dust)" aria-label="New allergy"
+            placeholder="Add allergy (e.g. Ibuprofen)" aria-label="New allergy"
             className="flex-1 min-w-0 bg-muted border border-border rounded-xl px-3 py-2.5 text-xs text-foreground outline-none focus:border-primary" />
           <select value={newSeverity} onChange={(e) => setNewSeverity(e.target.value)} aria-label="Severity"
             className="bg-muted border border-border rounded-xl px-2 py-2.5 text-xs font-semibold text-foreground outline-none cursor-pointer">

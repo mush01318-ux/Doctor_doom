@@ -75,7 +75,7 @@ export default function QueryChat({ query, onChange }: {
     if (step === 'subject') {
       push({ subject: text, guided: { ...query.guided!, step: 'details' } },
         msg('patient', text),
-        msg('bot', 'Thanks. Please describe your query in detail.'));
+        msg('bot', 'Thanks. Please describe your query in detail — for joint or bone concerns, mention where it hurts and since when.'));
     } else if (step === 'details') {
       const next = source === 'website' ? 'phone' : 'done';
       push({ message: text, guided: { ...query.guided!, step: next } },

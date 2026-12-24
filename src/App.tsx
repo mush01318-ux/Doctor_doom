@@ -139,13 +139,13 @@ export default function App() {
           <span className="web-h2-sm font-heading font-extrabold text-foreground">CareFlow</span>
           <span className="bg-primary text-primary-foreground text-xs font-bold px-2 py-0.5 rounded-full">Pro</span>
         </div>
-        <p className="text-muted-foreground mb-10">Your Trusted Clinical Companion</p>
+        <p className="text-muted-foreground mb-10">Rheumatology & Orthopaedics Care</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { key: 'web-home', icon: 'lucide:globe', title: 'Web Public', sub: 'Clinic website', badge: '' },
+            { key: 'web-home', icon: 'lucide:globe', title: 'Web Public', sub: 'Rheumatology & orthopaedics website', badge: '' },
             { key: 'admin-login', icon: 'lucide:layout-dashboard', title: 'Web Admin', sub: 'Admin portal — full privileges', badge: 'Tablet / Desktop only' },
             { key: 'staff-login', icon: 'lucide:clipboard-list', title: 'Web Staff', sub: 'Staff portal — reception & support', badge: 'Tablet / Desktop only' },
-            { key: 'app', icon: 'lucide:smartphone', title: 'App', sub: 'Patient mobile app', badge: '' },
+            { key: 'app', icon: 'lucide:smartphone', title: 'App', sub: 'Joint & bone patient app', badge: '' },
           ].map(o => (
             <button key={o.key} onClick={() => navigate(o.key)}
               className="relative bg-card border border-border rounded-2xl shadow-theme p-5 pt-10 sm:p-8 cursor-pointer min-h-10 hover:border-primary hover:shadow-lg transition-all flex flex-col items-center gap-3">

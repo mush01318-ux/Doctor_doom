@@ -57,7 +57,7 @@ export default function StaffReception({ onNavigate, toast, portal = 'staff' }: 
         <header className="bg-card border-b border-border px-4 sm:px-6 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-10 shadow-sm">
           <div>
             <h1 className="font-heading font-bold text-lg text-foreground">Reception Desk Queue Workspace</h1>
-            <p className="text-xs text-muted-foreground">Manage today's active consultations, walk-ins, and check-in workflows.</p>
+            <p className="text-xs text-muted-foreground">Manage today's rheumatology &amp; orthopaedics consultations, walk-ins, and check-in workflows.</p>
           </div>
           {/* Live Stats Counters & Language */}
           <div className="flex flex-wrap items-center gap-2 sm:gap-4">
@@ -86,7 +86,7 @@ export default function StaffReception({ onNavigate, toast, portal = 'staff' }: 
               <div className="px-5 py-4 border-b border-border space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="font-heading font-bold text-sm text-foreground">Active Patient Queue</h3>
-                  <div className="flex items-center gap-2"><span className="text-xs text-muted-foreground">Filter Specialty:</span><select className="bg-muted text-xs px-2.5 py-2 min-h-10 rounded-lg border border-transparent focus:border-primary focus:outline-none transition-all" value={fields.speciality} onChange={setField('speciality')}><option>All Specialities</option><option>Cardiology</option><option>Pediatrics</option><option>General Medicine</option></select></div>
+                  <div className="flex items-center gap-2"><span className="text-xs text-muted-foreground">Filter Specialty:</span><select className="bg-muted text-xs px-2.5 py-2 min-h-10 rounded-lg border border-transparent focus:border-primary focus:outline-none transition-all" value={fields.speciality} onChange={setField('speciality')}><option>All Specialities</option><option>Rheumatology</option><option>Orthopaedics</option><option>Physiotherapy & Rehab</option></select></div>
                 </div>
                 {/* Interactive Queue Filter Tabs */}
                 <div className="flex gap-1.5 bg-muted p-1 rounded-lg"><button onClick={() => { setSelected(s => ({ ...s, queueTab: "All Scheduled (18)" })); toast("All Scheduled (18)"); }} className={selected.queueTab === "All Scheduled (18)" ? "flex-1 py-2 min-h-10 rounded-md text-xs font-semibold bg-card text-foreground shadow-sm hover:bg-card/90 transition-all cursor-pointer" : "flex-1 py-2 min-h-10 rounded-md text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-card/50 transition-all cursor-pointer"}>All Scheduled (18)</button><button onClick={() => { setSelected(s => ({ ...s, queueTab: "Waiting Room (4)" })); toast("Waiting Room (4)"); }} className={selected.queueTab === "Waiting Room (4)" ? "flex-1 py-2 min-h-10 rounded-md text-xs font-semibold bg-card text-foreground shadow-sm hover:bg-card/90 transition-all cursor-pointer" : "flex-1 py-2 min-h-10 rounded-md text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-card/50 transition-all cursor-pointer"}>Waiting Room (4)</button><button onClick={() => { setSelected(s => ({ ...s, queueTab: "Checked In (12)" })); toast("Checked In (12)"); }} className={selected.queueTab === "Checked In (12)" ? "flex-1 py-2 min-h-10 rounded-md text-xs font-semibold bg-card text-foreground shadow-sm hover:bg-card/90 transition-all cursor-pointer" : "flex-1 py-2 min-h-10 rounded-md text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-card/50 transition-all cursor-pointer"}>Checked In (12)</button><button onClick={() => { setSelected(s => ({ ...s, queueTab: "Completed (2)" })); toast("Completed (2)"); }} className={selected.queueTab === "Completed (2)" ? "flex-1 py-2 min-h-10 rounded-md text-xs font-semibold bg-card text-foreground shadow-sm hover:bg-card/90 transition-all cursor-pointer" : "flex-1 py-2 min-h-10 rounded-md text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-card/50 transition-all cursor-pointer"}>Completed (2)</button></div>
@@ -99,7 +99,7 @@ export default function StaffReception({ onNavigate, toast, portal = 'staff' }: 
                   </thead>
                   <tbody className="divide-y divide-border text-xs">
                     {/* Patient 1 */}
-                    <tr className="hover:bg-muted/20" style={matches("#C-04 AM Alexander Mercer ID: PAT-9041 · Male, 34 Dr. Sarah Jenkins Cardiology 10:30 AM Scheduled Checked In Mark Absent Reschedule", fields.speciality) && (selected.queueTab === 'All Scheduled (18)' || (selected.queueTab === 'Checked In (12)' && true) || (selected.queueTab === 'Waiting Room (4)' && !true) || selected.queueTab === 'Completed (2)' && false) ? undefined : { display: 'none' }}><td className="py-4 px-4 font-mono font-bold text-primary">#C-04</td><td className="py-4 px-4 flex items-center gap-3">
+                    <tr className="hover:bg-muted/20" style={matches("#C-04 AM Alexander Mercer ID: PAT-9041 · Male, 34 Dr. Sarah Jenkins Rheumatology 10:30 AM Scheduled Checked In Mark Absent Reschedule", fields.speciality) && (selected.queueTab === 'All Scheduled (18)' || (selected.queueTab === 'Checked In (12)' && true) || (selected.queueTab === 'Waiting Room (4)' && !true) || selected.queueTab === 'Completed (2)' && false) ? undefined : { display: 'none' }}><td className="py-4 px-4 font-mono font-bold text-primary">#C-04</td><td className="py-4 px-4 flex items-center gap-3">
   <div className="w-8 h-8 rounded-full bg-primary/10 text-primary-foreground font-bold flex items-center justify-center text-xs">AM</div>
   <div>
     <p className="font-semibold text-foreground">Alexander Mercer</p>
@@ -107,7 +107,7 @@ export default function StaffReception({ onNavigate, toast, portal = 'staff' }: 
   </div>
 </td><td className="py-4 px-4">
   <p className="font-medium text-foreground">Dr. Sarah Jenkins</p>
-  <p className="text-[10px] text-primary font-semibold">Cardiology</p>
+  <p className="text-[10px] text-primary font-semibold">Rheumatology</p>
 </td><td className="py-4 px-4">
   <p className="font-medium text-foreground">10:30 AM</p>
   <p className="text-[10px] text-muted-foreground">Scheduled</p>
@@ -117,7 +117,7 @@ export default function StaffReception({ onNavigate, toast, portal = 'staff' }: 
   <div className="flex justify-end gap-1.5"><button className="px-2 py-1 bg-muted hover:bg-accent text-foreground text-[10px] font-bold rounded transition-all cursor-pointer" onClick={() => toast("Reschedule options opened — #C-04 AM Alexander Mercer ID: PAT-9041 · Male, 34 ")}>Reschedule</button><button className="p-1 rounded hover:bg-destructive/10 text-destructive cursor-pointer" aria-label="Cancel appointment" onClick={() => toast("Cancel appointment — #C-04 AM Alexander Mercer ID: PAT-9041 · Male, 34 ")}><Icon icon="lucide:circle-x" className="text-sm" /></button></div>
 </td></tr>
                     {/* Patient 2 */}
-                    <tr className="hover:bg-muted/20" style={matches("#C-05 EV Eleanor Vance ID: PAT-8821 · Female, 29 Dr. Marcus Vance Pediatrics 11:00 AM In 15 Mins Check In Mark Absent Reschedule", fields.speciality) && (selected.queueTab === 'All Scheduled (18)' || (selected.queueTab === 'Checked In (12)' && !!done.checkin1) || (selected.queueTab === 'Waiting Room (4)' && !!!done.checkin1) || selected.queueTab === 'Completed (2)' && false) ? undefined : { display: 'none' }}><td className="py-4 px-4 font-mono font-bold text-primary">#C-05</td><td className="py-4 px-4 flex items-center gap-3">
+                    <tr className="hover:bg-muted/20" style={matches("#C-05 EV Eleanor Vance ID: PAT-8821 · Female, 29 Dr. Marcus Vance Orthopaedics 11:00 AM In 15 Mins Check In Mark Absent Reschedule", fields.speciality) && (selected.queueTab === 'All Scheduled (18)' || (selected.queueTab === 'Checked In (12)' && !!done.checkin1) || (selected.queueTab === 'Waiting Room (4)' && !!!done.checkin1) || selected.queueTab === 'Completed (2)' && false) ? undefined : { display: 'none' }}><td className="py-4 px-4 font-mono font-bold text-primary">#C-05</td><td className="py-4 px-4 flex items-center gap-3">
   <div className="w-8 h-8 rounded-full bg-secondary/10 text-secondary-foreground font-bold flex items-center justify-center text-xs">EV</div>
   <div>
     <p className="font-semibold text-foreground">Eleanor Vance</p>
@@ -125,7 +125,7 @@ export default function StaffReception({ onNavigate, toast, portal = 'staff' }: 
   </div>
 </td><td className="py-4 px-4">
   <p className="font-medium text-foreground">Dr. Marcus Vance</p>
-  <p className="text-[10px] text-secondary font-semibold">Pediatrics</p>
+  <p className="text-[10px] text-secondary font-semibold">Orthopaedics</p>
 </td><td className="py-4 px-4">
   <p className="font-medium text-foreground">11:00 AM</p>
   <p className="text-[10px] text-muted-foreground">In 15 Mins</p>
@@ -135,7 +135,7 @@ export default function StaffReception({ onNavigate, toast, portal = 'staff' }: 
   <div className="flex justify-end gap-1.5"><button className="px-2 py-1 bg-muted hover:bg-accent text-foreground text-[10px] font-bold rounded transition-all cursor-pointer" onClick={() => toast("Reschedule options opened — #C-05 EV Eleanor Vance ID: PAT-8821 · Female, 29 D")}>Reschedule</button><button className="p-1 rounded hover:bg-destructive/10 text-destructive cursor-pointer" aria-label="Cancel appointment" onClick={() => toast("Cancel appointment — #C-05 EV Eleanor Vance ID: PAT-8821 · Female, 29 D")}><Icon icon="lucide:circle-x" className="text-sm" /></button></div>
 </td></tr>
                     {/* Patient 3 */}
-                    <tr className="hover:bg-muted/20" style={matches("#C-06 MS Marcus Sterling ID: PAT-1204 · Male, 45 Dr. Sarah Jenkins Cardiology 11:30 AM In 45 Mins Check In Mark Absent Reschedule", fields.speciality) && (selected.queueTab === 'All Scheduled (18)' || (selected.queueTab === 'Checked In (12)' && !!done.checkin2) || (selected.queueTab === 'Waiting Room (4)' && !!!done.checkin2) || selected.queueTab === 'Completed (2)' && false) ? undefined : { display: 'none' }}><td className="py-4 px-4 font-mono font-bold text-primary">#C-06</td><td className="py-4 px-4 flex items-center gap-3">
+                    <tr className="hover:bg-muted/20" style={matches("#C-06 MS Marcus Sterling ID: PAT-1204 · Male, 45 Dr. Sarah Jenkins Rheumatology 11:30 AM In 45 Mins Check In Mark Absent Reschedule", fields.speciality) && (selected.queueTab === 'All Scheduled (18)' || (selected.queueTab === 'Checked In (12)' && !!done.checkin2) || (selected.queueTab === 'Waiting Room (4)' && !!!done.checkin2) || selected.queueTab === 'Completed (2)' && false) ? undefined : { display: 'none' }}><td className="py-4 px-4 font-mono font-bold text-primary">#C-06</td><td className="py-4 px-4 flex items-center gap-3">
   <div className="w-8 h-8 rounded-full bg-tertiary/10 text-tertiary-foreground font-bold flex items-center justify-center text-xs">MS</div>
   <div>
     <p className="font-semibold text-foreground">Marcus Sterling</p>
@@ -143,7 +143,7 @@ export default function StaffReception({ onNavigate, toast, portal = 'staff' }: 
   </div>
 </td><td className="py-4 px-4">
   <p className="font-medium text-foreground">Dr. Sarah Jenkins</p>
-  <p className="text-[10px] text-primary font-semibold">Cardiology</p>
+  <p className="text-[10px] text-primary font-semibold">Rheumatology</p>
 </td><td className="py-4 px-4">
   <p className="font-medium text-foreground">11:30 AM</p>
   <p className="text-[10px] text-muted-foreground">In 45 Mins</p>
@@ -172,7 +172,7 @@ export default function StaffReception({ onNavigate, toast, portal = 'staff' }: 
                   <div><label className="block text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">Gender</label><select className="w-full bg-muted text-xs px-3 py-2 rounded-lg border border-transparent focus:border-primary focus:bg-card focus:outline-none transition-all" value={fields.gender} onChange={setField('gender')}><option>Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
                 </div>
                 <div><label className="block text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">Mobile Phone Number</label><input type="tel" placeholder="+1 (555) 000-0000" className="w-full bg-muted text-xs px-3 py-2 rounded-lg border border-transparent focus:border-primary focus:bg-card focus:outline-none transition-all placeholder:text-muted-foreground" value={fields.phone} onChange={setField('phone')} /></div>
-                <div><label className="block text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">Assign Clinician &amp; Specialty</label><select className="w-full bg-muted text-xs px-3 py-2 rounded-lg border border-transparent focus:border-primary focus:bg-card focus:outline-none transition-all" value={fields.clinician} onChange={setField('clinician')}><option>Select Clinician</option><option>Dr. Sarah Jenkins (Cardiology)</option><option>Dr. Marcus Vance (Pediatrics)</option></select></div>
+                <div><label className="block text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">Assign Clinician &amp; Specialty</label><select className="w-full bg-muted text-xs px-3 py-2 rounded-lg border border-transparent focus:border-primary focus:bg-card focus:outline-none transition-all" value={fields.clinician} onChange={setField('clinician')}><option>Select Clinician</option><option>Dr. Sarah Jenkins (Rheumatology)</option><option>Dr. Marcus Vance (Orthopaedics)</option></select></div>
                 <div>
                   <label className="block text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">Queue Priority</label>
                   <div className="grid grid-cols-3 gap-2"><button type="button" onClick={() => { setSelected(s => ({ ...s, priority: "Routine" })); toast('Priority: Routine'); }} className={"py-2 min-h-10 rounded-lg border border-border bg-card text-center text-xs text-foreground hover:bg-accent transition-all cursor-pointer" + (selected.priority === "Routine" ? ' ring-2 ring-primary' : '')}>Routine</button><button type="button" onClick={() => { setSelected(s => ({ ...s, priority: "Urgent" })); toast('Priority: Urgent'); }} className={"py-2 min-h-10 rounded-lg border border-transparent bg-amber-500/10 text-amber-600 font-semibold text-center text-xs transition-all cursor-pointer" + (selected.priority === "Urgent" ? ' ring-2 ring-primary' : '')}>Urgent</button><button type="button" onClick={() => { setSelected(s => ({ ...s, priority: "Stat / Emerg" })); toast('Priority: Stat / Emerg'); }} className={"py-2 min-h-10 rounded-lg border border-transparent bg-red-500/10 text-red-500 font-semibold text-center text-xs transition-all cursor-pointer" + (selected.priority === "Stat / Emerg" ? ' ring-2 ring-primary' : '')}>Stat / Emerg</button></div>

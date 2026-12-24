@@ -50,7 +50,7 @@ export default function AdminPatients({ onNavigate, toast, portal = 'admin' }: {
         <header className="bg-card border-b border-border px-4 sm:px-6 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-10 shadow-sm">
           <div>
             <h1 className="font-heading font-bold text-lg text-foreground">Patient Directory</h1>
-            <p className="text-xs text-muted-foreground">Comprehensive searchable and filterable registry of all clinical patients.</p>
+            <p className="text-xs text-muted-foreground">Comprehensive searchable and filterable registry of all rheumatology &amp; orthopaedics patients.</p>
           </div>
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <div className="flex items-center gap-1.5 bg-muted px-3 py-2 min-h-10 rounded-lg border border-border cursor-pointer text-foreground hover:bg-accent transition-all" onClick={() => { const next = lang === 'EN' ? 'HI' : 'EN'; setLang(next); toast(next === 'HI' ? 'भाषा: हिन्दी (demo)' : 'Language: English (demo)'); }}><Icon icon="lucide:globe" className="text-xs text-muted-foreground" /><span className="text-xs font-semibold">{lang}</span><Icon icon="lucide:chevron-down" className="text-[10px] text-muted-foreground" /></div>
@@ -95,11 +95,11 @@ export default function AdminPatients({ onNavigate, toast, portal = 'admin' }: {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[720px] text-left border-collapse">
                 <thead>
-                  <tr className="bg-muted/50 text-[10px] font-bold text-muted-foreground uppercase tracking-wider border-b border-border"><th className="py-3 px-3 sm:px-5">Patient Details &amp; ID</th><th className="py-3 px-3 sm:px-5">Age/Gender</th>{portal === 'admin' && (<th className="py-3 px-3 sm:px-5">Insurance Details</th>)}<th className="py-3 px-3 sm:px-5">Emergency Contact</th><th className="py-3 px-3 sm:px-5">Vitals (Last Visit)</th><th className="py-3 px-3 sm:px-5">Status</th><th className="py-3 px-3 sm:px-5 text-right">Actions</th></tr>
+                  <tr className="bg-muted/50 text-[10px] font-bold text-muted-foreground uppercase tracking-wider border-b border-border"><th className="py-3 px-3 sm:px-5">Patient Details &amp; ID</th><th className="py-3 px-3 sm:px-5">Age/Gender</th>{portal === 'admin' && (<th className="py-3 px-3 sm:px-5">Insurance Details</th>)}<th className="py-3 px-3 sm:px-5">Emergency Contact</th><th className="py-3 px-3 sm:px-5">Condition (Last Visit)</th><th className="py-3 px-3 sm:px-5">Status</th><th className="py-3 px-3 sm:px-5 text-right">Actions</th></tr>
                 </thead>
                 <tbody className="divide-y divide-border text-xs">
                   {/* Row 1 */}
-                  <tr className="hover:bg-muted/20 transition-all" style={matches("AC Alex Carter PAT-9041 · alex.carter@email.com 34 Yrs Male Blue Shield Premium ID: #BSP-9904-22 Clara Carter +1 (555) 019-2834 HR: 72 bpm W: 78 kg Active", fields.search, fields.gender, fields.insurance) ? undefined : { display: 'none' }}><td className="py-3.5 px-5">
+                  <tr className="hover:bg-muted/20 transition-all" style={matches("AC Alex Carter PAT-9041 · alex.carter@email.com 34 Yrs Male Blue Shield Premium ID: #BSP-9904-22 Clara Carter +1 (555) 019-2834 RA · DAS28 3.2 W: 78 kg Active", fields.search, fields.gender, fields.insurance) ? undefined : { display: 'none' }}><td className="py-3.5 px-5">
   <div className="flex items-center gap-3">
     <div className="w-8 h-8 rounded-full bg-primary/10 text-primary-foreground font-bold flex items-center justify-center text-xs">AC</div>
     <div>
@@ -117,12 +117,12 @@ export default function AdminPatients({ onNavigate, toast, portal = 'admin' }: {
   <p className="font-medium text-foreground">Clara Carter</p>
   <p className="text-[10px] text-muted-foreground">+1 (555) 019-2834</p>
 </td><td className="py-3.5 px-5">
-  <div className="flex gap-2 text-[10px]"><span className="bg-muted px-1.5 py-0.5 rounded">HR: 72 bpm</span><span className="bg-muted px-1.5 py-0.5 rounded">W: 78 kg</span></div>
+  <div className="flex gap-2 text-[10px]"><span className="bg-muted px-1.5 py-0.5 rounded">RA · DAS28 3.2</span><span className="bg-muted px-1.5 py-0.5 rounded">W: 78 kg</span></div>
 </td><td className="py-3.5 px-5"><span className="inline-flex items-center gap-1 text-tertiary font-semibold"><span className="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span> Active</span></td><td className="py-3.5 px-5 text-right">
   <div className="flex justify-end gap-1"><button className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer" title="View Patient Profile" aria-label="View Patient Profile" onClick={() => toast("View Patient Profile — AC Alex Carter PAT-9041 · alex.carter@email.com 34")}><Icon icon="lucide:eye" className="text-sm" /></button><button className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer" aria-label="Edit" onClick={() => adminOnly("Edit — AC Alex Carter PAT-9041 · alex.carter@email.com 34")}><Icon icon="lucide:pencil" className="text-sm" /></button></div>
 </td></tr>
                   {/* Row 2 */}
-                  <tr className="hover:bg-muted/20 transition-all" style={matches("Eleanor Vance PAT-8821 · eleanor.v@email.com 29 Yrs Female United Health ID: #UH-8120-X Marcus Vance +1 (555) 012-9904 HR: 68 bpm W: 62 kg Active", fields.search, fields.gender, fields.insurance) ? undefined : { display: 'none' }}><td className="py-3.5 px-5">
+                  <tr className="hover:bg-muted/20 transition-all" style={matches("Eleanor Vance PAT-8821 · eleanor.v@email.com 29 Yrs Female United Health ID: #UH-8120-X Marcus Vance +1 (555) 012-9904 Knee OA · Grade 3 W: 62 kg Active", fields.search, fields.gender, fields.insurance) ? undefined : { display: 'none' }}><td className="py-3.5 px-5">
   <div className="flex items-center gap-3">
     <InitialsAvatar name="Eleanor Vance" className="w-8 h-8 rounded-full" />
     <div>
@@ -140,12 +140,12 @@ export default function AdminPatients({ onNavigate, toast, portal = 'admin' }: {
   <p className="font-medium text-foreground">Marcus Vance</p>
   <p className="text-[10px] text-muted-foreground">+1 (555) 012-9904</p>
 </td><td className="py-3.5 px-5">
-  <div className="flex gap-2 text-[10px]"><span className="bg-muted px-1.5 py-0.5 rounded">HR: 68 bpm</span><span className="bg-muted px-1.5 py-0.5 rounded">W: 62 kg</span></div>
+  <div className="flex gap-2 text-[10px]"><span className="bg-muted px-1.5 py-0.5 rounded">Knee OA · Grade 3</span><span className="bg-muted px-1.5 py-0.5 rounded">W: 62 kg</span></div>
 </td><td className="py-3.5 px-5"><span className="inline-flex items-center gap-1 text-tertiary font-semibold"><span className="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Active</span></td><td className="py-3.5 px-5 text-right">
   <div className="flex justify-end gap-1"><button className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer" aria-label="View" onClick={() => toast("View — Eleanor Vance PAT-8821 · eleanor.v@email.com 29 Yr")}><Icon icon="lucide:eye" className="text-sm" /></button><button className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer" aria-label="Edit" onClick={() => adminOnly("Edit — Eleanor Vance PAT-8821 · eleanor.v@email.com 29 Yr")}><Icon icon="lucide:pencil" className="text-sm" /></button></div>
 </td></tr>
                   {/* Row 3 */}
-                  <tr className="hover:bg-muted/20 transition-all" style={matches("MS Marcus Sterling PAT-1204 · marcus.s@email.com 45 Yrs Male Self Pay Credit Card on File Sarah Sterling +1 (555) 018-8742 HR: 84 bpm W: 92 kg Inactive", fields.search, fields.gender, fields.insurance) ? undefined : { display: 'none' }}><td className="py-3.5 px-5">
+                  <tr className="hover:bg-muted/20 transition-all" style={matches("MS Marcus Sterling PAT-1204 · marcus.s@email.com 45 Yrs Male Self Pay Credit Card on File Sarah Sterling +1 (555) 018-8742 Gout · Uric acid 7.8 W: 92 kg Inactive", fields.search, fields.gender, fields.insurance) ? undefined : { display: 'none' }}><td className="py-3.5 px-5">
   <div className="flex items-center gap-3">
     <div className="w-8 h-8 rounded-full bg-secondary/10 text-secondary-foreground font-bold flex items-center justify-center text-xs">MS</div>
     <div>
@@ -163,7 +163,7 @@ export default function AdminPatients({ onNavigate, toast, portal = 'admin' }: {
   <p className="font-medium text-foreground">Sarah Sterling</p>
   <p className="text-[10px] text-muted-foreground">+1 (555) 018-8742</p>
 </td><td className="py-3.5 px-5">
-  <div className="flex gap-2 text-[10px]"><span className="bg-muted px-1.5 py-0.5 rounded">HR: 84 bpm</span><span className="bg-muted px-1.5 py-0.5 rounded">W: 92 kg</span></div>
+  <div className="flex gap-2 text-[10px]"><span className="bg-muted px-1.5 py-0.5 rounded">Gout · Uric acid 7.8</span><span className="bg-muted px-1.5 py-0.5 rounded">W: 92 kg</span></div>
 </td><td className="py-3.5 px-5"><span className="inline-flex items-center gap-1 text-muted-foreground font-semibold"><span className="w-1.5 h-1.5 rounded-full bg-muted-foreground"></span> Inactive</span></td><td className="py-3.5 px-5 text-right">
   <div className="flex justify-end gap-1"><button className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer" aria-label="View" onClick={() => toast("View — MS Marcus Sterling PAT-1204 · marcus.s@email.com 4")}><Icon icon="lucide:eye" className="text-sm" /></button><button className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer" aria-label="Edit" onClick={() => adminOnly("Edit — MS Marcus Sterling PAT-1204 · marcus.s@email.com 4")}><Icon icon="lucide:pencil" className="text-sm" /></button></div>
 </td></tr>

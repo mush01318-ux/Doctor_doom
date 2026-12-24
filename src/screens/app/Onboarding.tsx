@@ -10,11 +10,11 @@ export const ONBOARDED_KEY = 'careflow_onboarded';
 export const PROFILE_KEY = 'careflow_profile';
 
 const FEATURES = [
-  { icon: 'lucide:calendar', title: 'Appointments', sub: 'Book and manage clinic visits' },
-  { icon: 'lucide:pill', title: 'Medicine Store', sub: 'Order medicines and track delivery' },
-  { icon: 'lucide:video', title: 'Live Lectures', sub: 'Join live sessions with your clinic team' },
+  { icon: 'lucide:calendar', title: 'Appointments', sub: 'Book rheumatology, orthopaedics and physio visits' },
+  { icon: 'lucide:pill', title: 'Medicine Store', sub: 'Order joint medicines, calcium and vitamin D' },
+  { icon: 'lucide:video', title: 'Live Lectures', sub: 'Join live sessions on arthritis and joint health' },
   { icon: 'lucide:message-circle', title: 'Raise Query with Staff', sub: 'Message the clinic support team' },
-  { icon: 'lucide:newspaper', title: 'Feed', sub: 'Health tips and clinic updates' },
+  { icon: 'lucide:newspaper', title: 'Feed', sub: 'Joint, bone and mobility tips and clinic updates' },
 ];
 const BLOOD = ['O-Positive', 'O-Negative', 'A-Positive', 'A-Negative', 'B-Positive', 'B-Negative', 'AB-Positive', 'AB-Negative'];
 const inputCls = 'mt-1 w-full bg-muted border border-border rounded-xl px-3 py-2.5 text-xs text-foreground outline-none focus:border-primary';
@@ -72,7 +72,7 @@ export default function Onboarding({ onNavigate, toast }: { onNavigate: (s: stri
         {step === 0 && (
           <div>
             <h1 className="text-2xl font-heading font-bold text-foreground">Welcome to CareFlow</h1>
-            <p className="text-sm text-muted-foreground mt-2">Your clinic, medicines and health records in one place. Here is what you can do:</p>
+            <p className="text-sm text-muted-foreground mt-2">Your rheumatology and orthopaedics care, joint medicines, X-ray reports and rehab plan in one place. Here is what you can do:</p>
             <div className="mt-5 space-y-3">
               {FEATURES.map(f => (
                 <div key={f.title} className="bg-card border border-border rounded-xl p-3.5 shadow-sm flex items-center gap-3">
@@ -147,9 +147,9 @@ export default function Onboarding({ onNavigate, toast }: { onNavigate: (s: stri
             <p className="text-sm text-muted-foreground mt-2">Allergies and history appear in your Profile. Separate entries with commas.</p>
             <div className="mt-5 space-y-3">
               <div><label className={labelCls} htmlFor="ob-allergies">Allergies</label>
-                <input id="ob-allergies" value={allergies} onChange={e => setAllergies(e.target.value)} placeholder="e.g. Penicillin, Peanuts" aria-label="Allergies" className={inputCls} /></div>
+                <input id="ob-allergies" value={allergies} onChange={e => setAllergies(e.target.value)} placeholder="e.g. Penicillin, Ibuprofen" aria-label="Allergies" className={inputCls} /></div>
               <div><label className={labelCls} htmlFor="ob-history">Medical History</label>
-                <input id="ob-history" value={history} onChange={e => setHistory(e.target.value)} placeholder="e.g. Asthma, Hypertension" aria-label="Medical History" className={inputCls} /></div>
+                <input id="ob-history" value={history} onChange={e => setHistory(e.target.value)} placeholder="e.g. Rheumatoid Arthritis, Knee Osteoarthritis" aria-label="Medical History" className={inputCls} /></div>
               <div><label className={labelCls} htmlFor="ob-em-name">Emergency Contact Name</label>
                 <input id="ob-em-name" value={emergencyName} onChange={e => setEmergencyName(e.target.value)} placeholder="Emergency Contact Name" aria-label="Emergency Contact Name" className={inputCls} /></div>
               <div><label className={labelCls} htmlFor="ob-em-phone">Emergency Contact Phone</label>

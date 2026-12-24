@@ -54,14 +54,14 @@ export default function AdminDashboard({ onNavigate, toast }: { onNavigate: (s: 
         <header className="bg-card border-b border-border px-4 sm:px-6 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-10 shadow-sm">
           <div>
             <h1 className="font-heading font-bold text-lg text-foreground">Operational Analytics &amp; KPI Dashboard</h1>
-            <p className="text-xs text-muted-foreground">Real-time clinic metrics, staff performance, and system alerts.</p>
+            <p className="text-xs text-muted-foreground">Real-time rheumatology & orthopaedics metrics, staff performance, and system alerts.</p>
           </div>
           {/* Actions & Date Filter */}
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             {/* Language Selector */}
             <div className="flex items-center gap-1.5 bg-muted px-3 py-2 min-h-10 rounded-lg border border-border cursor-pointer text-foreground hover:bg-accent transition-all" onClick={() => { const next = lang === 'EN' ? 'HI' : 'EN'; setLang(next); toast(next === 'HI' ? 'भाषा: हिन्दी (demo)' : 'Language: English (demo)'); }}><Icon icon="lucide:globe" className="text-xs text-muted-foreground" /><span className="text-xs font-semibold">{lang}</span><Icon icon="lucide:chevron-down" className="text-[10px] text-muted-foreground" /></div>
             <div className="flex items-center gap-2 bg-muted px-3 py-2 min-h-10 rounded-lg border border-border"><Icon icon="lucide:calendar" className="text-muted-foreground text-sm" /><span className="text-xs font-medium text-foreground">Today, Oct 12, 2024</span></div>
-            <button className="px-3.5 py-2 min-h-10 bg-primary text-primary-foreground text-xs font-semibold rounded-lg hover:bg-primary/90 flex items-center gap-2 transition-all shadow-sm cursor-pointer" onClick={() => toast("Emergency slot scheduling opened")}><Icon icon="lucide:plus" className="text-sm" /><span>Schedule Emergency Slot</span></button>
+            <button className="px-3.5 py-2 min-h-10 bg-primary text-primary-foreground text-xs font-semibold rounded-lg hover:bg-primary/90 flex items-center gap-2 transition-all shadow-sm cursor-pointer" onClick={() => toast("Urgent fracture slot scheduling opened")}><Icon icon="lucide:plus" className="text-sm" /><span>Schedule Urgent Fracture Slot</span></button>
           </div>
         </header>
         {/* Main Content Area */}
@@ -125,8 +125,8 @@ export default function AdminDashboard({ onNavigate, toast }: { onNavigate: (s: 
             <div className="lg:col-span-2 bg-card p-5 rounded-xl border border-border shadow-sm flex flex-col justify-between">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h3 className="font-heading font-bold text-sm text-foreground">Clinic Patient Volume &amp; Appointments</h3>
-                  <p className="text-xs text-muted-foreground">Comparative daily summary of walk-ins vs online bookings.</p>
+                  <h3 className="font-heading font-bold text-sm text-foreground">Rheumatology &amp; Orthopaedics Patient Volume</h3>
+                  <p className="text-xs text-muted-foreground">Comparative daily summary of joint-clinic walk-ins vs online bookings.</p>
                 </div>
                 <div className="flex gap-2"><span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-foreground"><span className="w-2.5 h-2.5 rounded-full bg-primary inline-block"></span> Online Booking</span><span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-foreground"><span className="w-2.5 h-2.5 rounded-full bg-secondary inline-block"></span> Walk-ins</span></div>
               </div>
@@ -164,7 +164,7 @@ export default function AdminDashboard({ onNavigate, toast }: { onNavigate: (s: 
                   <div className="flex gap-3 p-2.5 rounded-lg bg-red-500/5 border border-red-500/10">
                     <Icon icon="lucide:circle-alert" className="text-destructive text-lg shrink-0 mt-0.5" />
                     <div>
-                      <h5 className="text-xs font-bold text-foreground">Critical Stock Level: Lipitor 10mg</h5>
+                      <h5 className="text-xs font-bold text-foreground">Critical Stock Level: Methotrexate 7.5mg</h5>
                       <p className="text-[10px] text-muted-foreground mt-0.5">Only 15 units remaining in the central pharmacy vault.</p>
                       <span className="text-[9px] text-destructive font-semibold mt-1 inline-block">Action Required</span>
                     </div>
@@ -174,7 +174,7 @@ export default function AdminDashboard({ onNavigate, toast }: { onNavigate: (s: 
                     <Icon icon="lucide:clock" className="text-amber-600 text-lg shrink-0 mt-0.5" />
                     <div>
                       <h5 className="text-xs font-bold text-foreground">Dr. Jenkins Appointment Delay</h5>
-                      <p className="text-[10px] text-muted-foreground mt-0.5">Cardiac consultations running 15 mins behind schedule today.</p>
+                      <p className="text-[10px] text-muted-foreground mt-0.5">Rheumatology consultations running 15 mins behind schedule today.</p>
                       <span className="text-[9px] text-amber-600 font-semibold mt-1 inline-block">Staff Notified</span>
                     </div>
                   </div>
@@ -203,29 +203,29 @@ export default function AdminDashboard({ onNavigate, toast }: { onNavigate: (s: 
                 <span className="bg-secondary/10 text-secondary-foreground text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span> Live System Status</span>
               </div>
               <div className="grid grid-cols-2 gap-4">
-                {/* Dept 1: Cardiology */}
+                {/* Dept 1: Rheumatology */}
                 <div className="p-3 bg-muted/40 rounded-lg border border-border/60">
-                  <div className="flex justify-between items-center text-xs mb-1.5"><span className="font-semibold text-foreground">Cardiology Consultations</span><span className="font-bold text-primary">85% Occupied</span></div>
+                  <div className="flex justify-between items-center text-xs mb-1.5"><span className="font-semibold text-foreground">Rheumatology Consultations</span><span className="font-bold text-primary">85% Occupied</span></div>
                   <div className="w-full bg-muted rounded-full h-2">
                     <div className="bg-primary h-2 rounded-full" style={{ width: "85%" }}></div>
                   </div>
-                  <p className="text-[10px] text-muted-foreground mt-1">12 active patients · 2 triage beds on standby</p>
+                  <p className="text-[10px] text-muted-foreground mt-1">12 active patients · 2 infusion chairs on standby</p>
                 </div>
-                {/* Dept 2: Pediatrics */}
+                {/* Dept 2: Orthopaedics */}
                 <div className="p-3 bg-muted/40 rounded-lg border border-border/60">
-                  <div className="flex justify-between items-center text-xs mb-1.5"><span className="font-semibold text-foreground">Pediatrics Wing</span><span className="font-bold text-secondary">40% Occupied</span></div>
+                  <div className="flex justify-between items-center text-xs mb-1.5"><span className="font-semibold text-foreground">Orthopaedics Wing</span><span className="font-bold text-secondary">40% Occupied</span></div>
                   <div className="w-full bg-muted rounded-full h-2">
                     <div className="bg-secondary h-2 rounded-full" style={{ width: "40%" }}></div>
                   </div>
                   <p className="text-[10px] text-muted-foreground mt-1">6 active patients · 9 open rooms</p>
                 </div>
-                {/* Dept 3: General Medicine */}
+                {/* Dept 3: Physiotherapy & Rehab */}
                 <div className="p-3 bg-muted/40 rounded-lg border border-border/60">
-                  <div className="flex justify-between items-center text-xs mb-1.5"><span className="font-semibold text-foreground">General Outpatient Desk</span><span className="font-bold text-tertiary">95% Occupied</span></div>
+                  <div className="flex justify-between items-center text-xs mb-1.5"><span className="font-semibold text-foreground">Physiotherapy &amp; Rehab Desk</span><span className="font-bold text-tertiary">95% Occupied</span></div>
                   <div className="w-full bg-muted rounded-full h-2">
                     <div className="bg-tertiary h-2 rounded-full" style={{ width: "95%" }}></div>
                   </div>
-                  <p className="text-[10px] text-muted-foreground mt-1">18 waiting in lobby · Urgent walk-ins incoming</p>
+                  <p className="text-[10px] text-muted-foreground mt-1">18 waiting in lobby · Post-op rehab walk-ins incoming</p>
                 </div>
                 {/* Dept 4: Pharmacy Vault */}
                 <div className="p-3 bg-muted/40 rounded-lg border border-border/60">
@@ -233,7 +233,7 @@ export default function AdminDashboard({ onNavigate, toast }: { onNavigate: (s: 
                   <div className="w-full bg-muted rounded-full h-2">
                     <div className="bg-amber-500 h-2 rounded-full" style={{ width: "60%" }}></div>
                   </div>
-                  <p className="text-[10px] text-muted-foreground mt-1">14 prescription orders currently packaging</p>
+                  <p className="text-[10px] text-muted-foreground mt-1">14 DMARD &amp; bone-health orders currently packaging</p>
                 </div>
               </div>
             </div>
@@ -249,7 +249,7 @@ export default function AdminDashboard({ onNavigate, toast }: { onNavigate: (s: 
                       <div className="w-7 h-7 rounded-full bg-primary/10 text-primary-foreground font-bold text-[10px] flex items-center justify-center">SJ</div>
                       <div>
                         <h5 className="text-xs font-bold text-foreground">Dr. Sarah Jenkins</h5>
-                        <p className="text-[9px] text-muted-foreground">Cardiology Lead</p>
+                        <p className="text-[9px] text-muted-foreground">Rheumatology Lead</p>
                       </div>
                     </div>
                     {/* Interactive Toggle Pill */}
@@ -261,7 +261,7 @@ export default function AdminDashboard({ onNavigate, toast }: { onNavigate: (s: 
                       <div className="w-7 h-7 rounded-full bg-secondary/10 text-secondary-foreground font-bold text-[10px] flex items-center justify-center">MV</div>
                       <div>
                         <h5 className="text-xs font-bold text-foreground">Dr. Marcus Vance</h5>
-                        <p className="text-[9px] text-muted-foreground">Pediatric Specialist</p>
+                        <p className="text-[9px] text-muted-foreground">Orthopaedics Specialist</p>
                       </div>
                     </div>
                     {/* Interactive Toggle Pill */}
@@ -299,20 +299,20 @@ export default function AdminDashboard({ onNavigate, toast }: { onNavigate: (s: 
                 </thead>
                 <tbody className="divide-y divide-border text-xs">
                   {/* Row 1 */}
-                  <tr className="hover:bg-muted/20" style={matches("AC Alex Carter Dr. Sarah Jenkins Cardiology Tomorrow, 10:30 AM Paid (₹800) Confirmed", fields.search) ? undefined : { display: 'none' }}><td className="py-3 px-3 sm:px-5 font-semibold text-foreground flex items-center gap-2">
+                  <tr className="hover:bg-muted/20" style={matches("AC Alex Carter Dr. Sarah Jenkins Rheumatology Tomorrow, 10:30 AM Paid (₹800) Confirmed", fields.search) ? undefined : { display: 'none' }}><td className="py-3 px-3 sm:px-5 font-semibold text-foreground flex items-center gap-2">
   <div className="w-7 h-7 rounded-full bg-primary/10 text-primary-foreground flex items-center justify-center font-bold text-[10px]">AC</div>
   <span>Alex Carter</span>
-</td><td className="py-3 px-3 sm:px-5">Dr. Sarah Jenkins</td><td className="py-3 px-3 sm:px-5 text-muted-foreground">Cardiology</td><td className="py-3 px-3 sm:px-5">Tomorrow, 10:30 AM</td><td className="py-3 px-3 sm:px-5"><span className="inline-flex items-center gap-1 text-tertiary font-medium"><span className="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Paid (₹800)</span></td><td className="py-3 px-3 sm:px-5"><span className="bg-primary/10 text-primary-foreground px-2 py-0.5 rounded-full text-[10px] font-semibold">Confirmed</span></td><td className="py-3 px-3 sm:px-5 text-right"><button className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer" aria-label="Edit" onClick={() => toast("Edit — AC Alex Carter Dr. Sarah Jenkins Cardiology Tomorr")}><Icon icon="lucide:pencil" className="text-sm" /></button></td></tr>
+</td><td className="py-3 px-3 sm:px-5">Dr. Sarah Jenkins</td><td className="py-3 px-3 sm:px-5 text-muted-foreground">Rheumatology</td><td className="py-3 px-3 sm:px-5">Tomorrow, 10:30 AM</td><td className="py-3 px-3 sm:px-5"><span className="inline-flex items-center gap-1 text-tertiary font-medium"><span className="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Paid (₹800)</span></td><td className="py-3 px-3 sm:px-5"><span className="bg-primary/10 text-primary-foreground px-2 py-0.5 rounded-full text-[10px] font-semibold">Confirmed</span></td><td className="py-3 px-3 sm:px-5 text-right"><button className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer" aria-label="Edit" onClick={() => toast("Edit — AC Alex Carter Dr. Sarah Jenkins Rheumatology Tomorr")}><Icon icon="lucide:pencil" className="text-sm" /></button></td></tr>
                   {/* Row 2 */}
-                  <tr className="hover:bg-muted/20" style={matches("EV Eleanor Vance Dr. Marcus Vance Pediatrics Today, 02:15 PM Pending Checkout Checked In", fields.search) ? undefined : { display: 'none' }}><td className="py-3 px-3 sm:px-5 font-semibold text-foreground flex items-center gap-2">
+                  <tr className="hover:bg-muted/20" style={matches("EV Eleanor Vance Dr. Marcus Vance Orthopaedics Today, 02:15 PM Pending Checkout Checked In", fields.search) ? undefined : { display: 'none' }}><td className="py-3 px-3 sm:px-5 font-semibold text-foreground flex items-center gap-2">
   <div className="w-7 h-7 rounded-full bg-secondary/10 text-secondary-foreground flex items-center justify-center font-bold text-[10px]">EV</div>
   <span>Eleanor Vance</span>
-</td><td className="py-3 px-3 sm:px-5">Dr. Marcus Vance</td><td className="py-3 px-3 sm:px-5 text-muted-foreground">Pediatrics</td><td className="py-3 px-3 sm:px-5">Today, 02:15 PM</td><td className="py-3 px-3 sm:px-5"><span className="inline-flex items-center gap-1 text-amber-600 font-medium"><span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Pending Checkout</span></td><td className="py-3 px-3 sm:px-5"><span className="bg-amber-500/10 text-amber-600 px-2 py-0.5 rounded-full text-[10px] font-semibold">Checked In</span></td><td className="py-3 px-3 sm:px-5 text-right"><button className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer" aria-label="Edit" onClick={() => toast("Edit — EV Eleanor Vance Dr. Marcus Vance Pediatrics Today")}><Icon icon="lucide:pencil" className="text-sm" /></button></td></tr>
+</td><td className="py-3 px-3 sm:px-5">Dr. Marcus Vance</td><td className="py-3 px-3 sm:px-5 text-muted-foreground">Orthopaedics</td><td className="py-3 px-3 sm:px-5">Today, 02:15 PM</td><td className="py-3 px-3 sm:px-5"><span className="inline-flex items-center gap-1 text-amber-600 font-medium"><span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Pending Checkout</span></td><td className="py-3 px-3 sm:px-5"><span className="bg-amber-500/10 text-amber-600 px-2 py-0.5 rounded-full text-[10px] font-semibold">Checked In</span></td><td className="py-3 px-3 sm:px-5 text-right"><button className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer" aria-label="Edit" onClick={() => toast("Edit — EV Eleanor Vance Dr. Marcus Vance Orthopaedics Today")}><Icon icon="lucide:pencil" className="text-sm" /></button></td></tr>
                   {/* Row 3 */}
-                  <tr className="hover:bg-muted/20" style={matches("MS Marcus Sterling Dr. Sarah Jenkins Cardiology Today, 09:00 AM Paid (₹800) Completed", fields.search) ? undefined : { display: 'none' }}><td className="py-3 px-3 sm:px-5 font-semibold text-foreground flex items-center gap-2">
+                  <tr className="hover:bg-muted/20" style={matches("MS Marcus Sterling Dr. Sarah Jenkins Rheumatology Today, 09:00 AM Paid (₹800) Completed", fields.search) ? undefined : { display: 'none' }}><td className="py-3 px-3 sm:px-5 font-semibold text-foreground flex items-center gap-2">
   <div className="w-7 h-7 rounded-full bg-tertiary/10 text-tertiary-foreground flex items-center justify-center font-bold text-[10px]">MS</div>
   <span>Marcus Sterling</span>
-</td><td className="py-3 px-3 sm:px-5">Dr. Sarah Jenkins</td><td className="py-3 px-3 sm:px-5 text-muted-foreground">Cardiology</td><td className="py-3 px-3 sm:px-5">Today, 09:00 AM</td><td className="py-3 px-3 sm:px-5"><span className="inline-flex items-center gap-1 text-tertiary font-medium"><span className="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Paid (₹800)</span></td><td className="py-3 px-3 sm:px-5"><span className="bg-tertiary/10 text-tertiary-foreground px-2 py-0.5 rounded-full text-[10px] font-semibold">Completed</span></td><td className="py-3 px-3 sm:px-5 text-right"><button className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer" aria-label="Edit" onClick={() => toast("Edit — MS Marcus Sterling Dr. Sarah Jenkins Cardiology To")}><Icon icon="lucide:pencil" className="text-sm" /></button></td></tr>
+</td><td className="py-3 px-3 sm:px-5">Dr. Sarah Jenkins</td><td className="py-3 px-3 sm:px-5 text-muted-foreground">Rheumatology</td><td className="py-3 px-3 sm:px-5">Today, 09:00 AM</td><td className="py-3 px-3 sm:px-5"><span className="inline-flex items-center gap-1 text-tertiary font-medium"><span className="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Paid (₹800)</span></td><td className="py-3 px-3 sm:px-5"><span className="bg-tertiary/10 text-tertiary-foreground px-2 py-0.5 rounded-full text-[10px] font-semibold">Completed</span></td><td className="py-3 px-3 sm:px-5 text-right"><button className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer" aria-label="Edit" onClick={() => toast("Edit — MS Marcus Sterling Dr. Sarah Jenkins Rheumatology To")}><Icon icon="lucide:pencil" className="text-sm" /></button></td></tr>
                 </tbody>
               </table>
             </div>

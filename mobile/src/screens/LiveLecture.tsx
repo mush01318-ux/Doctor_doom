@@ -11,10 +11,10 @@ import { tr, useLang } from '../i18n';
 // project vector icon (Ionicons videocam, same as the Home quick-service
 // tile). Demo join/remind only; streaming connects with the backend later.
 const LECTURES = [
-  { id: 'live-1', title: 'Managing Hypertension Day to Day', speaker: 'Dr. Sarah Jenkins', when: 'Live now', live: true, detail: 'Cardiology • 45 min • Q&A at the end' },
-  { id: 'up-1', title: 'Asthma Triggers and Inhaler Technique', speaker: 'Dr. Michael Chen', when: 'Today, 5:00 PM', live: false, detail: 'Respiratory • 30 min' },
-  { id: 'up-2', title: 'Nutrition for Diabetes Care', speaker: 'Dr. Emily Ross', when: 'Tomorrow, 11:00 AM', live: false, detail: 'Nutrition • 40 min' },
-  { id: 'up-3', title: 'Understanding Your Lab Reports', speaker: 'Dr. Alexander Mercer', when: 'Fri, 4:00 PM', live: false, detail: 'General Medicine • 35 min' },
+  { id: 'live-1', title: 'Managing Rheumatoid Arthritis Day to Day', speaker: 'Dr. Sarah Jenkins', when: 'Live now', live: true, detail: 'Rheumatology • 45 min • Q&A at the end' },
+  { id: 'up-1', title: 'Knee Replacement: What to Expect', speaker: 'Dr. Michael Chen', when: 'Today, 5:00 PM', live: false, detail: 'Orthopaedics • 30 min' },
+  { id: 'up-2', title: 'Physiotherapy for Back & Neck Pain', speaker: 'Dr. Emily Ross', when: 'Tomorrow, 11:00 AM', live: false, detail: 'Physiotherapy & Rehab • 40 min' },
+  { id: 'up-3', title: 'Understanding Your Bone Density (DEXA) Report', speaker: 'Dr. Alexander Mercer', when: 'Fri, 4:00 PM', live: false, detail: 'Orthopaedics & Bone Health • 35 min' },
 ];
 
 export default function LiveLecture({ navigate, guideHighlight }: {
@@ -28,7 +28,7 @@ export default function LiveLecture({ navigate, guideHighlight }: {
     toast.show(reminded.includes(id) ? `Reminder removed for ${title}` : `Reminder set for ${title}`);
   };
   return <ScrollView style={s.page} contentContainerStyle={s.content}>
-    <Header title="Live Lecture" sub="Live and upcoming sessions from your clinic team" onBack={() => navigate('home')} />
+    <Header title="Live Lecture" sub="Live and upcoming joint, bone & spine sessions from your clinic team" onBack={() => navigate('home')} />
     <Toast msg={toast.msg} />
     {LECTURES.map(l => (
       <Card key={l.id}>

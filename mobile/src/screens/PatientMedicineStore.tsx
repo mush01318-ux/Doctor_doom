@@ -11,16 +11,16 @@ import { tr, useLang } from '../i18n';
 // from the previous build; dropped from the new sample set, kept per user
 // direction). "My Orders" button below visits the orders screen; its back
 // returns here and the Medicine tab stays active.
-const CATEGORIES = ['All', 'Prescription', 'Vitamins', 'Pain Relief', 'Cold & Flu'];
+const CATEGORIES = ['All', 'Prescription', 'Bone Health', 'Pain Relief', 'Joint Supports'];
 const PRODUCTS = [
-  { id: 1, name: 'Lipitor 10mg Tablets', detail: '30 tablets · 1 pack', price: 245, category: 'Prescription', rx: true },
-  { id: 2, name: 'Amoxicillin 500mg', detail: '20 capsules', price: 189, category: 'Prescription', rx: true },
-  { id: 3, name: 'Vitamin C 500mg', detail: '1 bottle · 60 tablets', price: 99, category: 'Vitamins', rx: false },
-  { id: 4, name: 'Vitamin D3 1000 IU', detail: '1 bottle · 90 softgels', price: 125, category: 'Vitamins', rx: false },
+  { id: 1, name: 'Methotrexate 7.5mg Tablets', detail: '4 weekly tablets · 1 pack', price: 245, category: 'Prescription', rx: true },
+  { id: 2, name: 'Hydroxychloroquine 200mg', detail: '30 tablets', price: 189, category: 'Prescription', rx: true },
+  { id: 3, name: 'Calcium Carbonate 500mg', detail: '1 bottle · 60 tablets', price: 99, category: 'Bone Health', rx: false },
+  { id: 4, name: 'Vitamin D3 1000 IU', detail: '1 bottle · 90 softgels', price: 125, category: 'Bone Health', rx: false },
   { id: 5, name: 'Paracetamol 500mg', detail: '100 tablets', price: 60, category: 'Pain Relief', rx: false },
-  { id: 6, name: 'Ibuprofen 200mg', detail: '50 tablets', price: 78, category: 'Pain Relief', rx: false },
-  { id: 7, name: 'Cold & Flu Relief', detail: '24 caplets', price: 112, category: 'Cold & Flu', rx: false },
-  { id: 8, name: 'Cough Syrup 150ml', detail: 'Sugar-free', price: 84, category: 'Cold & Flu', rx: false },
+  { id: 6, name: 'Etoricoxib 90mg', detail: '10 tablets', price: 78, category: 'Pain Relief', rx: false },
+  { id: 7, name: 'Diclofenac Gel 1%', detail: '30g tube', price: 112, category: 'Joint Supports', rx: false },
+  { id: 8, name: 'Knee Support Brace', detail: 'Adjustable · 1 piece', price: 84, category: 'Joint Supports', rx: false },
 ];
 
 export default function PatientMedicineStore({ navigate, guideHighlight }: {
@@ -40,7 +40,7 @@ export default function PatientMedicineStore({ navigate, guideHighlight }: {
     toast.show(`${p.name} added to cart${p.rx ? ' — prescription check at checkout' : ''}`);
   };
   return <ScrollView style={s.page} contentContainerStyle={s.content}>
-    <Header title="Medicine Store" sub="Order prescriptions & pharmacy essentials"
+    <Header title="Medicine Store" sub="Order DMARDs, pain relief & bone-health essentials"
       right={<Pressable onPress={() => navigate('orders')} style={st.ordersBtn}>
         <Ionicons name="bag-handle" size={15} color="#fff" />
         <Text style={{ color: '#fff', fontWeight: '700', fontSize: 12 }}>{tr('My Orders')}</Text></Pressable>} />

@@ -46,8 +46,8 @@ export default function PatientMobileHomeDashboard({ navigate }: { navigate: Nav
     <Toast msg={toast.msg} />
     <Card>
       <View style={s.between}><Text style={s.h2}>{tr('Upcoming Appointment')}</Text><Pill label="Confirmed" tone="green" /></View>
-      <View style={s.row}><Avatar initials="SJ" /><View style={{ flex: 1 }}><Text style={[s.body, { fontWeight: '700' }]}>Dr. Sarah Jenkins</Text><Text style={s.muted}>Cardiology Clinic • Today, 2:30 PM</Text></View></View>
-      {details ? <Text style={s.muted}>ID: APPT-9041 · Cardiology Dept · Arrive 15 minutes early with your insurance card and current prescriptions.</Text> : null}
+      <View style={s.row}><Avatar initials="SJ" /><View style={{ flex: 1 }}><Text style={[s.body, { fontWeight: '700' }]}>Dr. Sarah Jenkins</Text><Text style={s.muted}>Rheumatology Clinic • Today, 2:30 PM</Text></View></View>
+      {details ? <Text style={s.muted}>ID: APPT-9041 · Rheumatology Dept · Arrive 15 minutes early with your insurance card and current prescriptions.</Text> : null}
       <View style={s.row}><Btn label={details ? 'Hide Details' : 'View Details'} outline onPress={() => setDetails(!details)} />
         <Btn label="Reschedule" onPress={() => navigate('appointments')} /></View>
     </Card>

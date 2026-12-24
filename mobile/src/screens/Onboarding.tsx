@@ -144,7 +144,7 @@ export default function Onboarding({ navigate, onComplete }: {
         <Text style={s.label}>{tr('Allergies')}</Text>
         <TextInput value={allergies} onChangeText={setAllergies} placeholder="e.g. Penicillin, Peanuts" placeholderTextColor={colors.faint} style={s.input} />
         <Text style={s.label}>{tr('Medical History')}</Text>
-        <TextInput value={history} onChangeText={setHistory} placeholder="e.g. Asthma, Hypertension" placeholderTextColor={colors.faint} style={s.input} />
+        <TextInput value={history} onChangeText={setHistory} placeholder="e.g. Rheumatoid Arthritis, Knee Osteoarthritis" placeholderTextColor={colors.faint} style={s.input} />
         <Text style={s.label}>{tr('Emergency Contact Name')}</Text>
         <TextInput value={emergencyName} onChangeText={setEmergencyName} placeholder={tr('Emergency Contact Name')} placeholderTextColor={colors.faint} style={s.input} />
         <Text style={s.label}>{tr('Emergency Contact Phone')}</Text>

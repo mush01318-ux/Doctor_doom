@@ -18,7 +18,7 @@ const CATEGORIES = ['Appointment', 'Medicine Order', 'Prescription', 'Billing', 
 const now = () => new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
 const m = (from: Msg['from'], text: string): Msg => ({ id: Math.random().toString(36).slice(2, 9), from, text, at: now() });
 const SEED: Query[] = [{
-  id: 'Q-1042', category: 'Medicine Order', subject: 'Delivery time for order #CF-8924',
+  id: 'Q-1042', category: 'Medicine Order', subject: 'Delivery time for methotrexate order #CF-8924',
   status: 'Replied', when: 'Yesterday', step: 'done',
   messages: [
     { id: 'a', from: 'patient', text: 'Please confirm the expected delivery time today.', at: 'Yesterday' },

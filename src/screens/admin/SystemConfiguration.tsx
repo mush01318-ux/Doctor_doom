@@ -54,7 +54,7 @@ export default function SystemConfiguration({ onNavigate, toast, portal = 'admin
     toast(`${label} ${t[k] ? 'disabled' : 'enabled'} (demo — saved locally)`);
   };
   const adminOnly = () => toast('Admin only — system configuration is managed by the clinic administrator');
-  const [fields, setFields] = useState({ clinicName: 'CareFlow Clinic', slotMinutes: '15', paymentHold: '15', reservationGradeA: '5', reservationOther: '10' });
+  const [fields, setFields] = useState({ clinicName: 'CareFlow Rheumatology & Orthopaedics Centre', slotMinutes: '15', paymentHold: '15', reservationGradeA: '5', reservationOther: '10' });
   const setF = (k: string) => (e: React.ChangeEvent<HTMLInputElement>) => setFields(f => ({ ...f, [k]: e.target.value }));
   const inputCls = 'w-20 sm:w-24 px-2.5 py-2 min-h-10 bg-muted border border-border rounded-lg text-xs font-semibold text-foreground text-right';
   const accent = isAdmin ? 'bg-primary' : 'bg-secondary';

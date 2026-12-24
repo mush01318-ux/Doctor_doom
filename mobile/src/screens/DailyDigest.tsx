@@ -12,8 +12,8 @@ const METRICS = [
   { icon: 'timer' as const, label: 'Active Time', value: '45', unit: 'mins', pct: 90, goal: 'Goal: 50' },
 ];
 const ARTICLES = [
-  { tag: 'Clinical Insights', author: 'Dr. Sarah Jenkins', when: 'Today', title: 'Managing Cardiovascular Health Through Daily Activity', body: 'Regular physical exercise is clinical therapy. Taking at least 8,000 steps a day helps reduce arterial stiffness and stabilizes healthy blood pressure levels.', likes: 42 },
-  { tag: 'Nutrition Tips', author: 'Nutritionist Team', when: 'Yesterday', title: 'The Power of Whole Foods: Building Balanced Meals', body: 'A balanced meal is essential for sustainable metabolic recovery. Learn how to incorporate essential fatty acids, clean proteins, and complex carbohydrates into your daily diet easily.', likes: 108 },
+  { tag: 'Rheumatology Insights', author: 'Dr. Sarah Jenkins', when: 'Today', title: 'Managing Joint Health Through Daily Activity', body: 'Movement is medicine for stiff joints. Taking at least 8,000 steps a day, paced through the day, eases morning stiffness and keeps the muscles around your joints strong.', likes: 42 },
+  { tag: 'Bone Health Tips', author: 'Physiotherapy Team', when: 'Yesterday', title: 'Building Strong Bones: Calcium, Protein & Vitamin D', body: 'Strong bones need calcium, protein and vitamin D every day. Learn simple Indian meal swaps — ragi, curd, dal and leafy greens — that support bone density at any age.', likes: 108 },
 ];
 export default function DailyDigest({ navigate }: { navigate: Navigate }) {
   useLang();
@@ -22,10 +22,10 @@ export default function DailyDigest({ navigate }: { navigate: Navigate }) {
   const [liked, setLiked] = useState<number[]>([]);
   const [open, setOpen] = useState<number | null>(null);
   return <ScrollView style={s.page} contentContainerStyle={s.content}>
-    <Header title="Daily Activity" sub="Your personalized wellness & clinical feed" />
+    <Header title="Daily Activity" sub="Your personalized joint, bone & movement feed" />
     <Toast msg={toast.msg} />
     <Card>
-      <View style={s.between}><View><Text style={s.h2}>{tr('Daily Activity')}</Text><Text style={s.small}>Vitals synced 5 mins ago</Text></View><Pill label="On Track" tone="green" /></View>
+      <View style={s.between}><View><Text style={s.h2}>{tr('Daily Activity')}</Text><Text style={s.small}>Activity synced 5 mins ago</Text></View><Pill label="On Track" tone="green" /></View>
       <View style={s.row}><Ionicons name="footsteps" size={30} color={colors.teal} />
         <Text style={{ fontSize: 34, fontWeight: '800', color: colors.text }}>8,420</Text><Text style={s.muted}>{tr('Steps')}</Text></View>
       <Progress pct={84} /><Text style={s.small}>Goal: 10,000 steps</Text>
@@ -38,8 +38,8 @@ export default function DailyDigest({ navigate }: { navigate: Navigate }) {
     <Text style={s.h2}>{tr('Special Promotions')}</Text>
     <Card style={{ backgroundColor: colors.teal }}>
       <Pill label="Exclusive Offer" tone="green" />
-      <Text style={{ color: '#fff', fontSize: 18, fontWeight: '800' }}>{tr('Free Virtual Nutrition Consultation')}</Text>
-      <Text style={{ color: colors.tealLight }}>Claim your complimentary 1-on-1 nutrition assessment with our clinical experts this week.</Text>
+      <Text style={{ color: '#fff', fontSize: 18, fontWeight: '800' }}>{tr('Free Virtual Physiotherapy Consultation')}</Text>
+      <Text style={{ color: colors.tealLight }}>Claim your complimentary 1-on-1 joint mobility assessment with our physiotherapy experts this week.</Text>
       <View style={s.between}><Text style={{ color: colors.tealLight, fontSize: 12 }}>Expires in 3 days</Text></View>
       <Btn label={claimed ? 'Voucher Claimed ✓' : 'Claim Voucher'} outline onPress={() => { setClaimed(true); toast.show('Voucher claimed — check your clinical inbox to book.'); }} />
     </Card>

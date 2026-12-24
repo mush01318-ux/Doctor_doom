@@ -48,7 +48,7 @@ export default function AdminStaff({ onNavigate, toast }: { onNavigate: (s: stri
         <header className="bg-card border-b border-border px-4 sm:px-6 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-10 shadow-sm">
           <div>
             <h1 className="font-heading font-bold text-lg text-foreground">Staff Accounts &amp; RBAC Control Panel</h1>
-            <p className="text-xs text-muted-foreground">Manage clinical staff credentials, roles, and role-based access control permissions.</p>
+            <p className="text-xs text-muted-foreground">Manage rheumatology &amp; orthopaedics staff credentials, roles, and role-based access control permissions.</p>
           </div>
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <div className="flex items-center gap-1.5 bg-muted px-3 py-2 min-h-10 rounded-lg border border-border cursor-pointer text-foreground hover:bg-accent transition-all" onClick={() => { const next = lang === 'EN' ? 'HI' : 'EN'; setLang(next); toast(next === 'HI' ? 'भाषा: हिन्दी (demo)' : 'Language: English (demo)'); }}><Icon icon="lucide:globe" className="text-xs text-muted-foreground" /><span className="text-xs font-semibold">{lang}</span><Icon icon="lucide:chevron-down" className="text-[10px] text-muted-foreground" /></div>
@@ -101,36 +101,36 @@ export default function AdminStaff({ onNavigate, toast }: { onNavigate: (s: stri
                   </thead>
                   <tbody className="divide-y divide-border text-xs">
                     {/* Staff 1 */}
-                    <tr className="hover:bg-muted/20 transition-all" style={matches("Dr. Sarah Jenkins sarah.j@careflow.com Doctor / Cardiology ID: STF-0012 On Duty Full Records", fields.search) ? undefined : { display: 'none' }}><td className="py-3.5 px-4 flex items-center gap-3">
+                    <tr className="hover:bg-muted/20 transition-all" style={matches("Dr. Sarah Jenkins sarah.j@careflow.com Doctor / Rheumatology ID: STF-0012 On Duty Full Records", fields.search) ? undefined : { display: 'none' }}><td className="py-3.5 px-4 flex items-center gap-3">
   <InitialsAvatar name="Sarah Jenkins" className="w-8 h-8 rounded-full" />
   <div>
     <p className="font-bold text-foreground">Dr. Sarah Jenkins</p>
     <p className="text-[10px] text-muted-foreground font-mono">sarah.j@careflow.com</p>
   </div>
 </td><td className="py-3.5 px-4">
-  <p className="font-semibold text-primary">Doctor / Cardiology</p>
+  <p className="font-semibold text-primary">Doctor / Rheumatology</p>
   <p className="text-[10px] text-muted-foreground">ID: STF-0012</p>
 </td><td className="py-3.5 px-4"><span className="bg-tertiary/10 text-tertiary-foreground text-[10px] font-bold px-2.5 py-0.5 rounded-full">On Duty</span></td><td className="py-3.5 px-4"><span className="text-tertiary font-semibold flex items-center gap-1"><Icon icon="lucide:check" className="text-sm" /> Full Records</span></td><td className="py-3.5 px-4 text-right"><button className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer" aria-label="Edit" onClick={() => toast("Edit — Dr. Sarah Jenkins sarah.j@careflow.com Doctor / Ca")}><Icon icon="lucide:pencil" className="text-sm" /></button></td></tr>
                     {/* Staff 2 */}
-                    <tr className="hover:bg-muted/20 transition-all" style={matches("MV Dr. Marcus Vance marcus.v@careflow.com Doctor / Pediatrics ID: STF-0015 On Break Full Records", fields.search) ? undefined : { display: 'none' }}><td className="py-3.5 px-4 flex items-center gap-3">
+                    <tr className="hover:bg-muted/20 transition-all" style={matches("MV Dr. Marcus Vance marcus.v@careflow.com Doctor / Orthopaedics ID: STF-0015 On Break Full Records", fields.search) ? undefined : { display: 'none' }}><td className="py-3.5 px-4 flex items-center gap-3">
   <div className="w-8 h-8 rounded-full bg-secondary/10 text-secondary-foreground font-bold flex items-center justify-center text-xs">MV</div>
   <div>
     <p className="font-bold text-foreground">Dr. Marcus Vance</p>
     <p className="text-[10px] text-muted-foreground font-mono">marcus.v@careflow.com</p>
   </div>
 </td><td className="py-3.5 px-4">
-  <p className="font-semibold text-primary">Doctor / Pediatrics</p>
+  <p className="font-semibold text-primary">Doctor / Orthopaedics</p>
   <p className="text-[10px] text-muted-foreground">ID: STF-0015</p>
 </td><td className="py-3.5 px-4"><span className="bg-amber-500/10 text-amber-600 text-[10px] font-bold px-2.5 py-0.5 rounded-full">On Break</span></td><td className="py-3.5 px-4"><span className="text-tertiary font-semibold flex items-center gap-1"><Icon icon="lucide:check" className="text-sm" /> Full Records</span></td><td className="py-3.5 px-4 text-right"><button className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer" aria-label="Edit" onClick={() => toast("Edit — MV Dr. Marcus Vance marcus.v@careflow.com Doctor /")}><Icon icon="lucide:pencil" className="text-sm" /></button></td></tr>
                     {/* Staff 3 */}
-                    <tr className="hover:bg-muted/20 transition-all" style={matches("RC RN Rebecca Cole rebecca.c@careflow.com Nurse / Triage ID: STF-0045 On Duty Triage Only", fields.search) ? undefined : { display: 'none' }}><td className="py-3.5 px-4 flex items-center gap-3">
+                    <tr className="hover:bg-muted/20 transition-all" style={matches("RC RN Rebecca Cole rebecca.c@careflow.com Nurse / Infusion & Triage ID: STF-0045 On Duty Triage Only", fields.search) ? undefined : { display: 'none' }}><td className="py-3.5 px-4 flex items-center gap-3">
   <div className="w-8 h-8 rounded-full bg-primary/10 text-primary-foreground font-bold flex items-center justify-center text-xs">RC</div>
   <div>
     <p className="font-bold text-foreground">RN Rebecca Cole</p>
     <p className="text-[10px] text-muted-foreground font-mono">rebecca.c@careflow.com</p>
   </div>
 </td><td className="py-3.5 px-4">
-  <p className="font-semibold text-secondary">Nurse / Triage</p>
+  <p className="font-semibold text-secondary">Nurse / Infusion &amp; Triage</p>
   <p className="text-[10px] text-muted-foreground">ID: STF-0045</p>
 </td><td className="py-3.5 px-4"><span className="bg-tertiary/10 text-tertiary-foreground text-[10px] font-bold px-2.5 py-0.5 rounded-full">On Duty</span></td><td className="py-3.5 px-4"><span className="text-secondary font-semibold flex items-center gap-1"><Icon icon="lucide:check" className="text-sm" /> Triage Only</span></td><td className="py-3.5 px-4 text-right"><button className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer" aria-label="Edit" onClick={() => toast("Edit — RC RN Rebecca Cole rebecca.c@careflow.com Nurse / ")}><Icon icon="lucide:pencil" className="text-sm" /></button></td></tr>
                   </tbody>
@@ -152,7 +152,7 @@ export default function AdminStaff({ onNavigate, toast }: { onNavigate: (s: stri
                 {/* Role 2: Doctor */}
                 <div className="p-3 bg-muted/40 rounded-lg border border-border">
                   <div className="flex items-center justify-between mb-1"><span className="font-bold text-xs text-foreground">Medical Practitioner</span><span className="bg-secondary/10 text-secondary-foreground text-[9px] font-bold px-1.5 py-0.5 rounded">Clinical Access</span></div>
-                  <p className="text-[10px] text-muted-foreground">Access to patient clinical records, prescriptions, and direct scheduling.</p>
+                  <p className="text-[10px] text-muted-foreground">Access to joint &amp; bone patient records, prescriptions, and direct scheduling.</p>
                 </div>
                 {/* Role 3: Receptionist */}
                 <div className="p-3 bg-muted/40 rounded-lg border border-border">

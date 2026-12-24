@@ -8,9 +8,9 @@ import { tr, useLang } from '../i18n';
 
 type Reminder = { name: string; status: 'Taken' | 'Due Now' | 'Upcoming'; detail: string; time: string; note?: string };
 const INITIAL: Reminder[] = [
-  { name: 'Amoxicillin 500mg', status: 'Taken', detail: '1 Capsule • Take 1 hour after breakfast', time: '08:00 AM', note: 'Logged at 08:12 AM' },
-  { name: 'Albuterol Inhaler', status: 'Due Now', detail: '2 Puffs • Every 4-6 hours as needed', time: '02:00 PM', note: 'Next: 06:00 PM' },
-  { name: 'Prednisone 10mg', status: 'Upcoming', detail: '1 Tablet • Take with dinner or milk', time: '09:00 PM' },
+  { name: 'Hydroxychloroquine 200mg', status: 'Taken', detail: '1 Tablet • Take after breakfast', time: '08:00 AM', note: 'Logged at 08:12 AM' },
+  { name: 'Etoricoxib 90mg', status: 'Due Now', detail: '1 Tablet • After food, for joint pain', time: '02:00 PM', note: 'Next: 06:00 PM' },
+  { name: 'Prednisolone 5mg', status: 'Upcoming', detail: '1 Tablet • Take with dinner or milk', time: '09:00 PM' },
 ];
 const WEEK: [string, string][] = [['M', '11'], ['T', '12'], ['W', '13'], ['T', '14'], ['F', '15'], ['S', '16'], ['S', '17']];
 

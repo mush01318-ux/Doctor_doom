@@ -47,7 +47,7 @@ export default function RaiseQuery({ onNavigate, toast }: { onNavigate: (s: stri
           </button>
           <div>
             <h1 className="text-base font-heading font-bold text-foreground">Raise Query with Staff</h1>
-            <p className="text-[10px] text-muted-foreground">Message the clinic support team</p>
+            <p className="text-[10px] text-muted-foreground">Ask about joint pain, medicines or rehab</p>
           </div>
         </div>
         <div className="px-5 mt-6 space-y-6">

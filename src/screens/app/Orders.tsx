@@ -238,11 +238,11 @@ export default function Orders({ onNavigate, toast }: { onNavigate: (s: string) 
         {/* Order Items Summary */}
         <div className="bg-muted/40 rounded-lg p-3 space-y-2">
           <div className="flex justify-between items-center text-xs">
-            <span className="text-muted-foreground">Lipitor 10mg Tablets</span>
+            <span className="text-muted-foreground">Methotrexate 2.5mg Tablets</span>
             <span className="font-semibold text-foreground">x30 (1 Pack)</span>
           </div>
           <div className="flex justify-between items-center text-xs">
-            <span className="text-muted-foreground">Vitamin C 500mg</span>
+            <span className="text-muted-foreground">Calcium Carbonate 500mg</span>
             <span className="font-semibold text-foreground">x1 Bottle</span>
           </div>
           <div className="border-t border-border/50 pt-2 flex justify-between items-center text-xs font-bold">
@@ -301,7 +301,7 @@ export default function Orders({ onNavigate, toast }: { onNavigate: (s: string) 
           </span>
         </div>
         <div className="text-xs text-muted-foreground">
-          Amoxicillin 500mg (20 capsules) • Vitamin D3 (1 bottle)
+          Hydroxychloroquine 200mg (30 tablets) • Vitamin D3 (1 bottle)
         </div>
         <div className="flex justify-between items-center pt-2 border-t border-border/40">
           <span className="text-xs font-bold text-foreground">₹289</span>
@@ -325,7 +325,7 @@ export default function Orders({ onNavigate, toast }: { onNavigate: (s: string) 
           </span>
         </div>
         <div className="text-xs text-muted-foreground">
-          Paracetamol 500mg (100 tablets)
+          Ibuprofen 400mg (30 tablets) • Diclofenac Gel 1% (1 tube)
         </div>
         <div className="flex justify-between items-center pt-2 border-t border-border/40">
           <span className="text-xs font-bold text-foreground">₹120</span>

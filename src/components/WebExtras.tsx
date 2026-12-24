@@ -43,7 +43,7 @@ export function GetAppButtons({ dark = false }: { dark?: boolean }) {
     + ' flex-1 min-w-[132px] px-3 py-2.5 rounded-xl border font-sans font-semibold text-[13px] sm:text-sm whitespace-nowrap transition-all flex items-center justify-center gap-2';
   return (
     <div className="flex flex-col gap-2 w-full max-w-sm">
-      <span className={`text-sm font-sans font-semibold ${dark ? 'text-white' : 'text-foreground'}`}>Get the app</span>
+      <span className={`text-sm font-sans font-semibold ${dark ? 'text-white' : 'text-foreground'}`}>Get the app for appointments &amp; rehab</span>
       {/* Google Play + App Store side by side; wraps only on very narrow widths */}
       <div className="flex flex-row flex-wrap items-stretch gap-3">
         <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className={cls}>

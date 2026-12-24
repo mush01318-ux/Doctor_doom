@@ -15,25 +15,25 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center relative z-10">
           {/* Hero Content */}
           <div className="lg:col-span-6 flex flex-col gap-8 text-left">
-            <h1 className="web-h1 font-heading font-extrabold text-foreground leading-[1.1] tracking-tight text-balance">Your Health. Connected & Simplified.</h1>
-            <p className="text-lg lg:text-xl font-sans text-foreground leading-relaxed text-pretty">Welcome to CareFlow. Manage doctor appointments, track real-time activity metrics, coordinate clinical support, and access immediate clinical guidance—all through the CareFlow patient app.</p>
+            <h1 className="web-h1 font-heading font-extrabold text-foreground leading-[1.1] tracking-tight text-balance">Move Freely. Live Without Joint Pain.</h1>
+            <p className="text-lg lg:text-xl font-sans text-foreground leading-relaxed text-pretty">Welcome to CareFlow Rheumatology &amp; Orthopaedics Centre. Expert care for arthritis, autoimmune joint disease, sports injuries, spine problems and joint replacement — with physiotherapy, rehab and appointments through the CareFlow patient app.</p>
             <div className="flex flex-col sm:flex-row gap-4 mt-2"><button className="px-8 py-4 rounded-xl bg-primary text-primary-foreground font-sans font-bold shadow-xl shadow-primary/20 hover:opacity-95 hover:translate-y-[-1px] transition-all flex items-center justify-center gap-2" data-uxm-link="Patient Mobile Login Options" onClick={() => onNavigate('app')}>Get the App <Icon icon="lucide:arrow-right" className="text-lg" /></button><button className="px-8 py-4 rounded-xl border border-border bg-card font-sans font-bold text-foreground hover:bg-muted hover:border-muted-foreground/20 transition-all flex items-center justify-center gap-2" data-uxm-link="Web Public Services" onClick={() => onNavigate('web-services')}>Explore Services</button></div>
             {/* Simple trust badge */}
             <div className="flex items-center gap-4 mt-4 pt-8 border-t border-border/60">
               <div className="flex -space-x-3"><InitialsAvatar name="Alex Carter" className="w-11 h-11 rounded-full border-2 border-background shadow-sm" textClassName="text-sm" /><InitialsAvatar name="Sarah Jenkins" className="w-11 h-11 rounded-full border-2 border-background shadow-sm" textClassName="text-sm" /><InitialsAvatar name="Michael Chen" className="w-11 h-11 rounded-full border-2 border-background shadow-sm" textClassName="text-sm" /></div>
-              <p className="text-sm font-sans text-foreground">Trusted by over <strong className="text-foreground font-bold">12,000+</strong> patients and board-certified clinicians.</p>
+              <p className="text-sm font-sans text-foreground">Trusted by over <strong className="text-foreground font-bold">12,000+</strong> patients treated for joint, bone and spine conditions.</p>
             </div>
           </div>
           {/* Hero Image / Visual */}
           <div className="lg:col-span-6 relative">
             <div className="absolute inset-0 bg-primary/10 rounded-3xl blur-3xl -z-10 transform rotate-3"></div>
-            <div className="overflow-hidden rounded-3xl border border-border shadow-2xl bg-card transition-all hover:scale-[1.01]"><img src="https://uxmagic.blob.core.windows.net/public/agent-images/web-hero-1797773820064-m7kbv07uxoa.png" alt="Doctor consulting patient in bright modern office" className="w-full h-auto" width="1536" height="1024" /></div>
-            {/* Floating Telemetry Card Preview */}
+            <div className="overflow-hidden rounded-3xl border border-border shadow-2xl bg-card transition-all hover:scale-[1.01]"><img src="https://uxmagic.blob.core.windows.net/public/agent-images/web-hero-1797773820064-m7kbv07uxoa.png" alt="Rheumatologist examining a patient's knee at CareFlow" className="w-full h-auto" width="1536" height="1024" /></div>
+            {/* Floating Mobility Card Preview */}
             <div className="absolute -bottom-6 left-4 lg:-left-6 bg-card rounded-2xl p-5 border border-border shadow-2xl max-w-[calc(100%-2rem)] sm:max-w-xs hidden sm:block hover:translate-y-[-2px] transition-all">
               <div className="flex items-center justify-between gap-4 mb-3">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-lg bg-tertiary/20 flex items-center justify-center text-tertiary"><Icon icon="lucide:activity" className="text-lg" /></div>
-                  <span className="font-sans font-bold text-sm text-foreground">Live Telemetry</span>
+                  <span className="font-sans font-bold text-sm text-foreground">Mobility Progress</span>
                 </div>
                 <span className="text-xs font-sans text-muted-foreground">Just Now</span>
               </div>
@@ -52,10 +52,10 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
       <section className="py-12 border-y border-border bg-muted/40 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8 text-center">
-            <div className="flex flex-col gap-1"><span className="web-h2-sm font-heading font-extrabold text-primary">99.8%</span><span className="text-sm font-sans text-muted-foreground font-semibold">Uptime Guarantee</span></div>
-            <div className="flex flex-col gap-1"><span className="web-h2-sm font-heading font-extrabold text-secondary">24/7</span><span className="text-sm font-sans text-muted-foreground font-semibold">Clinical Availability</span></div>
+            <div className="flex flex-col gap-1"><span className="web-h2-sm font-heading font-extrabold text-primary">20,000+</span><span className="text-sm font-sans text-muted-foreground font-semibold">Joint &amp; Bone Consultations</span></div>
+            <div className="flex flex-col gap-1"><span className="web-h2-sm font-heading font-extrabold text-secondary">24/7</span><span className="text-sm font-sans text-muted-foreground font-semibold">Online Query Support</span></div>
             <div className="flex flex-col gap-1"><span className="web-h2-sm font-heading font-extrabold text-tertiary">15 Min</span><span className="text-sm font-sans text-muted-foreground font-semibold">Avg. Response Time</span></div>
-            <div className="flex flex-col gap-1"><span className="web-h2-sm font-heading font-extrabold text-foreground">100%</span><span className="text-sm font-sans text-muted-foreground font-semibold">HIPAA Compliant</span></div>
+            <div className="flex flex-col gap-1"><span className="web-h2-sm font-heading font-extrabold text-foreground">100%</span><span className="text-sm font-sans text-muted-foreground font-semibold">Personalised Care Plans</span></div>
           </div>
         </div>
       </section>
@@ -63,30 +63,30 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
       <section className="py-14 sm:py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center max-w-3xl mx-auto flex flex-col gap-4 mb-20">
-            <h2 className="web-h2 font-heading font-extrabold text-foreground tracking-tight text-balance">A Complete Ecosystem for Modern Care</h2>
-            <p className="text-lg font-sans text-muted-foreground text-pretty">We bridge the gap between patients, medical practitioners, and administrators through real-time telemetry integration, personalized feeds, and seamless scheduling.</p>
+            <h2 className="web-h2 font-heading font-extrabold text-foreground tracking-tight text-balance">Complete Care for Joints, Bones &amp; Movement</h2>
+            <p className="text-lg font-sans text-muted-foreground text-pretty">Our rheumatologists, orthopaedic surgeons and physiotherapists work as one team — from diagnosis and medicines to surgery and rehabilitation — so you get back to moving comfortably.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-8">
             {/* Feature 1 */}
             <div className="p-5 sm:p-8 rounded-2xl border border-border bg-card shadow-sm hover:shadow-xl hover:translate-y-[-4px] transition-all flex flex-col gap-5">
               <div className="w-12 h-12 rounded-xl bg-accent flex items-center justify-center text-primary"><Icon icon="lucide:layers" className="text-2xl" /></div>
-              <h3 className="text-xl font-heading font-bold text-foreground">Personalized Health Feed</h3>
-              <p className="font-sans text-muted-foreground leading-relaxed text-pretty text-sm">Say goodbye to static paperwork. Our interactive health feed displays steps, calories, active duration, custom clinic announcements, and tailored medical guidance.</p>
-              <a href="#" className="inline-flex items-center gap-2 font-sans font-bold text-primary text-sm mt-auto hover:gap-3 transition-all" data-uxm-link="Web Public Services" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-services'))(); }}>Learn about health feeds <Icon icon="lucide:arrow-right" className="text-sm" /></a>
+              <h3 className="text-xl font-heading font-bold text-foreground">Arthritis &amp; Autoimmune Care</h3>
+              <p className="font-sans text-muted-foreground leading-relaxed text-pretty text-sm">Diagnosis and long-term care for rheumatoid arthritis, lupus, gout and ankylosing spondylitis, including DMARD and biologic therapy guidance.</p>
+              <a href="#" className="inline-flex items-center gap-2 font-sans font-bold text-primary text-sm mt-auto hover:gap-3 transition-all" data-uxm-link="Web Public Services" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-services'))(); }}>Learn about rheumatology care <Icon icon="lucide:arrow-right" className="text-sm" /></a>
             </div>
             {/* Feature 2 */}
             <div className="p-5 sm:p-8 rounded-2xl border border-border bg-card shadow-sm hover:shadow-xl hover:translate-y-[-4px] transition-all flex flex-col gap-5">
               <div className="w-12 h-12 rounded-xl bg-teal-50 flex items-center justify-center text-secondary"><Icon icon="lucide:calendar" className="text-2xl" /></div>
-              <h3 className="text-xl font-heading font-bold text-foreground">On-Demand Booking</h3>
-              <p className="font-sans text-muted-foreground leading-relaxed text-pretty text-sm">Instantly view doctor availability, schedule video consultations, or request walk-in check-ins directly from your computer or mobile device.</p>
-              <a href="#" className="inline-flex items-center gap-2 font-sans font-bold text-primary text-sm mt-auto hover:gap-3 transition-all" data-uxm-link="Web Public Medical Team" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-team'))(); }}>Meet our clinicians <Icon icon="lucide:arrow-right" className="text-sm" /></a>
+              <h3 className="text-xl font-heading font-bold text-foreground">Orthopaedics &amp; Joint Replacement</h3>
+              <p className="font-sans text-muted-foreground leading-relaxed text-pretty text-sm">Knee, hip and shoulder replacement, fracture care and arthroscopy — assessed honestly, with surgery only when it is truly needed.</p>
+              <a href="#" className="inline-flex items-center gap-2 font-sans font-bold text-primary text-sm mt-auto hover:gap-3 transition-all" data-uxm-link="Web Public Medical Team" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-team'))(); }}>Meet our specialists <Icon icon="lucide:arrow-right" className="text-sm" /></a>
             </div>
             {/* Feature 3 */}
             <div className="p-5 sm:p-8 rounded-2xl border border-border bg-card shadow-sm hover:shadow-xl hover:translate-y-[-4px] transition-all flex flex-col gap-5">
               <div className="w-12 h-12 rounded-xl bg-emerald-50 flex items-center justify-center text-tertiary"><Icon icon="lucide:message-square" className="text-2xl" /></div>
-              <h3 className="text-xl font-heading font-bold text-foreground">Secure Clinical Chat</h3>
-              <p className="font-sans text-muted-foreground leading-relaxed text-pretty text-sm">Connect directly with your clinical care team and support staff. Submit secure inquiries, request referrals, and ask follow-up questions from anywhere.</p>
-              <a href="#" className="inline-flex items-center gap-2 font-sans font-bold text-primary text-sm mt-auto hover:gap-3 transition-all" data-uxm-link="Web Public Contact &amp; Support" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-contact'))(); }}>Contact support team <Icon icon="lucide:arrow-right" className="text-sm" /></a>
+              <h3 className="text-xl font-heading font-bold text-foreground">Physiotherapy &amp; Rehab</h3>
+              <p className="font-sans text-muted-foreground leading-relaxed text-pretty text-sm">Guided exercise, post-surgery rehabilitation and sports-injury recovery programmes that rebuild strength, balance and mobility.</p>
+              <a href="#" className="inline-flex items-center gap-2 font-sans font-bold text-primary text-sm mt-auto hover:gap-3 transition-all" data-uxm-link="Web Public Contact &amp; Support" onClick={(e) => { e.preventDefault(); (() => onNavigate('web-contact'))(); }}>Talk to our rehab team <Icon icon="lucide:arrow-right" className="text-sm" /></a>
             </div>
           </div>
         </div>
@@ -101,20 +101,20 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
           {/* Core Copy */}
           <div className="lg:col-span-6 flex flex-col gap-8 text-left">
             <h2 className="web-h2-sm font-heading font-extrabold text-foreground tracking-tight">Meet the CareFlow App</h2>
-            <p className="font-sans text-muted-foreground text-lg leading-relaxed text-pretty">Patients use the CareFlow app — there is no patient web portal. Book appointments, order medicines, view prescriptions and reports, join live lectures, follow your daily activity and health tips, and raise queries with clinic staff, all from your phone in English or Hindi.</p>
+            <p className="font-sans text-muted-foreground text-lg leading-relaxed text-pretty">Patients use the CareFlow app — there is no patient web portal. Book rheumatology and orthopaedics appointments, order medicines, view prescriptions, X-ray and lab reports, join live lectures on arthritis and joint health, follow your physio exercises, and raise queries with clinic staff, all from your phone in English or Hindi.</p>
             <div className="space-y-5">
               <div className="flex items-start gap-4">
                 <div className="w-7 h-7 rounded-full bg-accent flex items-center justify-center text-primary mt-1 shrink-0 shadow-sm"><Icon icon="lucide:check" className="text-sm" /></div>
                 <div>
                   <h4 className="font-heading font-bold text-foreground text-base">Appointments, Medicines &amp; Prescriptions</h4>
-                  <p className="font-sans text-sm text-muted-foreground mt-0.5">Book and reschedule visits, order medicines with prescription upload, and keep your prescriptions and vaccination record in one place.</p>
+                  <p className="font-sans text-sm text-muted-foreground mt-0.5">Book and reschedule visits, order medicines with prescription upload, and keep your prescriptions, X-ray and lab reports in one place.</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
                 <div className="w-7 h-7 rounded-full bg-accent flex items-center justify-center text-primary mt-1 shrink-0 shadow-sm"><Icon icon="lucide:check" className="text-sm" /></div>
                 <div>
-                  <h4 className="font-heading font-bold text-foreground text-base">Live Lectures, Daily Activity &amp; Staff Queries</h4>
-                  <p className="font-sans text-sm text-muted-foreground mt-0.5">Join live lectures, track daily activity and health tips, and message clinic staff directly when you need help.</p>
+                  <h4 className="font-heading font-bold text-foreground text-base">Physio Exercises, Lectures &amp; Staff Queries</h4>
+                  <p className="font-sans text-sm text-muted-foreground mt-0.5">Join live lectures on joint health, follow your daily rehab exercises and activity goals, and message clinic staff directly when you need help.</p>
                 </div>
               </div>
             </div>
@@ -126,8 +126,8 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
       <section className="py-12 sm:py-20 bg-primary text-primary-foreground relative overflow-hidden">
         <div className="absolute inset-0 bg-[linear-gradient(135deg,_var(--tw-gradient-stops))] from-primary via-primary to-secondary opacity-90 pointer-events-none"></div>
         <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center flex flex-col gap-6 items-center relative z-10">
-          <h2 className="web-h2 font-heading font-extrabold leading-tight tracking-tight">Ready to Experience CareFlow?</h2>
-          <p className="font-sans text-primary-foreground/90 text-lg lg:text-xl max-w-2xl text-pretty">Join thousands of patients taking control of their clinical journey. Book a physical or virtual appointment today.</p>
+          <h2 className="web-h2 font-heading font-extrabold leading-tight tracking-tight">Ready to Move Without Pain?</h2>
+          <p className="font-sans text-primary-foreground/90 text-lg lg:text-xl max-w-2xl text-pretty">Joint pain, morning stiffness, a sports injury or a troublesome back — book an in-person or virtual appointment with our specialists today.</p>
           <div className="flex flex-col sm:flex-row gap-4 mt-4"><button className="px-8 py-4 rounded-xl bg-card text-card-foreground font-sans font-bold shadow-xl hover:bg-muted hover:scale-[1.01] transition-all" data-uxm-link="Web Public Contact &amp; Support" onClick={() => onNavigate('web-contact')}>Book Appointment Now</button><button className="px-8 py-4 rounded-xl border border-primary-foreground/30 font-sans font-bold text-primary-foreground hover:bg-primary-foreground/10 hover:scale-[1.01] transition-all" data-uxm-link="Web Public Pricing &amp; Insurance" onClick={() => onNavigate('web-pricing')}>View Pricing &amp; Plans</button></div>
         </div>
       </section>
@@ -139,7 +139,7 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
               <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center shadow-md"><Icon icon="lucide:activity" className="text-primary-foreground text-xl" /></div>
               <span className="font-heading font-bold text-xl text-white">CareFlow</span>
             </div>
-            <p className="text-sm font-sans text-muted-foreground text-pretty leading-relaxed">Comprehensive healthcare platform simplifying patient care, scheduling, and digital health records.</p>
+            <p className="text-sm font-sans text-muted-foreground text-pretty leading-relaxed">CareFlow Rheumatology &amp; Orthopaedics Centre — specialist care for joints, bones, spine and movement.</p>
             <GetAppButtons dark />
           </div>
           <div>
@@ -161,13 +161,13 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
           </div>
           <div>
             <h4 className="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wider">Contact &amp; Emergency</h4>
-            <p className="text-sm font-sans text-muted-foreground mb-3 leading-relaxed">CareFlow Clinic, MG Road<br />Bengaluru, Karnataka 560001</p>
+            <p className="text-sm font-sans text-muted-foreground mb-3 leading-relaxed">CareFlow Rheumatology &amp; Orthopaedics Centre, MG Road<br />Bengaluru, Karnataka 560001</p>
             <p className="text-sm font-sans text-muted-foreground font-bold text-white">Emergency Hotline: 108</p>
           </div>
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 border-t border-muted/20 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
           <p>© 2025 CareFlow Inc. All rights reserved.</p>
-          <p className="text-center sm:text-right text-pretty">Disclaimer: CareFlow does not provide direct medical advice. Always consult with a licensed physician in an emergency.</p>
+          <p className="text-center sm:text-right text-pretty">Disclaimer: CareFlow does not provide direct medical advice online. In an emergency, call 108 or consult a licensed doctor in person.</p>
         </div>
       </footer>
     </div>

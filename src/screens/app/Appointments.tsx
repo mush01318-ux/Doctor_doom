@@ -223,8 +223,8 @@ export default function Appointments({ onNavigate, toast }: { onNavigate: (s: st
     <div className="bg-gradient-to-r from-primary to-secondary text-primary-foreground p-4 rounded-xl shadow-md relative overflow-hidden flex items-center justify-between">
       <div className="absolute right-0 bottom-0 w-24 h-24 bg-card/10 rounded-full translate-x-6 translate-y-6"></div>
       <div className="relative z-10 space-y-1">
-        <h4 className="font-heading font-bold text-sm text-white">Need a checkup?</h4>
-        <p className="text-[11px] text-white/80">Schedule a new consultation with our specialists</p>
+        <h4 className="font-heading font-bold text-sm text-white">Joint pain or stiffness?</h4>
+        <p className="text-[11px] text-white/80">Schedule a consultation with our rheumatologist, orthopaedic surgeon or physiotherapist</p>
       </div>
       <label htmlFor="tab-book-new" data-guide="appt-new" className="relative z-10 bg-card text-primary hover:bg-slate-50 text-xs font-bold py-2 px-3.5 rounded-lg flex items-center gap-1 shadow-sm cursor-pointer transition-all active:scale-95 shrink-0">
         <Icon icon="lucide:plus" className="text-xs" />
@@ -262,7 +262,7 @@ export default function Appointments({ onNavigate, toast }: { onNavigate: (s: st
             </div>
             <div>
               <h5 className="font-heading font-bold text-xs text-foreground">Dr. Sarah Jenkins</h5>
-              <p className="text-[11px] text-muted-foreground mt-0.5">Cardiology Clinic • Cardiology Dept</p>
+              <p className="text-[11px] text-muted-foreground mt-0.5">Rheumatology Clinic • Rheumatologist</p>
             </div>
           </div>
           <div className="flex items-center gap-4 py-2 border-t border-b border-muted text-xs text-foreground">
@@ -297,7 +297,7 @@ export default function Appointments({ onNavigate, toast }: { onNavigate: (s: st
             </div>
             <div>
               <h5 className="font-heading font-bold text-xs text-foreground">Dr. Marcus Vance</h5>
-              <p className="text-[11px] text-muted-foreground mt-0.5">Pediatrics Clinic • General Checkup</p>
+              <p className="text-[11px] text-muted-foreground mt-0.5">Orthopaedics Clinic • Orthopaedic Surgeon</p>
             </div>
           </div>
           <div className="flex items-center gap-4 py-2 border-t border-b border-muted text-xs text-foreground">
@@ -331,7 +331,7 @@ export default function Appointments({ onNavigate, toast }: { onNavigate: (s: st
             </div>
             <div>
               <h5 className="font-heading font-bold text-xs text-foreground">Dr. Sarah Jenkins</h5>
-              <p className="text-[11px] text-muted-foreground mt-0.5">Cardiology Clinic • Consultation</p>
+              <p className="text-[11px] text-muted-foreground mt-0.5">Rheumatology Clinic • Arthritis Follow-up</p>
             </div>
           </div>
           <div className="flex items-center gap-4 py-2 border-t border-b border-muted text-xs text-foreground">
@@ -368,7 +368,7 @@ export default function Appointments({ onNavigate, toast }: { onNavigate: (s: st
             </div>
             <div>
               <h5 className="font-heading font-bold text-xs text-slate-500">Dr. Marcus Vance</h5>
-              <p className="text-[11px] text-muted-foreground mt-0.5">Pediatrics Clinic • General Checkup</p>
+              <p className="text-[11px] text-muted-foreground mt-0.5">Physiotherapy Clinic • Knee Rehab Review</p>
             </div>
           </div>
           <div className="flex items-center gap-4 py-2 border-t border-b border-muted text-xs text-muted-foreground">
@@ -401,9 +401,9 @@ export default function Appointments({ onNavigate, toast }: { onNavigate: (s: st
         <div className="flex-1">
           <div className="flex items-center justify-between">
             <h5 className="font-heading font-bold text-xs text-foreground">Dr. Sarah Jenkins</h5>
-            <span className="bg-accent text-accent-foreground text-[9px] font-bold px-2 py-0.5 rounded-full">Cardiology</span>
+            <span className="bg-accent text-accent-foreground text-[9px] font-bold px-2 py-0.5 rounded-full">Rheumatologist</span>
           </div>
-          <p className="text-[11px] text-muted-foreground mt-0.5">MD, FACC · 12 Years Experience</p>
+          <p className="text-[11px] text-muted-foreground mt-0.5">MD, DM (Rheumatology) · 12 Years Experience</p>
           <div className="flex items-center gap-1 mt-1 text-[11px] text-amber-500">
             <Icon icon="lucide:star" className="fill-amber-500" />
             <span className="font-semibold">4.9</span>
@@ -497,9 +497,9 @@ export default function Appointments({ onNavigate, toast }: { onNavigate: (s: st
         <div>
           <label className="block text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">Reason for Visit</label>
           <select className="w-full bg-muted text-xs px-3 py-2 rounded-lg border border-transparent focus:border-primary focus:bg-card focus:outline-none transition-all">
-            <option>Routine Cardiovascular Checkup</option>
-            <option>Chest Pain / Discomfort Evaluation</option>
-            <option>Prescription Renewal</option>
+            <option>Routine Joint &amp; Bone Checkup</option>
+            <option>Joint Pain / Morning Stiffness Evaluation</option>
+            <option>Physiotherapy / Rehab Review</option>
             <option>Follow-up Consultation</option>
           </select>
         </div>

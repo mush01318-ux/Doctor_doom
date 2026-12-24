@@ -274,7 +274,7 @@ export default function CourseCurator({ onNavigate, toast }: { onNavigate: (s: s
       <div className="flex-1">
         <h3 className="text-xs font-bold text-foreground leading-tight">Medication Adherence</h3>
         <p className="text-[11px] text-foreground mt-0.5 leading-relaxed">
-          Your current adherence rate is <span className="text-foreground font-bold">94%</span> this week. Keep up the great work!
+          Your joint-medicine adherence rate is <span className="text-foreground font-bold">94%</span> this week. Keep up the great work!
         </p>
         {/* Simple progress bar */}
         <div className="w-full bg-muted h-1.5 rounded-full mt-2 overflow-hidden">
@@ -301,10 +301,10 @@ export default function CourseCurator({ onNavigate, toast }: { onNavigate: (s: s
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-foreground">Amoxicillin 500mg</span>
+                <span className="text-xs font-bold text-foreground">Methotrexate 15mg</span>
                 <span className="bg-tertiary/10 text-tertiary-foreground text-[9px] font-bold px-1.5 py-0.5 rounded">Taken</span>
               </div>
-              <p className="text-[11px] text-muted-foreground mt-0.5">1 Capsule • Take 1 hour after breakfast</p>
+              <p className="text-[11px] text-muted-foreground mt-0.5">1 Tablet • Once weekly, after breakfast</p>
               <div className="flex items-center gap-3 mt-2 text-[10px] text-muted-foreground font-medium">
                 <span className="flex items-center gap-1">
                   <Icon icon="lucide:clock" className="text-xs" />
@@ -332,10 +332,10 @@ export default function CourseCurator({ onNavigate, toast }: { onNavigate: (s: s
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-foreground">Albuterol Inhaler</span>
+                  <span className="text-xs font-bold text-foreground">Calcium + Vitamin D3</span>
                   <span className="bg-accent text-accent-foreground text-[9px] font-bold px-1.5 py-0.5 rounded">Due Now</span>
                 </div>
-                <p className="text-[11px] text-muted-foreground mt-0.5">2 Puffs • Every 4-6 hours as needed</p>
+                <p className="text-[11px] text-muted-foreground mt-0.5">1 Tablet • Daily after breakfast</p>
                 <div className="flex items-center gap-3 mt-2 text-[10px] text-muted-foreground font-medium">
                   <span className="flex items-center gap-1 text-primary-text font-bold">
                     <Icon icon="lucide:clock" className="text-xs" />

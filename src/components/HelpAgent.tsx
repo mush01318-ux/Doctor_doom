@@ -54,7 +54,7 @@ export default function HelpAgent({ toast, onNavigate }: { toast: (m: string) =>
               <span className="w-11 h-11 rounded-full bg-primary text-primary-foreground flex items-center justify-center shrink-0"><Icon icon="lucide:headset" className="text-xl" /></span>
               <div>
                 <p className="font-heading font-bold text-foreground">Can I help you?</p>
-                <p className="text-xs text-muted-foreground">Message clinic staff — we reply soon.</p>
+                <p className="text-xs text-muted-foreground">Ask about joint pain, appointments or rehab — we reply soon.</p>
               </div>
             </div>
             <button aria-label="Close" onClick={() => setOpen(false)} className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-foreground hover:bg-muted cursor-pointer shrink-0"><Icon icon="lucide:x" className="text-base" /></button>

@@ -231,8 +231,8 @@ export default function Prescriptions({ onNavigate, toast }: { onNavigate: (s: s
     <div className="bg-card border border-border rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow">
       <div className="flex justify-between items-start">
         <div>
-          <h3 className="text-sm font-bold text-foreground">Amoxicillin 500mg</h3>
-          <p className="text-xs text-muted-foreground mt-0.5">Antibiotic • Oral Capsule</p>
+          <h3 className="text-sm font-bold text-foreground">Methotrexate 15mg</h3>
+          <p className="text-xs text-muted-foreground mt-0.5">DMARD • Oral Tablet</p>
         </div>
         <span className="bg-secondary/10 text-secondary-foreground text-[10px] font-bold px-2 py-0.5 rounded-full">Active</span>
       </div>
@@ -240,7 +240,7 @@ export default function Prescriptions({ onNavigate, toast }: { onNavigate: (s: s
       <div className="mt-3 space-y-1.5 text-[11px] text-muted-foreground">
         <div className="flex items-center gap-1.5">
           <Icon icon="lucide:clock" className="text-xs text-secondary" />
-          <span>1 capsule 3x daily for 10 days</span>
+          <span>1 tablet once weekly, with folic acid as advised</span>
         </div>
         <div className="flex items-center gap-1.5">
           <Icon icon="lucide:user" className="text-xs text-muted-foreground" />
@@ -267,8 +267,8 @@ export default function Prescriptions({ onNavigate, toast }: { onNavigate: (s: s
     <div className="bg-card border border-border rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow">
       <div className="flex justify-between items-start">
         <div>
-          <h3 className="text-sm font-bold text-foreground">Albuterol Inhaler</h3>
-          <p className="text-xs text-muted-foreground mt-0.5">Bronchodilator • 90mcg Inhaler</p>
+          <h3 className="text-sm font-bold text-foreground">Calcium + Vitamin D3</h3>
+          <p className="text-xs text-muted-foreground mt-0.5">Bone Health • Oral Tablet</p>
         </div>
         <span className="bg-secondary/10 text-secondary-foreground text-[10px] font-bold px-2 py-0.5 rounded-full">Active</span>
       </div>
@@ -276,7 +276,7 @@ export default function Prescriptions({ onNavigate, toast }: { onNavigate: (s: s
       <div className="mt-3 space-y-1.5 text-[11px] text-muted-foreground">
         <div className="flex items-center gap-1.5">
           <Icon icon="lucide:clock" className="text-xs text-secondary" />
-          <span>2 puffs every 4-6 hours as needed</span>
+          <span>1 tablet daily after breakfast</span>
         </div>
         <div className="flex items-center gap-1.5">
           <Icon icon="lucide:user" className="text-xs text-muted-foreground" />
@@ -312,7 +312,7 @@ export default function Prescriptions({ onNavigate, toast }: { onNavigate: (s: s
       <div className="mt-3 space-y-1.5 text-[11px] text-muted-foreground">
         <div className="flex items-center gap-1.5">
           <Icon icon="lucide:clock" className="text-xs text-muted-foreground" />
-          <span>2 tablets daily with food for 5 days</span>
+          <span>2 tablets daily with food for 5 days, then taper as advised</span>
         </div>
         <div className="flex items-center gap-1.5">
           <Icon icon="lucide:user" className="text-xs text-muted-foreground" />

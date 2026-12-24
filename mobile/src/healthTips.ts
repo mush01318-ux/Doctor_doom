@@ -10,135 +10,135 @@ export type HealthTip = {
 
 export const HEALTH_TIPS: HealthTip[] = [
   {
-    title: { EN: 'Stay Hydrated!', HI: 'हाइड्रेटेड रहें!' },
+    title: { EN: 'Keep Joints Moving Daily', HI: 'जोड़ों को रोज़ गतिशील रखें' },
     body: {
-      EN: 'Drinking 8-10 glasses of water daily boosts cognitive function, improves skin health, and speeds up clinical recovery.',
-      HI: 'रोज़ 8-10 गिलास पानी पीने से दिमाग़ तेज़ रहता है, त्वचा स्वस्थ रहती है और शरीर जल्दी ठीक होता है।',
+      EN: 'Gentle daily movement eases arthritis stiffness. Short, frequent walks beat one long effort — motion is lotion for your joints.',
+      HI: 'हल्की दैनिक गति गठिया की अकड़न कम करती है। छोटी, बार-बार की सैर एक लंबे प्रयास से बेहतर है — गति जोड़ों के लिए औषधि है।',
     },
     guide: {
-      EN: 'Keep a bottle at your desk, drink a glass before each meal, and check urine colour — pale yellow means you are on track.',
-      HI: 'अपनी मेज़ पर पानी की बोतल रखें, हर भोजन से पहले एक गिलास पानी पिएँ, और पेशाब का रंग देखें — हल्का पीला मतलब आप सही रास्ते पर हैं।',
+      EN: 'Start with 5-10 minutes, warm up stiff joints with a warm shower or heat pack, and pace yourself on flare days instead of stopping completely.',
+      HI: '5-10 मिनट से शुरू करें, अकड़े जोड़ों को गर्म स्नान या हीट पैक से गर्म करें, और भड़कने वाले दिनों में पूरी तरह रुकने के बजाय धीरे-धीरे चलें।',
     },
   },
   {
-    title: { EN: 'Walk 30 Minutes a Day', HI: 'रोज़ 30 मिनट टहलें' },
+    title: { EN: 'Walk for Strong Bones', HI: 'मज़बूत हड्डियों के लिए टहलें' },
     body: {
-      EN: 'A brisk 30-minute walk most days strengthens your heart, lifts mood, and helps control blood sugar and weight.',
-      HI: 'अधिकांश दिनों में 30 मिनट की तेज़ सैर हृदय को मज़बूत करती है, मन अच्छा रखती है और ब्लड शुगर व वज़न नियंत्रित करने में मदद करती है।',
+      EN: 'Weight-bearing exercise like brisk walking helps maintain bone density and strengthens the muscles that protect your knees and hips.',
+      HI: 'तेज़ सैर जैसा भार-वहन व्यायाम हड्डियों का घनत्व बनाए रखने और घुटनों व कूल्हों की रक्षा करने वाली मांसपेशियों को मज़बूत करने में मदद करता है।',
     },
     guide: {
-      EN: 'Short on time? Three 10-minute walks after meals add up the same way — and a post-meal walk blunts the blood-sugar rise.',
-      HI: 'समय कम है? भोजन के बाद की तीन 10-मिनट की सैर भी उतनी ही फ़ायदेमंद है — और खाने के बाद टहलने से ब्लड शुगर का बढ़ना कम होता है।',
+      EN: 'Aim for 30 minutes most days in supportive footwear. Short on time? Three 10-minute walks after meals add up the same way.',
+      HI: 'सहायक जूतों में अधिकांश दिनों में 30 मिनट का लक्ष्य रखें। समय कम है? भोजन के बाद की तीन 10-मिनट की सैर भी उतनी ही फ़ायदेमंद है।',
     },
   },
   {
-    title: { EN: 'Sleep 7-8 Hours', HI: '7-8 घंटे सोएँ' },
+    title: { EN: 'Sleep Well, Hurt Less', HI: 'अच्छी नींद, कम दर्द' },
     body: {
-      EN: 'Regular, enough sleep repairs the body, sharpens memory, and lowers the risk of heart disease and diabetes.',
-      HI: 'नियमित और पर्याप्त नींद शरीर की मरम्मत करती है, याददाश्त तेज़ करती है और हृदय रोग व मधुमेह का ख़तरा घटाती है।',
+      EN: 'Regular, enough sleep lowers pain sensitivity and morning stiffness, and helps inflamed joints recover overnight.',
+      HI: 'नियमित और पर्याप्त नींद दर्द की संवेदनशीलता और सुबह की अकड़न कम करती है, और सूजे जोड़ों को रात भर ठीक होने में मदद करती है।',
     },
     guide: {
-      EN: 'Keep a fixed wake-up time, dim screens an hour before bed, and avoid heavy meals and caffeine late in the evening.',
-      HI: 'उठने का समय निश्चित रखें, सोने से एक घंटा पहले स्क्रीन की रोशनी कम करें, और देर शाम भारी भोजन व कैफ़ीन से बचें।',
+      EN: 'Keep a fixed wake-up time, support painful knees or shoulders with a pillow, and dim screens an hour before bed.',
+      HI: 'उठने का समय निश्चित रखें, दर्द वाले घुटनों या कंधों के नीचे तकिया रखें, और सोने से एक घंटा पहले स्क्रीन की रोशनी कम करें।',
     },
   },
   {
-    title: { EN: 'Fill Half Your Plate with Vegetables', HI: 'अपनी थाली आधी सब्ज़ियों से भरें' },
+    title: { EN: 'Eat for Bone Strength', HI: 'हड्डियों की मज़बूती के लिए खाएँ' },
     body: {
-      EN: 'Aim for half vegetables and fruit, a quarter protein, and a quarter whole grains at main meals for steady energy.',
-      HI: 'मुख्य भोजन में आधी थाली सब्ज़ी-फल, एक-चौथाई प्रोटीन और एक-चौथाई साबुत अनाज रखें — इससे ऊर्जा स्थिर रहती है।',
+      EN: 'Calcium, protein and vitamin D build bone. Include ragi, curd, dal, leafy greens and sunlight in your daily routine.',
+      HI: 'कैल्शियम, प्रोटीन और विटामिन D हड्डियाँ बनाते हैं। अपनी दिनचर्या में रागी, दही, दाल, हरी पत्तेदार सब्ज़ियाँ और धूप शामिल करें।',
     },
     guide: {
-      EN: 'Add one extra vegetable to lunch and dinner, choose dal, eggs, fish or curd for protein, and prefer brown rice or whole-wheat roti.',
-      HI: 'दोपहर और रात के खाने में एक अतिरिक्त सब्ज़ी जोड़ें, प्रोटीन के लिए दाल, अंडा, मछली या दही चुनें, और ब्राउन राइस या गेहूँ की रोटी को प्राथमिकता दें।',
+      EN: 'Add one calcium-rich food to each meal, choose dal, eggs, fish or curd for protein, and ask the clinic if you need a vitamin D supplement.',
+      HI: 'हर भोजन में एक कैल्शियम-समृद्ध खाद्य पदार्थ जोड़ें, प्रोटीन के लिए दाल, अंडा, मछली या दही चुनें, और क्लिनिक से पूछें कि क्या आपको विटामिन D सप्लीमेंट चाहिए।',
     },
   },
   {
-    title: { EN: 'Wash Hands, Stop Infections', HI: 'हाथ धोएँ, संक्रमण रोकें' },
+    title: { EN: 'Prevent Infections on DMARDs', HI: 'DMARD पर संक्रमण से बचें' },
     body: {
-      EN: 'Washing hands with soap for 20 seconds before eating and after returning home prevents most stomach and flu infections.',
-      HI: 'खाने से पहले और घर लौटने पर 20 सेकंड साबुन से हाथ धोने से पेट और फ़्लू के अधिकांश संक्रमण रुक जाते हैं।',
+      EN: 'Medicines like methotrexate lower immunity. Washing hands with soap for 20 seconds before eating prevents most infections.',
+      HI: 'मेथोट्रेक्सेट जैसी दवाएँ रोग प्रतिरोधक क्षमता घटाती हैं। खाने से पहले 20 सेकंड साबुन से हाथ धोने से अधिकांश संक्रमण रुक जाते हैं।',
     },
     guide: {
-      EN: 'Scrub palms, backs, between fingers and under nails. No soap nearby? A 60% alcohol sanitiser works until you can wash.',
-      HI: 'हथेलियाँ, हाथों के पीछे का हिस्सा, उँगलियों के बीच और नाख़ूनों के नीचे रगड़ें। साबुन न हो तो 60% अल्कोहल सैनिटाइज़र तब तक काम करेगा जब तक आप हाथ न धो लें।',
+      EN: 'Scrub palms, backs, between fingers and under nails. Tell the clinic early about fever, cough or wounds that do not heal.',
+      HI: 'हथेलियाँ, हाथों के पीछे का हिस्सा, उँगलियों के बीच और नाख़ूनों के नीचे रगड़ें। बुखार, खाँसी या न भरने वाले घाव की जानकारी क्लिनिक को जल्द दें।',
     },
   },
   {
-    title: { EN: 'Rest Your Eyes: 20-20-20', HI: 'आँखों को आराम दें: 20-20-20' },
+    title: { EN: 'Mind Your Posture & Spine', HI: 'अपनी मुद्रा और रीढ़ का ध्यान रखें' },
     body: {
-      EN: 'Every 20 minutes of screen time, look at something 20 feet away for 20 seconds to ease eye strain and headaches.',
-      HI: 'स्क्रीन पर हर 20 मिनट बाद, 20 फ़ीट दूर किसी चीज़ को 20 सेकंड देखें — इससे आँखों का तनाव और सिरदर्द कम होता है।',
+      EN: 'Slouching strains your neck and back. Sit tall, keep screens at eye level, and stand up every 30 minutes.',
+      HI: 'झुककर बैठने से गर्दन और पीठ पर तनाव पड़ता है। सीधे बैठें, स्क्रीन आँखों के स्तर पर रखें, और हर 30 मिनट में खड़े हों।',
     },
     guide: {
-      EN: 'Also blink often, keep the screen an arm’s length away and slightly below eye level, and match screen brightness to the room.',
-      HI: 'साथ ही बार-बार पलकें झपकाएँ, स्क्रीन को बाज़ू की दूरी पर और आँखों से थोड़ा नीचे रखें, और स्क्रीन की चमक कमरे की रोशनी के बराबर रखें।',
+      EN: 'Keep feet flat, support your lower back with a small cushion, and lift by bending your knees — never by twisting your spine.',
+      HI: 'पैर ज़मीन पर रखें, पीठ के निचले हिस्से को छोटे कुशन से सहारा दें, और घुटने मोड़कर उठाएँ — रीढ़ को कभी मरोड़कर नहीं।',
     },
   },
   {
-    title: { EN: 'Take Medicines on Schedule', HI: 'दवाएँ समय पर लें' },
+    title: { EN: 'Take DMARDs on Schedule', HI: 'DMARD समय पर लें' },
     body: {
-      EN: 'Taking prescribed medicines at the same time daily keeps levels steady — set a reminder and never stop suddenly without asking your doctor.',
-      HI: 'निर्धारित दवाएँ रोज़ एक ही समय पर लेने से उनका असर स्थिर रहता है — रिमाइंडर लगाएँ और डॉक्टर से पूछे बिना अचानक बंद न करें।',
+      EN: 'Disease-modifying medicines work only when taken regularly — methotrexate is once a week, never daily. Set a reminder and never stop suddenly without asking your doctor.',
+      HI: 'रोग-परिवर्तनकारी दवाएँ तभी काम करती हैं जब नियमित ली जाएँ — मेथोट्रेक्सेट हफ़्ते में एक बार है, रोज़ कभी नहीं। रिमाइंडर लगाएँ और डॉक्टर से पूछे बिना अचानक बंद न करें।',
     },
     guide: {
-      EN: 'Use the Course Curator reminders in this app, keep a simple pill organiser, and tell your clinic about any side effects instead of skipping doses.',
-      HI: 'इस ऐप के कोर्स क्यूरेटर रिमाइंडर का उपयोग करें, एक सरल पिल ऑर्गनाइज़र रखें, और खुराक छोड़ने के बजाय किसी भी दुष्प्रभाव की जानकारी अपने क्लिनिक को दें।',
+      EN: 'Use the Course Curator reminders in this app, take folic acid as prescribed, attend blood tests, and tell your clinic about side effects instead of skipping doses.',
+      HI: 'इस ऐप के कोर्स क्यूरेटर रिमाइंडर का उपयोग करें, निर्धारित फ़ोलिक एसिड लें, रक्त परीक्षण कराएँ, और खुराक छोड़ने के बजाय दुष्प्रभावों की जानकारी क्लिनिक को दें।',
     },
   },
   {
-    title: { EN: 'Check Blood Pressure Regularly', HI: 'ब्लड प्रेशर नियमित जाँचें' },
+    title: { EN: 'Track Morning Stiffness', HI: 'सुबह की अकड़न पर नज़र रखें' },
     body: {
-      EN: 'High blood pressure usually has no symptoms. Regular checks catch it early, when lifestyle changes work best.',
-      HI: 'उच्च रक्तचाप में आमतौर पर कोई लक्षण नहीं होते। नियमित जाँच से यह जल्दी पकड़ में आता है, जब जीवनशैली के बदलाव सबसे असरदार होते हैं।',
+      EN: 'How long morning stiffness lasts tells your rheumatologist how active your arthritis is. Note it down before each visit.',
+      HI: 'सुबह की अकड़न कितनी देर रहती है, इससे आपके रुमेटोलॉजिस्ट को पता चलता है कि गठिया कितना सक्रिय है। हर विज़िट से पहले इसे नोट करें।',
     },
     guide: {
-      EN: 'Sit quietly for 5 minutes before measuring, keep feet flat and arm supported, and note readings to show your doctor at the next visit.',
-      HI: 'नापने से पहले 5 मिनट शांति से बैठें, पैर ज़मीन पर और बाज़ू सहारे पर रखें, और रीडिंग नोट करके अगली विज़िट पर डॉक्टर को दिखाएँ।',
+      EN: 'Time how long until joints loosen up, note swollen or tender joints, and bring the record to your next appointment.',
+      HI: 'जोड़ों के खुलने में लगने वाला समय नोट करें, सूजे या दर्द वाले जोड़ दर्ज करें, और यह रिकॉर्ड अगली अपॉइंटमेंट पर लाएँ।',
     },
   },
   {
-    title: { EN: 'Cut Salt and Sugar, Gently', HI: 'नमक और चीनी धीरे-धीरे कम करें' },
+    title: { EN: 'Healthy Weight, Happier Knees', HI: 'स्वस्थ वज़न, खुश घुटने' },
     body: {
-      EN: 'Less added salt protects blood pressure; less added sugar protects teeth, weight and blood sugar. Small swaps beat crash diets.',
-      HI: 'कम नमक रक्तचाप की रक्षा करता है; कम चीनी दाँतों, वज़न और ब्लड शुगर की। छोटे बदलाव क्रैश डाइट से बेहतर होते हैं।',
+      EN: 'Every extra kilo adds several kilos of load on your knees. Small, steady weight loss eases knee osteoarthritis pain.',
+      HI: 'हर अतिरिक्त किलो घुटनों पर कई किलो का भार बढ़ाता है। धीरे-धीरे वज़न कम करने से घुटने के ऑस्टियोआर्थराइटिस का दर्द कम होता है।',
     },
     guide: {
-      EN: 'Taste before adding salt, flavour with lemon and spices, and swap one sweet drink a day for water or unsweetened tea.',
-      HI: 'नमक डालने से पहले चखें, नींबू और मसालों से स्वाद बढ़ाएँ, और रोज़ एक मीठे पेय की जगह पानी या बिना चीनी की चाय लें।',
+      EN: 'Swap one sweet drink a day for water, fill half your plate with vegetables, and pair diet changes with low-impact exercise like cycling or swimming.',
+      HI: 'रोज़ एक मीठे पेय की जगह पानी लें, आधी थाली सब्ज़ियों से भरें, और आहार बदलाव के साथ साइकिलिंग या तैराकी जैसा कम-प्रभाव व्यायाम करें।',
     },
   },
   {
-    title: { EN: 'Breathe Slowly to De-Stress', HI: 'तनाव कम करने के लिए धीरे साँस लें' },
+    title: { EN: 'Stretch & Breathe Slowly', HI: 'स्ट्रेच करें और धीरे साँस लें' },
     body: {
-      EN: 'Two minutes of slow breathing — in for 4 counts, out for 6 — calms heart rate and eases tension anywhere, anytime.',
-      HI: 'दो मिनट धीमी साँस — 4 गिनती में अंदर, 6 में बाहर — दिल की धड़कन शांत करती है और कहीं भी, कभी भी तनाव घटाती है।',
+      EN: 'Gentle stretching keeps joints flexible, and two minutes of slow breathing — in for 4 counts, out for 6 — eases pain-related tension.',
+      HI: 'हल्का स्ट्रेचिंग जोड़ों को लचीला रखता है, और दो मिनट धीमी साँस — 4 गिनती में अंदर, 6 में बाहर — दर्द से जुड़ा तनाव घटाती है।',
     },
     guide: {
-      EN: 'Sit comfortably, drop your shoulders, and breathe through the nose. If stress or low mood persists for weeks, raise a query with the clinic.',
-      HI: 'आराम से बैठें, कंधे ढीले छोड़ें और नाक से साँस लें। यदि तनाव या उदासी हफ़्तों तक बनी रहे, तो क्लिनिक से प्रश्न पूछें।',
+      EN: 'Stretch warm muscles only, never force a swollen joint, and sit comfortably with shoulders dropped while breathing through the nose.',
+      HI: 'केवल गर्म मांसपेशियों को स्ट्रेच करें, सूजे जोड़ को कभी ज़बरदस्ती न मोड़ें, और कंधे ढीले छोड़कर आराम से बैठकर नाक से साँस लें।',
     },
   },
   {
     title: { EN: 'Protect Teeth and Gums', HI: 'दाँतों और मसूड़ों की रक्षा करें' },
     body: {
-      EN: 'Brush twice daily with fluoride toothpaste and clean between teeth once a day — gum disease is linked to heart health too.',
-      HI: 'रोज़ दो बार फ़्लोराइड टूथपेस्ट से ब्रश करें और दिन में एक बार दाँतों के बीच सफ़ाई करें — मसूड़ों की बीमारी हृदय स्वास्थ्य से भी जुड़ी है।',
+      EN: 'Brush twice daily with fluoride toothpaste and clean between teeth once a day — gum disease is linked to rheumatoid arthritis too.',
+      HI: 'रोज़ दो बार फ़्लोराइड टूथपेस्ट से ब्रश करें और दिन में एक बार दाँतों के बीच सफ़ाई करें — मसूड़ों की बीमारी रूमेटॉइड गठिया से भी जुड़ी है।',
     },
     guide: {
-      EN: 'Brush gently for two minutes, spit but do not rinse right after so fluoride keeps working, and replace your brush every 3 months.',
-      HI: 'दो मिनट धीरे-धीरे ब्रश करें, थूकें लेकिन तुरंत कुल्ला न करें ताकि फ़्लोराइड काम करता रहे, और हर 3 महीने में ब्रश बदलें।',
+      EN: 'Brush gently for two minutes, spit but do not rinse right after so fluoride keeps working, and tell your dentist about your arthritis medicines.',
+      HI: 'दो मिनट धीरे-धीरे ब्रश करें, थूकें लेकिन तुरंत कुल्ला न करें ताकि फ़्लोराइड काम करता रहे, और अपने दंत चिकित्सक को गठिया की दवाओं के बारे में बताएँ।',
     },
   },
   {
     title: { EN: 'Stay Up to Date on Vaccines', HI: 'टीकाकरण अद्यतन रखें' },
     body: {
-      EN: 'Vaccines protect you and those around you. Check your vaccination record in Profile and ask the clinic what is due.',
-      HI: 'टीके आपकी और आपके आस-पास के लोगों की रक्षा करते हैं। प्रोफ़ाइल में अपना टीकाकरण रिकॉर्ड देखें और क्लिनिक से पूछें कि क्या देय है।',
+      EN: 'On immunosuppressant medicines, vaccines matter even more. Check your vaccination record in Profile and ask the clinic what is due.',
+      HI: 'प्रतिरक्षा-दमनकारी दवाओं पर टीके और भी महत्वपूर्ण हैं। प्रोफ़ाइल में अपना टीकाकरण रिकॉर्ड देखें और क्लिनिक से पूछें कि क्या देय है।',
     },
     guide: {
-      EN: 'Seasonal flu, tetanus boosters and age-based vaccines are easy to miss — bring your record to your next appointment and confirm.',
-      HI: 'मौसमी फ़्लू, टेटनस बूस्टर और उम्र-आधारित टीके छूटना आसान है — अगली अपॉइंटमेंट पर अपना रिकॉर्ड लाएँ और पुष्टि करें।',
+      EN: 'Seasonal flu, pneumococcal and age-based vaccines are easy to miss — bring your record to your next appointment and confirm before starting a new biologic.',
+      HI: 'मौसमी फ़्लू, न्यूमोकोकल और उम्र-आधारित टीके छूटना आसान है — अगली अपॉइंटमेंट पर अपना रिकॉर्ड लाएँ और नया बायोलॉजिक शुरू करने से पहले पुष्टि करें।',
     },
   },
 ];

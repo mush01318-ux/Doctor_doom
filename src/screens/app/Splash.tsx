@@ -240,10 +240,10 @@ export default function Splash({ onNavigate, toast }: { onNavigate: (s: string) 
 
     {/* Title & Subtitle */}
     <h1 className="text-2xl font-heading font-bold text-foreground mb-3 tracking-tight leading-tight text-balance">
-      Your Trusted Clinical Companion
+      Rheumatology & Orthopaedics Care
     </h1>
     <p className="text-sm text-muted-foreground font-sans leading-relaxed max-w-[280px] text-pretty">
-      Book appointments, order prescriptions, track health metrics, and connect with your clinic seamlessly.
+      Book rheumatology, orthopaedics and physiotherapy appointments, order joint medicines, and track your mobility and rehab progress.
     </p>
   </div>
 

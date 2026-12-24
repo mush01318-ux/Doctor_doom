@@ -206,7 +206,7 @@ export default function Digest({ onNavigate, toast }: { onNavigate: (s: string) 
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-lg font-heading font-bold text-foreground">Daily Activity</h1>
-          <p className="text-xs text-muted-foreground">Your personalized wellness &amp; clinical feed</p>
+          <p className="text-xs text-muted-foreground">Your joint, bone &amp; mobility feed</p>
         </div>
         
       </div>
@@ -218,7 +218,7 @@ export default function Digest({ onNavigate, toast }: { onNavigate: (s: string) 
         <div className="flex items-center justify-between mb-4">
           <div>
             <h2 className="text-sm font-heading font-bold text-foreground">Daily Activity</h2>
-            <p className="text-[11px] text-muted-foreground">Vitals synced 5 mins ago</p>
+            <p className="text-[11px] text-muted-foreground">Mobility synced 5 mins ago</p>
           </div>
           <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
             <Icon icon="lucide:circle-check" className="text-xs" />
@@ -312,9 +312,9 @@ export default function Digest({ onNavigate, toast }: { onNavigate: (s: string) 
         <div className="absolute top-0 right-0 w-32 h-32 bg-card/10 rounded-full -mr-8 -mt-8"></div>
         <div className="relative z-10 space-y-2">
           <div className="inline-block bg-teal-500/30 text-teal-100 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Exclusive Offer</div>
-          <h4 className="text-sm font-heading font-bold text-white leading-tight">Free Virtual Nutrition Consultation</h4>
+          <h4 className="text-sm font-heading font-bold text-white leading-tight">Free Virtual Physiotherapy Assessment</h4>
           <p className="text-[11px] text-teal-100 leading-relaxed">
-            Claim your complimentary 1-on-1 nutrition assessment with our clinical experts this week.
+            Claim your complimentary 1-on-1 physiotherapy assessment for joint pain, stiffness or rehab this week.
           </p>
           <div className="pt-1 flex items-center justify-between">
             <span className="text-xs font-bold bg-card text-teal-800 px-3 py-1.5 rounded-lg shadow-sm">Claim Voucher</span>
@@ -331,8 +331,8 @@ export default function Digest({ onNavigate, toast }: { onNavigate: (s: string) 
       {/* Post 1 */}
       <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm hover:border-primary/40 transition-all">
         <div className="aspect-video w-full relative bg-muted">
-          <img src="https://uxmagic.blob.core.windows.net/public/agent-images/wellness-post-1-1797663224105-kmls3w069kn.png" alt="Wellness physical therapy session" className="w-full h-full object-cover" width="1536" height="1024" />
-          <span className="absolute top-3 left-3 bg-primary text-primary-foreground text-[9px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm">Clinical Insights</span>
+          <img src="https://uxmagic.blob.core.windows.net/public/agent-images/wellness-post-1-1797663224105-kmls3w069kn.png" alt="Physiotherapy session for knee rehabilitation" className="w-full h-full object-cover" width="1536" height="1024" />
+          <span className="absolute top-3 left-3 bg-primary text-primary-foreground text-[9px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm">Joint Health</span>
         </div>
         <div className="p-4 space-y-2">
           <div className="flex items-center gap-2 text-[10px] text-muted-foreground">
@@ -340,9 +340,9 @@ export default function Digest({ onNavigate, toast }: { onNavigate: (s: string) 
             <span>•</span>
             <span>Today</span>
           </div>
-          <h4 className="text-sm font-heading font-bold text-foreground leading-tight">Managing Cardiovascular Health Through Daily Activity</h4>
+          <h4 className="text-sm font-heading font-bold text-foreground leading-tight">Managing Joint Pain Through Daily Activity</h4>
           <p className="text-xs text-muted-foreground leading-relaxed">
-            Regular physical exercise is clinical therapy. Taking at least 8,000 steps a day helps reduce arterial stiffness and stabilizes healthy blood pressure levels.
+            Gentle daily movement is therapy for stiff joints. Walking, cycling and your physio exercises keep cartilage nourished, muscles strong and pain scores lower.
           </p>
           <div className="pt-2 flex items-center justify-between border-t border-muted">
             <button className="text-primary text-[11px] font-bold flex items-center gap-1 hover:underline cursor-pointer">
@@ -365,18 +365,18 @@ export default function Digest({ onNavigate, toast }: { onNavigate: (s: string) 
       {/* Post 2 */}
       <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm hover:border-primary/40 transition-all">
         <div className="aspect-video w-full relative bg-muted">
-          <img src="https://uxmagic.blob.core.windows.net/public/agent-images/promotion-post-2-1797663264890-wruqhcdp9do.png" alt="Healthy salad bowl on kitchen counter" className="w-full h-full object-cover" width="1536" height="1024" />
-          <span className="absolute top-3 left-3 bg-secondary text-secondary-foreground text-[9px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm">Nutrition Tips</span>
+          <img src="https://uxmagic.blob.core.windows.net/public/agent-images/promotion-post-2-1797663264890-wruqhcdp9do.png" alt="Calcium-rich foods for bone health" className="w-full h-full object-cover" width="1536" height="1024" />
+          <span className="absolute top-3 left-3 bg-secondary text-secondary-foreground text-[9px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm">Bone Health Tips</span>
         </div>
         <div className="p-4 space-y-2">
           <div className="flex items-center gap-2 text-[10px] text-muted-foreground">
-            <span className="font-semibold text-foreground">Nutritionist Team</span>
+            <span className="font-semibold text-foreground">Physiotherapy Team</span>
             <span>•</span>
             <span>Yesterday</span>
           </div>
-          <h4 className="text-sm font-heading font-bold text-foreground leading-tight">The Power of Whole Foods: Building Balanced Meals</h4>
+          <h4 className="text-sm font-heading font-bold text-foreground leading-tight">Calcium, Vitamin D and Strong Bones</h4>
           <p className="text-xs text-muted-foreground leading-relaxed">
-            A balanced meal is essential for sustainable metabolic recovery. Learn how to incorporate essential fatty acids, clean proteins, and complex carbohydrates into your daily diet easily.
+            Strong bones need calcium, protein and vitamin D. Learn simple Indian meals — ragi, leafy greens, curd and pulses — that support bone density and joint recovery.
           </p>
           <div className="pt-2 flex items-center justify-between border-t border-muted">
             <button className="text-primary text-[11px] font-bold flex items-center gap-1 hover:underline cursor-pointer">

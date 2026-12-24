@@ -6,10 +6,10 @@ import { Icon } from '@iconify/react';
 // as inline SVG via Iconify — no external images. Demo join/remind only;
 // streaming connects with the backend later.
 const LECTURES = [
-  { id: 'live-1', title: 'Managing Hypertension Day to Day', speaker: 'Dr. Sarah Jenkins', when: 'Live now', live: true, detail: 'Cardiology • 45 min • Q&A at the end' },
-  { id: 'up-1', title: 'Asthma Triggers and Inhaler Technique', speaker: 'Dr. Michael Chen', when: 'Today, 5:00 PM', live: false, detail: 'Respiratory • 30 min' },
-  { id: 'up-2', title: 'Nutrition for Diabetes Care', speaker: 'Dr. Emily Ross', when: 'Tomorrow, 11:00 AM', live: false, detail: 'Nutrition • 40 min' },
-  { id: 'up-3', title: 'Understanding Your Lab Reports', speaker: 'Dr. Alexander Mercer', when: 'Fri, 4:00 PM', live: false, detail: 'General Medicine • 35 min' },
+  { id: 'live-1', title: 'Managing Rheumatoid Arthritis Day to Day', speaker: 'Dr. Sarah Jenkins', when: 'Live now', live: true, detail: 'Rheumatology • 45 min • Q&A at the end' },
+  { id: 'up-1', title: 'Knee Strengthening Exercises at Home', speaker: 'Dr. Emily Ross', when: 'Today, 5:00 PM', live: false, detail: 'Physiotherapy • 30 min' },
+  { id: 'up-2', title: 'Preparing for Knee Replacement Surgery', speaker: 'Dr. Marcus Vance', when: 'Tomorrow, 11:00 AM', live: false, detail: 'Orthopaedics • 40 min' },
+  { id: 'up-3', title: 'Understanding Your X-Ray & Lab Reports', speaker: 'Dr. Alexander Mercer', when: 'Fri, 4:00 PM', live: false, detail: 'Rheumatology & Orthopaedics • 35 min' },
 ];
 
 export default function LiveLecture({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
@@ -28,7 +28,7 @@ export default function LiveLecture({ onNavigate, toast }: { onNavigate: (s: str
           </button>
           <div>
             <h1 className="text-base font-heading font-bold text-foreground">Live Lecture</h1>
-            <p className="text-[10px] text-muted-foreground">Live and upcoming sessions from your clinic team</p>
+            <p className="text-[10px] text-muted-foreground">Live and upcoming sessions on arthritis, joint health and rehab</p>
           </div>
         </div>
 

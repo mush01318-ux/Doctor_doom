@@ -9,14 +9,14 @@ import { tr, useLang } from '../i18n';
 
 type Appt = { id: string; status: string; initials: string; doctor: string; dept: string; date: string; time: string; group: 'Upcoming'|'Completed'|'Cancelled' };
 const INITIAL: Appt[] = [
-  { id: 'APPT-9041', status: 'Confirmed', initials: 'SJ', doctor: 'Dr. Sarah Jenkins', dept: 'Cardiology Clinic • Cardiology Dept', date: 'Today, Oct 12', time: '2:30 PM', group: 'Upcoming' },
-  { id: 'APPT-8104', status: 'Pending', initials: 'MV', doctor: 'Dr. Marcus Vance', dept: 'Pediatrics Clinic • General Checkup', date: 'Oct 18, 2024', time: '10:00 AM', group: 'Upcoming' },
-  { id: 'APPT-7612', status: 'Completed', initials: 'SJ', doctor: 'Dr. Sarah Jenkins', dept: 'Cardiology Clinic • Consultation', date: 'Sep 28, 2024', time: '11:15 AM', group: 'Completed' },
-  { id: 'APPT-6411', status: 'Cancelled', initials: 'MV', doctor: 'Dr. Marcus Vance', dept: 'Pediatrics Clinic • General Checkup', date: 'Sep 14, 2024', time: '03:30 PM', group: 'Cancelled' },
+  { id: 'APPT-9041', status: 'Confirmed', initials: 'SJ', doctor: 'Dr. Sarah Jenkins', dept: 'Rheumatology Clinic • Rheumatology Dept', date: 'Today, Oct 12', time: '2:30 PM', group: 'Upcoming' },
+  { id: 'APPT-8104', status: 'Pending', initials: 'MV', doctor: 'Dr. Marcus Vance', dept: 'Orthopaedics Clinic • Joint Assessment', date: 'Oct 18, 2024', time: '10:00 AM', group: 'Upcoming' },
+  { id: 'APPT-7612', status: 'Completed', initials: 'SJ', doctor: 'Dr. Sarah Jenkins', dept: 'Rheumatology Clinic • DMARD Review', date: 'Sep 28, 2024', time: '11:15 AM', group: 'Completed' },
+  { id: 'APPT-6411', status: 'Cancelled', initials: 'MV', doctor: 'Dr. Marcus Vance', dept: 'Orthopaedics Clinic • Joint Assessment', date: 'Sep 14, 2024', time: '03:30 PM', group: 'Cancelled' },
 ];
 const DAYS = [['Mon','11'],['Tue','12'],['Wed','13'],['Thu','14'],['Fri','15'],['Sat','16']];
 const SLOTS = ['09:00 AM','10:30 AM','11:00 AM','02:00 PM','03:30 PM','04:00 PM'];
-const REASONS = ['Routine Cardiovascular Checkup','Chest Pain / Discomfort Evaluation','Prescription Renewal','Follow-up Consultation'];
+const REASONS = ['Routine Rheumatology Review','Joint Pain / Swelling Evaluation','Prescription Renewal','Follow-up Consultation'];
 
 export default function PatientMobileAppointments({ navigate, guideHighlight }: {
   navigate: Navigate; guideHighlight?: GuideHighlightId;
@@ -34,7 +34,7 @@ export default function PatientMobileAppointments({ navigate, guideHighlight }: 
     if (!slot) { setError('Please choose an available time slot.'); return; }
     if (!name.trim()) { setError('Patient full name is required.'); return; }
     if (phone.replace(/\D/g, '').length < 7) { setError('Enter a valid contact phone number.'); return; }
-    setError(''); setAppts(a => [{ id: 'APPT-' + (9042 + a.length), status: 'Confirmed', initials: 'SJ', doctor: 'Dr. Sarah Jenkins', dept: 'Cardiology Clinic • ' + reason, date: 'Oct ' + day + ', 2024', time: slot, group: 'Upcoming' }, ...a]);
+    setError(''); setAppts(a => [{ id: 'APPT-' + (9042 + a.length), status: 'Confirmed', initials: 'SJ', doctor: 'Dr. Sarah Jenkins', dept: 'Rheumatology Clinic • ' + reason, date: 'Oct ' + day + ', 2024', time: slot, group: 'Upcoming' }, ...a]);
     setMode('list'); setTab('Upcoming'); toast.show(`Appointment confirmed for Oct ${day} at ${slot}.`);
   };
   return <ScrollView style={s.page} contentContainerStyle={s.content}>
@@ -70,8 +70,8 @@ export default function PatientMobileAppointments({ navigate, guideHighlight }: 
     </> : <>
       <Text style={s.h2}>{tr('1. Select Clinician')}</Text>
       <Card><View style={s.row}><Avatar initials="SJ" size={56} /><View style={{ flex: 1 }}>
-        <Text style={[s.body, { fontWeight: '700' }]}>Dr. Sarah Jenkins</Text><Text style={s.muted}>{tr('Cardiology')}</Text>
-        <Text style={s.small}>MD, FACC · 12 Years Experience</Text>
+        <Text style={[s.body, { fontWeight: '700' }]}>Dr. Sarah Jenkins</Text><Text style={s.muted}>{tr('Rheumatology')}</Text>
+        <Text style={s.small}>MD, DM Rheumatology · 15 Years Experience</Text>
         <Text style={s.small}>⭐ 4.9 (240 verified reviews)</Text></View><Ionicons name="checkmark-circle" size={24} color={colors.teal} /></View></Card>
       <Text style={s.h2}>{tr('2. Choose Date & Time')}</Text>
       <Card><Text style={[s.body, { fontWeight: '700' }]}>October 2024</Text>

@@ -237,7 +237,7 @@ export default function Login({ onNavigate, toast }: { onNavigate: (s: string) =
       Patient App Access
     </h2>
     <p className="text-xs text-muted-foreground font-sans leading-relaxed max-w-[260px] text-pretty mb-8">
-      Sign in securely to view your clinical records, schedule appointments, and request prescriptions.
+      Sign in securely to view your joint and bone records, schedule specialist appointments, and request prescriptions.
     </p>
 
     {/* Interactive Login Action Buttons */}

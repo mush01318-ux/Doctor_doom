@@ -55,7 +55,7 @@ export function appendMessage(queries: PatientQuery[], id: string, m: ChatMessag
   return updateQuery(queries, id, { ...patch, messages: [...threadMessages(q), m] });
 }
 
-export const QUERY_CATEGORIES = ['Appointment', 'Medicine Order', 'Prescription', 'Billing', 'Other'];
+export const QUERY_CATEGORIES = ['Appointment', 'Joint Pain & Rehab', 'Medicine Order', 'Prescription', 'Billing', 'Other'];
 
 // New guided chat: staff bot greets and asks for a category first.
 // Guided state lives on the query, so it resumes across app/website.
@@ -64,7 +64,7 @@ export function newGuidedQuery(source: 'app' | 'website', existing: PatientQuery
     id: `Q-${1043 + existing.length}`,
     category: '', subject: '', message: '', status: 'Open', when: 'Just now',
     source, guided: { step: 'category', source },
-    messages: [msg('bot', 'Hello! I am the clinic assistant. What is your query about? Please select a category.')],
+    messages: [msg('bot', 'Hello! I am the clinic assistant. Ask about joint pain, appointments, medicines or rehab — please select a category.')],
   };
 }
 
@@ -79,7 +79,7 @@ export const SEED_QUERIES: PatientQuery[] = [
   {
     id: 'Q-1042', category: 'Medicine Order',
     subject: 'Delivery time for order #CF-8924',
-    message: 'Please confirm the expected delivery time today.',
+    message: 'Please confirm the delivery time for my calcium and vitamin D order today.',
     status: 'Replied', when: 'Yesterday',
     reply: 'Your order is out for delivery and should reach you by 4:00 PM today. Thank you for checking.',
   },

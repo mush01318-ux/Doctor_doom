@@ -18,7 +18,7 @@ export default function SplashScreen({ navigate }: { navigate: Navigate }) {
       <Brand />
       <View style={st.hero}><Ionicons name="medkit" size={110} color={colors.primary} /></View>
       <Text style={st.title}>{tr('Your Trusted Clinical Companion')}</Text>
-      <Text style={st.sub}>Book appointments, order prescriptions, track health metrics, and connect with your clinic seamlessly.</Text>
+      <Text style={st.sub}>Book rheumatology & orthopaedics visits, order prescriptions, track joint health, and connect with your clinic seamlessly.</Text>
     </View>
     <Btn label="Get Started  →" onPress={() => navigate('login')} />
     <Pressable onPress={() => navigate('login')}><Text style={st.secure}>🔒 Secured by CareFlow Clinical Systems</Text></Pressable>

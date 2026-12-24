@@ -22,24 +22,24 @@ const STEPS: Step[] = [
     screen: 'profile', target: 'profile-allergies',
     title: { EN: 'Add your allergies', HI: 'अपनी एलर्जी जोड़ें' },
     body: {
-      EN: 'Tap Active Allergies, type each allergy (e.g. Penicillin, Dust), pick its severity — Mild, Moderate or Severe — and tap Add. Your clinic team sees this before prescribing.',
-      HI: 'सक्रिय एलर्जी पर टैप करें, हर एलर्जी लिखें (जैसे पेनिसिलिन, धूल), उसकी गंभीरता चुनें — हल्की, मध्यम या गंभीर — और जोड़ें पर टैप करें। दवा लिखने से पहले आपकी क्लिनिक टीम यह देखती है।',
+      EN: 'Tap Active Allergies, type each allergy (e.g. Penicillin, Ibuprofen), pick its severity — Mild, Moderate or Severe — and tap Add. Your clinic team sees this before prescribing.',
+      HI: 'सक्रिय एलर्जी पर टैप करें, हर एलर्जी लिखें (जैसे पेनिसिलिन, इबुप्रोफ़ेन), उसकी गंभीरता चुनें — हल्की, मध्यम या गंभीर — और जोड़ें पर टैप करें। दवा लिखने से पहले आपकी क्लिनिक टीम यह देखती है।',
     },
   },
   {
     screen: 'profile', target: 'profile-history',
     title: { EN: 'Add your medical history', HI: 'अपना चिकित्सा इतिहास जोड़ें' },
     body: {
-      EN: 'Tap Medical History and add past conditions (e.g. Asthma, Hypertension) with a short detail such as the year. This helps your doctor plan safe treatment.',
-      HI: 'चिकित्सा इतिहास पर टैप करें और पिछली स्थितियाँ (जैसे अस्थमा, उच्च रक्तचाप) वर्ष जैसे संक्षिप्त विवरण के साथ जोड़ें। इससे आपके डॉक्टर को सुरक्षित उपचार की योजना बनाने में मदद मिलती है।',
+      EN: 'Tap Medical History and add past conditions (e.g. Rheumatoid Arthritis, Knee Osteoarthritis) with a short detail such as the year. This helps your doctor plan safe treatment.',
+      HI: 'चिकित्सा इतिहास पर टैप करें और पिछली स्थितियाँ (जैसे रूमेटॉइड गठिया, घुटने का ऑस्टियोआर्थराइटिस) वर्ष जैसे संक्षिप्त विवरण के साथ जोड़ें। इससे आपके डॉक्टर को सुरक्षित उपचार की योजना बनाने में मदद मिलती है।',
     },
   },
   {
     screen: 'appointments', target: 'appt-new',
     title: { EN: 'Book an appointment', HI: 'अपॉइंटमेंट बुक करें' },
     body: {
-      EN: 'Tap New Appointment, choose a doctor, date and time slot, fill in your name, phone number and reason for visit, then confirm. Your visit appears under My Appointments.',
-      HI: 'नया अपॉइंटमेंट पर टैप करें, डॉक्टर, तारीख और समय चुनें, अपना नाम, फ़ोन नंबर और विज़िट का कारण भरें, फिर पुष्टि करें। आपकी विज़िट मेरे अपॉइंटमेंट में दिखेगी।',
+      EN: 'Tap New Appointment, choose a rheumatologist, orthopaedic surgeon or physiotherapist, date and time slot, fill in your name, phone number and reason for visit, then confirm. Your visit appears under My Appointments.',
+      HI: 'नया अपॉइंटमेंट पर टैप करें, रुमेटोलॉजिस्ट, ऑर्थोपेडिक सर्जन या फ़िज़ियोथेरेपिस्ट, तारीख और समय चुनें, अपना नाम, फ़ोन नंबर और विज़िट का कारण भरें, फिर पुष्टि करें। आपकी विज़िट मेरे अपॉइंटमेंट में दिखेगी।',
     },
   },
   {
@@ -62,8 +62,8 @@ const STEPS: Step[] = [
     screen: 'lecture', target: 'lecture-join',
     title: { EN: 'Join a live lecture', HI: 'लाइव व्याख्यान से जुड़ें' },
     body: {
-      EN: 'When a session is live, tap Join Live to watch and ask questions at the end. For upcoming sessions, tap Remind Me so you do not miss them.',
-      HI: 'जब सत्र लाइव हो, देखने और अंत में प्रश्न पूछने के लिए लाइव जुड़ें पर टैप करें। आगामी सत्रों के लिए मुझे याद दिलाएँ पर टैप करें ताकि आप उन्हें न चूकें।',
+      EN: 'When a session on arthritis, joint health or rehab is live, tap Join Live to watch and ask questions at the end. For upcoming sessions, tap Remind Me so you do not miss them.',
+      HI: 'जब गठिया, जोड़ स्वास्थ्य या पुनर्वास पर सत्र लाइव हो, देखने और अंत में प्रश्न पूछने के लिए लाइव जुड़ें पर टैप करें। आगामी सत्रों के लिए मुझे याद दिलाएँ पर टैप करें ताकि आप उन्हें न चूकें।',
     },
   },
 ];
