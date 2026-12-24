@@ -6,6 +6,7 @@ import { Btn, Card, Header, Pill, Progress, Toast, s, useToast } from '../compon
 import type { Navigate } from '../navigation';
 import { tr, useLang } from '../i18n';
 import { physiotherapyImage, healthyBowlImage } from '../assets/userImages';
+import { selectArticle } from './Articles';
 
 const METRICS = [
   { icon: 'flame' as const, label: 'Calories', value: '450', unit: 'kcal', pct: 75, goal: 'Goal: 600' },
@@ -21,7 +22,6 @@ export default function DailyDigest({ navigate }: { navigate: Navigate }) {
   const toast = useToast();
   const [claimed, setClaimed] = useState(false);
   const [liked, setLiked] = useState<number[]>([]);
-  const [open, setOpen] = useState<number | null>(null);
   return <ScrollView style={s.page} contentContainerStyle={s.content}>
     <Header title="Daily Activity" sub="Your personalized wellness & clinical feed" />
     <Toast msg={toast.msg} />
@@ -40,19 +40,19 @@ export default function DailyDigest({ navigate }: { navigate: Navigate }) {
     <Card style={{ backgroundColor: colors.teal }}>
       <Pill label="Exclusive Offer" tone="green" />
       <Text style={{ color: '#fff', fontSize: 18, fontWeight: '800' }}>{tr('Free Virtual Nutrition Consultation')}</Text>
-      <Text style={{ color: colors.tealLight }}>Claim your complimentary 1-on-1 nutrition assessment with our clinical experts this week.</Text>
+      <Text style={{ color: colors.tealLight }}>{tr('Claim your complimentary 1-on-1 nutrition assessment with our clinical experts this week.')}</Text>
       <View style={s.between}><Text style={{ color: colors.tealLight, fontSize: 12 }}>Expires in 3 days</Text></View>
       <Btn label={claimed ? 'Voucher Claimed ✓' : 'Claim Voucher'} outline onPress={() => { setClaimed(true); toast.show('Voucher claimed — check your clinical inbox to book.'); }} />
     </Card>
-    <Text style={s.h2}>{tr('Latest Updates & Articles')}</Text>
+    <View style={s.between}><Text style={s.h2}>{tr('Latest Updates & Articles')}</Text><Pressable onPress={() => navigate('articles')}><Text style={{ color: colors.primary, fontWeight: '700' }}>{tr('View All')} →</Text></Pressable></View>
     {ARTICLES.map((a, i) => <Card key={a.title}>
       <Pill label={a.tag} />
       <Image source={a.image} style={{ width: '100%', aspectRatio: 3 / 2, borderRadius: 12 }} resizeMode="contain" accessibilityLabel={a.title} />
       <Text style={s.small}>{a.author} • {a.when}</Text>
       <Text style={[s.body, { fontWeight: '800', fontSize: 16, lineHeight: 22 }]}>{a.title}</Text>
-      <Text style={[s.muted, { lineHeight: 20 }]}>{a.body}{open === i ? ' Small, consistent daily habits compound into measurable clinical outcomes — discuss your targets at your next visit.' : ''}</Text>
+      <Text style={[s.muted, { lineHeight: 20 }]}>{a.body}</Text>
       <View style={s.between}>
-        <Pressable onPress={() => setOpen(open === i ? null : i)}><Text style={{ color: colors.primary, fontWeight: '700' }}>{open === i ? 'Show Less' : 'Read Full Article'}</Text></Pressable>
+        <Pressable onPress={() => { selectArticle('article-' + (i + 1)); navigate('article'); }}><Text style={{ color: colors.primary, fontWeight: '700' }}>{tr('Read Full Article')} →</Text></Pressable>
         <Pressable onPress={() => setLiked(l => l.includes(i) ? l.filter(x => x !== i) : [...l, i])} style={s.row}>
           <Ionicons name={liked.includes(i) ? 'heart' : 'heart-outline'} size={18} color={colors.red} />
           <Text style={s.muted}>{a.likes + (liked.includes(i) ? 1 : 0)}</Text></Pressable>

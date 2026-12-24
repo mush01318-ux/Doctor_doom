@@ -249,7 +249,10 @@ export default function Home({ onNavigate, toast }: { onNavigate: (s: string) =>
       </div>
 
       {/* Active Order Status Banner */}
-      <div className="bg-card p-4 rounded-xl border border-border shadow-sm">
+      <div role="button" tabIndex={0} aria-label="Medicine Order Status"
+        onClick={(e) => { e.stopPropagation(); try{localStorage.setItem('careflow-open-tracker','1');}catch{} onNavigate('orders'); }}
+        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); try{localStorage.setItem('careflow-open-tracker','1');}catch{} onNavigate('orders'); } }}
+        className="bg-card p-4 rounded-xl border border-border shadow-sm cursor-pointer hover:border-secondary focus:outline-none focus:border-secondary transition-colors">
         <div className="flex items-center justify-between mb-2">
           <span className="text-[10px] font-bold uppercase tracking-wider text-secondary flex items-center gap-1">
             <Icon icon="lucide:truck" className="text-xs" />
@@ -262,10 +265,10 @@ export default function Home({ onNavigate, toast }: { onNavigate: (s: string) =>
             <h4 className="text-xs font-bold text-foreground">Order #CF-8924</h4>
             <p className="text-[11px] text-muted-foreground mt-0.5">3 Prescribed Items • Total ₹425</p>
           </div>
-          <button onClick={() => { try{localStorage.setItem('careflow-open-tracker','1');}catch{} onNavigate('orders'); }} className="flex items-center gap-1 bg-secondary/10 text-secondary-foreground text-[10px] font-bold px-2 py-1 rounded-md hover:bg-secondary/20 transition-all cursor-pointer">
+          <span className="flex items-center gap-1 bg-secondary/10 text-secondary-foreground text-[10px] font-bold px-2 py-1 rounded-md">
             <Icon icon="lucide:circle-check" className="text-xs" />
             <span>Track Live</span>
-          </button>
+          </span>
         </div>
         {/* Simple progress stepper */}
         <div className="mt-3.5 flex items-center justify-between gap-1">

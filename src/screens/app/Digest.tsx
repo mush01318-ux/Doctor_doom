@@ -204,7 +204,7 @@ export default function Digest({ onNavigate, toast }: { onNavigate: (s: string) 
   {/* Scrollable Feed */}
   <div className="flex-1 overflow-y-auto pb-24 scroll-smooth">
     {/* Feed Header */}
-    <div className="bg-card px-5 pt-4 pb-5 border-b border-border shadow-sm">
+    <div className="bg-card px-5 h-[68px] box-border border-b border-border shadow-sm flex items-center">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-lg font-heading font-bold text-foreground">Daily Activity</h1>
@@ -328,7 +328,7 @@ export default function Digest({ onNavigate, toast }: { onNavigate: (s: string) 
 
     {/* Platform Feeds & Posts */}
     <div className="px-5 mt-6 space-y-4">
-      <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Latest Updates &amp; Articles</h3>
+      <div className="flex items-center justify-between"><h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Latest Updates &amp; Articles</h3><button data-nav="articles" className="text-primary text-[11px] font-bold flex items-center gap-1 hover:underline cursor-pointer"><span>View All</span><Icon icon="lucide:arrow-right" className="text-xs" /></button></div>
 
       {/* Post 1 */}
       <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm hover:border-primary/40 transition-all">
@@ -347,7 +347,7 @@ export default function Digest({ onNavigate, toast }: { onNavigate: (s: string) 
             Regular physical exercise is clinical therapy. Taking at least 8,000 steps a day helps reduce arterial stiffness and stabilizes healthy blood pressure levels.
           </p>
           <div className="pt-2 flex items-center justify-between border-t border-muted">
-            <button className="text-primary text-[11px] font-bold flex items-center gap-1 hover:underline cursor-pointer">
+            <button data-nav="article" onClick={() => localStorage.setItem('careflow-article', 'article-1')} className="text-primary text-[11px] font-bold flex items-center gap-1 hover:underline cursor-pointer">
               <span>Read Full Article</span>
               <Icon icon="lucide:arrow-right" className="text-xs" />
             </button>
@@ -378,7 +378,7 @@ export default function Digest({ onNavigate, toast }: { onNavigate: (s: string) 
             A balanced meal is essential for sustainable metabolic recovery. Learn how to incorporate essential fatty acids, clean proteins, and complex carbohydrates into your daily diet easily.
           </p>
           <div className="pt-2 flex items-center justify-between border-t border-muted">
-            <button className="text-primary text-[11px] font-bold flex items-center gap-1 hover:underline cursor-pointer">
+            <button data-nav="article" onClick={() => localStorage.setItem('careflow-article', 'article-2')} className="text-primary text-[11px] font-bold flex items-center gap-1 hover:underline cursor-pointer">
               <span>Read Full Article</span>
               <Icon icon="lucide:arrow-right" className="text-xs" />
             </button>

@@ -205,7 +205,7 @@ export default function Appointments({ onNavigate, toast }: { onNavigate: (s: st
   <input type="radio" id="tab-book-new" name="appointment-main-tabs" className="peer/book-new hidden" />
 
   {/* Header */}
-  <header className="bg-card px-4 py-3 border-b border-border shadow-sm flex items-center justify-between peer-checked/book-new:[&_.appt-my]:hidden [&_.appt-book]:hidden peer-checked/book-new:[&_.appt-book]:block">
+  <header className="bg-card px-4 h-[68px] box-border border-b border-border shadow-sm flex items-center justify-between peer-checked/book-new:[&_.appt-my]:hidden [&_.appt-book]:hidden peer-checked/book-new:[&_.appt-book]:block">
     <div className="flex items-center gap-3">
       <div>
         {/* Dynamic Title based on Active Main Tab */}

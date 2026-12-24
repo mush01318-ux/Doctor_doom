@@ -260,6 +260,8 @@ export const HI: Record<string, string> = {
   'certificate share (demo)': 'प्रमाणपत्र साझा (डेमो)',
   'Verified — source DigiLocker': 'सत्यापित — स्रोत डिजीलॉकर',
 
+  'View All': 'सभी देखें', 'Like': 'पसंद करें',
+
 };
 
 export function tr(text: string): string {
