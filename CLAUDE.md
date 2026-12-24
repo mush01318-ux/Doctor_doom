@@ -49,6 +49,30 @@ How a piece of work moves from idea to done:
 7. **Bugs** — anything found broken after that goes in the bug log
    (Section 5), linked to the feature code.
 
+### Alp release workflow — careflow-0.1.0-alp (2026-12-24)
+
+Alp (alpha) release `careflow-0.1.0-alp` started **2026-12-24**. Slow,
+gradual, **human-monitored, feature-by-feature** with testing alongside, to
+keep the blast radius of a bad commit at minimum:
+
+1. **Analyse** one feature only.
+2. **Test** alongside (local validation + vulnerability screening).
+3. **Audit draft** prepared; approval + performance matrix updated for that feature.
+4. **User approval** before any push.
+5. **Small commit** to `alp` with release/version tracking.
+6. **Verify** by read-back; record commit in `RELEASE.md` tracking table.
+7. Next feature only after the previous one is verified.
+
+Sequence: foundation **done** 2026-12-24 (commit `b14a2ba`, head `15ccac1`
+after version rename) → scheduling → clinical → pharmacy → payments →
+support → engagement → app_requests/offline. All after foundation are
+**pending user approval**, one at a time.
+
+Instruction queue monitor is on **standby** until the user asks to monitor
+again. Daily build screening prepares audit drafts locally for approval to
+push to `docs/reports/audits/` on `alp` only (never `main`, whose `docs/`
+is public GitHub Pages).
+
 ### Features
 
 Status key: `Planned` → `In progress` → `In review` → `Done` (or `Dropped`).
@@ -155,6 +179,40 @@ Same plan as a table (easier to edit quickly):
 | Preflight testing (smoke & build verification) | End of week 3 | End of week 3 | CP-03, CP-04 | Pending |
 | Mandatory QA & real-device testing | Week 4 | Week 5 | CP-05 | Pending |
 | Store publishing & code handover | End of week 5 | End of week 5 | CP-06 | Pending |
+
+#### Alp release track — careflow-0.1.0-alp (actual start 2026-12-24)
+
+Alongside the deck timeline above, the alp release runs feature-by-feature,
+human-monitored; durations are not fixed — each feature starts only after
+the previous is tested, audited, approved, pushed and verified.
+
+```mermaid
+gantt
+    title careflow-0.1.0-alp — feature-by-feature (human-monitored)
+    dateFormat YYYY-MM-DD
+    axisFormat %d %b
+    section Alp release
+    Release start                    :milestone, 2026-12-24, 0d
+    Foundation                       :done, 2026-12-24, 1d
+    Scheduling                       :alp2, after 2026-12-24, 7d
+    Clinical                         :alp3, after alp2, 7d
+    Pharmacy                         :alp4, after alp3, 7d
+    Payments                         :alp5, after alp4, 7d
+    Support                          :alp6, after alp5, 7d
+    Engagement                       :alp7, after alp6, 7d
+    app_requests / offline           :alp8, after alp7, 7d
+```
+
+| Alp feature | Status | Commit |
+| --- | --- | --- |
+| Foundation | Done 2026-12-24 | `b14a2ba` (head `15ccac1`) |
+| Scheduling | Pending approval | — |
+| Clinical | Pending approval | — |
+| Pharmacy | Pending approval | — |
+| Payments | Pending approval | — |
+| Support | Pending approval | — |
+| Engagement | Pending approval | — |
+| app_requests / offline | Pending approval | — |
 
 ---
 
