@@ -6,6 +6,8 @@ import { Card, Header, Toast, s, useToast } from '../components/common';
 import { GuideHighlight, type GuideHighlightId } from '../components/CoachMarkGuide';
 import type { Navigate } from '../navigation';
 import { tr, useLang } from '../i18n';
+import MedicineStamp from '../components/MedicineStamp';
+import { addToCart, type MedicineStamp as Stamp } from '../utils/cartStore';
 
 // Medicine Store — reached from the bottom-nav "Medicine" tab (carried over
 // from the previous build; dropped from the new sample set, kept per user
@@ -13,14 +15,14 @@ import { tr, useLang } from '../i18n';
 // returns here and the Medicine tab stays active.
 const CATEGORIES = ['All', 'Prescription', 'Vitamins', 'Pain Relief', 'Cold & Flu'];
 const PRODUCTS = [
-  { id: 1, name: 'Lipitor 10mg Tablets', detail: '30 tablets · 1 pack', price: 245, category: 'Prescription', rx: true },
-  { id: 2, name: 'Amoxicillin 500mg', detail: '20 capsules', price: 189, category: 'Prescription', rx: true },
-  { id: 3, name: 'Vitamin C 500mg', detail: '1 bottle · 60 tablets', price: 99, category: 'Vitamins', rx: false },
-  { id: 4, name: 'Vitamin D3 1000 IU', detail: '1 bottle · 90 softgels', price: 125, category: 'Vitamins', rx: false },
-  { id: 5, name: 'Paracetamol 500mg', detail: '100 tablets', price: 60, category: 'Pain Relief', rx: false },
-  { id: 6, name: 'Ibuprofen 200mg', detail: '50 tablets', price: 78, category: 'Pain Relief', rx: false },
-  { id: 7, name: 'Cold & Flu Relief', detail: '24 caplets', price: 112, category: 'Cold & Flu', rx: false },
-  { id: 8, name: 'Cough Syrup 150ml', detail: 'Sugar-free', price: 84, category: 'Cold & Flu', rx: false },
+  { id: 1, name: 'Lipitor 10mg Tablets', detail: '30 tablets · 1 pack', price: 245, category: 'Prescription', rx: true, stamp: 'Rx' as Stamp },
+  { id: 2, name: 'Amoxicillin 500mg', detail: '20 capsules', price: 189, category: 'Prescription', rx: true, stamp: 'Rx' as Stamp },
+  { id: 3, name: 'Vitamin C 500mg', detail: '1 bottle · 60 tablets', price: 99, category: 'Vitamins', rx: false, stamp: 'OTC' as Stamp },
+  { id: 4, name: 'Vitamin D3 1000 IU', detail: '1 bottle · 90 softgels', price: 125, category: 'Vitamins', rx: false, stamp: 'Specific' as Stamp },
+  { id: 5, name: 'Paracetamol 500mg', detail: '100 tablets', price: 60, category: 'Pain Relief', rx: false, stamp: 'OTC' as Stamp },
+  { id: 6, name: 'Ibuprofen 200mg', detail: '50 tablets', price: 78, category: 'Pain Relief', rx: false, stamp: 'OTC' as Stamp },
+  { id: 7, name: 'Cold & Flu Relief', detail: '24 caplets', price: 112, category: 'Cold & Flu', rx: false, stamp: 'OTC' as Stamp },
+  { id: 8, name: 'Cough Syrup 150ml', detail: 'Sugar-free', price: 84, category: 'Cold & Flu', rx: false, stamp: 'OTC' as Stamp },
 ];
 
 export default function PatientMedicineStore({ navigate, guideHighlight }: {
@@ -36,7 +38,7 @@ export default function PatientMedicineStore({ navigate, guideHighlight }: {
     p.name.toLowerCase().includes(query.toLowerCase()));
   const cartCount = Object.values(cart).reduce((a, b) => a + b, 0);
   const add = (p: typeof PRODUCTS[number]) => {
-    setCart(c => ({ ...c, [p.id]: (c[p.id] || 0) + 1 }));
+    setCart(c => ({ ...c, [p.id]: (c[p.id] || 0) + 1 })); addToCart(p);
     toast.show(`${p.name} added to cart${p.rx ? ' — prescription check at checkout' : ''}`);
   };
   return <ScrollView style={s.page} contentContainerStyle={s.content}>
@@ -51,15 +53,15 @@ export default function PatientMedicineStore({ navigate, guideHighlight }: {
     <Toast msg={toast.msg} />
     {cartCount > 0 ? <Card style={{ backgroundColor: colors.tealLight }}>
       <View style={s.between}><Text style={[s.body, { fontWeight: '700' }]}>{cartCount} item{cartCount > 1 ? 's' : ''} in cart</Text>
-        <Pressable onPress={() => toast.show('Checkout is demo-only — backend connects later')} style={st.checkout}>
-          <Text style={{ color: '#fff', fontWeight: '700', fontSize: 12 }}>{tr('Checkout')}</Text></Pressable></View>
+        <Pressable onPress={() => navigate('cart')} style={st.checkout}>
+          <Text style={{ color: '#fff', fontWeight: '700', fontSize: 12 }}>{tr('View Cart')}</Text></Pressable></View>
     </Card> : null}
     {items.map((p, i) => <Card key={p.id}><View style={s.row}>
       <View style={st.icon}><Ionicons name="medkit" size={20} color={colors.primary} /></View>
       <View style={{ flex: 1 }}>
         <Text style={[s.body, { fontWeight: '700' }]}>{p.name}</Text>
         <Text style={s.small}>{p.detail}{p.rx ? ' · Prescription required' : ''}</Text>
-        <Text style={[s.body, { fontWeight: '800', marginTop: 3 }]}>₹{p.price.toFixed(0)}</Text>
+        <View style={{ flexDirection:'row', alignItems:'center', gap:8, marginTop:3 }}><Text style={[s.body, { fontWeight: '800' }]}>₹{p.price.toFixed(0)}</Text><MedicineStamp stamp={p.stamp} /></View>
       </View>
       <GuideHighlight active={i === 0 && guideHighlight === 'add-to-cart'} ringRadius={999}>
         <Pressable onPress={() => add(p)} style={st.addBtn}>

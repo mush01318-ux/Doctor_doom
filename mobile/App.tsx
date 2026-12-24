@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-import { SafeAreaView, StatusBar, StyleSheet, View } from 'react-native';
+import { Pressable, SafeAreaView, StatusBar, StyleSheet, Text, View } from 'react-native';
 import SplashScreen from './src/screens/SplashScreen';
 import PatientLogin from './src/screens/PatientLogin';
 import PatientMobileHomeDashboard from './src/screens/PatientMobileHomeDashboard';
@@ -18,6 +18,10 @@ import PatientSettings from './src/screens/PatientSettings';
 import LiveLecture from './src/screens/LiveLecture';
 import RaiseQuery from './src/screens/RaiseQuery';
 import Onboarding from './src/screens/Onboarding';
+import Cart from './src/screens/Cart';
+import ClinicalList from './src/screens/ClinicalList';
+import OrderDetail from './src/screens/OrderDetail';
+import { cartTotals, readCart, subscribeCart } from './src/utils/cartStore';
 import { BottomNav, PatientHeader } from './src/components/common';
 import {
   CoachMarkGuide, GUIDE_STEPS, hasSeenGuide, markGuideSeen,
@@ -48,6 +52,11 @@ export default function App() {
     if (!(await hasSeenGuide())) startGuide();
   };
   const guideHighlight = guideStep !== null ? GUIDE_STEPS[guideStep].highlight : undefined;
+  const [, forceCart] = useState(0);
+  useEffect(() => subscribeCart(() => forceCart(x => x + 1)), []);
+  const cartInfo = cartTotals(readCart());
+  const PROFILE_SECTION = ['profile','settings','reports','scans','allergies','history','prescriptions','query'];
+  const cartHidden = PROFILE_SECTION.includes(screen) || screen === 'appointments';
   const main = screen !== 'splash' && screen !== 'login' && screen !== 'otp' && screen !== 'onboarding';
   return (
     <SafeAreaView style={styles.container}>
@@ -71,6 +80,16 @@ export default function App() {
         {screen === 'lecture' && <LiveLecture navigate={setScreen} guideHighlight={guideHighlight} />}
         {screen === 'query' && <RaiseQuery navigate={setScreen} guideHighlight={guideHighlight} />}
         {screen === 'onboarding' && <Onboarding navigate={setScreen} onComplete={onOnboardingComplete} />}
+        {screen === 'allergies' && <ClinicalList kind="allergies" navigate={setScreen} />}
+        {screen === 'history' && <ClinicalList kind="history" navigate={setScreen} />}
+        {screen === 'cart' && <Cart navigate={setScreen} />}
+        {screen === 'order-detail' && <OrderDetail navigate={setScreen} />}
+        {screen === 'order-status' && <OrderDetail statusOnly navigate={setScreen} />}
+        {main && cartInfo.count > 0 && !cartHidden && screen !== 'cart' && (
+          <Pressable onPress={() => setScreen('cart')} style={styles.cartBar}>
+            <Text style={styles.cartText}>{cartInfo.count} item{cartInfo.count > 1 ? 's' : ''} · ₹{cartInfo.total}</Text>
+            <Text style={styles.cartText}>View Cart →</Text>
+          </Pressable>)}
         {main && <BottomNav active={screen} navigate={setScreen} />}
         {guideStep !== null && <CoachMarkGuide step={guideStep}
           onBack={() => goGuideStep(Math.max(0, guideStep - 1))}
@@ -83,4 +102,6 @@ export default function App() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
+  cartBar: { position: 'absolute', bottom: 76, left: 12, right: 12, backgroundColor: colors.primary, borderRadius: 999, paddingHorizontal: 20, paddingVertical: 13, flexDirection: 'row', justifyContent: 'space-between', elevation: 6 },
+  cartText: { color: '#fff', fontWeight: '800', fontSize: 13 },
 });
