@@ -1,6 +1,7 @@
 // Converted faithfully from the supplied sample UI (6-47f7518c.html — Web Public Medical Team).
 // Content, branding and classes preserved exactly; controls wired locally (demo state, no backend).
 import { Icon } from '@iconify/react';
+import { medicalTeamImage } from '../../assets/userImages';
 import { GetAppButtons, ScrollHint } from '../../components/WebExtras';
 import WebHeader from '../../components/WebHeader';
 import InitialsAvatar from '../../components/InitialsAvatar';
@@ -31,8 +32,8 @@ export default function WebTeam({ onNavigate, toast }: { onNavigate: (s: string)
       {/* Group Showcase Image */}
       <section className="py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="overflow-hidden rounded-3xl border border-border shadow-2xl relative aspect-[4/3] sm:aspect-[21/9] group">
-            <img src="https://uxmagic.blob.core.windows.net/public/agent-images/web-team-1797773859730-0q8xyainuj5f.png" alt="CareFlow Medical Staff Panel" className="w-full h-full object-cover transition-all duration-700 group-hover:scale-[1.01]" width="1536" height="1024" />
+          <div className="overflow-hidden rounded-3xl border border-border shadow-2xl relative aspect-[3/2] group">
+            <img src={medicalTeamImage} alt="CareFlow Medical Staff Panel" className="w-full h-full object-contain transition-all duration-700 group-hover:scale-[1.01]" width="1536" height="1024" />
             <div className="absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/30 to-transparent flex items-end p-5 sm:p-8 lg:p-12">
               <div className="text-left text-white max-w-xl flex flex-col gap-2">
                 <h2 className="text-2xl lg:text-3xl font-heading font-extrabold text-white text-muted-foreground">Pioneering Clinical Excellence</h2>

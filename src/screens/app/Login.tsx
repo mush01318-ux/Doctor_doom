@@ -1,5 +1,6 @@
 import type { FormEvent, MouseEvent } from 'react';
 import { Icon } from '@iconify/react';
+import { privacyShieldImage } from '../../assets/userImages';
 
 // Converted faithfully from the supplied sample UI (2-71fe8947.html), own chrome kept.
 export default function Login({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
@@ -229,7 +230,7 @@ export default function Login({ onNavigate, toast }: { onNavigate: (s: string) =
     {/* Security Vector Illustration */}
     <div className="w-48 h-48 mb-6 relative flex items-center justify-center">
       <div className="absolute inset-0 bg-primary/5 rounded-full"></div>
-      <img src="https://uxmagic.blob.core.windows.net/public/agent-images/secure-login-vector-1797662639522-ukhx1w1rtrq.png" alt="Secure lock with clinical cross icon" className="w-40 h-40 object-contain z-10" width="1024" height="1024" />
+      <img src={privacyShieldImage} alt="Secure lock with clinical cross icon" className="w-40 h-40 object-contain z-10" width="1024" height="1024" />
     </div>
 
     {/* Option Header */}
