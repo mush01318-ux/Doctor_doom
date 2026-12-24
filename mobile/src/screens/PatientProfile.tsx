@@ -27,9 +27,9 @@ export default function PatientProfile({ navigate, guideHighlight }: {
         const saved = JSON.parse(v);
         setProfile(saved);
         if (Array.isArray(saved.allergies) && saved.allergies.length)
-          setAllergies(saved.allergies.map((name: string) => ({ name, severity: 'Mild', tone: 'sky' as const })));
+          setAllergies(saved.allergies.map((name: string) => ({ name, severity: 'Mild', tone: 'sky' as const, status: 'pending-document' as const, audit: 'Added by you at onboarding' })));
         if (Array.isArray(saved.medicalHistory) && saved.medicalHistory.length)
-          setHistory(saved.medicalHistory.map((name: string) => ({ name, detail: 'Active' })));
+          setHistory(saved.medicalHistory.map((name: string) => ({ name, detail: 'Active', status: 'pending-document' as const, audit: 'Added by you at onboarding' })));
       } catch { /* ignore malformed local profile */ }
     }).catch(() => undefined);
   }, []);
@@ -37,39 +37,64 @@ export default function PatientProfile({ navigate, guideHighlight }: {
   const initials = profileName.split(/\s+/).map((w: string) => w[0]).slice(0, 2).join('').toUpperCase() || 'AC';
   const bloodGroup: string = profile?.bloodGroup || 'O-Positive';
   const age = profile?.dob ? Math.max(0, Math.floor((Date.now() - new Date(profile.dob).getTime()) / 31557600000)) : 34;
-  const [allergies, setAllergies] = useState<{ name: string; severity: string; tone: 'red'|'amber'|'sky' }[]>([
-    { name: 'Penicillin', severity: 'Severe', tone: 'red' },
-    { name: 'Peanuts', severity: 'Moderate', tone: 'amber' },
-    { name: 'Sulfa Drugs', severity: 'Mild', tone: 'sky' },
+  type ClinicalEntry = { name: string; severity?: string; tone?: 'red'|'amber'|'sky'; detail?: string;
+    status: 'verified' | 'pending-document' | 'document-submitted' | 'removal-pending'; docName?: string; audit: string };
+  const [allergies, setAllergies] = useState<ClinicalEntry[]>([
+    { name: 'Penicillin', severity: 'Severe', tone: 'red', status: 'verified', docName: 'Allergy report 2023.pdf', audit: 'Verified by clinic staff' },
+    { name: 'Peanuts', severity: 'Moderate', tone: 'amber', status: 'verified', docName: 'Prescription record.pdf', audit: 'Verified by clinic staff' },
+    { name: 'Sulfa Drugs', severity: 'Mild', tone: 'sky', status: 'pending-document', audit: 'Added by you — document pending' },
   ]);
-  const [history, setHistory] = useState<{ name: string; detail: string }[]>([
-    { name: 'Asthma', detail: 'Diagnosed 2018' },
-    { name: 'Hypertension', detail: 'Controlled • Active' },
-    { name: 'Appendectomy', detail: 'Surgical • 2015' },
+  const [history, setHistory] = useState<ClinicalEntry[]>([
+    { name: 'Asthma', detail: 'Diagnosed 2018', status: 'verified', docName: 'Asthma report.pdf', audit: 'Verified by clinic staff' },
+    { name: 'Hypertension', detail: 'Controlled \u2022 Active', status: 'verified', docName: 'Cardiology report.pdf', audit: 'Verified by clinic staff' },
+    { name: 'Appendectomy', detail: 'Surgical \u2022 2015', status: 'pending-document', audit: 'Added by you — document pending' },
   ]);
+  const [manage, setManage] = useState<'allergies' | 'history' | null>(null);
+  const [removing, setRemoving] = useState<string | null>(null);
+  const [removeReason, setRemoveReason] = useState('');
+  const [removeDoc, setRemoveDoc] = useState('');
   const [historyPopup, setHistoryPopup] = useState(false);
   const [newCondition, setNewCondition] = useState('');
   const [newDetail, setNewDetail] = useState('');
+  const [conditionDoc, setConditionDoc] = useState('');
   const addCondition = () => {
     const name = newCondition.trim();
     if (!name) { toast.show('Enter a condition name'); return; }
     if (history.some(h => h.name.toLowerCase() === name.toLowerCase())) { toast.show('Condition already listed'); return; }
-    setHistory([...history, { name, detail: newDetail.trim() || 'Active' }]);
-    setNewCondition(''); setNewDetail('');
-    toast.show(`${name} added to Medical History`);
+    setHistory([...history, { name, detail: newDetail.trim() || 'Active',
+      status: conditionDoc.trim() ? 'document-submitted' : 'pending-document', docName: conditionDoc.trim() || undefined,
+      audit: `Added by you ${new Date().toLocaleDateString('en-IN')}` }]);
+    setNewCondition(''); setNewDetail(''); setConditionDoc('');
+    toast.show(conditionDoc.trim() ? `${name} added — document sent for verification` : `${name} added — pending validating document`);
   };
   const [allergyPopup, setAllergyPopup] = useState(false);
   const [newAllergy, setNewAllergy] = useState('');
   const [newSeverity, setNewSeverity] = useState<'Mild'|'Moderate'|'Severe'>('Mild');
+  const [allergyDoc, setAllergyDoc] = useState('');
   const addAllergy = () => {
     const name = newAllergy.trim();
     if (!name) { toast.show('Enter an allergy name'); return; }
     if (allergies.some(a => a.name.toLowerCase() === name.toLowerCase())) { toast.show('Allergy already listed'); return; }
     const tone = newSeverity === 'Severe' ? 'red' : newSeverity === 'Moderate' ? 'amber' : 'sky';
-    setAllergies([...allergies, { name, severity: newSeverity, tone }]);
-    setNewAllergy('');
-    toast.show(`${name} added to Active Allergies`);
+    setAllergies([...allergies, { name, severity: newSeverity, tone,
+      status: allergyDoc.trim() ? 'document-submitted' : 'pending-document', docName: allergyDoc.trim() || undefined,
+      audit: `Added by you ${new Date().toLocaleDateString('en-IN')}` }]);
+    setNewAllergy(''); setAllergyDoc('');
+    toast.show(allergyDoc.trim() ? `${name} added — document sent for verification` : `${name} added — pending validating document`);
   };
+  const requestRemoval = (kind: 'allergies' | 'history', name: string) => {
+    if (!removeReason.trim()) { toast.show('Give a reason for removal'); return; }
+    if (!removeDoc.trim()) { toast.show('Attach a validating document (report) to request removal'); return; }
+    const stamp = `Removal requested by you ${new Date().toLocaleDateString('en-IN')} — ${removeReason.trim()}`;
+    const apply = (list: ClinicalEntry[]) => list.map(e => e.name === name
+      ? { ...e, status: 'removal-pending' as const, docName: removeDoc.trim(), audit: stamp } : e);
+    if (kind === 'allergies') setAllergies(apply(allergies)); else setHistory(apply(history));
+    setRemoving(null); setRemoveReason(''); setRemoveDoc('');
+    toast.show('Removal request sent — entry stays visible until staff verify the document');
+  };
+  const statusLabel = (e: ClinicalEntry) => tr(e.status === 'verified' ? 'Verified'
+    : e.status === 'document-submitted' ? 'Document submitted — pending verification'
+    : e.status === 'removal-pending' ? 'Removal pending staff verification' : 'Pending validating document');
   const row = (icon: string, title: string, sub: string, onPress: () => void, highlight?: GuideHighlightId) => (
     <GuideHighlight active={!!highlight && guideHighlight === highlight} ringRadius={14}>
       <Pressable style={s.between} onPress={onPress}>
@@ -116,7 +141,7 @@ export default function PatientProfile({ navigate, guideHighlight }: {
     ) : null}
     <Text style={s.h2}>{tr('Clinical Records')}</Text>
     <Card>
-      {row('flask', 'Lab Test Results', 'Cardiology Panel • Completed Oct 10', () => toast.show('Lab results open in your clinical inbox.'))}
+      {row('flask', 'Reports & Lab Test Results', 'Cardiology Panel • Completed Oct 10', () => navigate('reports'))}
       <View style={st.divider} />
       {row('shield-checkmark', 'Vaccination Record', '3 Registered Doses • Verified', () => toast.show('Vaccination record verified — 3 doses on record.'))}
     </Card>
@@ -137,71 +162,82 @@ export default function PatientProfile({ navigate, guideHighlight }: {
       <Text style={s.muted}>Your personal health information (PHI) is encrypted and guarded under strict HIPAA guidelines. CareFlow never shares your clinical history.</Text>
     </Card>
 
-    <Modal visible={allergyPopup} transparent animationType="fade" onRequestClose={() => setAllergyPopup(false)}>
-      <Pressable style={st.overlay} onPress={() => setAllergyPopup(false)}>
-        <Pressable style={st.popup} onPress={() => undefined}>
-          <Pressable onPress={() => setAllergyPopup(false)} accessibilityLabel="Close" style={st.closeBtn}>
-            <Ionicons name="close" size={18} color={colors.text} />
-          </Pressable>
-          <View style={s.row}>
-            <Ionicons name="alert-circle" size={18} color={colors.red} />
-            <Text style={[s.body, { fontWeight: '800', fontSize: 16 }]}>{tr('Active Allergies')}</Text>
-          </View>
-          {allergies.map(a => (
-            <View key={a.name} style={s.between}>
-              <View style={s.row}><Text style={s.body}>{a.name}</Text><Pill label={`(${a.severity})`} tone={a.tone} /></View>
-              <Pressable accessibilityLabel={`Remove ${a.name}`} style={st.removeBtn}
-                onPress={() => { setAllergies(allergies.filter(x => x.name !== a.name)); toast.show(`${a.name} removed`); }}>
-                <Ionicons name="close" size={13} color={colors.muted} />
-              </Pressable>
+    <Modal visible={allergyPopup || historyPopup} transparent animationType="slide"
+      onRequestClose={() => { setAllergyPopup(false); setHistoryPopup(false); setManage(null); setRemoving(null); }}>
+      <View style={st.overlay}>
+        <View style={st.sheet}>
+          <View style={s.between}>
+            <View style={{ flex: 1 }}>
+              <Text style={[s.body, { fontWeight: '800', fontSize: 17 }]}>{tr(allergyPopup ? 'Active Allergies' : 'Medical History')}</Text>
+              <Text style={s.small}>{tr('Entries are never removed instantly. Changes need a validating document and staff verification.')}</Text>
             </View>
-          ))}
-          {allergies.length === 0 ? <Text style={s.small}>{tr('No active allergies')}</Text> : null}
-          <View style={s.row}>
-            {(['Mild','Moderate','Severe'] as const).map(sev => (
-              <Pressable key={sev} onPress={() => setNewSeverity(sev)}
-                style={[st.sevBtn, newSeverity === sev && st.sevBtnOn]}>
-                <Text style={[st.sevText, newSeverity === sev && { color: '#fff' }]}>{sev}</Text>
-              </Pressable>
-            ))}
+            <Pressable style={st.manageBtn} onPress={() => { const k = allergyPopup ? 'allergies' : 'history'; setManage(manage === k ? null : k); setRemoving(null); }}>
+              <Text style={{ fontWeight: '700', fontSize: 13 }}>{tr(manage ? 'Done' : 'Manage')}</Text>
+            </Pressable>
+            <Pressable accessibilityLabel="Close" style={st.closeBtn}
+              onPress={() => { setAllergyPopup(false); setHistoryPopup(false); setManage(null); setRemoving(null); }}>
+              <Ionicons name="close" size={18} color={colors.text} />
+            </Pressable>
           </View>
-          <View style={s.row}>
-            <TextInput value={newAllergy} onChangeText={setNewAllergy} placeholder={tr('Add allergy (e.g. Dust)')}
-              placeholderTextColor={colors.faint} style={[s.input, { flex: 1 }]} returnKeyType="done" onSubmitEditing={addAllergy} />
-            <Pressable onPress={addAllergy} style={st.addBtn}><Text style={st.addText}>{tr('Add')}</Text></Pressable>
-          </View>
-        </Pressable>
-      </Pressable>
-    </Modal>
-    <Modal visible={historyPopup} transparent animationType="fade" onRequestClose={() => setHistoryPopup(false)}>
-      <Pressable style={st.overlay} onPress={() => setHistoryPopup(false)}>
-        <Pressable style={st.popup} onPress={() => undefined}>
-          <Pressable onPress={() => setHistoryPopup(false)} accessibilityLabel="Close" style={st.closeBtn}>
-            <Ionicons name="close" size={18} color={colors.text} />
-          </Pressable>
-          <View style={s.row}>
-            <Ionicons name="pulse" size={18} color={colors.teal} />
-            <Text style={[s.body, { fontWeight: '800', fontSize: 16 }]}>{tr('Medical History')}</Text>
-          </View>
-          {history.map(h => (
-            <View key={h.name} style={s.between}>
-              <View style={{ flex: 1 }}><Text style={s.body}>{h.name}</Text><Text style={s.small}>{h.detail}</Text></View>
-              <Pressable accessibilityLabel={`Remove ${h.name}`} style={st.removeBtn}
-                onPress={() => { setHistory(history.filter(x => x.name !== h.name)); toast.show(`${h.name} removed`); }}>
-                <Ionicons name="close" size={13} color={colors.muted} />
-              </Pressable>
-            </View>
-          ))}
-          {history.length === 0 ? <Text style={s.small}>{tr('No medical history recorded')}</Text> : null}
-          <View style={s.row}>
-            <TextInput value={newCondition} onChangeText={setNewCondition} placeholder={tr('Add condition')}
-              placeholderTextColor={colors.faint} style={[s.input, { flex: 1 }]} returnKeyType="done" onSubmitEditing={addCondition} />
-            <TextInput value={newDetail} onChangeText={setNewDetail} placeholder={tr('Detail (e.g. 2024)')}
-              placeholderTextColor={colors.faint} style={[s.input, { width: 110 }]} returnKeyType="done" onSubmitEditing={addCondition} />
-            <Pressable onPress={addCondition} style={st.addBtn}><Text style={st.addText}>{tr('Add')}</Text></Pressable>
-          </View>
-        </Pressable>
-      </Pressable>
+          <ScrollView contentContainerStyle={{ gap: 12, paddingVertical: 8 }}>
+            {(allergyPopup ? allergies : history).map(e => {
+              const kind = allergyPopup ? 'allergies' as const : 'history' as const;
+              return (
+              <View key={e.name} style={st.entry}>
+                <View style={s.between}>
+                  <View style={{ flex: 1 }}>
+                    <Text style={[s.body, { fontWeight: '700' }]}>{e.name}{e.severity ? ` (${e.severity})` : ''}</Text>
+                    {e.detail ? <Text style={s.small}>{e.detail}</Text> : null}
+                    <Text style={[s.small, { fontWeight: '700' }]}>{statusLabel(e)}{e.docName ? ` \u2022 ${e.docName}` : ''}</Text>
+                    <Text style={s.small}>{e.audit}</Text>
+                  </View>
+                  {manage === kind && e.status !== 'removal-pending' ? (
+                    <Pressable style={st.removeReqBtn} onPress={() => { setRemoving(removing === e.name ? null : e.name); setRemoveReason(''); setRemoveDoc(''); }}>
+                      <Text style={{ color: colors.red, fontWeight: '700', fontSize: 12 }}>{tr('Request removal')}</Text>
+                    </Pressable>) : null}
+                </View>
+                {manage === kind && removing === e.name ? (
+                  <View style={{ gap: 8, marginTop: 10 }}>
+                    <Text style={{ color: colors.red, fontWeight: '800', fontSize: 13 }}>Remove {e.name} from your record?</Text>
+                    <Text style={s.small}>This stays visible to your care team until staff verify your document. It is not deleted now.</Text>
+                    <TextInput value={removeReason} onChangeText={setRemoveReason} placeholder={tr('Reason (e.g. retested, no longer allergic)')}
+                      placeholderTextColor={colors.faint} style={s.input} />
+                    <TextInput value={removeDoc} onChangeText={setRemoveDoc} placeholder={tr('Attach validating document (report, prescription)')}
+                      placeholderTextColor={colors.faint} style={s.input} />
+                    <View style={s.row}>
+                      <Pressable style={[st.addBtn, { backgroundColor: colors.red }]} onPress={() => requestRemoval(kind, e.name)}>
+                        <Text style={st.addText}>{tr('Submit removal request')}</Text></Pressable>
+                      <Pressable style={st.manageBtn} onPress={() => setRemoving(null)}><Text style={{ fontWeight: '700' }}>{tr('Cancel')}</Text></Pressable>
+                    </View>
+                  </View>) : null}
+              </View>); })}
+            {manage ? (
+              <View style={st.entry}>
+                <Text style={[s.body, { fontWeight: '800' }]}>{tr('Add entry')}</Text>
+                {allergyPopup ? (<>
+                  <View style={s.row}>{(['Mild','Moderate','Severe'] as const).map(sev => (
+                    <Pressable key={sev} onPress={() => setNewSeverity(sev)} style={[st.sevBtn, newSeverity === sev && st.sevBtnOn]}>
+                      <Text style={[st.sevText, newSeverity === sev && { color: '#fff' }]}>{sev}</Text></Pressable>))}
+                  </View>
+                  <TextInput value={newAllergy} onChangeText={setNewAllergy} placeholder={tr('Add allergy (e.g. Dust)')}
+                    placeholderTextColor={colors.faint} style={s.input} />
+                  <TextInput value={allergyDoc} onChangeText={setAllergyDoc} placeholder={tr('Attach validating document (optional, report / prescription)')}
+                    placeholderTextColor={colors.faint} style={s.input} />
+                  <Pressable style={st.addBtn} onPress={addAllergy}><Text style={st.addText}>{tr('Add entry')}</Text></Pressable>
+                </>) : (<>
+                  <TextInput value={newCondition} onChangeText={setNewCondition} placeholder={tr('Add condition')}
+                    placeholderTextColor={colors.faint} style={s.input} />
+                  <TextInput value={newDetail} onChangeText={setNewDetail} placeholder={tr('Detail (e.g. 2024)')}
+                    placeholderTextColor={colors.faint} style={s.input} />
+                  <TextInput value={conditionDoc} onChangeText={setConditionDoc} placeholder={tr('Attach validating document (optional, report / prescription)')}
+                    placeholderTextColor={colors.faint} style={s.input} />
+                  <Pressable style={st.addBtn} onPress={addCondition}><Text style={st.addText}>{tr('Add entry')}</Text></Pressable>
+                </>)}
+                <Text style={s.small}>{tr('Without a document the entry shows as pending validating document.')}</Text>
+              </View>) : null}
+          </ScrollView>
+        </View>
+      </View>
     </Modal>
   </ScrollView>;
 }
@@ -209,9 +245,13 @@ const st = StyleSheet.create({
   signOut: { flexDirection: 'row', gap: 5, alignItems: 'center', borderWidth: 1, borderColor: colors.border, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 7, backgroundColor: '#fff' },
   icon: { width: 42, height: 42, borderRadius: 12, backgroundColor: colors.primaryLight, alignItems: 'center', justifyContent: 'center' },
   divider: { height: 1, backgroundColor: colors.border },
-  overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', alignItems: 'center', justifyContent: 'center', padding: 20 },
+  overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end', padding: 8 },
+  sheet: { height: '92%', width: '100%', maxWidth: 760, alignSelf: 'center', backgroundColor: colors.card, borderRadius: 24, borderWidth: 1, borderColor: colors.border, padding: 20, gap: 12 },
+  entry: { borderWidth: 1, borderColor: colors.border, borderRadius: 16, padding: 14, gap: 8 },
+  manageBtn: { borderWidth: 1, borderColor: colors.border, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8, backgroundColor: '#fff' },
+  removeReqBtn: { borderWidth: 1, borderColor: colors.border, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 7 },
   popup: { width: '100%', maxWidth: 380, backgroundColor: colors.card, borderRadius: 16, borderWidth: 1, borderColor: colors.border, padding: 20, gap: 12 },
-  closeBtn: { position: 'absolute', top: 12, right: 12, width: 32, height: 32, borderRadius: 16, backgroundColor: colors.inputBg, alignItems: 'center', justifyContent: 'center', zIndex: 1 },
+  closeBtn: { width: 32, height: 32, borderRadius: 16, backgroundColor: colors.inputBg, alignItems: 'center', justifyContent: 'center', zIndex: 1 },
   removeBtn: { width: 24, height: 24, borderRadius: 12, backgroundColor: colors.inputBg, alignItems: 'center', justifyContent: 'center' },
   sevBtn: { borderWidth: 1, borderColor: colors.border, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6, backgroundColor: '#fff' },
   sevBtnOn: { backgroundColor: colors.primary, borderColor: colors.primary },
