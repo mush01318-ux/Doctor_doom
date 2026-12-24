@@ -35,3 +35,22 @@ Local PostgreSQL 16 + Supabase stubs (2026-12-21): 322/323 statements,
 (fix prepared locally, separate decision, not in this commit). Not executed on
 live Supabase; real-JWT RLS, auth hook, Edge Functions unproven until
 throwaway-project tests. Build-start defaults remain proposed, not accepted.
+
+## Queued feature structure (2026-12-24, docs only — no schema/migration yet)
+
+From cart/clinical UI batch on main/demonstration/ui-enhanced. Each item is a
+separate feature in sequence, pending user approval before any code/schema:
+foundation done; then scheduling → clinical → pharmacy → payments →
+support/chat → engagement → app_requests/offline.
+
+- Cart state: server cart vs local-only v1 (proposed default, not accepted),
+  floating-cart visibility is client-only.
+- Medicine classification: Rx / Specific / OTC stamp per catalogue item;
+  Rx prescription gate at cart/checkout, Specific special-handling flag.
+- Reports/lab + X-Ray/scan storage and viewer: upload, validating-document
+  link, radiologist impression, download/share, DigiLocker import
+  (OAuth consent → issuer fetch → stored copy + verification status).
+- Allergy/medical-history verification workflow: add/removal with validating
+  document + reason, entry stays visible pending staff approval, audit trail,
+  no instant delete.
+- Order detail/status: items+stamps, amounts, status timeline, invoice.

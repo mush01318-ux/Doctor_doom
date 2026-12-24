@@ -30,3 +30,7 @@ during throwaway-project testing, feature by feature.
    results recorded here with date + project size, then user sign-off.
 
 Sign-off: Mushashi __________ Date __________
+
+## Queued (2026-12-24, pending approval, not measured)
+- Cart operations, report/scan list+viewer, order detail/status: targets to
+  be set when each feature is approved and built.

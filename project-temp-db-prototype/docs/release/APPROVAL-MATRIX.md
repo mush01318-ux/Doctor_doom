@@ -37,3 +37,10 @@ Legend: ✅ allowed · ❌ denied · ⚠️ allowed but flagged in foundation au
 - Every ⚠️ cell is an audit-draft finding; matrix re-issued after fixes land.
 
 Sign-off: Mushashi __________ Date __________
+
+## Queued (2026-12-24, pending approval, not implemented)
+- Allergy/history removal: patient requests with reason + validating document;
+  staff approve/reject; entry visible until approved. Add: document submitted
+  → staff verification.
+- Rx medicines: prescription upload validated by staff before dispatch.
+- DigiLocker import: patient consent, issuer-verified source status.
