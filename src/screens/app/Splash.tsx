@@ -1,5 +1,6 @@
 import type { FormEvent, MouseEvent } from 'react';
 import { Icon } from '@iconify/react';
+import { splashscreenImage } from '../../assets/userImages';
 
 // Converted faithfully from the supplied sample UI (1-67909225.html), own chrome kept.
 export default function Splash({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
@@ -235,7 +236,7 @@ export default function Splash({ onNavigate, toast }: { onNavigate: (s: string) 
     {/* Illustration Container */}
     <div className="w-64 h-64 mb-8 relative flex items-center justify-center">
       <div className="absolute inset-0 bg-primary/5 rounded-full animate-pulse"></div>
-      <img src="https://uxmagic.blob.core.windows.net/public/agent-images/splash-hero-1797290650402-45hmmfvx8s.png" alt="Friendly digital healthcare illustration" className="w-56 h-56 object-contain z-10" width="1024" height="1024" />
+      <img src={splashscreenImage} alt="CareFlow splash illustration" className="w-56 h-56 object-contain z-10" width="1024" height="1024" />
     </div>
 
     {/* Title & Subtitle */}

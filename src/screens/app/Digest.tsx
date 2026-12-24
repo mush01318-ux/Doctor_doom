@@ -1,5 +1,6 @@
 import type { FormEvent, MouseEvent } from 'react';
 import { Icon } from '@iconify/react';
+import { physiotherapyImage, healthyBowlImage } from '../../assets/userImages';
 
 // Converted faithfully from the supplied sample UI (6-e0de9488.html); persistent header/bottom-nav/status-bar chrome stripped for the parent shell, screen title/controls kept.
 export default function Digest({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
@@ -331,7 +332,7 @@ export default function Digest({ onNavigate, toast }: { onNavigate: (s: string) 
       {/* Post 1 */}
       <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm hover:border-primary/40 transition-all">
         <div className="aspect-video w-full relative bg-muted">
-          <img src="https://uxmagic.blob.core.windows.net/public/agent-images/wellness-post-1-1797663224105-kmls3w069kn.png" alt="Physiotherapy session for knee rehabilitation" className="w-full h-full object-cover" width="1536" height="1024" />
+          <img src={physiotherapyImage} alt="Physiotherapy session for knee rehabilitation" className="w-full h-full object-contain" width="1536" height="1024" />
           <span className="absolute top-3 left-3 bg-primary text-primary-foreground text-[9px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm">Joint Health</span>
         </div>
         <div className="p-4 space-y-2">
@@ -365,7 +366,7 @@ export default function Digest({ onNavigate, toast }: { onNavigate: (s: string) 
       {/* Post 2 */}
       <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm hover:border-primary/40 transition-all">
         <div className="aspect-video w-full relative bg-muted">
-          <img src="https://uxmagic.blob.core.windows.net/public/agent-images/promotion-post-2-1797663264890-wruqhcdp9do.png" alt="Calcium-rich foods for bone health" className="w-full h-full object-cover" width="1536" height="1024" />
+          <img src={healthyBowlImage} alt="Calcium-rich foods for bone health" className="w-full h-full object-contain" width="1536" height="1024" />
           <span className="absolute top-3 left-3 bg-secondary text-secondary-foreground text-[9px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm">Bone Health Tips</span>
         </div>
         <div className="p-4 space-y-2">
