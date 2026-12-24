@@ -356,6 +356,142 @@ export const HI: Record<string, string> = {
   'certificate share (demo)': 'प्रमाणपत्र साझा (डेमो)',
   'Verified — source DigiLocker': 'सत्यापित — स्रोत डिजीलॉकर',
 
+  // Web Public drawer/footer + articles (2026-12-24 EN/HI fix)
+  'Language': 'भाषा', 'English / हिन्दी': 'English / हिन्दी',
+  'Latest Updates & Articles': 'नवीनतम अपडेट और लेख', 'Blood Type:': 'रक्त समूह:', 'Age:': 'आयु:',
+  'Patient ID: PAT-9041': 'रोगी ID: PAT-9041',
+  'Your joint, bone & mobility feed': 'आपका जोड़, हड्डी और गतिशीलता फ़ीड',
+  'Free Virtual Physiotherapy Assessment': 'मुफ़्त वर्चुअल फिज़ियोथेरेपी मूल्यांकन',
+  'Claim your complimentary 1-on-1 physiotherapy assessment for joint pain, stiffness or rehab this week.': 'इस सप्ताह जोड़ दर्द, अकड़न या पुनर्वास के लिए अपना निःशुल्क 1-पर-1 फिज़ियोथेरेपी मूल्यांकन प्राप्त करें।',
+  'Joint Health': 'जोड़ स्वास्थ्य', 'Bone Health Tips': 'हड्डी स्वास्थ्य सुझाव',
+  'Chat with clinic staff': 'क्लिनिक स्टाफ़ से चैट करें',
+  'Same thread as the app and help agent.': 'ऐप और सहायता एजेंट वाला ही थ्रेड।',
+  'Get the app for appointments & rehab': 'अपॉइंटमेंट और पुनर्वास के लिए ऐप प्राप्त करें',
+  '4x Physiotherapy Assessments': '4x फिज़ियोथेरेपी मूल्यांकन',
+  '5 Sessions': '5 सत्र',
+  'ACL, meniscus & ligament injuries': 'ACL, मेनिस्कस और लिगामेंट चोटें',
+  'Absolutely not. Our joint-care memberships are billed month-to-month and can be cancelled at any time with no penalties. Surgery and physiotherapy packages are always quoted upfront.': 'बिल्कुल नहीं। हमारी जोड़-देखभाल सदस्यता मासिक बिल होती है और बिना जुर्माने कभी भी रद्द की जा सकती है। सर्जरी और फिज़ियोथेरेपी पैकेज हमेशा पहले बताए जाते हैं।',
+  'Annual Joint & Bone Health Reviews': 'वार्षिक जोड़ और हड्डी स्वास्थ्य समीक्षा',
+  'App & Rehab Plan Access': 'ऐप और पुनर्वास योजना पहुँच',
+  'Appointment Availability': 'अपॉइंटमेंट उपलब्धता',
+  'Appointment booking': 'अपॉइंटमेंट बुकिंग',
+  'Arthritis & Autoimmune Care': 'गठिया और ऑटोइम्यून देखभाल',
+  'Available for in-person and virtual consultations, booked through the app or this website.': 'प्रत्यक्ष और वर्चुअल परामर्श उपलब्ध, ऐप या इस वेबसाइट से बुक करें।',
+  'Best for an occasional joint pain review, a second opinion on surgery, or a one-off physiotherapy assessment.': 'कभी-कभार जोड़ दर्द समीक्षा, सर्जरी पर दूसरी राय या एकबारगी फिज़ियोथेरेपी मूल्यांकन के लिए सर्वोत्तम।',
+  'Bone-density & vitamin D guidance': 'हड्डी घनत्व और विटामिन D मार्गदर्शन',
+  'Book and reschedule visits, order medicines with prescription upload, and keep your prescriptions, X-ray and lab reports in one place.': 'विज़िट बुक और पुनः शेड्यूल करें, पर्चा अपलोड कर दवाएँ ऑर्डर करें और प्रिस्क्रिप्शन, एक्स-रे व लैब रिपोर्ट एक जगह रखें।',
+  'Care for fractures, osteoporosis, deformities and chronic bone and joint pain — with honest advice on when surgery helps and when it does not.': 'फ्रैक्चर, ऑस्टियोपोरोसिस, विकृति और पुराने हड्डी-जोड़ दर्द की देखभाल — सर्जरी कब मदद करती है और कब नहीं, इस पर ईमानदार सलाह सहित।',
+  'Care for neck and back pain, slipped discs, sciatica and spondylosis — starting with medicines, physio and posture correction.': 'गर्दन और पीठ दर्द, स्लिप डिस्क, सायटिका और स्पॉन्डिलोसिस की देखभाल — दवाओं, फिज़ियो और आसन सुधार से शुरुआत।',
+  'CareFlow JointCare Plus': 'CareFlow जॉइंटकेयर प्लस',
+  'CareFlow Mobility Family': 'CareFlow मोबिलिटी फ़ैमिली',
+  'CareFlow Rheumatology & Orthopaedics Centre': 'CareFlow रुमेटोलॉजी और ऑर्थोपेडिक्स केंद्र',
+  'CareFlow Rheumatology & Orthopaedics Centre — specialist care for joints, bones, spine and movement.': 'CareFlow रुमेटोलॉजी और ऑर्थोपेडिक्स केंद्र — जोड़ों, हड्डियों, रीढ़ और गतिशीलता की विशेषज्ञ देखभाल।',
+  'CareFlow Rheumatology & Orthopaedics Centre, MG Road': 'CareFlow रुमेटोलॉजी और ऑर्थोपेडिक्स केंद्र, MG Road',
+  'Centre Address': 'केंद्र का पता',
+  'Centre Contact Details': 'केंद्र संपर्क विवरण',
+  'Choose a joint-care membership that fits your treatment, or pay as you go for consultations and physiotherapy. We work with major Indian health insurers to reduce your out-of-pocket expenses.': 'अपने उपचार के अनुरूप जोड़-देखभाल सदस्यता चुनें, या परामर्श और फिज़ियोथेरेपी के लिए उपयोग अनुसार भुगतान करें। आपके जेब खर्च घटाने के लिए हम प्रमुख भारतीय स्वास्थ्य बीमाकर्ताओं के साथ काम करते हैं।',
+  'Complete Care for Joints, Bones & Movement': 'जोड़ों, हड्डियों और गतिशीलता की संपूर्ण देखभाल',
+  'DMARD & biologic therapy guidance': 'DMARD और बायोलॉजिक चिकित्सा मार्गदर्शन',
+  'Data security is our highest priority. Your records, X-ray and lab reports, prescriptions and rehab plans are encrypted in transit and at rest, and access is limited to your treating team.': 'डेटा सुरक्षा हमारी सर्वोच्च प्राथमिकता है। आपके रिकॉर्ड, एक्स-रे व लैब रिपोर्ट, प्रिस्क्रिप्शन और पुनर्वास योजनाएँ संचरण और संग्रहण में एन्क्रिप्टेड हैं और पहुँच केवल आपकी उपचार टीम तक सीमित है।',
+  'Diagnosis and long-term care for rheumatoid arthritis, lupus, gout and ankylosing spondylitis, including DMARD and biologic therapy guidance.': 'रुमेटोइड गठिया, ल्यूपस, गाउट और एंकिलोज़िंग स्पॉन्डिलाइटिस का निदान और दीर्घकालिक देखभाल, DMARD और बायोलॉजिक चिकित्सा मार्गदर्शन सहित।',
+  'Diagnosis and long-term management of rheumatoid arthritis, lupus, gout, ankylosing spondylitis and other autoimmune joint diseases.': 'रुमेटोइड गठिया, ल्यूपस, गाउट, एंकिलोज़िंग स्पॉन्डिलाइटिस और अन्य ऑटोइम्यून जोड़ रोगों का निदान और दीर्घकालिक प्रबंधन।',
+  'Disclaimer: CareFlow does not provide direct medical advice online. In an emergency, call 108 or consult a licensed doctor in person.': 'अस्वीकरण: CareFlow ऑनलाइन प्रत्यक्ष चिकित्सा सलाह नहीं देता। आपातकाल में 108 पर कॉल करें या लाइसेंस प्राप्त डॉक्टर से प्रत्यक्ष परामर्श लें।',
+  'Enter your Member ID to verify coverage': 'कवरेज सत्यापित करने के लिए सदस्य ID दर्ज करें',
+  'Every specialist at CareFlow is thoroughly vetted and experienced in arthritis, joint replacement, sports injury, spine care and rehabilitation.': 'CareFlow का हर विशेषज्ञ पूरी तरह जाँचा गया है और गठिया, जोड़ प्रतिस्थापन, खेल चोट, रीढ़ देखभाल व पुनर्वास में अनुभवी है।',
+  'Everything in JointCare Plus for 4 members': '4 सदस्यों के लिए जॉइंटकेयर प्लस की सब सुविधाएँ',
+  'Expert in post-surgery rehabilitation, strength training and return-to-sport programmes.': 'सर्जरी-पश्चात पुनर्वास, शक्ति प्रशिक्षण और खेल-वापसी कार्यक्रमों में विशेषज्ञ।',
+  'Fracture & osteoporosis care': 'फ्रैक्चर और ऑस्टियोपोरोसिस देखभाल',
+  'From arthritis and autoimmune disease to joint replacement, sports injuries, spine care and physiotherapy — one specialist centre for everything that helps you move.': 'गठिया और ऑटोइम्यून रोग से जोड़ प्रतिस्थापन, खेल चोट, रीढ़ देखभाल और फिज़ियोथेरेपी तक — आपकी गतिशीलता के लिए एक विशेषज्ञ केंद्र।',
+  'Guided Physio & Rehab Programme': 'निर्देशित फिज़ियो और पुनर्वास कार्यक्रम',
+  'Guided exercise, post-surgery rehabilitation and sports-injury recovery programmes that rebuild strength, balance and mobility.': 'निर्देशित व्यायाम, सर्जरी-पश्चात पुनर्वास और खेल-चोट रिकवरी कार्यक्रम जो शक्ति, संतुलन और गतिशीलता पुनः बनाते हैं।',
+  'Head of Orthopaedics': 'ऑर्थोपेडिक्स प्रमुख',
+  'Head of Physiotherapy': 'फिज़ियोथेरेपी प्रमुख',
+  'Head of Rheumatology': 'रुमेटोलॉजी प्रमुख',
+  'Improving': 'सुधर रहा है',
+  'Join JointCare Plus': 'जॉइंटकेयर प्लस से जुड़ें',
+  'Join live lectures on joint health, follow your daily rehab exercises and activity goals, and message clinic staff directly when you need help.': 'जोड़ स्वास्थ्य पर लाइव व्याख्यानों से जुड़ें, रोज़ के पुनर्वास व्यायाम और गतिविधि लक्ष्य अपनाएँ और आवश्यकता पर क्लिनिक स्टाफ़ को सीधे संदेश भेजें।',
+  'Joint & Bone Consultations': 'जोड़ और हड्डी परामर्श',
+  'Joint & Bone Triage': 'जोड़ और हड्डी ट्राइएज',
+  'Joint & Mobility Progress': 'जोड़ और गतिशीलता प्रगति',
+  'Joint & bone care for the whole family': 'पूरे परिवार के लिए जोड़ और हड्डी देखभाल',
+  'Joint Check-Up': 'जोड़ जाँच',
+  'Joint Pain & Mobility Tracking': 'जोड़ दर्द और गतिशीलता ट्रैकिंग',
+  'Joint Replacement Surgery': 'जोड़ प्रतिस्थापन सर्जरी',
+  'Joint pain, morning stiffness, a sports injury or a troublesome back — book an in-person or virtual appointment with our specialists today.': 'जोड़ दर्द, सुबह की अकड़न, खेल चोट या परेशान पीठ — आज हमारे विशेषज्ञों के साथ प्रत्यक्ष या वर्चुअल अपॉइंटमेंट बुक करें।',
+  'Joint, Bone & Spine Care': 'जोड़, हड्डी और रीढ़ देखभाल',
+  'Joint, bone and spine care for up to 4 family members, with annual joint and bone health reviews and priority physiotherapy.': '4 परिवार सदस्यों तक के लिए जोड़, हड्डी और रीढ़ देखभाल, वार्षिक जोड़-हड्डी स्वास्थ्य समीक्षा और प्राथमिकता फिज़ियोथेरेपी सहित।',
+  'Knee Pain Score': 'घुटना दर्द स्कोर',
+  'Knee, hip & shoulder replacement': 'घुटना, कूल्हा और कंधा प्रतिस्थापन',
+  'Knee, hip and shoulder replacement for worn-out, painful joints, with careful assessment, modern implants and structured recovery.': 'घिसे, दर्दनाक जोड़ों के लिए घुटना, कूल्हा और कंधा प्रतिस्थापन, सावधानीपूर्वक मूल्यांकन, आधुनिक इम्प्लांट और संरचित रिकवरी सहित।',
+  'Knee, hip and shoulder replacement, fracture care and arthroscopy — assessed honestly, with surgery only when it is truly needed.': 'घुटना, कूल्हा और कंधा प्रतिस्थापन, फ्रैक्चर देखभाल और आर्थ्रोस्कोपी — ईमानदार मूल्यांकन, सर्जरी केवल जब वास्तव में आवश्यक हो।',
+  'Learn about rheumatology care': 'रुमेटोलॉजी देखभाल के बारे में जानें',
+  'Meet Our Joint & Bone Specialists': 'हमारे जोड़ और हड्डी विशेषज्ञों से मिलें',
+  'Meet our specialists': 'हमारे विशेषज्ञों से मिलें',
+  'Mobility Progress': 'गतिशीलता प्रगति',
+  'Move Freely. Live Without Joint Pain.': 'स्वतंत्र चलें। जोड़ दर्द के बिना जिएँ।',
+  'Not Sure Which Specialist You Need?': 'निश्चित नहीं कि कौन-सा विशेषज्ञ चाहिए?',
+  'ON TRACK': 'सही दिशा में',
+  'On track with rehab plan': 'पुनर्वास योजना के अनुरूप',
+  'Online Query Support': 'ऑनलाइन प्रश्न सहायता',
+  'Orthopaedics & Bone Health': 'ऑर्थोपेडिक्स और हड्डी स्वास्थ्य',
+  'Orthopaedics & Joint Replacement': 'ऑर्थोपेडिक्स और जोड़ प्रतिस्थापन',
+  'Our Specialist Team': 'हमारी विशेषज्ञ टीम',
+  'Our most chosen plan for arthritis and joint care. Includes unlimited virtual follow-ups, priority appointments and a guided physiotherapy programme.': 'गठिया और जोड़ देखभाल के लिए हमारा सबसे चुना गया प्लान। असीमित वर्चुअल फ़ॉलो-अप, प्राथमिकता अपॉइंटमेंट और निर्देशित फिज़ियोथेरेपी कार्यक्रम शामिल।',
+  'Our rheumatologists, orthopaedic surgeons and physiotherapists work as one team — from diagnosis and medicines to surgery and rehabilitation — so you get back to moving comfortably.': 'हमारे रुमेटोलॉजिस्ट, ऑर्थोपेडिक सर्जन और फिज़ियोथेरेपिस्ट एक टीम के रूप में काम करते हैं — निदान और दवाओं से सर्जरी व पुनर्वास तक — ताकि आप आराम से फिर चल सकें।',
+  'Over 15 years treating rheumatoid arthritis, lupus and gout. Leads our DMARD and biologic therapy programme.': 'रुमेटोइड गठिया, ल्यूपस और गाउट के उपचार में 15 वर्ष से अधिक। हमारे DMARD और बायोलॉजिक चिकित्सा कार्यक्रम का नेतृत्व।',
+  'Patients use the CareFlow app — there is no patient web portal. Book rheumatology and orthopaedics appointments, order medicines, view prescriptions, X-ray and lab reports, join live lectures on arthritis and joint health, follow your physio exercises, and raise queries with clinic staff, all from your phone in English or Hindi.': 'रोगी CareFlow ऐप का उपयोग करते हैं — कोई रोगी वेब पोर्टल नहीं है। रुमेटोलॉजी और ऑर्थोपेडिक्स अपॉइंटमेंट बुक करें, दवाएँ ऑर्डर करें, प्रिस्क्रिप्शन, एक्स-रे व लैब रिपोर्ट देखें, गठिया व जोड़ स्वास्थ्य पर लाइव व्याख्यानों से जुड़ें, फिज़ियो व्यायाम अपनाएँ और क्लिनिक स्टाफ़ से प्रश्न पूछें, सब अपने फ़ोन से अंग्रेज़ी या हिन्दी में।',
+  'Pay-as-you-go joint & bone care': 'उपयोग-अनुसार जोड़ और हड्डी देखभाल',
+  'Pay-per-visit Teleconsultation (₹499/visit)': 'प्रति-विज़िट टेलीपरामर्श (₹499/विज़िट)',
+  'Personalised Care Plans': 'व्यक्तिगत देखभाल योजनाएँ',
+  'Physio Exercises, Lectures & Staff Queries': 'फिज़ियो व्यायाम, व्याख्यान और स्टाफ़ प्रश्न',
+  'Physio sessions this week': 'इस सप्ताह फिज़ियो सत्र',
+  'Physiotherapy & Rehab': 'फिज़ियोथेरेपी और पुनर्वास',
+  'Physiotherapy & Rehabilitation': 'फिज़ियोथेरेपी और पुनर्वास',
+  'Please complete First Name, Email Address and Message': 'कृपया पहला नाम, ईमेल पता और संदेश पूरा करें',
+  'Post-surgery rehabilitation': 'सर्जरी-पश्चात पुनर्वास',
+  'Post-surgery rehabilitation, guided strengthening and mobility training that gets you walking, climbing and playing again.': 'सर्जरी-पश्चात पुनर्वास, निर्देशित मज़बूती और गतिशीलता प्रशिक्षण जो आपको फिर चलने, चढ़ने और खेलने योग्य बनाता है।',
+  'Posture & ergonomics guidance': 'आसन और एर्गोनॉमिक्स मार्गदर्शन',
+  'Pre-surgery assessment & planning': 'सर्जरी-पूर्व मूल्यांकन और योजना',
+  'Queries sent through this chat go straight to our staff inbox, where they are routed to rheumatology, orthopaedics or physiotherapy. Response times average under 15 minutes.': 'इस चैट से भेजे प्रश्न सीधे हमारे स्टाफ़ इनबॉक्स में जाते हैं, जहाँ उन्हें रुमेटोलॉजी, ऑर्थोपेडिक्स या फिज़ियोथेरेपी को भेजा जाता है। प्रतिक्रिया समय औसतन 15 मिनट से कम है।',
+  'Questions about joint pain, arthritis treatment, joint replacement, physiotherapy or insurance? Send us a message and our team will assist you.': 'जोड़ दर्द, गठिया उपचार, जोड़ प्रतिस्थापन, फिज़ियोथेरेपी या बीमा के बारे में प्रश्न? हमें संदेश भेजें, हमारी टीम सहायता करेगी।',
+  'Ready to Move Without Pain?': 'दर्द के बिना चलने के लिए तैयार?',
+  'Rehab Exercise Streak': 'पुनर्वास व्यायाम श्रृंखला',
+  'Reported by you in the app': 'ऐप में आपके द्वारा दर्ज',
+  'Restoring Movement, Together': 'साथ मिलकर गतिशीलता लौटाना',
+  'Return-to-sport rehab plans': 'खेल-वापसी पुनर्वास योजनाएँ',
+  'Rheumatoid arthritis, lupus & gout': 'रुमेटोइड गठिया, ल्यूपस और गाउट',
+  'Rheumatologists, orthopaedic surgeons, sports and spine specialists and physiotherapists — one team looking after your joints, bones and movement.': 'रुमेटोलॉजिस्ट, ऑर्थोपेडिक सर्जन, खेल व रीढ़ विशेषज्ञ और फिज़ियोथेरेपिस्ट — आपके जोड़ों, हड्डियों और गतिशीलता की देखभाल करने वाली एक टीम।',
+  'Rheumatology & Arthritis Care': 'रुमेटोलॉजी और गठिया देखभाल',
+  'Rheumatology & Autoimmune Disease': 'रुमेटोलॉजी और ऑटोइम्यून रोग',
+  'Rheumatology & Orthopaedics Services': 'रुमेटोलॉजी और ऑर्थोपेडिक्स सेवाएँ',
+  'Rheumatology & Orthopaedics Specialists': 'रुमेटोलॉजी और ऑर्थोपेडिक्स विशेषज्ञ',
+  'Rheumatology & orthopaedics membership': 'रुमेटोलॉजी और ऑर्थोपेडिक्स सदस्यता',
+  'Same-Day': 'उसी दिन',
+  'Secure Digital Records': 'सुरक्षित डिजिटल रिकॉर्ड',
+  'Secure Reports & Prescriptions': 'सुरक्षित रिपोर्ट और प्रिस्क्रिप्शन',
+  'Slipped disc & sciatica care': 'स्लिप डिस्क और सायटिका देखभाल',
+  'Specialist in knee and hip replacement, fracture care and complex joint reconstruction.': 'घुटना व कूल्हा प्रतिस्थापन, फ्रैक्चर देखभाल और जटिल जोड़ पुनर्निर्माण में विशेषज्ञ।',
+  'Spine Care': 'रीढ़ देखभाल',
+  'Sports & Spine Lead': 'खेल और रीढ़ प्रमुख',
+  'Sports Injury & Arthroscopy': 'खेल चोट और आर्थ्रोस्कोपी',
+  'Sports Injury & Spine Care': 'खेल चोट और रीढ़ देखभाल',
+  'Strength, balance & mobility training': 'शक्ति, संतुलन और गतिशीलता प्रशिक्षण',
+  'Sunday: Closed (Online queries only)': 'रविवार: बंद (केवल ऑनलाइन प्रश्न)',
+  'Talk to our rehab team': 'हमारी पुनर्वास टीम से बात करें',
+  'Tell us about your joint pain, stiffness, injury or back problem. Submit a query via our contact form, book an appointment on this website, or get the app to schedule a secure video consultation.': 'अपने जोड़ दर्द, अकड़न, चोट या पीठ समस्या के बारे में बताएँ। संपर्क फ़ॉर्म से प्रश्न भेजें, इस वेबसाइट पर अपॉइंटमेंट बुक करें या सुरक्षित वीडियो परामर्श के लिए ऐप प्राप्त करें।',
+  'Tell us where it hurts and our team will route you to a rheumatologist, orthopaedic surgeon, spine specialist or physiotherapist.': 'बताएँ दर्द कहाँ है, हमारी टीम आपको रुमेटोलॉजिस्ट, ऑर्थोपेडिक सर्जन, रीढ़ विशेषज्ञ या फिज़ियोथेरेपिस्ट तक भेजेगी।',
+  'Transparent Joint-Care Pricing': 'पारदर्शी जोड़-देखभाल मूल्य',
+  'Treatment for ligament, meniscus, tendon and cartilage injuries, including arthroscopic (keyhole) surgery when needed.': 'लिगामेंट, मेनिस्कस, टेंडन और उपास्थि चोटों का उपचार, आवश्यकता पर आर्थ्रोस्कोपिक (कीहोल) सर्जरी सहित।',
+  'Treats ACL and ligament injuries, slipped discs and chronic back and neck pain.': 'ACL व लिगामेंट चोटों, स्लिप डिस्क और पुराने पीठ व गर्दन दर्द का उपचार।',
+  'Virtual Follow-Ups': 'वर्चुअल फ़ॉलो-अप',
+  'Want to Consult a Joint or Bone Specialist?': 'जोड़ या हड्डी विशेषज्ञ से परामर्श चाहते हैं?',
+  'We accept a wide range of Indian health insurers. Select your insurer below to verify coverage for consultations, joint replacement surgery and physiotherapy.': 'हम कई भारतीय स्वास्थ्य बीमाकर्ता स्वीकार करते हैं। परामर्श, जोड़ प्रतिस्थापन सर्जरी और फिज़ियोथेरेपी कवरेज सत्यापित करने के लिए नीचे अपना बीमाकर्ता चुनें।',
+  'Welcome to CareFlow Rheumatology & Orthopaedics Centre. Expert care for arthritis, autoimmune joint disease, sports injuries, spine problems and joint replacement — with physiotherapy, rehab and appointments through the CareFlow patient app.': 'CareFlow रुमेटोलॉजी और ऑर्थोपेडिक्स केंद्र में स्वागत है। गठिया, ऑटोइम्यून जोड़ रोग, खेल चोट, रीढ़ समस्या और जोड़ प्रतिस्थापन की विशेषज्ञ देखभाल — CareFlow रोगी ऐप से फिज़ियोथेरेपी, पुनर्वास और अपॉइंटमेंट सहित।',
+  'Yes! You can start with a Joint Check-Up or join a joint-care membership. We will provide proper bills and treatment summaries you can submit to your insurer for reimbursement.': 'हाँ! आप जोड़ जाँच से शुरू कर सकते हैं या जोड़-देखभाल सदस्यता ले सकते हैं। हम उचित बिल और उपचार सारांश देंगे जिन्हें आप प्रतिपूर्ति के लिए बीमाकर्ता को भेज सकते हैं।',
+  'Your Joint Health Record, In One Place': 'आपका जोड़ स्वास्थ्य रिकॉर्ड, एक जगह',
+  'Your X-rays, lab reports, prescriptions and physio plan stay together in the CareFlow app. When you log pain scores or rehab exercises, our rheumatologists, surgeons and physiotherapists see the same record and can adjust your treatment.': 'आपके एक्स-रे, लैब रिपोर्ट, प्रिस्क्रिप्शन और फिज़ियो योजना CareFlow ऐप में साथ रहते हैं। जब आप दर्द स्कोर या पुनर्वास व्यायाम दर्ज करते हैं, हमारे रुमेटोलॉजिस्ट, सर्जन और फिज़ियोथेरेपिस्ट वही रिकॉर्ड देखते हैं और उपचार समायोजित कर सकते हैं।',
+  'patients treated for joint, bone and spine conditions.': 'जोड़, हड्डी और रीढ़ स्थितियों के लिए उपचारित रोगी।',
+
 };
 
 const originals = new WeakMap<Node, string>();
@@ -364,7 +500,14 @@ const attrOriginals = new WeakMap<Element, Record<string, string>>();
 function translateTextNode(node: Text, lang: Lang) {
   if (node.parentElement?.closest('[data-no-i18n]')) return;
   if (!originals.has(node)) originals.set(node, node.nodeValue || '');
-  const orig = originals.get(node) || '';
+  let orig = originals.get(node) || '';
+  // React reuses text nodes across pages/dynamic values: if the current
+  // value is neither the stored original nor its Hindi rendering, it is a
+  // new English string — rebase instead of restoring stale text (this was
+  // breaking EN/HI switching across Web Public pages).
+  const cur = node.nodeValue || '';
+  const rendered = HI[orig.trim()] ? orig.replace(orig.trim(), HI[orig.trim()]) : orig;
+  if (cur !== orig && cur !== rendered) { originals.set(node, cur); orig = cur; }
   if (lang === 'EN') { if (node.nodeValue !== orig) node.nodeValue = orig; return; }
   const trimmed = orig.trim();
   const hi = HI[trimmed];
@@ -387,7 +530,8 @@ export function applyTranslations(root: ParentNode, lang: Lang) {
       const val = el.getAttribute(attr);
       if (val === null) return;
       if (!(attr in store)) store[attr] = val;
-      const orig = store[attr];
+      let orig = store[attr];
+      if (val !== orig && val !== (HI[orig] || orig)) { store[attr] = val; orig = val; }
       const next = lang === 'HI' ? (HI[orig] || orig) : orig;
       if (val !== next) el.setAttribute(attr, next);
     });

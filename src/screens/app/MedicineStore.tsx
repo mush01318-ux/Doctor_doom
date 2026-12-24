@@ -37,7 +37,7 @@ export default function MedicineStore({ onNavigate, toast }: { onNavigate: (s: s
   return (
     <div className="min-h-screen w-full bg-background flex flex-col relative font-sans text-foreground">
       <div className="flex-1 overflow-y-auto pb-24">
-        <div className="bg-card px-5 py-4 border-b border-border flex items-center justify-between shadow-sm">
+        <div className="bg-card px-5 h-[68px] box-border border-b border-border flex items-center justify-between shadow-sm">
           <div className="flex items-center gap-3">
             <div>
               <h1 className="text-base font-heading font-bold text-foreground">Medicine Store</h1>

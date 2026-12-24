@@ -51,13 +51,15 @@ export default function PatientMobileHomeDashboard({ navigate }: { navigate: Nav
       <View style={s.row}><Btn label={details ? 'Hide Details' : 'View Details'} outline onPress={() => setDetails(!details)} />
         <Btn label="Reschedule" onPress={() => navigate('appointments')} /></View>
     </Card>
+    <Pressable onPress={() => navigate('orders')} accessibilityRole="button" accessibilityLabel={tr('Medicine Order Status')}>
     <Card>
       <View style={s.between}><Text style={s.h2}>{tr('Medicine Order Status')}</Text><Pill label={STAGES[stage]} tone="amber" /></View>
       <Text style={s.muted}>Order #CF-8924 · 3 Prescribed Items • Total ₹425</Text>
       <Progress pct={(stage + 1) * 20} />
       <View style={s.between}>{STAGES.map((x, i) => <Text key={x} style={[st.stage, i <= stage && { color: colors.teal, fontWeight: '700' }]}>{x}</Text>)}</View>
-      <Btn label={stage >= 4 ? 'Delivered ✓' : 'Track Live'} onPress={() => navigate('orders')} />
+      <View style={s.btn}><Text style={s.btnText}>{tr(stage >= 4 ? 'Delivered ✓' : 'Track Live')}</Text></View>
     </Card>
+    </Pressable>
     <Text style={s.h2}>{tr('Quick Services')}</Text>
     <View style={st.grid}>{services.map(x => <Pressable key={tr(x.label)} onPress={() => navigate(x.target)} style={st.tile}>
       <View style={st.tileIcon}><Ionicons name={x.icon} size={22} color={colors.primary} /></View>

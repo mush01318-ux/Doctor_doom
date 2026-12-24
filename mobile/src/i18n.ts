@@ -260,6 +260,14 @@ export const HI: Record<string, string> = {
   'certificate share (demo)': 'प्रमाणपत्र साझा (डेमो)',
   'Verified — source DigiLocker': 'सत्यापित — स्रोत डिजीलॉकर',
 
+  'View All': 'सभी देखें', 'Like': 'पसंद करें',
+  'Your personalized joint, bone & movement feed': 'आपका व्यक्तिगत जोड़, हड्डी और गतिशीलता फ़ीड',
+  'Your joint, bone & mobility feed': 'आपका जोड़, हड्डी और गतिशीलता फ़ीड',
+  'Free Virtual Physiotherapy Assessment': 'मुफ़्त वर्चुअल फिज़ियोथेरेपी मूल्यांकन',
+  'Free Virtual Physiotherapy Consultation': 'मुफ़्त वर्चुअल फिज़ियोथेरेपी परामर्श',
+  'Claim your complimentary 1-on-1 physiotherapy assessment for joint pain, stiffness or rehab this week.': 'इस सप्ताह जोड़ दर्द, अकड़न या पुनर्वास के लिए अपना निःशुल्क 1-पर-1 फिज़ियोथेरेपी मूल्यांकन प्राप्त करें।',
+  'Claim your complimentary 1-on-1 joint mobility assessment with our physiotherapy experts this week.': 'इस सप्ताह हमारे फिज़ियोथेरेपी विशेषज्ञों के साथ अपना निःशुल्क 1-पर-1 जोड़ गतिशीलता मूल्यांकन प्राप्त करें।',
+
 };
 
 export function tr(text: string): string {
