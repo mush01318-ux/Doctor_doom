@@ -1,4 +1,5 @@
 // Converted faithfully from the supplied sample UI (1-88f95441.html — Web Public Home).
+import appScreens from '../../assets/careflow-app-screens.svg';
 // Content, branding and classes preserved exactly; controls wired locally (demo state, no backend).
 import { Icon } from '@iconify/react';
 import { GetAppButtons, ScrollHint } from '../../components/WebExtras';
@@ -96,7 +97,7 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Visual Mockup */}
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-3xl border border-border shadow-2xl bg-card transition-all hover:scale-[1.01]"><img src="https://uxmagic.blob.core.windows.net/public/agent-images/web-telemetry-1797773839914-039l0rha7l1c.png" alt="CareFlow patient app on a phone" className="w-full aspect-[4/3] object-cover" width="1536" height="1024" /></div>
+            <div className="overflow-hidden rounded-3xl border border-border shadow-2xl bg-card transition-all hover:scale-[1.01]"><img src={appScreens} alt="CareFlow patient app on a phone" className="w-full h-auto" width="1536" height="1024" /></div>
           </div>
           {/* Core Copy */}
           <div className="lg:col-span-6 flex flex-col gap-8 text-left">
