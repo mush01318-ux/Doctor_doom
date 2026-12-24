@@ -398,6 +398,15 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
         </div>
       </div>
 
+      <button type="button" data-nav="scans" aria-label="X-Ray and Scan Reports"
+        className="w-full text-left bg-card border border-border rounded-xl p-3.5 flex items-center justify-between shadow-sm hover:bg-muted/10 transition-colors cursor-pointer">
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center"><Icon icon="lucide:scan" className="text-base" /></div>
+          <div><p className="text-xs font-bold text-foreground">X-Ray &amp; Scan Reports</p>
+          <p className="text-[10px] text-muted-foreground">Chest X-Ray • Pending review</p></div>
+        </div>
+        <Icon icon="lucide:chevron-right" className="text-sm text-muted-foreground" />
+      </button>
       <button type="button" data-nav="reports" aria-label="Reports and Lab Test Results"
         className="w-full text-left bg-card border border-border rounded-xl p-3.5 flex items-center justify-between shadow-sm hover:bg-muted/10 transition-colors cursor-pointer">
         <div className="flex items-center gap-3">
@@ -498,15 +507,15 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
     const entries = allergyPopup ? allergies : history;
     const close = () => { setAllergyPopup(false); setHistoryPopup(false); setManage(null); setRemoving(null); };
     return (
-    <div className="fixed inset-0 z-[70] bg-black/50 flex items-end sm:items-center justify-center p-2 sm:p-6"
+    <div className="fixed inset-0 z-[70] bg-black/50 flex items-end justify-center p-2 box-border overflow-x-hidden"
       onClick={(e) => { e.stopPropagation(); close(); }}>
       <div role="dialog" aria-modal="true" aria-label={allergyPopup ? 'Active Allergies' : 'Medical History'}
-        className="relative w-full max-w-3xl h-[92dvh] sm:h-[88dvh] bg-card border border-border rounded-3xl shadow-lg flex flex-col overflow-hidden"
+        className="relative w-full max-w-[min(430px,calc(100vw-16px))] box-border h-[92dvh] bg-card border border-border rounded-3xl shadow-lg flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center gap-2 px-5 sm:px-7 pt-5 pb-3 border-b border-border">
+        <div className="flex items-center gap-2 px-4 sm:px-5 pt-5 pb-3 border-b border-border">
           <Icon icon={allergyPopup ? 'lucide:circle-alert' : 'lucide:activity'} className={allergyPopup ? 'text-destructive text-xl' : 'text-secondary text-xl'} />
           <div className="flex-1 min-w-0">
-            <h4 className="text-base sm:text-lg font-heading font-bold text-foreground">{allergyPopup ? 'Active Allergies' : 'Medical History'}</h4>
+            <h4 className="text-base font-heading font-bold text-foreground">{allergyPopup ? 'Active Allergies' : 'Medical History'}</h4>
             <p className="text-[11px] text-muted-foreground">Entries are never removed instantly. Changes need a validating document and staff verification.</p>
           </div>
           <button onClick={() => { setManage(manage === kind ? null : kind); setRemoving(null); }}
@@ -518,7 +527,7 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
             <Icon icon="lucide:x" className="text-base" />
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto px-5 sm:px-7 py-4">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden px-4 sm:px-5 py-4 box-border">
           <ul className="space-y-3">
             {entries.map(e => (
               <li key={e.name} className="border border-border rounded-2xl p-4">
@@ -569,16 +578,16 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
               <div className="flex flex-wrap gap-2">
                 {allergyPopup ? (<>
                   <input value={newAllergy} onChange={(ev) => setNewAllergy(ev.target.value)} placeholder="Add allergy (e.g. Dust)" aria-label="New allergy"
-                    className="flex-1 min-w-[160px] bg-muted border border-border rounded-xl px-3 py-2.5 text-xs outline-none focus:border-primary" />
+                    className="flex-1 min-w-0 basis-[140px] bg-muted border border-border rounded-xl px-3 py-2.5 text-xs outline-none focus:border-primary" />
                   <select value={newSeverity} onChange={(ev) => setNewSeverity(ev.target.value)} aria-label="Severity"
                     className="bg-muted border border-border rounded-xl px-2 py-2.5 text-xs font-semibold outline-none cursor-pointer">
                     <option>Mild</option><option>Moderate</option><option>Severe</option>
                   </select>
                 </>) : (<>
                   <input value={newCondition} onChange={(ev) => setNewCondition(ev.target.value)} placeholder="Add condition" aria-label="New condition"
-                    className="flex-1 min-w-[160px] bg-muted border border-border rounded-xl px-3 py-2.5 text-xs outline-none focus:border-primary" />
+                    className="flex-1 min-w-0 basis-[140px] bg-muted border border-border rounded-xl px-3 py-2.5 text-xs outline-none focus:border-primary" />
                   <input value={newDetail} onChange={(ev) => setNewDetail(ev.target.value)} placeholder="Detail (e.g. 2024)" aria-label="Condition detail"
-                    className="w-32 bg-muted border border-border rounded-xl px-3 py-2.5 text-xs outline-none focus:border-primary" />
+                    className="flex-1 min-w-0 basis-[110px] bg-muted border border-border rounded-xl px-3 py-2.5 text-xs outline-none focus:border-primary" />
                 </>)}
               </div>
               <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer border border-dashed border-border rounded-xl px-3 py-2.5">

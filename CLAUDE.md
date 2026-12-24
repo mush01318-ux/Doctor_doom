@@ -646,3 +646,13 @@ Queries/chat queue in order with guided state preserved. Staff/admin
 use the SQLite snapshot (read-only operational core, appointments
 priority, staleness banner); outage actions recorded locally and
 conflict-checked on return.
+
+### App is phone-only (recorded 2026-12-24)
+
+The patient app is **phone-only** (not phone-first, not tablet/desktop):
+web demo constrains app surfaces to a phone-width frame (max 430px) even
+on desktop, fluid down to 320px with safe padding, wrapping text and no
+horizontal overflow; sheets (e.g. Active Allergies / Medical History) are
+phone-frame width minus padding, large height as % of viewport, never
+desktop-wide. Native RN is phone only. Web Public / Admin / Staff remain
+responsive tablet/desktop as before.
