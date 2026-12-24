@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors } from '../theme';
 import { Brand, Btn, Card, Toast, s, useToast } from '../components/common';
 import type { Navigate } from '../navigation';
+import { privacyShieldImage } from '../assets/userImages';
 
 export default function PatientLogin({ navigate }: { navigate: Navigate }) {
   const toast = useToast();
@@ -35,6 +36,7 @@ export default function PatientLogin({ navigate }: { navigate: Navigate }) {
   return <ScrollView style={s.page} contentContainerStyle={[s.content, { paddingBottom: 32 }]}>
     <Pressable onPress={() => navigate('splash')} style={s.row}><Ionicons name="arrow-back" size={18} color={colors.primary} /><Text style={{ color: colors.primary, fontWeight: '700' }}>Back</Text></Pressable>
     <View style={{ alignItems: 'center', gap: 14, marginVertical: 12 }}><Brand />
+      <Image source={{ uri: privacyShieldImage }} style={{ width: 150, height: 150 }} resizeMode="contain" accessibilityLabel="Secure lock with clinical cross icon" />
       <Text style={st.title}>Patient Portal Access</Text>
       <Text style={[s.muted, { textAlign: 'center', lineHeight: 20 }]}>Sign in securely to view your clinical records, schedule appointments, and request prescriptions.</Text></View>
     <Toast msg={toast.msg} />

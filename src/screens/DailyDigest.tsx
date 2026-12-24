@@ -1,4 +1,5 @@
 import { Icon } from '@iconify/react';
+import { physiotherapyImage, healthyBowlImage } from '../assets/userImages';
 import { useScreenInteractions, type ScreenKey } from './interactions';
 
 // Converted faithfully from the supplied updated sample UI (6-e0de9488.html).
@@ -137,7 +138,7 @@ export default function DailyDigest({ onNavigate }: { onNavigate: (s: ScreenKey)
       {/* Post 1 */}
       <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm hover:border-primary/40 transition-all">
         <div className="aspect-video w-full relative bg-muted">
-          <img src="https://uxmagic.blob.core.windows.net/public/agent-images/wellness-post-1-1797663224105-kmls3w069kn.png" alt="Wellness physical therapy session" className="w-full h-full object-cover" width="1536" height="1024" />
+          <img src={physiotherapyImage} alt="Wellness physical therapy session" className="w-full h-full object-contain" width="1536" height="1024" />
           <span className="absolute top-3 left-3 bg-primary text-primary-foreground text-[9px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm">Clinical Insights</span>
         </div>
         <div className="p-4 space-y-2">
@@ -171,7 +172,7 @@ export default function DailyDigest({ onNavigate }: { onNavigate: (s: ScreenKey)
       {/* Post 2 */}
       <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm hover:border-primary/40 transition-all">
         <div className="aspect-video w-full relative bg-muted">
-          <img src="https://uxmagic.blob.core.windows.net/public/agent-images/promotion-post-2-1797663264890-wruqhcdp9do.png" alt="Healthy salad bowl on kitchen counter" className="w-full h-full object-cover" width="1536" height="1024" />
+          <img src={healthyBowlImage} alt="Healthy salad bowl on kitchen counter" className="w-full h-full object-contain" width="1536" height="1024" />
           <span className="absolute top-3 left-3 bg-secondary text-secondary-foreground text-[9px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm">Nutrition Tips</span>
         </div>
         <div className="p-4 space-y-2">
