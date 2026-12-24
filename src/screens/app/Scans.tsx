@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Icon } from '@iconify/react';
 import { physiotherapyImage } from '../../assets/userImages';
+import DigiLockerImport from '../../components/DigiLockerImport';
 
 type Scan = {
   id: string; title: string; modality: 'X-Ray' | 'CT' | 'MRI' | 'Ultrasound' | 'DEXA';
@@ -107,6 +108,7 @@ export default function Scans({ onNavigate, toast }: { onNavigate: (s: string) =
           <input type="file" accept=".pdf,image/*,.dcm" className="hidden" aria-label="Upload scan document"
             onChange={(e) => { const n = e.target.files?.[0]?.name || ''; setUploaded(n); if (n) toast('Document uploaded — pending staff verification'); }} />
         </label>
+        <div className="mt-2"><DigiLockerImport toast={toast} onImport={(n)=>setUploaded(n)} /></div>
       </div>
     </div>
   );

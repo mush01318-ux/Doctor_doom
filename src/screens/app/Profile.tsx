@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent, MouseEvent } from 'react';
 import { Icon } from '@iconify/react';
+import DigiLockerImport from '../../components/DigiLockerImport';
 
 // Converted faithfully from the supplied sample UI (8-76df34fe.html); persistent header/bottom-nav/status-bar chrome stripped for the parent shell, screen title/controls kept.
 export default function Profile({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
@@ -18,16 +19,16 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
       ? saved.allergies.map((name: string) => ({ name, severity: 'Mild', cls: 'bg-yellow-500/10 text-yellow-600', status: 'pending-document' as const, audit: 'Added by you at onboarding' }))
       : [
         { name: 'Penicillin', severity: 'Severe', cls: 'bg-destructive/10 text-destructive-foreground', status: 'verified', docName: 'Allergy report 2023.pdf', audit: 'Verified by clinic staff' },
-        { name: 'Ibuprofen (NSAID)', severity: 'Moderate', cls: 'bg-orange-500/10 text-orange-600', status: 'verified', docName: 'Prescription record.pdf', audit: 'Verified by clinic staff' },
+        { name: 'Peanuts', severity: 'Moderate', cls: 'bg-orange-500/10 text-orange-600', status: 'verified', docName: 'Prescription record.pdf', audit: 'Verified by clinic staff' },
         { name: 'Sulfa Drugs', severity: 'Mild', cls: 'bg-yellow-500/10 text-yellow-600', status: 'pending-document', audit: 'Added by you — document pending' },
       ]);
   const [history, setHistory] = useState<ClinicalEntry[]>(
     Array.isArray(saved?.medicalHistory) && saved.medicalHistory.length
       ? saved.medicalHistory.map((name: string) => ({ name, detail: 'Active', status: 'pending-document' as const, audit: 'Added by you at onboarding' }))
       : [
-        { name: 'Rheumatoid Arthritis', detail: 'Diagnosed 2018', status: 'verified', docName: 'Rheumatology report.pdf', audit: 'Verified by clinic staff' },
-        { name: 'Knee Osteoarthritis', detail: 'Right knee \u2022 Active', status: 'verified', docName: 'Knee X-Ray report.pdf', audit: 'Verified by clinic staff' },
-        { name: 'Knee Arthroscopy', detail: 'Surgical \u2022 2015', status: 'pending-document', audit: 'Added by you — document pending' },
+        { name: 'Asthma', detail: 'Diagnosed 2018', status: 'verified', docName: 'Asthma report.pdf', audit: 'Verified by clinic staff' },
+        { name: 'Hypertension', detail: 'Controlled \u2022 Active', status: 'verified', docName: 'Cardiology report.pdf', audit: 'Verified by clinic staff' },
+        { name: 'Appendectomy', detail: 'Surgical \u2022 2015', status: 'pending-document', audit: 'Added by you — document pending' },
       ]);
   const [manage, setManage] = useState<'allergies' | 'history' | null>(null);
   const [removing, setRemoving] = useState<string | null>(null);
@@ -377,20 +378,20 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
               </div>
               <div>
                 <p className="text-xs font-bold text-foreground">Lab Test Results</p>
-                <p className="text-[10px] text-muted-foreground">Arthritis Panel (RF, Anti-CCP, ESR, CRP) • Completed Oct 10</p>
+                <p className="text-[10px] text-muted-foreground">Cardiology Panel • Completed Oct 10</p>
               </div>
             </div>
             <Icon icon="lucide:download" className="text-sm text-muted-foreground hover:text-primary" />
           </div>
           {/* Item 2 */}
-          <div data-nav="scans" className="p-3.5 flex items-center justify-between hover:bg-muted/30 transition-all cursor-pointer">
+          <div className="p-3.5 flex items-center justify-between hover:bg-muted/30 transition-all cursor-pointer">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded bg-secondary/10 text-secondary flex items-center justify-center">
                 <Icon icon="lucide:shield" className="text-base" />
               </div>
               <div>
-                <p className="text-xs font-bold text-foreground">X-Ray &amp; Scan Reports</p>
-                <p className="text-[10px] text-muted-foreground">Knee X-Ray • Completed Oct 10</p>
+                <p className="text-xs font-bold text-foreground">Vaccination Record</p>
+                <p className="text-[10px] text-muted-foreground">3 Registered Doses • Verified</p>
               </div>
             </div>
             <Icon icon="lucide:chevron-right" className="text-sm text-muted-foreground" />
@@ -398,6 +399,15 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
         </div>
       </div>
 
+      <button type="button" data-nav="scans" aria-label="X-Ray and Scan Reports"
+        className="w-full text-left bg-card border border-border rounded-xl p-3.5 flex items-center justify-between shadow-sm hover:bg-muted/10 transition-colors cursor-pointer">
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center"><Icon icon="lucide:scan" className="text-base" /></div>
+          <div><p className="text-xs font-bold text-foreground">X-Ray &amp; Scan Reports</p>
+          <p className="text-[10px] text-muted-foreground">Chest X-Ray • Pending review</p></div>
+        </div>
+        <Icon icon="lucide:chevron-right" className="text-sm text-muted-foreground" />
+      </button>
       <button type="button" data-nav="reports" aria-label="Reports and Lab Test Results"
         className="w-full text-left bg-card border border-border rounded-xl p-3.5 flex items-center justify-between shadow-sm hover:bg-muted/10 transition-colors cursor-pointer">
         <div className="flex items-center gap-3">
@@ -407,12 +417,13 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
         </div>
         <Icon icon="lucide:chevron-right" className="text-sm text-muted-foreground" />
       </button>
+      <DigiLockerImport toast={toast} onImport={(n)=>toast(n+" — Verified, source DigiLocker")} />
       {/* Section 1.5: Allergies & Medical History — buttons only, details in popups */}
       <div className="space-y-2.5">
         <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Allergies &amp; Medical History</h3>
         <div className="bg-card border border-border rounded-xl divide-y divide-border shadow-sm overflow-hidden">
           <button type="button" data-guide="profile-allergies" aria-label="View Active Allergies"
-            onClick={(e) => { e.stopPropagation(); setAllergyPopup(true); }}
+            onClick={(e) => { e.stopPropagation(); onNavigate('allergies'); }}
             className="w-full text-left p-3.5 flex items-center justify-between hover:bg-muted/10 transition-colors cursor-pointer">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-destructive/10 text-destructive flex items-center justify-center">
@@ -426,7 +437,7 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
             <Icon icon="lucide:chevron-right" className="text-sm text-muted-foreground" />
           </button>
           <button type="button" data-guide="profile-history" aria-label="View Medical History"
-            onClick={(e) => { e.stopPropagation(); setHistoryPopup(true); }}
+            onClick={(e) => { e.stopPropagation(); onNavigate('history'); }}
             className="w-full text-left p-3.5 flex items-center justify-between hover:bg-muted/10 transition-colors cursor-pointer">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center">
@@ -568,7 +579,7 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
               <p className="text-xs font-bold">Add {allergyPopup ? 'allergy' : 'condition'}</p>
               <div className="flex flex-wrap gap-2">
                 {allergyPopup ? (<>
-                  <input value={newAllergy} onChange={(ev) => setNewAllergy(ev.target.value)} placeholder="Add allergy (e.g. Ibuprofen)" aria-label="New allergy"
+                  <input value={newAllergy} onChange={(ev) => setNewAllergy(ev.target.value)} placeholder="Add allergy (e.g. Dust)" aria-label="New allergy"
                     className="flex-1 min-w-0 basis-[140px] bg-muted border border-border rounded-xl px-3 py-2.5 text-xs outline-none focus:border-primary" />
                   <select value={newSeverity} onChange={(ev) => setNewSeverity(ev.target.value)} aria-label="Severity"
                     className="bg-muted border border-border rounded-xl px-2 py-2.5 text-xs font-semibold outline-none cursor-pointer">

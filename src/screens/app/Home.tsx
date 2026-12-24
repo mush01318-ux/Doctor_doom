@@ -211,7 +211,7 @@ export default function Home({ onNavigate, toast }: { onNavigate: (s: string) =>
         <span className="absolute inset-y-0 left-3.5 flex items-center text-muted-foreground">
           <Icon icon="lucide:search" className="text-lg" />
         </span>
-        <input type="text" placeholder="Search rheumatologists, medicines, physio guides..." className="w-full bg-muted border border-transparent focus:border-primary focus:bg-card rounded-xl py-2.5 pl-10 pr-4 text-xs font-medium text-foreground placeholder-muted-foreground focus:outline-none transition-all" />
+        <input type="text" placeholder="Search doctors, medicines, guides..." className="w-full bg-muted border border-transparent focus:border-primary focus:bg-card rounded-xl py-2.5 pl-10 pr-4 text-xs font-medium text-foreground placeholder-muted-foreground focus:outline-none transition-all" />
       </div>
     </div>
 
@@ -234,7 +234,7 @@ export default function Home({ onNavigate, toast }: { onNavigate: (s: string) =>
           </div>
           <div>
             <h3 className="text-sm font-heading font-bold text-foreground">Dr. Sarah Jenkins</h3>
-            <p className="text-xs text-accent-foreground mt-0.5">Rheumatology Clinic • Today, 2:30 PM</p>
+            <p className="text-xs text-accent-foreground mt-0.5">Cardiology Clinic • Today, 2:30 PM</p>
           </div>
         </div>
         <div className="mt-3 flex gap-2">
@@ -262,7 +262,7 @@ export default function Home({ onNavigate, toast }: { onNavigate: (s: string) =>
             <h4 className="text-xs font-bold text-foreground">Order #CF-8924</h4>
             <p className="text-[11px] text-muted-foreground mt-0.5">3 Prescribed Items • Total ₹425</p>
           </div>
-          <button data-uxm-link="Patient Mobile My Orders" className="flex items-center gap-1 bg-secondary/10 text-secondary-foreground text-[10px] font-bold px-2 py-1 rounded-md hover:bg-secondary/20 transition-all cursor-pointer">
+          <button onClick={() => onNavigate('order-status')} className="flex items-center gap-1 bg-secondary/10 text-secondary-foreground text-[10px] font-bold px-2 py-1 rounded-md hover:bg-secondary/20 transition-all cursor-pointer">
             <Icon icon="lucide:circle-check" className="text-xs" />
             <span>Track Live</span>
           </button>
@@ -371,7 +371,7 @@ export default function Home({ onNavigate, toast }: { onNavigate: (s: string) =>
     <div className="px-5 mt-6 mb-4 text-center">
       <div className="bg-muted/50 rounded-lg p-3 border border-border/50">
         <p className="text-[9px] text-muted-foreground leading-relaxed">
-          CareFlow Pro is your rheumatology and orthopaedics companion for appointments, joint medicines and rehab. In case of emergency, please dial emergency services immediately.
+          CareFlow Pro is a secure clinical companion. This dashboard is designed for patient engagement. In case of emergency, please dial emergency services immediately.
         </p>
       </div>
     </div>

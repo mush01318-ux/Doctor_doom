@@ -2,6 +2,7 @@ import type { FormEvent, MouseEvent } from 'react';
 import { Icon } from '@iconify/react';
 
 // Converted faithfully from the supplied sample UI (7-1a4f5902.html); persistent header/bottom-nav/status-bar chrome stripped for the parent shell, screen title/controls kept.
+import { ORDERS, openOrder } from './OrderDetail';
 export default function Orders({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
   // Generic local wiring for the converted sample markup: navigation via
   // data-uxm-link / data-nav, toggles, tabs/selection groups, search
@@ -238,11 +239,11 @@ export default function Orders({ onNavigate, toast }: { onNavigate: (s: string) 
         {/* Order Items Summary */}
         <div className="bg-muted/40 rounded-lg p-3 space-y-2">
           <div className="flex justify-between items-center text-xs">
-            <span className="text-muted-foreground">Methotrexate 2.5mg Tablets</span>
+            <span className="text-muted-foreground">Lipitor 10mg Tablets</span>
             <span className="font-semibold text-foreground">x30 (1 Pack)</span>
           </div>
           <div className="flex justify-between items-center text-xs">
-            <span className="text-muted-foreground">Calcium Carbonate 500mg</span>
+            <span className="text-muted-foreground">Vitamin C 500mg</span>
             <span className="font-semibold text-foreground">x1 Bottle</span>
           </div>
           <div className="border-t border-border/50 pt-2 flex justify-between items-center text-xs font-bold">
@@ -289,7 +290,7 @@ export default function Orders({ onNavigate, toast }: { onNavigate: (s: string) 
       </div>
 
       {/* History Card 1 */}
-      <div className="bg-card border border-border rounded-xl p-4 shadow-sm space-y-3">
+      <div role="button" onClick={() => { openOrder(ORDERS[1]); onNavigate('order-detail'); }} className="cursor-pointer bg-card border border-border rounded-xl p-4 shadow-sm space-y-3">
         <div className="flex justify-between items-start">
           <div>
             <h4 className="text-xs font-bold text-foreground">Order #CF-7103</h4>
@@ -301,7 +302,7 @@ export default function Orders({ onNavigate, toast }: { onNavigate: (s: string) 
           </span>
         </div>
         <div className="text-xs text-muted-foreground">
-          Hydroxychloroquine 200mg (30 tablets) • Vitamin D3 (1 bottle)
+          Amoxicillin 500mg (20 capsules) • Vitamin D3 (1 bottle)
         </div>
         <div className="flex justify-between items-center pt-2 border-t border-border/40">
           <span className="text-xs font-bold text-foreground">₹289</span>
@@ -313,7 +314,7 @@ export default function Orders({ onNavigate, toast }: { onNavigate: (s: string) 
       </div>
 
       {/* History Card 2 */}
-      <div className="bg-card border border-border rounded-xl p-4 shadow-sm space-y-3">
+      <div role="button" onClick={() => { openOrder(ORDERS[2]); onNavigate('order-detail'); }} className="cursor-pointer bg-card border border-border rounded-xl p-4 shadow-sm space-y-3">
         <div className="flex justify-between items-start">
           <div>
             <h4 className="text-xs font-bold text-foreground">Order #CF-6591</h4>
@@ -325,7 +326,7 @@ export default function Orders({ onNavigate, toast }: { onNavigate: (s: string) 
           </span>
         </div>
         <div className="text-xs text-muted-foreground">
-          Ibuprofen 400mg (30 tablets) • Diclofenac Gel 1% (1 tube)
+          Paracetamol 500mg (100 tablets)
         </div>
         <div className="flex justify-between items-center pt-2 border-t border-border/40">
           <span className="text-xs font-bold text-foreground">₹120</span>
