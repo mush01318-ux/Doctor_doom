@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors } from '../theme';
 import { Btn, Card, Header, Pill, Progress, Toast, s, useToast } from '../components/common';
 import type { Navigate } from '../navigation';
 import { tr, useLang } from '../i18n';
+import { physiotherapyImage, healthyBowlImage } from '../assets/userImages';
 
 const METRICS = [
   { icon: 'flame' as const, label: 'Calories', value: '450', unit: 'kcal', pct: 75, goal: 'Goal: 600' },
@@ -12,8 +13,8 @@ const METRICS = [
   { icon: 'timer' as const, label: 'Active Time', value: '45', unit: 'mins', pct: 90, goal: 'Goal: 50' },
 ];
 const ARTICLES = [
-  { tag: 'Clinical Insights', author: 'Dr. Sarah Jenkins', when: 'Today', title: 'Managing Cardiovascular Health Through Daily Activity', body: 'Regular physical exercise is clinical therapy. Taking at least 8,000 steps a day helps reduce arterial stiffness and stabilizes healthy blood pressure levels.', likes: 42 },
-  { tag: 'Nutrition Tips', author: 'Nutritionist Team', when: 'Yesterday', title: 'The Power of Whole Foods: Building Balanced Meals', body: 'A balanced meal is essential for sustainable metabolic recovery. Learn how to incorporate essential fatty acids, clean proteins, and complex carbohydrates into your daily diet easily.', likes: 108 },
+  { tag: 'Clinical Insights', author: 'Dr. Sarah Jenkins', when: 'Today', title: 'Managing Cardiovascular Health Through Daily Activity', body: 'Regular physical exercise is clinical therapy. Taking at least 8,000 steps a day helps reduce arterial stiffness and stabilizes healthy blood pressure levels.', likes: 42, image: physiotherapyImage },
+  { tag: 'Nutrition Tips', author: 'Nutritionist Team', when: 'Yesterday', title: 'The Power of Whole Foods: Building Balanced Meals', body: 'A balanced meal is essential for sustainable metabolic recovery. Learn how to incorporate essential fatty acids, clean proteins, and complex carbohydrates into your daily diet easily.', likes: 108, image: healthyBowlImage },
 ];
 export default function DailyDigest({ navigate }: { navigate: Navigate }) {
   useLang();
@@ -46,6 +47,7 @@ export default function DailyDigest({ navigate }: { navigate: Navigate }) {
     <Text style={s.h2}>{tr('Latest Updates & Articles')}</Text>
     {ARTICLES.map((a, i) => <Card key={a.title}>
       <Pill label={a.tag} />
+      <Image source={{ uri: a.image }} style={{ width: '100%', aspectRatio: 3 / 2, borderRadius: 12 }} resizeMode="contain" accessibilityLabel={a.title} />
       <Text style={s.small}>{a.author} • {a.when}</Text>
       <Text style={[s.body, { fontWeight: '800', fontSize: 16, lineHeight: 22 }]}>{a.title}</Text>
       <Text style={[s.muted, { lineHeight: 20 }]}>{a.body}{open === i ? ' Small, consistent daily habits compound into measurable clinical outcomes — discuss your targets at your next visit.' : ''}</Text>

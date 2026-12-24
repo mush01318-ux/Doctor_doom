@@ -1,10 +1,11 @@
 import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors } from '../theme';
 import { Brand, Btn, LangPill, s } from '../components/common';
 import type { Navigate } from '../navigation';
 import { tr, useLang } from '../i18n';
+import { splashscreenImage } from '../assets/userImages';
 
 export default function SplashScreen({ navigate }: { navigate: Navigate }) {
   useLang();
@@ -16,7 +17,7 @@ export default function SplashScreen({ navigate }: { navigate: Navigate }) {
     <View style={st.langRow}><LangPill /></View>
     <View style={st.center}>
       <Brand />
-      <View style={st.hero}><Ionicons name="medkit" size={110} color={colors.primary} /></View>
+      <Image source={{ uri: splashscreenImage }} style={st.heroImage} resizeMode="contain" accessibilityLabel="CareFlow splash illustration" />
       <Text style={st.title}>{tr('Your Trusted Clinical Companion')}</Text>
       <Text style={st.sub}>Book appointments, order prescriptions, track health metrics, and connect with your clinic seamlessly.</Text>
     </View>
@@ -32,6 +33,7 @@ const st = StyleSheet.create({
   langText: { fontSize: 10, fontWeight: '700' },
   langRow: { flexDirection: 'row', justifyContent: 'flex-end', paddingHorizontal: 8, marginTop: -12 },
   center: { alignItems: 'center', gap: 16 },
+  heroImage: { width: 260, height: 260, alignSelf: 'center', marginVertical: 12 },
   hero: { width: 230, height: 230, borderRadius: 115, backgroundColor: colors.primaryLight, alignItems: 'center', justifyContent: 'center', marginVertical: 12 },
   title: { fontSize: 27, fontWeight: '800', color: colors.text, textAlign: 'center', lineHeight: 34 },
   sub: { fontSize: 15, color: colors.muted, textAlign: 'center', lineHeight: 22, paddingHorizontal: 8 },
