@@ -4,6 +4,7 @@ import { colors } from '../theme';
 import { Btn, Card, Header, Pill, Progress, Toast, s, useToast } from '../components/common';
 import type { Navigate } from '../navigation';
 import { tr, useLang } from '../i18n';
+import { ORDERS, openOrder } from './OrderDetail';
 
 const STAGES = ['Placed', 'Packed', 'Shipped', 'On Way', 'Arrived'];
 const HISTORY = [
@@ -33,12 +34,12 @@ export default function PatientOrders({ navigate }: { navigate: Navigate }) {
     </Card>
     <View style={s.between}><Text style={s.h2}>{tr('Order History')}</Text>
       <Pressable onPress={() => setShowAll(!showAll)}><Text style={{ color: colors.primary, fontWeight: '700' }}>{showAll ? 'Show Less' : 'View All'}</Text></Pressable></View>
-    {(showAll ? HISTORY : HISTORY.slice(0, 2)).map(o => <Card key={o.id}>
+    {(showAll ? HISTORY : HISTORY.slice(0, 2)).map((o, idx) => <Pressable key={o.id} onPress={() => { openOrder(ORDERS[idx + 1]); navigate('order-detail'); }}><Card>
       <View style={s.between}><Text style={[s.body, { fontWeight: '700' }]}>Order {o.id}</Text><Pill label="Delivered" tone="green" /></View>
       <Text style={s.small}>{o.date}</Text><Text style={s.muted}>{o.items}</Text>
       <View style={s.between}><Text style={[s.body, { fontWeight: '800' }]}>{o.total}</Text>
         <Pressable onPress={() => toast.show(`Reorder placed for ${o.id} — prescription check pending.`)} style={st.reorder}><Text style={{ color: '#fff', fontWeight: '700', fontSize: 13 }}>{tr('Reorder')}</Text></Pressable></View>
-    </Card>)}
+    </Card></Pressable>)}
     <Card style={{ backgroundColor: colors.amberBg, borderColor: colors.amberBorder }}>
       <Text style={[s.body, { fontWeight: '700' }]}>{tr('Prescription Verification')}</Text>
       <Text style={s.muted}>Orders containing prescription-only medicines require validation by our clinical staff before packaging. Check status in your clinical inbox.</Text>

@@ -56,7 +56,7 @@ export default function PatientMobileHomeDashboard({ navigate }: { navigate: Nav
       <Text style={s.muted}>Order #CF-8924 · 3 Prescribed Items • Total ₹425</Text>
       <Progress pct={(stage + 1) * 20} />
       <View style={s.between}>{STAGES.map((x, i) => <Text key={x} style={[st.stage, i <= stage && { color: colors.teal, fontWeight: '700' }]}>{x}</Text>)}</View>
-      <Btn label={stage >= 4 ? 'Delivered ✓' : 'Track Live'} onPress={() => stage < 4 ? setStage(stage + 1) : navigate('orders')} />
+      <Btn label={stage >= 4 ? 'Delivered ✓' : 'Track Live'} onPress={() => navigate('order-status')} />
     </Card>
     <Text style={s.h2}>{tr('Quick Services')}</Text>
     <View style={st.grid}>{services.map(x => <Pressable key={tr(x.label)} onPress={() => navigate(x.target)} style={st.tile}>

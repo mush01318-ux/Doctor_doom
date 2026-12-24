@@ -3,6 +3,7 @@ import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors } from '../theme';
 import { Card, Header, Pill, Toast, s, useToast } from '../components/common';
+import DigiLockerImport from '../components/DigiLockerImport';
 import type { Navigate } from '../navigation';
 import { tr, useLang } from '../i18n';
 
@@ -98,5 +99,6 @@ export default function Reports({ navigate }: { navigate: Navigate }) {
           <Text style={{ color: '#fff', fontWeight: '700' }}>{tr('Upload a report / validating document')}</Text></Pressable>
       </Card>
     </>)}
+      <DigiLockerImport onImport={(n)=>toast.show(n+' — Verified, source DigiLocker')} />
   </ScrollView>;
 }

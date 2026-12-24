@@ -505,6 +505,36 @@ website/selector are redirected to their store, desktop opens the app
 demo. Full website/app i18n (EN/HI) later — currently the language pill
 persists and translates key labels only.
 
+
+### App is phone-only (recorded 2026-12-24)
+
+The patient app is **phone-only** (not phone-first, not tablet/desktop):
+web demo constrains app surfaces to a phone-width frame (max 430px) even
+on desktop, fluid down to 320px with safe padding, wrapping text and no
+horizontal overflow; sheets (e.g. Active Allergies / Medical History) are
+phone-frame width minus padding, large height as % of viewport, never
+desktop-wide. Native RN is phone only. Web Public / Admin / Staff remain
+responsive tablet/desktop as before.
+
+### Scheduled instruction — consolidate duplicated images (added 2026-12-24, TODO later)
+
+**Leave for now — user to do later.** The six user-supplied PNGs
+(splashscreen, privacy-shield, physiotherapy, healthy-bowl, consultation,
+medical-team) are currently duplicated across `assets/`, `public/assets/`
+and (needed for GitHub Pages) `docs/assets/` on `main`. Later:
+1. Consolidate to a single source (e.g. `public/assets/` for web,
+   `mobile/assets/` for React Native; remove root `assets/` duplicates;
+   `docs/` stays build output — enable an Actions build if possible so
+   `docs/assets/` is generated, not manually copied).
+2. Until then, upload/copy the six PNGs into `docs/assets/` on `main`
+   so live Pages images do not 404 (connector is text-only, binaries
+   cannot be pushed from here).
+3. Cherry-pick the PNG commits from `main` to `demonstration`,
+   `ui-enhanced` and `alp` (PNGs only, no code/content leak — themed
+   contents stay on `ui-enhanced`), then remove the embedded
+   base64/data-URI image copies on those branches and switch them to
+   file-path imports like `main`.
+
 ### Architecture decision + scheduled adaptation — bifurcated React, sensitive sections to native post-alpha (added 2026-12-21, timing corrected 2026-12-21)
 
 **Target architecture (decided 2026-12-21): bifurcated React.**
@@ -647,12 +677,16 @@ use the SQLite snapshot (read-only operational core, appointments
 priority, staleness banner); outage actions recorded locally and
 conflict-checked on return.
 
-### App is phone-only (recorded 2026-12-24)
+### Structure & features update (2026-12-24, cart/clinical batch)
 
-The patient app is **phone-only** (not phone-first, not tablet/desktop):
-web demo constrains app surfaces to a phone-width frame (max 430px) even
-on desktop, fluid down to 320px with safe padding, wrapping text and no
-horizontal overflow; sheets (e.g. Active Allergies / Medical History) are
-phone-frame width minus padding, large height as % of viewport, never
-desktop-wide. Native RN is phone only. Web Public / Admin / Staff remain
-responsive tablet/desktop as before.
+Stack unchanged: React web (Vite+TS) + bare React Native app, Supabase backend on `alp` (`careflow-0.1.0-alp`).
+
+App structure (phone-only, fluid 320–430px; web demo capped at phone frame):
+- Screens/routes: `#/app/allergies`, `#/app/history` (full phone screens like Reports, not popups; Manage add/removal with validating document, removal stays visible "pending staff verification", no ready X), `#/app/reports`, `#/app/scans` (X-Ray & Scan Reports), `#/app/cart`, `#/app/order-detail`, `#/app/order-status`.
+- Navigation sections: Profile section = profile/settings/reports/scans/allergies/history/prescriptions (bottom nav highlights Profile); orders/cart/order-detail/order-status highlight Medicine; Appointments section separate.
+- Cart: shared cart store (`src/utils/cartStore.ts`, RN `mobile/src/utils/cartStore.ts`); floating cart bar above bottom nav with count/total/View Cart/right arrow whenever cart non-empty, hidden temporarily on all Profile-section and Appointments screens, visible elsewhere, state retained. Cart screen: qty +/-, remove with confirm, Rx prescription-upload gate, bill summary, checkout (demo), empty state.
+- Medicine stamps: round capsule immediately right of price — Rx (prescription upload at cart/checkout), Specific (clinic-specific/special handling), OTC (no prescription). Store list, cart, order detail; web + RN.
+- Orders: Home Medicine Order Status opens order-status timeline; order-history tap opens order details (items+stamps, amounts, timeline, address, invoice demo).
+- Like button: solid red heart when liked, outline when off, persisted.
+- DigiLocker import (mock, no credentials/API): Profile/Reports/Scans/Prescriptions/allergy-history validating documents; consent + document-type select, status "Verified — source DigiLocker". Real OAuth flow is a `careflow-0.1.0-alp` backend feature, approval needed.
+- Assets: user images in `assets/` + `public/assets/` on main (file-path imports, no base64); demonstration/ui-enhanced still embedded copies until PNGs are cherry-picked there. Consolidation TODO recorded above.

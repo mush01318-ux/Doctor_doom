@@ -4,6 +4,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { colors } from '../theme';
 import { Avatar, Card, Header, Pill, Toast, s, useToast } from '../components/common';
+import DigiLockerImport from '../components/DigiLockerImport';
 import { GuideHighlight, type GuideHighlightId } from '../components/CoachMarkGuide';
 import type { Navigate } from '../navigation';
 import { tr, useLang } from '../i18n';
@@ -148,9 +149,9 @@ export default function PatientProfile({ navigate, guideHighlight }: {
     </Card>
     <Text style={s.h2}>{tr('Allergies & Medical History')}</Text>
     <Card>
-      {row('alert-circle', 'Active Allergies', 'Tap to view and manage', () => setAllergyPopup(true), 'allergies')}
+      {row('alert-circle', 'Active Allergies', 'Tap to view and manage', () => navigate('allergies'), 'allergies')}
       <View style={st.divider} />
-      {row('pulse', 'Medical History', 'Tap to view and manage', () => setHistoryPopup(true), 'history')}
+      {row('pulse', 'Medical History', 'Tap to view and manage', () => navigate('history'), 'history')}
     </Card>
     <Text style={s.h2}>{tr('Account Settings')}</Text>
     <Card>
@@ -240,6 +241,7 @@ export default function PatientProfile({ navigate, guideHighlight }: {
         </View>
       </View>
     </Modal>
+      <DigiLockerImport onImport={(n)=>toast.show(n+' — Verified, source DigiLocker')} />
   </ScrollView>;
 }
 const st = StyleSheet.create({

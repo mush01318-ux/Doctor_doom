@@ -3,6 +3,7 @@ import { Image, Pressable, ScrollView, Text, TextInput, View } from 'react-nativ
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors } from '../theme';
 import { Card, Header, Pill, Toast, s, useToast } from '../components/common';
+import DigiLockerImport from '../components/DigiLockerImport';
 import type { Navigate } from '../navigation';
 import { tr, useLang } from '../i18n';
 import { consultationImage } from '../assets/userImages';
@@ -46,7 +47,7 @@ export default function Scans({ navigate }: { navigate: Navigate }) {
           <Pill label={tr(selected.status)} tone={selected.status === 'Verified' ? 'green' : 'amber'} />
         </View>
         <View style={{ backgroundColor: '#020617', borderRadius: 16, overflow: 'hidden', width: '100%', maxWidth: 430, alignSelf: 'center' }}>
-          <Image source={{ uri: consultationImage }} resizeMode="contain" style={{ width: '100%', aspectRatio: 4 / 3 }} />
+          <Image source={consultationImage} resizeMode="contain" style={{ width: '100%', aspectRatio: 4 / 3 }} />
           <Text style={{ color: '#cbd5e1', fontSize: 10, padding: 10 }}>{tr('Demo image placeholder — original DICOM/report opens from clinic system.')}</Text>
         </View>
         <Text style={[s.body, { fontWeight: '800' }]}>{tr('Impression')}</Text>
@@ -90,5 +91,6 @@ export default function Scans({ navigate }: { navigate: Navigate }) {
           <Text style={{ color: '#fff', fontWeight: '700' }}>{tr('Upload a scan / validating document')}</Text></Pressable>
       </Card>
     </>)}
+      <DigiLockerImport onImport={(n)=>toast.show(n+' — Verified, source DigiLocker')} />
   </ScrollView>;
 }

@@ -47,7 +47,7 @@ export default function DailyDigest({ navigate }: { navigate: Navigate }) {
     <Text style={s.h2}>{tr('Latest Updates & Articles')}</Text>
     {ARTICLES.map((a, i) => <Card key={a.title}>
       <Pill label={a.tag} />
-      <Image source={{ uri: a.image }} style={{ width: '100%', aspectRatio: 3 / 2, borderRadius: 12 }} resizeMode="contain" accessibilityLabel={a.title} />
+      <Image source={a.image} style={{ width: '100%', aspectRatio: 3 / 2, borderRadius: 12 }} resizeMode="contain" accessibilityLabel={a.title} />
       <Text style={s.small}>{a.author} • {a.when}</Text>
       <Text style={[s.body, { fontWeight: '800', fontSize: 16, lineHeight: 22 }]}>{a.title}</Text>
       <Text style={[s.muted, { lineHeight: 20 }]}>{a.body}{open === i ? ' Small, consistent daily habits compound into measurable clinical outcomes — discuss your targets at your next visit.' : ''}</Text>
