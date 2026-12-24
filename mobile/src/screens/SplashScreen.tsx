@@ -17,7 +17,7 @@ export default function SplashScreen({ navigate }: { navigate: Navigate }) {
     <View style={st.langRow}><LangPill /></View>
     <View style={st.center}>
       <Brand />
-      <Image source={{ uri: splashscreenImage }} style={st.heroImage} resizeMode="contain" accessibilityLabel="CareFlow splash illustration" />
+      <Image source={splashscreenImage} style={st.heroImage} resizeMode="contain" accessibilityLabel="CareFlow splash illustration" />
       <Text style={st.title}>{tr('Your Trusted Clinical Companion')}</Text>
       <Text style={st.sub}>Book appointments, order prescriptions, track health metrics, and connect with your clinic seamlessly.</Text>
     </View>
