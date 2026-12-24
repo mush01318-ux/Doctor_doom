@@ -13,6 +13,7 @@ import Profile from './screens/app/Profile';
 import Settings from './screens/app/Settings';
 import Prescriptions from './screens/app/Prescriptions';
 import Reports from './screens/app/Reports';
+import Scans from './screens/app/Scans';
 import LiveLecture from './screens/app/LiveLecture';
 import RaiseQuery from './screens/app/RaiseQuery';
 import Onboarding from './screens/app/Onboarding';
@@ -39,7 +40,7 @@ import HelpAgent from './components/HelpAgent';
 // Staff are separate portals with different privileges: separate shells,
 // nav and route namespaces (#/admin/…, #/staff/…). Mock separation only —
 // real enforcement is backend RBAC/RLS. Hash routes for GitHub Pages.
-const APP_SCREENS = ['splash','login','otp','home','course','appointments','digest','medicine','orders','profile','settings','prescriptions','reports','lecture','query','onboarding'];
+const APP_SCREENS = ['splash','login','otp','home','course','appointments','digest','medicine','orders','profile','settings','prescriptions','reports','scans','lecture','query','onboarding'];
 const WEB_SCREENS: Record<string,string> = {'web-home':'home','web-services':'services','web-team':'team','web-pricing':'pricing','web-contact':'contact'};
 const ADMIN_SCREENS: Record<string,string> = {'admin-login':'login','admin-dashboard':'dashboard','admin-patients':'patients','admin-staff':'staff','admin-catalogue':'catalogue','admin-reception':'reception','admin-fulfillment':'fulfillment','admin-inbox':'inbox','admin-config':'config'};
 const STAFF_SCREENS: Record<string,string> = {'staff-login':'login','staff-reception':'reception','staff-fulfillment':'fulfillment','staff-inbox':'inbox','staff-patients':'patients','staff-config':'config'};
@@ -197,7 +198,7 @@ export default function App() {
   </>);
 
   const main = !['splash','login','otp','onboarding'].includes(screen);
-  const active = screen === 'orders' ? 'medicine' : ['settings','query'].includes(screen) ? 'profile'
+  const active = screen === 'orders' ? 'medicine' : ['settings','query','scans'].includes(screen) ? 'profile'
     : ['course','prescriptions','reports','lecture','query','onboarding'].includes(screen) ? 'home' : screen;
   return (
     <div className="min-h-screen bg-slate-200">
@@ -241,6 +242,7 @@ export default function App() {
           {screen === 'settings' && <Settings {...props} />}
           {screen === 'prescriptions' && <Prescriptions {...props} />}
           {screen === 'reports' && <Reports {...props} />}
+          {screen === 'scans' && <Scans {...props} />}
           {screen === 'lecture' && <LiveLecture {...props} />}
           {screen === 'query' && <RaiseQuery {...props} />}
           {screen === 'onboarding' && <Onboarding {...props} />}

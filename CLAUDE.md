@@ -506,6 +506,16 @@ demo. Full website/app i18n (EN/HI) later — currently the language pill
 persists and translates key labels only.
 
 
+### App is phone-only (recorded 2026-12-24)
+
+The patient app is **phone-only** (not phone-first, not tablet/desktop):
+web demo constrains app surfaces to a phone-width frame (max 430px) even
+on desktop, fluid down to 320px with safe padding, wrapping text and no
+horizontal overflow; sheets (e.g. Active Allergies / Medical History) are
+phone-frame width minus padding, large height as % of viewport, never
+desktop-wide. Native RN is phone only. Web Public / Admin / Staff remain
+responsive tablet/desktop as before.
+
 ### Scheduled instruction — consolidate duplicated images (added 2026-12-24, TODO later)
 
 **Leave for now — user to do later.** The six user-supplied PNGs
