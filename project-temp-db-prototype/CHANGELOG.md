@@ -5,7 +5,7 @@ locked-vs-proposed decision log live in `revisions/REVISIONS.md`; this file
 is the release-facing summary. This prototype is **not production** —
 throwaway Supabase project only.
 
-## [alp-0.1.0] — 2026-12-24 (release start)
+## [careflow-0.1.0-alp] — 2026-12-24 (release start)
 
 First named alpha cut, packaging prototype-0.1 → prototype-0.5 for
 throwaway-project validation. No production deploy; no real patient data.

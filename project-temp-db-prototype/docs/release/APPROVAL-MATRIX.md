@@ -1,4 +1,4 @@
-# Approval matrix — alp release alp-0.1.0
+# Approval matrix — alp release careflow-0.1.0-alp
 
 Growing feature-by-feature: each feature adds its section after audit + user approval. Foundation section below.
 
