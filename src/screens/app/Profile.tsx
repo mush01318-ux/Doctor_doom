@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent, MouseEvent } from 'react';
 import { Icon } from '@iconify/react';
+import DigiLockerImport from '../../components/DigiLockerImport';
 
 // Converted faithfully from the supplied sample UI (8-76df34fe.html); persistent header/bottom-nav/status-bar chrome stripped for the parent shell, screen title/controls kept.
 export default function Profile({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
@@ -416,12 +417,13 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
         </div>
         <Icon icon="lucide:chevron-right" className="text-sm text-muted-foreground" />
       </button>
+      <DigiLockerImport toast={toast} onImport={(n)=>toast(n+" — Verified, source DigiLocker")} />
       {/* Section 1.5: Allergies & Medical History — buttons only, details in popups */}
       <div className="space-y-2.5">
         <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Allergies &amp; Medical History</h3>
         <div className="bg-card border border-border rounded-xl divide-y divide-border shadow-sm overflow-hidden">
           <button type="button" data-guide="profile-allergies" aria-label="View Active Allergies"
-            onClick={(e) => { e.stopPropagation(); setAllergyPopup(true); }}
+            onClick={(e) => { e.stopPropagation(); onNavigate('allergies'); }}
             className="w-full text-left p-3.5 flex items-center justify-between hover:bg-muted/10 transition-colors cursor-pointer">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-destructive/10 text-destructive flex items-center justify-center">
@@ -435,7 +437,7 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
             <Icon icon="lucide:chevron-right" className="text-sm text-muted-foreground" />
           </button>
           <button type="button" data-guide="profile-history" aria-label="View Medical History"
-            onClick={(e) => { e.stopPropagation(); setHistoryPopup(true); }}
+            onClick={(e) => { e.stopPropagation(); onNavigate('history'); }}
             className="w-full text-left p-3.5 flex items-center justify-between hover:bg-muted/10 transition-colors cursor-pointer">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center">

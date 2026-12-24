@@ -2,6 +2,7 @@ import type { FormEvent, MouseEvent } from 'react';
 import { Icon } from '@iconify/react';
 
 // Converted faithfully from the supplied sample UI (7-1a4f5902.html); persistent header/bottom-nav/status-bar chrome stripped for the parent shell, screen title/controls kept.
+import { ORDERS, openOrder } from './OrderDetail';
 export default function Orders({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
   // Generic local wiring for the converted sample markup: navigation via
   // data-uxm-link / data-nav, toggles, tabs/selection groups, search
@@ -289,7 +290,7 @@ export default function Orders({ onNavigate, toast }: { onNavigate: (s: string) 
       </div>
 
       {/* History Card 1 */}
-      <div className="bg-card border border-border rounded-xl p-4 shadow-sm space-y-3">
+      <div role="button" onClick={() => { openOrder(ORDERS[1]); onNavigate('order-detail'); }} className="cursor-pointer bg-card border border-border rounded-xl p-4 shadow-sm space-y-3">
         <div className="flex justify-between items-start">
           <div>
             <h4 className="text-xs font-bold text-foreground">Order #CF-7103</h4>
@@ -313,7 +314,7 @@ export default function Orders({ onNavigate, toast }: { onNavigate: (s: string) 
       </div>
 
       {/* History Card 2 */}
-      <div className="bg-card border border-border rounded-xl p-4 shadow-sm space-y-3">
+      <div role="button" onClick={() => { openOrder(ORDERS[2]); onNavigate('order-detail'); }} className="cursor-pointer bg-card border border-border rounded-xl p-4 shadow-sm space-y-3">
         <div className="flex justify-between items-start">
           <div>
             <h4 className="text-xs font-bold text-foreground">Order #CF-6591</h4>
