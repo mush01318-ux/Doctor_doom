@@ -356,6 +356,14 @@ export const HI: Record<string, string> = {
   'certificate share (demo)': 'प्रमाणपत्र साझा (डेमो)',
   'Verified — source DigiLocker': 'सत्यापित — स्रोत डिजीलॉकर',
 
+  // Web Public drawer/footer + articles (2026-12-24 EN/HI fix)
+  'Language': 'भाषा', 'English / हिन्दी': 'English / हिन्दी',
+  'Latest Updates & Articles': 'नवीनतम अपडेट और लेख', 'Blood Type:': 'रक्त समूह:', 'Age:': 'आयु:',
+  'Patient ID: PAT-9041': 'रोगी ID: PAT-9041',
+  'Chat with clinic staff': 'क्लिनिक स्टाफ़ से चैट करें',
+  'Same thread as the app and help agent.': 'ऐप और सहायता एजेंट वाला ही थ्रेड।',
+  'Get the app for appointments & rehab': 'अपॉइंटमेंट और पुनर्वास के लिए ऐप प्राप्त करें',
+
 };
 
 const originals = new WeakMap<Node, string>();
@@ -364,7 +372,14 @@ const attrOriginals = new WeakMap<Element, Record<string, string>>();
 function translateTextNode(node: Text, lang: Lang) {
   if (node.parentElement?.closest('[data-no-i18n]')) return;
   if (!originals.has(node)) originals.set(node, node.nodeValue || '');
-  const orig = originals.get(node) || '';
+  let orig = originals.get(node) || '';
+  // React reuses text nodes across pages/dynamic values: if the current
+  // value is neither the stored original nor its Hindi rendering, it is a
+  // new English string — rebase instead of restoring stale text (this was
+  // breaking EN/HI switching across Web Public pages).
+  const cur = node.nodeValue || '';
+  const rendered = HI[orig.trim()] ? orig.replace(orig.trim(), HI[orig.trim()]) : orig;
+  if (cur !== orig && cur !== rendered) { originals.set(node, cur); orig = cur; }
   if (lang === 'EN') { if (node.nodeValue !== orig) node.nodeValue = orig; return; }
   const trimmed = orig.trim();
   const hi = HI[trimmed];
@@ -387,7 +402,8 @@ export function applyTranslations(root: ParentNode, lang: Lang) {
       const val = el.getAttribute(attr);
       if (val === null) return;
       if (!(attr in store)) store[attr] = val;
-      const orig = store[attr];
+      let orig = store[attr];
+      if (val !== orig && val !== (HI[orig] || orig)) { store[attr] = val; orig = val; }
       const next = lang === 'HI' ? (HI[orig] || orig) : orig;
       if (val !== next) el.setAttribute(attr, next);
     });

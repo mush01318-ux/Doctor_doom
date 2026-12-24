@@ -277,31 +277,28 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
 <div className="min-h-screen w-full bg-background flex flex-col relative font-sans text-foreground">
   {/* Scrollable Feed */}
   <div className="flex-1 overflow-y-auto pb-24">
-    {/* Profile Header */}
-    <div className="bg-card px-5 pt-4 pb-6 border-b border-border shadow-sm">
-      <div className="mb-4">
-        <h1 className="text-lg font-heading font-bold text-foreground">My Profile</h1>
-      </div>
-
-      {/* Patient Identity Card */}
-      <div className="flex items-center gap-4">
-
-        <div className="w-16 h-16 rounded-full border-2 border-primary bg-accent flex items-center justify-center relative shadow-md">
-          <span className="text-xl font-bold text-accent-foreground">{initials}</span>
-          <span className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-tertiary rounded-full border-2 border-card"></span>
-        </div>
-        <div className="space-y-1">
-          <h2 className="text-base font-heading font-bold text-foreground">{profileName}</h2>
-          <p className="text-xs text-muted-foreground font-medium">Patient ID: PAT-9041</p>
-          <div className="flex items-center gap-2">
-            <span className="bg-primary/10 text-primary-foreground text-[9px] font-bold px-2 py-0.5 rounded-full">Blood Type: {bloodGroup}</span>
-            <span className="bg-secondary/10 text-secondary-foreground text-[9px] font-bold px-2 py-0.5 rounded-full">Age: {age}</span>
-          </div>
-        </div>
-        <button data-uxm-link="Patient Mobile Login Options" aria-label="Sign Out" className="ml-auto shrink-0 text-xs font-bold text-destructive border border-border rounded-full px-3 py-1.5 hover:bg-destructive/10 flex items-center gap-1 cursor-pointer">
+    {/* Profile Header — clinical green, rounded bottom edges (phone) */}
+    <div className="bg-gradient-to-br from-teal-700 via-emerald-700 to-teal-800 text-white px-5 pt-5 pb-7 rounded-b-[28px] shadow-md">
+      <div className="flex items-center justify-between mb-5">
+        <h1 className="text-lg font-heading font-bold text-white">My Profile</h1>
+        <button data-uxm-link="Patient Mobile Login Options" aria-label="Sign Out" className="shrink-0 text-xs font-bold text-teal-900 bg-white rounded-full px-3.5 py-2 min-h-10 hover:bg-teal-50 flex items-center gap-1.5 cursor-pointer shadow-sm">
           <Icon icon="lucide:log-out" className="text-sm" />
           <span>Sign Out</span>
         </button>
+      </div>
+      <div className="flex items-center gap-4">
+        <div className="w-16 h-16 rounded-full border-[3px] border-white/80 bg-white/15 flex items-center justify-center relative shadow-md shrink-0">
+          <span className="text-xl font-bold text-white">{initials}</span>
+          <span className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-300 rounded-full border-2 border-teal-800"></span>
+        </div>
+        <div className="space-y-1 min-w-0">
+          <h2 className="text-lg font-heading font-bold text-white leading-tight truncate">{profileName}</h2>
+          <p className="text-xs text-teal-100 font-medium">Patient ID: PAT-9041</p>
+          <div className="flex flex-wrap items-center gap-2 pt-0.5">
+            <span className="bg-white/20 text-white text-[9px] font-bold px-2 py-0.5 rounded-full">Blood Type: {bloodGroup}</span>
+            <span className="bg-white/20 text-white text-[9px] font-bold px-2 py-0.5 rounded-full">Age: {age}</span>
+          </div>
+        </div>
       </div>
     </div>
 

@@ -3,7 +3,7 @@ import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { colors } from '../theme';
-import { Avatar, Card, Header, Pill, Toast, s, useToast } from '../components/common';
+import { Card, Pill, Toast, s, useToast } from '../components/common';
 import DigiLockerImport from '../components/DigiLockerImport';
 import { GuideHighlight, type GuideHighlightId } from '../components/CoachMarkGuide';
 import type { Navigate } from '../navigation';
@@ -104,23 +104,27 @@ export default function PatientProfile({ navigate, guideHighlight }: {
         <Ionicons name="chevron-forward" size={18} color={colors.faint} /></Pressable>
     </GuideHighlight>);
   return <ScrollView style={s.page} contentContainerStyle={s.content}>
-    <Header title="My Profile" />
-    <Toast msg={toast.msg} />
-    <Card>
+    <View style={st.profileHeader}>
       <View style={s.between}>
-        <View style={s.row}>
-          <Avatar initials={initials} size={64} />
-          <View>
-            <Text style={{ fontSize: 20, fontWeight: '800', color: colors.text }}>{profileName}</Text>
-            <Text style={s.muted}>Patient ID: PAT-9041</Text>
-          </View>
-        </View>
+        <Text style={{ fontSize: 18, fontWeight: '800', color: '#fff' }}>{tr('My Profile')}</Text>
         <Pressable onPress={() => navigate('login')} accessibilityLabel="Sign Out" style={st.signOut}>
-          <Ionicons name="log-out-outline" size={16} color={colors.red} /><Text style={{ color: colors.red, fontWeight: '700' }}>{tr('Sign Out')}</Text>
+          <Ionicons name="log-out-outline" size={16} color="#134e4a" /><Text style={{ color: '#134e4a', fontWeight: '700' }}>{tr('Sign Out')}</Text>
         </Pressable>
       </View>
-      <View style={s.row}><Pill label={`Blood Type: ${bloodGroup}`} tone="red" /><Pill label={`Age: ${age}`} /></View>
-    </Card>
+      <View style={[s.row, { marginTop: 16 }]}>
+        <View style={st.profileAvatar}><Text style={{ fontSize: 22, fontWeight: '800', color: '#fff' }}>{initials}</Text>
+          <View style={st.profileDot} /></View>
+        <View style={{ flex: 1 }}>
+          <Text style={{ fontSize: 20, fontWeight: '800', color: '#fff' }}>{profileName}</Text>
+          <Text style={{ color: '#ccfbf1', fontSize: 13 }}>Patient ID: PAT-9041</Text>
+          <View style={[s.row, { marginTop: 6, gap: 6 }]}>
+            <View style={st.profileChip}><Text style={st.profileChipText}>Blood Type: {bloodGroup}</Text></View>
+            <View style={st.profileChip}><Text style={st.profileChipText}>Age: {age}</Text></View>
+          </View>
+        </View>
+      </View>
+    </View>
+    <Toast msg={toast.msg} />
     <View style={s.row}>{VITALS.map(v => <Card key={tr(v.label)} style={{ flex: 1, alignItems: 'center' }}>
       <Ionicons name={v.icon} size={20} color={colors.teal} /><Text style={[s.body, { fontWeight: '800' }]}>{v.value}</Text><Text style={s.small}>{tr(v.label)}</Text></Card>)}</View>
     <Card>
@@ -245,7 +249,12 @@ export default function PatientProfile({ navigate, guideHighlight }: {
   </ScrollView>;
 }
 const st = StyleSheet.create({
-  signOut: { flexDirection: 'row', gap: 5, alignItems: 'center', borderWidth: 1, borderColor: colors.border, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 7, backgroundColor: '#fff' },
+  signOut: { flexDirection: 'row', gap: 5, alignItems: 'center', borderRadius: 999, paddingHorizontal: 14, paddingVertical: 9, backgroundColor: '#fff' },
+  profileHeader: { backgroundColor: '#0f766e', marginHorizontal: -20, marginTop: -20, paddingHorizontal: 20, paddingTop: 20, paddingBottom: 26, borderBottomLeftRadius: 28, borderBottomRightRadius: 28 },
+  profileAvatar: { width: 64, height: 64, borderRadius: 32, borderWidth: 3, borderColor: 'rgba(255,255,255,0.85)', backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center' },
+  profileDot: { position: 'absolute', bottom: 0, right: 0, width: 14, height: 14, borderRadius: 7, backgroundColor: '#6ee7b7', borderWidth: 2, borderColor: '#0f766e' },
+  profileChip: { backgroundColor: 'rgba(255,255,255,0.22)', borderRadius: 999, paddingHorizontal: 8, paddingVertical: 3 },
+  profileChipText: { color: '#fff', fontSize: 10, fontWeight: '700' },
   icon: { width: 42, height: 42, borderRadius: 12, backgroundColor: colors.primaryLight, alignItems: 'center', justifyContent: 'center' },
   divider: { height: 1, backgroundColor: colors.border },
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end', padding: 8 },

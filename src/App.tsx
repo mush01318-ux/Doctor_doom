@@ -21,6 +21,8 @@ import Cart from './screens/app/Cart';
 import Vaccination from './screens/app/Vaccination';
 import OrderDetail from './screens/app/OrderDetail';
 import ClinicalList from './screens/app/ClinicalList';
+import Articles from './screens/app/Articles';
+import ArticleDetail from './screens/app/ArticleDetail';
 import { readCart, cartTotals } from './utils/cartStore';
 import WebHome from './screens/web/WebHome';
 import WebServices from './screens/web/WebServices';
@@ -45,7 +47,7 @@ import HelpAgent from './components/HelpAgent';
 // Staff are separate portals with different privileges: separate shells,
 // nav and route namespaces (#/admin/…, #/staff/…). Mock separation only —
 // real enforcement is backend RBAC/RLS. Hash routes for GitHub Pages.
-const APP_SCREENS = ['splash','login','otp','home','course','appointments','digest','medicine','orders','profile','settings','prescriptions','reports','scans','lecture','query','onboarding','allergies','history','cart','order-detail','vaccination'];
+const APP_SCREENS = ['splash','login','otp','home','course','appointments','digest','medicine','orders','profile','settings','prescriptions','reports','scans','lecture','query','onboarding','allergies','history','cart','order-detail','vaccination','articles','article'];
 const WEB_SCREENS: Record<string,string> = {'web-home':'home','web-services':'services','web-team':'team','web-pricing':'pricing','web-contact':'contact'};
 const ADMIN_SCREENS: Record<string,string> = {'admin-login':'login','admin-dashboard':'dashboard','admin-patients':'patients','admin-staff':'staff','admin-catalogue':'catalogue','admin-reception':'reception','admin-fulfillment':'fulfillment','admin-inbox':'inbox','admin-config':'config'};
 const STAFF_SCREENS: Record<string,string> = {'staff-login':'login','staff-reception':'reception','staff-fulfillment':'fulfillment','staff-inbox':'inbox','staff-patients':'patients','staff-config':'config'};
@@ -206,7 +208,8 @@ export default function App() {
   const PROFILE_SECTION = ['profile','settings','reports','scans','allergies','history','prescriptions','vaccination'];
   const active = ['orders','cart','order-detail'].includes(screen) ? 'medicine'
     : PROFILE_SECTION.includes(screen) ? 'profile'
-    : ['course','lecture','query','onboarding'].includes(screen) ? 'home' : screen;
+    : ['course','lecture','query','onboarding'].includes(screen) ? 'home'
+    : ['articles','article'].includes(screen) ? 'digest' : screen;
   const [cartInfo,setCartInfo]=useState(()=>cartTotals());
   useEffect(()=>{const f=()=>setCartInfo(cartTotals(readCart()));window.addEventListener('careflow-cart',f);return()=>window.removeEventListener('careflow-cart',f);},[]);
   const cartHidden = PROFILE_SECTION.includes(screen) || screen==='appointments';
@@ -214,7 +217,7 @@ export default function App() {
     <div className="min-h-screen bg-slate-200">
       <div className="mx-auto w-full max-w-[430px] shadow-2xl bg-background relative min-h-screen">
         {screen === 'home' && (
-          <header className="sticky top-0 z-50 bg-card px-5 py-3 border-b border-border shadow-sm flex items-center justify-between">
+          <header className="sticky top-0 z-50 bg-card px-5 h-[68px] box-border border-b border-border shadow-sm flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-full border-2 border-primary bg-accent flex items-center justify-center relative shadow-sm">
                 <span className="text-xs font-bold text-accent-foreground">AC</span>
@@ -261,6 +264,8 @@ export default function App() {
           {screen === 'cart' && <Cart {...props} />}
           {screen === 'vaccination' && <Vaccination {...props} />}
           {screen === 'order-detail' && <OrderDetail {...props} />}
+          {screen === 'articles' && <Articles {...props} />}
+          {screen === 'article' && <ArticleDetail {...props} />}
         </div>
         {main && cartInfo.count>0 && !cartHidden && screen!=='cart' && (
           <button onClick={()=>navigate('cart')} aria-label="View cart"
@@ -274,8 +279,8 @@ export default function App() {
         {main && (
           <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-card border-t border-border py-2 px-4 flex justify-between items-center z-50 shadow-lg">
             {NAV.map(n => (
-              <button key={n.key} onClick={() => navigate(n.key)}
-                className={`flex flex-col items-center flex-1 py-1 rounded-full cursor-pointer transition-colors ${active === n.key ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:text-primary'}`}>
+              <button key={n.key} onClick={() => navigate(n.key)} aria-current={active === n.key ? 'page' : undefined}
+                className={`flex flex-col items-center flex-1 py-1 mx-0.5 rounded-xl border cursor-pointer transition-colors ${active === n.key ? 'text-primary border-primary' : 'text-muted-foreground border-transparent hover:text-primary hover:border-border'}`}>
                 <Icon icon={n.icon} className="text-xl mb-0.5" />
                 <span className={`text-[9px] ${active === n.key ? 'font-bold' : 'font-semibold'}`}>{n.label}</span>
               </button>

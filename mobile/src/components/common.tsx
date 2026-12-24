@@ -60,8 +60,8 @@ const TABS: { key: ScreenKey; label: string; icon: string }[] = [
 export function BottomNav({ active, navigate }: { active: ScreenKey; navigate: Navigate }) {
   useLang();
   return <View style={s.nav}>{TABS.map(t => {
-    const on = active === t.key || (t.key === 'profile' && ['settings','query','reports','scans','allergies','history','prescriptions','vaccination'].includes(active)) || (t.key === 'home' && (active === 'course' || active === 'lecture')) || (t.key === 'medicine-store' && ['orders','cart','order-detail'].includes(active));
-    return <Pressable key={t.key} onPress={() => navigate(t.key)} style={s.navItem}>
+    const on = active === t.key || (t.key === 'digest' && ['articles','article'].includes(active)) || (t.key === 'profile' && ['settings','query','reports','scans','allergies','history','prescriptions','vaccination'].includes(active)) || (t.key === 'home' && (active === 'course' || active === 'lecture')) || (t.key === 'medicine-store' && ['orders','cart','order-detail'].includes(active));
+    return <Pressable key={t.key} onPress={() => navigate(t.key)} accessibilityState={{ selected: on }} style={[s.navItem, on && s.navItemActive]}>
       <Ionicons name={t.icon} size={22} color={on ? colors.primary : colors.faint} />
       <Text style={[s.navLabel, on && { color: colors.primary, fontWeight: '700' }]}>{tr(t.label)}</Text></Pressable>;
   })}</View>;
@@ -75,7 +75,7 @@ export const s = StyleSheet.create({
   body: { fontSize: 14, color: colors.text },
   muted: { fontSize: 13, color: colors.muted },
   small: { fontSize: 12, color: colors.muted },
-  header: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 12, height: 68 },
   lang: { flexDirection: 'row', alignItems: 'center', gap: 3, backgroundColor: colors.inputBg, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 5, borderWidth: 1, borderColor: colors.border },
   langText: { fontSize: 10, fontWeight: '700', color: colors.text },
   backBtn: { width: 36, height: 36, borderRadius: 18, backgroundColor: colors.inputBg, alignItems: 'center', justifyContent: 'center' },
@@ -97,11 +97,12 @@ export const s = StyleSheet.create({
   fill: { height: 8, borderRadius: 4 },
   toast: { flexDirection: 'row', gap: 8, alignItems: 'center', backgroundColor: colors.text, borderRadius: radius.md, padding: 13 },
   toastText: { color: '#fff', fontSize: 13, flex: 1 },
-  chrome: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: colors.border, paddingHorizontal: 20, paddingVertical: 12 },
+  chrome: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: colors.border, paddingHorizontal: 20, height: 68 },
   bellBtn: { width: 42, height: 42, borderRadius: 21, backgroundColor: colors.inputBg, alignItems: 'center', justifyContent: 'center' },
   bellDot: { position: 'absolute', top: 9, right: 10, width: 8, height: 8, borderRadius: 4, backgroundColor: colors.red },
   nav: { flexDirection: 'row', backgroundColor: '#fff', borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 8, paddingBottom: 18 },
-  navItem: { flex: 1, alignItems: 'center', gap: 3 },
+  navItem: { flex: 1, alignItems: 'center', gap: 3, borderWidth: 1, borderColor: 'transparent', borderRadius: 12, paddingVertical: 4, marginHorizontal: 2 },
+  navItemActive: { borderColor: colors.primary },
   navLabel: { fontSize: 10, color: colors.faint },
   input: { backgroundColor: colors.inputBg, borderRadius: radius.md, paddingHorizontal: 14, paddingVertical: 12, fontSize: 14, color: colors.text, borderWidth: 1, borderColor: colors.border },
   label: { fontSize: 13, fontWeight: '700', color: colors.text, marginBottom: 6 },
