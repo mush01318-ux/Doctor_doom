@@ -1,6 +1,7 @@
 import type { FormEvent, MouseEvent } from 'react';
 import { Icon } from '@iconify/react';
 import { physiotherapyImage, healthyBowlImage } from '../../assets/userImages';
+import LikeButton from '../../components/LikeButton';
 
 // Converted faithfully from the supplied sample UI (6-e0de9488.html); persistent header/bottom-nav/status-bar chrome stripped for the parent shell, screen title/controls kept.
 export default function Digest({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
@@ -351,10 +352,7 @@ export default function Digest({ onNavigate, toast }: { onNavigate: (s: string) 
               <Icon icon="lucide:arrow-right" className="text-xs" />
             </button>
             <div className="flex items-center gap-3 text-muted-foreground text-xs">
-              <button className="flex items-center gap-1 hover:text-red-500 transition-colors cursor-pointer">
-                <Icon icon="lucide:heart" className="text-sm" />
-                <span>42</span>
-              </button>
+              <LikeButton id="digest-42" count={42} toast={toast} />
               <button className="flex items-center gap-1 hover:text-primary transition-colors cursor-pointer" aria-label="Share">
                 <Icon icon="lucide:share-2" className="text-sm" />
               </button>
@@ -385,10 +383,7 @@ export default function Digest({ onNavigate, toast }: { onNavigate: (s: string) 
               <Icon icon="lucide:arrow-right" className="text-xs" />
             </button>
             <div className="flex items-center gap-3 text-muted-foreground text-xs">
-              <button className="flex items-center gap-1 hover:text-red-500 transition-colors cursor-pointer">
-                <Icon icon="lucide:heart" className="text-sm" />
-                <span>108</span>
-              </button>
+              <LikeButton id="digest-108" count={108} toast={toast} />
               <button className="flex items-center gap-1 hover:text-primary transition-colors cursor-pointer" aria-label="Share">
                 <Icon icon="lucide:share-2" className="text-sm" />
               </button>

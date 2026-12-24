@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Icon } from '@iconify/react';
+import DigiLockerImport from '../../components/DigiLockerImport';
 
 type Report = {
   id: string; title: string; type: string; date: string; status: 'Verified' | 'Pending review';
@@ -115,6 +116,7 @@ export default function Reports({ onNavigate, toast }: { onNavigate: (s: string)
           <input type="file" accept=".pdf,image/*" className="hidden" aria-label="Upload report"
             onChange={(e) => { const n = e.target.files?.[0]?.name || ''; setUploaded(n); if (n) toast('Document uploaded — pending staff verification'); }} />
         </label>
+        <div className="mt-2"><DigiLockerImport toast={toast} onImport={(n)=>setUploaded(n)} /></div>
       </div>
     </div>
   );

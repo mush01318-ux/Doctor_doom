@@ -262,7 +262,7 @@ export default function Home({ onNavigate, toast }: { onNavigate: (s: string) =>
             <h4 className="text-xs font-bold text-foreground">Order #CF-8924</h4>
             <p className="text-[11px] text-muted-foreground mt-0.5">3 Prescribed Items • Total ₹425</p>
           </div>
-          <button data-uxm-link="Patient Mobile My Orders" className="flex items-center gap-1 bg-secondary/10 text-secondary-foreground text-[10px] font-bold px-2 py-1 rounded-md hover:bg-secondary/20 transition-all cursor-pointer">
+          <button onClick={() => onNavigate('order-status')} className="flex items-center gap-1 bg-secondary/10 text-secondary-foreground text-[10px] font-bold px-2 py-1 rounded-md hover:bg-secondary/20 transition-all cursor-pointer">
             <Icon icon="lucide:circle-check" className="text-xs" />
             <span>Track Live</span>
           </button>

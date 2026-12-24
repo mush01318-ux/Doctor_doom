@@ -8,6 +8,7 @@ export const LANG_KEY = 'careflow_web_lang';
 export type Lang = 'EN' | 'HI';
 
 export const HI: Record<string, string> = {
+  'Import from DigiLocker': 'डिजीलॉकर से आयात करें', 'Document type': 'दस्तावेज़ का प्रकार', 'Lab report': 'लैब रिपोर्ट', 'X-Ray / Scan report': 'एक्स-रे / स्कैन रिपोर्ट', 'Discharge summary': 'डिस्चार्ज सारांश', 'Vaccination certificate': 'टीकाकरण प्रमाणपत्र', 'Other medical document': 'अन्य चिकित्सा दस्तावेज़', 'Consent & Import (Demo)': 'सहमति और आयात (डेमो)', 'Like': 'पसंद करें', 'Unlike': 'पसंद हटाएँ',
   'Clinic Assistant': 'क्लिनिक सहायक', 'online': 'ऑनलाइन', 'Type a message': 'संदेश लिखें', 'Select a category above': 'ऊपर श्रेणी चुनें', 'Type a short subject': 'संक्षिप्त विषय लिखें', 'Hello! I am the clinic assistant. What is your query about? Please select a category.': 'नमस्ते! मैं क्लिनिक सहायक हूँ। आपका प्रश्न किस बारे में है? कृपया श्रेणी चुनें।', 'Got it. Please give your query a short subject.': 'समझ गया। कृपया अपने प्रश्न का संक्षिप्त विषय बताएँ।', 'Thanks. Please describe your query in detail.': 'धन्यवाद। कृपया अपना प्रश्न विस्तार से बताएँ।', 'Almost done. What phone number can staff reach you on?': 'लगभग हो गया। स्टाफ किस फ़ोन नंबर पर आपसे संपर्क कर सकता है?', 'Your phone number': 'आपका फ़ोन नंबर', 'Thank you! Your query has been sent to clinic staff. You can continue chatting here.': 'धन्यवाद! आपका प्रश्न क्लिनिक स्टाफ को भेज दिया गया है। आप यहाँ चैट जारी रख सकते हैं।', 
   // Selector / website nav & key labels
   'Web Public': 'वेब पब्लिक', 'Web Admin': 'वेब एडमिन', 'Web Staff': 'वेब स्टाफ', 'App': 'ऐप',
@@ -68,7 +69,7 @@ export const HI: Record<string, string> = {
   'Steps': 'कदम', 'Calories': 'कैलोरी', 'Active Time': 'सक्रिय समय', 'Distance': 'दूरी',
   'Live Sync': 'लाइव सिंक', 'Free Virtual Nutrition Consultation': 'मुफ़्त वर्चुअल पोषण परामर्श',
   // Medicine / orders
-  'Medicine Store': 'दवा स्टोर', 'Checkout': 'चेकआउट', 'Order History': 'ऑर्डर इतिहास',
+  'Medicine Store': 'दवा स्टोर', 'Order History': 'ऑर्डर इतिहास',
   'View All': 'सभी देखें', 'Reorder': 'फिर से ऑर्डर करें', 'Call Courier': 'कूरियर को कॉल करें',
   'Live Map Track': 'लाइव मैप ट्रैक', 'Shipped': 'भेजा गया', 'Arrived': 'पहुँच गया',
   'Total Amount Paid': 'कुल भुगतान राशि', 'Order Refill': 'रिफ़िल ऑर्डर करें',
@@ -99,6 +100,11 @@ export const HI: Record<string, string> = {
   'Submit removal request': 'हटाने का अनुरोध भेजें', 'Cancel': 'रद्द करें', 'Add entry': 'प्रविष्टि जोड़ें',
   'Reason (e.g. retested, no longer allergic)': 'कारण (जैसे पुनः परीक्षण, अब एलर्जी नहीं)',
   'Without a document the entry shows as pending validating document.': 'दस्तावेज़ के बिना प्रविष्टि सत्यापन दस्तावेज़ लंबित दिखेगी।',
+  'Cart': 'कार्ट', 'View Cart': 'कार्ट देखें', 'Your cart is empty': 'आपकी कार्ट खाली है', 'Browse medicines': 'दवाएँ देखें',
+  'Bill summary': 'बिल सारांश', 'Subtotal': 'उप-योग', 'Delivery': 'डिलीवरी', 'Checkout': 'चेकआउट', 'Keep': 'रखें',
+  'Order Details': 'ऑर्डर विवरण', 'Download invoice': 'चालान डाउनलोड करें', 'Items': 'वस्तुएँ',
+  'Specific': 'विशिष्ट', 'Prescription required — upload at cart/checkout': 'पर्चा आवश्यक — कार्ट/चेकआउट पर अपलोड करें',
+  'Clinic-specific / special handling': 'क्लिनिक-विशिष्ट / विशेष हैंडलिंग', 'Over the counter — no prescription needed': 'बिना पर्चे उपलब्ध',
   'Reports & Lab Test Results': 'रिपोर्ट और लैब परीक्षण परिणाम', 'Download': 'डाउनलोड', 'Share': 'साझा करें',
   'X-Ray & Scan Reports': 'एक्स-रे और स्कैन रिपोर्ट',
   'Your X-ray, CT, MRI and ultrasound reports with radiologist impression.': 'रेडियोलॉजिस्ट की राय सहित आपकी एक्स-रे, सीटी, एमआरआई और अल्ट्रासाउंड रिपोर्ट।',
