@@ -537,3 +537,6 @@ Update entry rules:
   what is still open), not just "done".
 - Blocked or failed attempts are logged too, with the reason and what is
   needed to unblock them.
+
+
+> **GitHub Pages source is `ui-enhanced` branch `/docs`** (recorded 2026-12-24), not `main`. Live demo https://mush01318-ux.github.io/Doctor_doom/ serves ui-enhanced docs.
