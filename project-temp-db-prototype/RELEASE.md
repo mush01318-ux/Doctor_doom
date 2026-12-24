@@ -1,0 +1,37 @@
+# Release — alp-0.1.0-alpha
+
+| Field | Value |
+|---|---|
+| Release | `alp-0.1.0-alpha` |
+| Release start | 2026-12-24 |
+| Branch | `alp` only (backend prototype; audits never on `main` — its `docs/` is public GitHub Pages) |
+| Status | **Alpha prototype — NOT production, NOT ready for deploy** |
+| Target | **Throwaway Supabase project only.** Never production, never real patient data |
+| Process | Feature-by-feature, testing alongside, human-monitored: one feature → test/audit → user approval → one small commit → verify. Minimum blast radius per commit. |
+
+## Version / commit tracking
+
+One row per feature commit. The commit hash of the row's own commit cannot be
+written inside that same commit (self-reference); the foundation row therefore
+reads "this commit" and is backfilled with the verified hash in the next
+feature commit. Every later row records the previous feature's verified hash
+plus its own as "this commit".
+
+| Feature | Version | Commit | Date | Audit |
+|---|---|---|---|---|
+| Foundation (platform/identity) — migration 0012 suspended-user RLS fix | alp-0.1.0-alpha | this commit (backfill next feature) | 2026-12-24 | [docs/reports/audits/2026-12-24-foundation-audit.md](docs/reports/audits/2026-12-24-foundation-audit.md) |
+
+Base before release start: `alp` `e004eb7` (migrations 0001–0011, 2026-12-21).
+
+## Documents
+- `docs/release/APPROVAL-MATRIX.md` — role × action approvals, growing per feature
+- `docs/release/PERFORMANCE-MATRIX.md` — targets/measured, growing per feature
+- `docs/reports/audits/` — per-feature audit reports + index
+- `revisions/REVISIONS.md` — design history + decision log
+
+## Validation state
+Local PostgreSQL 16 + Supabase stubs (2026-12-21): 322/323 statements,
+63 tables, 68 policies, 0 tables without RLS; sole failure `0002` token index
+(fix prepared locally, separate decision, not in this commit). Not executed on
+live Supabase; real-JWT RLS, auth hook, Edge Functions unproven until
+throwaway-project tests. Build-start defaults remain proposed, not accepted.

@@ -19,6 +19,7 @@ supabase/migrations/   0001 platform+identity · 0002 scheduling · 0003 clinica
                        onboarding, live lectures, guided support chat, guest claim, help-agent flag)
                        0011 app request log + offline queue (tiered privilege decision,
                        1-day retention, cursor-batched reads, sync-excluded)
+                       0012 foundation auth helpers (suspended/closed users lose RLS role)
 seed/                  reference seed + sample/mock seed (never production)
 raw/                   source artifacts used to produce this (+ SOURCES.md)
 revisions/             REVISIONS.md — design history + decision log
@@ -36,8 +37,13 @@ Option A — Supabase CLI: copy `supabase/migrations/` into your Supabase projec
 `supabase/migrations/` (rename with timestamps if CLI requires), then `supabase db push`
 against the throwaway project. Then run `seed/0001_seed_reference.sql` in SQL editor;
 `seed/0002_seed_sample_mock.sql` only for demo data.
-Option B — SQL editor: paste migrations 0001→0011 in order, then seed.
-Do NOT stop at 0008/0009 — 0009 carries screening authorisation fixes, 0010 the new-UI schema, 0011 the request log.
+Option B — SQL editor: paste migrations 0001→0012 in order, then seed.
+Do NOT stop at 0008/0009 — 0009 carries screening authorisation fixes, 0010 the new-UI schema, 0011 the request log, 0012 the suspended-user RLS fix.
+
+## Release
+Alp release `alp-0.1.0-alpha` started 2026-12-24, feature-by-feature, human-monitored.
+See `RELEASE.md` for version/commit tracking, `docs/release/` for approval + performance
+matrices, `docs/reports/audits/` for per-feature audit reports.
 
 Backend functions: `supabase functions deploy <name>` per function (throwaway project),
 set secrets per SECRETS.md (`supabase secrets set`), local serve with `.env.local` copy of

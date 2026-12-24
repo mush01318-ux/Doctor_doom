@@ -53,3 +53,11 @@ is production work, out of prototype scope.
 - Batch hydration: list_app_requests limit >50 capped at 50; cursor pages without overlap/gap; status/action filters.
 - Retention: cleanup_app_requests deletes only >1 day, batched; app_requests absent from sync_* snapshot views.
 - Payload: only 64-hex payload_hash stored, no PHI columns.
+
+## Migration 0012 (foundation auth helpers)
+- Suspended staff (users.status='suspended', valid JWT): current_staff_role() null;
+  staff-scoped RLS reads return nothing; is_admin() false for suspended admin.
+- Closed/deleted user (status='closed' or deleted_at set): same as suspended.
+- Suspended patient: current_patient_id() null; own-scoped reads return nothing.
+- Active staff/patient unaffected (role/patient id resolve as before).
+- Reactivation (status back to 'active') restores access without new login role rows.
