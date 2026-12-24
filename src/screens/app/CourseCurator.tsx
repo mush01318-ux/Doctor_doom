@@ -1,5 +1,6 @@
 import type { FormEvent, MouseEvent } from 'react';
 import { Icon } from '@iconify/react';
+import { healthyBowlImage } from '../../assets/userImages';
 
 // Converted faithfully from the supplied sample UI (4-35495d58.html); persistent header/bottom-nav/status-bar chrome stripped for the parent shell, screen title/controls kept.
 export default function CourseCurator({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
@@ -269,7 +270,7 @@ export default function CourseCurator({ onNavigate, toast }: { onNavigate: (s: s
     {/* Hero Illustration Panel */}
     <div className="mx-5 mt-5 bg-gradient-to-br from-accent to-background p-4 rounded-xl border border-primary/10 flex items-center gap-4">
       <div className="w-16 h-16 shrink-0 rounded-lg overflow-hidden bg-card/80 p-1 border border-border">
-        <img src="https://uxmagic.blob.core.windows.net/public/agent-images/course-curator-header-1797832946169-0pm3ee03d5lp.png" alt="Smart Course Curator reminder illustration" className="w-full h-full object-contain" width="1024" height="1024" />
+        <img src={healthyBowlImage} alt="Smart Course Curator reminder illustration" className="w-full h-full object-contain" width="1024" height="1024" />
       </div>
       <div className="flex-1">
         <h3 className="text-xs font-bold text-foreground leading-tight">Medication Adherence</h3>
