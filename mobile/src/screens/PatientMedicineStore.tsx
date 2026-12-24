@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors, radius } from '../theme';
@@ -7,7 +7,8 @@ import { GuideHighlight, type GuideHighlightId } from '../components/CoachMarkGu
 import type { Navigate } from '../navigation';
 import { tr, useLang } from '../i18n';
 import MedicineStamp from '../components/MedicineStamp';
-import { addToCart, type MedicineStamp as Stamp } from '../utils/cartStore';
+import { addToCart, readCart, setQty, subscribeCart, type MedicineStamp as Stamp } from '../utils/cartStore';
+import QtyStepper from '../components/QtyStepper';
 
 // Medicine Store — reached from the bottom-nav "Medicine" tab (carried over
 // from the previous build; dropped from the new sample set, kept per user
@@ -32,7 +33,8 @@ export default function PatientMedicineStore({ navigate, guideHighlight }: {
   const toast = useToast();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
-  const [cart, setCart] = useState<Record<number, number>>({});
+  const [cart, setCart] = useState<Record<number, number>>(()=>Object.fromEntries(readCart().map(i=>[i.id,i.qty])));
+  useEffect(()=>subscribeCart(()=>setCart(Object.fromEntries(readCart().map(i=>[i.id,i.qty])))),[]);
   const items = PRODUCTS.filter(p =>
     (category === 'All' || p.category === category) &&
     p.name.toLowerCase().includes(query.toLowerCase()));
@@ -64,8 +66,10 @@ export default function PatientMedicineStore({ navigate, guideHighlight }: {
         <View style={{ flexDirection:'row', alignItems:'center', gap:8, marginTop:3 }}><Text style={[s.body, { fontWeight: '800' }]}>₹{p.price.toFixed(0)}</Text><MedicineStamp stamp={p.stamp} /></View>
       </View>
       <GuideHighlight active={i === 0 && guideHighlight === 'add-to-cart'} ringRadius={999}>
-        <Pressable onPress={() => add(p)} style={st.addBtn}>
-          <Text style={{ color: '#fff', fontWeight: '700', fontSize: 12 }}>{cart[p.id] ? `Add (${cart[p.id]})` : tr('Add to Cart')}</Text></Pressable>
+        {cart[p.id]
+          ? <QtyStepper qty={cart[p.id]} onChange={(q)=>{ setQty(p.id,q); if(q<=0) toast.show(`${p.name} removed from cart`); }} />
+          : <Pressable onPress={() => add(p)} style={st.addBtn}>
+              <Text style={{ color: '#fff', fontWeight: '700', fontSize: 12 }}>{tr('Add to Cart')}</Text></Pressable>}
       </GuideHighlight>
     </View></Card>)}
     {items.length === 0 ? <Text style={[s.muted, { textAlign: 'center' }]}>No medicines match your search.</Text> : null}

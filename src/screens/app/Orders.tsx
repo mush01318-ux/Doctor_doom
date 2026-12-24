@@ -1,9 +1,15 @@
-import type { FormEvent, MouseEvent } from 'react';
+import { useEffect, type FormEvent, type MouseEvent } from 'react';
 import { Icon } from '@iconify/react';
 
 // Converted faithfully from the supplied sample UI (7-1a4f5902.html); persistent header/bottom-nav/status-bar chrome stripped for the parent shell, screen title/controls kept.
 import { ORDERS, openOrder } from './OrderDetail';
 export default function Orders({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
+  // Home "Medicine Order Status / Track Live" reuses this existing Active
+  // Order Tracker (no duplicate order-status screen): scroll it into view.
+  useEffect(() => { try { if (localStorage.getItem('careflow-open-tracker')) {
+    localStorage.removeItem('careflow-open-tracker');
+    document.getElementById('active-order-tracker')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } } catch { /* demo */ } }, []);
   // Generic local wiring for the converted sample markup: navigation via
   // data-uxm-link / data-nav, toggles, tabs/selection groups, search
   // filtering and toast feedback. No dead controls; backend connects later.
@@ -106,7 +112,7 @@ export default function Orders({ onNavigate, toast }: { onNavigate: (s: string) 
         toast(pillText.split('\n')[0].slice(0, 60) || 'Selected');
         return;
       }
-      // Non-cursor rows with a chevron (e.g. Data Sharing & HIPAA)
+      // Non-cursor rows with a chevron (e.g. Data Sharing & DPDP)
       let row: HTMLElement | null = target;
       while (row && row !== root) {
         const t = (row.innerText || '').replace(/\s+/g, ' ').trim();
@@ -220,7 +226,7 @@ export default function Orders({ onNavigate, toast }: { onNavigate: (s: string) 
     </div>
 
     {/* Active Order Live Tracker */}
-    <div className="p-5">
+    <div className="p-5" id="active-order-tracker">
       <div className="bg-card rounded-xl border border-border p-4 shadow-sm space-y-4">
         <div className="flex justify-between items-start">
           <div>

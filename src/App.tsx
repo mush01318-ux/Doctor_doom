@@ -18,6 +18,7 @@ import LiveLecture from './screens/app/LiveLecture';
 import RaiseQuery from './screens/app/RaiseQuery';
 import Onboarding from './screens/app/Onboarding';
 import Cart from './screens/app/Cart';
+import Vaccination from './screens/app/Vaccination';
 import OrderDetail from './screens/app/OrderDetail';
 import ClinicalList from './screens/app/ClinicalList';
 import { readCart, cartTotals } from './utils/cartStore';
@@ -44,7 +45,7 @@ import HelpAgent from './components/HelpAgent';
 // Staff are separate portals with different privileges: separate shells,
 // nav and route namespaces (#/admin/…, #/staff/…). Mock separation only —
 // real enforcement is backend RBAC/RLS. Hash routes for GitHub Pages.
-const APP_SCREENS = ['splash','login','otp','home','course','appointments','digest','medicine','orders','profile','settings','prescriptions','reports','scans','lecture','query','onboarding','allergies','history','cart','order-detail','order-status'];
+const APP_SCREENS = ['splash','login','otp','home','course','appointments','digest','medicine','orders','profile','settings','prescriptions','reports','scans','lecture','query','onboarding','allergies','history','cart','order-detail','vaccination'];
 const WEB_SCREENS: Record<string,string> = {'web-home':'home','web-services':'services','web-team':'team','web-pricing':'pricing','web-contact':'contact'};
 const ADMIN_SCREENS: Record<string,string> = {'admin-login':'login','admin-dashboard':'dashboard','admin-patients':'patients','admin-staff':'staff','admin-catalogue':'catalogue','admin-reception':'reception','admin-fulfillment':'fulfillment','admin-inbox':'inbox','admin-config':'config'};
 const STAFF_SCREENS: Record<string,string> = {'staff-login':'login','staff-reception':'reception','staff-fulfillment':'fulfillment','staff-inbox':'inbox','staff-patients':'patients','staff-config':'config'};
@@ -202,8 +203,8 @@ export default function App() {
   </>);
 
   const main = !['splash','login','otp','onboarding'].includes(screen);
-  const PROFILE_SECTION = ['profile','settings','reports','scans','allergies','history','prescriptions'];
-  const active = ['orders','cart','order-detail','order-status'].includes(screen) ? 'medicine'
+  const PROFILE_SECTION = ['profile','settings','reports','scans','allergies','history','prescriptions','vaccination'];
+  const active = ['orders','cart','order-detail'].includes(screen) ? 'medicine'
     : PROFILE_SECTION.includes(screen) ? 'profile'
     : ['course','lecture','query','onboarding'].includes(screen) ? 'home' : screen;
   const [cartInfo,setCartInfo]=useState(()=>cartTotals());
@@ -258,8 +259,8 @@ export default function App() {
           {screen === 'allergies' && <ClinicalList kind="allergies" {...props} />}
           {screen === 'history' && <ClinicalList kind="history" {...props} />}
           {screen === 'cart' && <Cart {...props} />}
+          {screen === 'vaccination' && <Vaccination {...props} />}
           {screen === 'order-detail' && <OrderDetail {...props} />}
-          {screen === 'order-status' && <OrderDetail statusOnly {...props} />}
         </div>
         {main && cartInfo.count>0 && !cartHidden && screen!=='cart' && (
           <button onClick={()=>navigate('cart')} aria-label="View cart"
@@ -274,7 +275,7 @@ export default function App() {
           <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-card border-t border-border py-2 px-4 flex justify-between items-center z-50 shadow-lg">
             {NAV.map(n => (
               <button key={n.key} onClick={() => navigate(n.key)}
-                className={`flex flex-col items-center flex-1 py-1 cursor-pointer ${active === n.key ? 'text-primary' : 'text-muted-foreground hover:text-primary transition-colors'}`}>
+                className={`flex flex-col items-center flex-1 py-1 rounded-full cursor-pointer transition-colors ${active === n.key ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:text-primary'}`}>
                 <Icon icon={n.icon} className="text-xl mb-0.5" />
                 <span className={`text-[9px] ${active === n.key ? 'font-bold' : 'font-semibold'}`}>{n.label}</span>
               </button>

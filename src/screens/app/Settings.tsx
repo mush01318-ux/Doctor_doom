@@ -119,7 +119,7 @@ export default function Settings({ onNavigate, toast }: { onNavigate: (s: string
         toast(pillText.split('\n')[0].slice(0, 60) || 'Selected');
         return;
       }
-      // Non-cursor rows with a chevron (e.g. Data Sharing & HIPAA)
+      // Non-cursor rows with a chevron (e.g. Data Sharing & DPDP)
       let row: HTMLElement | null = target;
       while (row && row !== root) {
         const t = (row.innerText || '').replace(/\s+/g, ' ').trim();
@@ -307,14 +307,14 @@ export default function Settings({ onNavigate, toast }: { onNavigate: (s: string
         <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Security &amp; Privacy</h3>
         <div className="bg-card border border-border rounded-xl divide-y divide-border shadow-sm overflow-hidden">
           
-          {/* Data Sharing & HIPAA */}
+          {/* Data Sharing & DPDP */}
           <div className="p-3.5 flex items-center justify-between hover:bg-muted/10 transition-colors">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-accent text-accent-foreground flex items-center justify-center">
                 <Icon icon="lucide:shield" className="text-base" />
               </div>
               <div>
-                <p className="text-xs font-bold text-foreground">Data Sharing &amp; HIPAA</p>
+                <p className="text-xs font-bold text-foreground">Data Sharing &amp; DPDP</p>
                 <p className="text-[10px] text-muted-foreground">Manage clinician access to your PHI</p>
               </div>
             </div>
@@ -391,14 +391,14 @@ export default function Settings({ onNavigate, toast }: { onNavigate: (s: string
       </button>
     </div>
 
-    {/* HIPAA Compliance Notice */}
+    {/* DPDP Compliance Notice */}
     <div className="p-5">
       <div className="bg-muted/40 border border-border rounded-xl p-4 flex gap-3 items-start">
         <Icon icon="lucide:shield" className="text-tertiary text-lg shrink-0 mt-0.5" />
         <div>
-          <h4 className="text-xs font-bold text-foreground">Secure HIPAA Environment</h4>
+          <h4 className="text-xs font-bold text-foreground">Secure DPDP Environment</h4>
           <p className="text-[10px] text-muted-foreground leading-relaxed mt-0.5">
-            Your personal health information (PHI) is encrypted and guarded under strict HIPAA guidelines. CareFlow never shares your clinical history.
+            Your personal health information (PHI) is encrypted and guarded under India's DPDP Act. CareFlow never shares your clinical history.
           </p>
         </div>
       </div>

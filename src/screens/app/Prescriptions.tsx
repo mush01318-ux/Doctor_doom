@@ -1,5 +1,4 @@
 import type { FormEvent, MouseEvent } from 'react';
-import DigiLockerImport from '../../components/DigiLockerImport';
 import { Icon } from '@iconify/react';
 
 // Converted faithfully from the supplied sample UI (10.html); persistent header/bottom-nav/status-bar chrome stripped for the parent shell, screen title/controls kept.
@@ -106,7 +105,7 @@ export default function Prescriptions({ onNavigate, toast }: { onNavigate: (s: s
         toast(pillText.split('\n')[0].slice(0, 60) || 'Selected');
         return;
       }
-      // Non-cursor rows with a chevron (e.g. Data Sharing & HIPAA)
+      // Non-cursor rows with a chevron (e.g. Data Sharing & DPDP)
       let row: HTMLElement | null = target;
       while (row && row !== root) {
         const t = (row.innerText || '').replace(/\s+/g, ' ').trim();
@@ -199,7 +198,6 @@ export default function Prescriptions({ onNavigate, toast }: { onNavigate: (s: s
   };
   return (
     <div onClick={handleClick} onInput={handleInput} onChange={handleChange}>
-      <div className="px-5 pt-3"><DigiLockerImport toast={toast} onImport={(n)=>toast(n+" — Verified, source DigiLocker")} /></div>
 <div className="min-h-screen w-full bg-background flex flex-col relative">
   {/* Top Navigation Header */}
   <div className="bg-background/95 backdrop-blur border-b border-border px-4 py-3 flex items-center justify-between">

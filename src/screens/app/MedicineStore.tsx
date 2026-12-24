@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Icon } from '@iconify/react';
-import { addToCart, readCart, type MedicineStamp as Stamp } from '../../utils/cartStore';
+import { addToCart, readCart, writeCart, type MedicineStamp as Stamp } from '../../utils/cartStore';
+import QtyStepper from '../../components/QtyStepper';
 import MedicineStamp from '../../components/MedicineStamp';
 
 // Medicine Store — kept from the previous build (not in the new sample set),
@@ -23,6 +24,8 @@ export default function MedicineStore({ onNavigate, toast }: { onNavigate: (s: s
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
   const [cart, setCart] = useState<Record<number, number>>(()=>Object.fromEntries(readCart().map(i=>[i.id,i.qty])));
+  useEffect(()=>{const f=()=>setCart(Object.fromEntries(readCart().map(i=>[i.id,i.qty])));window.addEventListener('careflow-cart',f);return()=>window.removeEventListener('careflow-cart',f);},[]);
+  const setQty=(p:typeof PRODUCTS[number],q:number)=>{ if(q<=0){writeCart(readCart().filter(i=>i.id!==p.id));toast(`${p.name} removed from cart`);} else {const c=readCart();const f=c.find(i=>i.id===p.id); if(f)f.qty=q; else c.push({...p,qty:q}); writeCart(c);} };
   const items = useMemo(() => PRODUCTS.filter((p) =>
     (category === 'All' || p.category === category) &&
     p.name.toLowerCase().includes(query.toLowerCase())), [query, category]);
@@ -72,9 +75,9 @@ export default function MedicineStore({ onNavigate, toast }: { onNavigate: (s: s
                   <p className="text-[11px] text-muted-foreground">{p.detail}{p.rx ? ' · Prescription required' : ''}</p>
                   <p className="flex items-center gap-2 mt-1"><span className="text-sm font-extrabold text-foreground">₹{p.price.toFixed(0)}</span><MedicineStamp stamp={p.stamp} /></p>
                 </div>
-                <button data-guide={i === 0 ? 'medicine-add-cart' : undefined} onClick={() => add(p)} className="bg-primary text-primary-foreground text-[11px] font-bold px-3 py-2 rounded-full hover:opacity-90 transition-all cursor-pointer shrink-0">
-                  {cart[p.id] ? `Add (${cart[p.id]})` : 'Add to Cart'}
-                </button>
+                {cart[p.id]
+                  ? <QtyStepper qty={cart[p.id]} onChange={(q)=>setQty(p,q)} />
+                  : <button data-guide={i === 0 ? 'medicine-add-cart' : undefined} onClick={() => add(p)} className="bg-primary text-primary-foreground text-[11px] font-bold px-3 py-2 rounded-full hover:opacity-90 transition-all cursor-pointer shrink-0">Add to Cart</button>}
               </div>
             ))}
             {items.length === 0 && <p className="text-sm text-muted-foreground text-center py-6">No medicines match your search.</p>}
