@@ -656,16 +656,6 @@ horizontal overflow; sheets (e.g. Active Allergies / Medical History) are
 phone-frame width minus padding, large height as % of viewport, never
 desktop-wide. Native RN is phone only. Web Public / Admin / Staff remain
 responsive tablet/desktop as before.
-### Structure & features update (2026-12-24, cart/clinical batch)
 
-Stack unchanged: React web (Vite+TS) + bare React Native app, Supabase backend on `alp` (`careflow-0.1.0-alp`).
 
-App structure (phone-only, fluid 320–430px; web demo capped at phone frame):
-- Screens/routes: `#/app/allergies`, `#/app/history` (full phone screens like Reports, not popups; Manage add/removal with validating document, removal stays visible "pending staff verification", no ready X), `#/app/reports`, `#/app/scans` (X-Ray & Scan Reports), `#/app/cart`, `#/app/order-detail`, `#/app/order-status`.
-- Navigation sections: Profile section = profile/settings/reports/scans/allergies/history/prescriptions (bottom nav highlights Profile); orders/cart/order-detail/order-status highlight Medicine; Appointments section separate.
-- Cart: shared cart store (`src/utils/cartStore.ts`, RN `mobile/src/utils/cartStore.ts`); floating cart bar above bottom nav with count/total/View Cart/right arrow whenever cart non-empty, hidden temporarily on all Profile-section and Appointments screens, visible elsewhere, state retained. Cart screen: qty +/-, remove with confirm, Rx prescription-upload gate, bill summary, checkout (demo), empty state.
-- Medicine stamps: round capsule immediately right of price — Rx (prescription upload at cart/checkout), Specific (clinic-specific/special handling), OTC (no prescription). Store list, cart, order detail; web + RN.
-- Orders: Home Medicine Order Status opens order-status timeline; order-history tap opens order details (items+stamps, amounts, timeline, address, invoice demo).
-- Like button: solid red heart when liked, outline when off, persisted.
-- DigiLocker import (mock, no credentials/API): Profile/Reports/Scans/Prescriptions/allergy-history validating documents; consent + document-type select, status "Verified — source DigiLocker". Real OAuth flow is a `careflow-0.1.0-alp` backend feature, approval needed.
-- Assets: user images in `assets/` + `public/assets/` on main (file-path imports, no base64); demonstration/ui-enhanced still embedded copies until PNGs are cherry-picked there. Consolidation TODO recorded above.
+> **GitHub Pages source is `ui-enhanced` branch `/docs`** (recorded 2026-12-24), not `main`. Live demo https://mush01318-ux.github.io/Doctor_doom/ serves ui-enhanced docs; frontend pushes to main/demonstration do not change live site until ui-enhanced docs rebuild.
