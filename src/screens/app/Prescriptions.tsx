@@ -1,6 +1,5 @@
 import type { FormEvent, MouseEvent } from 'react';
 import { Icon } from '@iconify/react';
-import DigiLockerImport from '../../components/DigiLockerImport';
 
 // Converted faithfully from the supplied sample UI (10.html); persistent header/bottom-nav/status-bar chrome stripped for the parent shell, screen title/controls kept.
 export default function Prescriptions({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
@@ -106,7 +105,7 @@ export default function Prescriptions({ onNavigate, toast }: { onNavigate: (s: s
         toast(pillText.split('\n')[0].slice(0, 60) || 'Selected');
         return;
       }
-      // Non-cursor rows with a chevron (e.g. Data Sharing & HIPAA)
+      // Non-cursor rows with a chevron (e.g. Data Sharing & DPDP)
       let row: HTMLElement | null = target;
       while (row && row !== root) {
         const t = (row.innerText || '').replace(/\s+/g, ' ').trim();
@@ -208,7 +207,6 @@ export default function Prescriptions({ onNavigate, toast }: { onNavigate: (s: s
     <h1 className="text-sm font-bold text-foreground tracking-tight">Prescription History</h1>
     <div className="w-8"></div> {/* Spacer to center title */}
   </div>
-  <div className="px-5 pt-3"><DigiLockerImport toast={toast} onImport={(n)=>toast(n+" — Verified, source DigiLocker")} /></div>
 
   {/* Search & Filter Area */}
   <div className="px-4 mt-4 space-y-3">

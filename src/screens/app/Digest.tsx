@@ -107,7 +107,7 @@ export default function Digest({ onNavigate, toast }: { onNavigate: (s: string) 
         toast(pillText.split('\n')[0].slice(0, 60) || 'Selected');
         return;
       }
-      // Non-cursor rows with a chevron (e.g. Data Sharing & HIPAA)
+      // Non-cursor rows with a chevron (e.g. Data Sharing & DPDP)
       let row: HTMLElement | null = target;
       while (row && row !== root) {
         const t = (row.innerText || '').replace(/\s+/g, ' ').trim();

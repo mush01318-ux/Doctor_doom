@@ -3,7 +3,6 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors, radius } from '../theme';
 import { Btn, Card, Header, Pill, Toast, s, useToast } from '../components/common';
-import DigiLockerImport from '../components/DigiLockerImport';
 import type { Navigate } from '../navigation';
 import { tr, useLang } from '../i18n';
 
@@ -48,7 +47,6 @@ export default function PrescriptionHistory({ navigate }: { navigate: Navigate }
       </View>
     </Card>)}
     {list.length === 0 ? <Text style={s.muted}>No prescriptions match “{query}”.</Text> : null}
-      <DigiLockerImport onImport={(n)=>toast.show(n+' — Verified, source DigiLocker')} />
   </ScrollView>;
 }
 const st = StyleSheet.create({

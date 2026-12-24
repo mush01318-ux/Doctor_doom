@@ -19,6 +19,7 @@ import LiveLecture from './src/screens/LiveLecture';
 import RaiseQuery from './src/screens/RaiseQuery';
 import Onboarding from './src/screens/Onboarding';
 import Cart from './src/screens/Cart';
+import Vaccination from './src/screens/Vaccination';
 import ClinicalList from './src/screens/ClinicalList';
 import OrderDetail from './src/screens/OrderDetail';
 import { cartTotals, readCart, subscribeCart } from './src/utils/cartStore';
@@ -55,7 +56,7 @@ export default function App() {
   const [, forceCart] = useState(0);
   useEffect(() => subscribeCart(() => forceCart(x => x + 1)), []);
   const cartInfo = cartTotals(readCart());
-  const PROFILE_SECTION = ['profile','settings','reports','scans','allergies','history','prescriptions','query'];
+  const PROFILE_SECTION = ['profile','settings','reports','scans','allergies','history','prescriptions','query','vaccination'];
   const cartHidden = PROFILE_SECTION.includes(screen) || screen === 'appointments';
   const main = screen !== 'splash' && screen !== 'login' && screen !== 'otp' && screen !== 'onboarding';
   return (
@@ -83,8 +84,8 @@ export default function App() {
         {screen === 'allergies' && <ClinicalList kind="allergies" navigate={setScreen} />}
         {screen === 'history' && <ClinicalList kind="history" navigate={setScreen} />}
         {screen === 'cart' && <Cart navigate={setScreen} />}
+        {screen === 'vaccination' && <Vaccination navigate={setScreen} />}
         {screen === 'order-detail' && <OrderDetail navigate={setScreen} />}
-        {screen === 'order-status' && <OrderDetail statusOnly navigate={setScreen} />}
         {main && cartInfo.count > 0 && !cartHidden && screen !== 'cart' && (
           <Pressable onPress={() => setScreen('cart')} style={styles.cartBar}>
             <Text style={styles.cartText}>{cartInfo.count} item{cartInfo.count > 1 ? 's' : ''} · ₹{cartInfo.total}</Text>

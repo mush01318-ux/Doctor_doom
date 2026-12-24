@@ -78,7 +78,7 @@ export default function AdminStaff({ onNavigate, toast }: { onNavigate: (s: stri
               <div>
                 <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Configured Security Roles</p>
                 <h3 className="font-heading font-bold text-2xl text-foreground mt-1">4</h3>
-                <p className="text-[10px] text-muted-foreground mt-0.5">HIPAA compliant RBAC models</p>
+                <p className="text-[10px] text-muted-foreground mt-0.5">DPDP compliant RBAC models</p>
               </div>
               <span className="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-600 flex items-center justify-center"><Icon icon="lucide:shield" className="text-lg" /></span>
             </div>
@@ -97,7 +97,7 @@ export default function AdminStaff({ onNavigate, toast }: { onNavigate: (s: stri
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[720px] text-left border-collapse">
                   <thead>
-                    <tr className="bg-muted/50 text-[10px] font-bold text-muted-foreground uppercase tracking-wider border-b border-border"><th className="py-3 px-4">Staff Member</th><th className="py-3 px-4">Role &amp; Specialty</th><th className="py-3 px-4">Duty Status</th><th className="py-3 px-4">HIPAA Access</th><th className="py-3 px-4 text-right">Actions</th></tr>
+                    <tr className="bg-muted/50 text-[10px] font-bold text-muted-foreground uppercase tracking-wider border-b border-border"><th className="py-3 px-4">Staff Member</th><th className="py-3 px-4">Role &amp; Specialty</th><th className="py-3 px-4">Duty Status</th><th className="py-3 px-4">DPDP Access</th><th className="py-3 px-4 text-right">Actions</th></tr>
                   </thead>
                   <tbody className="divide-y divide-border text-xs">
                     {/* Staff 1 */}

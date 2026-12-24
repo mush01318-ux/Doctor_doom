@@ -183,7 +183,7 @@ export default function AdminDashboard({ onNavigate, toast }: { onNavigate: (s: 
                     <Icon icon="lucide:info" className="text-primary text-lg shrink-0 mt-0.5" />
                     <div>
                       <h5 className="text-xs font-bold text-foreground">Server Backup Successful</h5>
-                      <p className="text-[10px] text-muted-foreground mt-0.5">All patient clinical records securely archived to HIPAA cloud vault.</p>
+                      <p className="text-[10px] text-muted-foreground mt-0.5">All patient clinical records securely archived to DPDP cloud vault.</p>
                     </div>
                   </div>
                 </div>

@@ -95,7 +95,7 @@ export default function WebServices({ onNavigate, toast }: { onNavigate: (s: str
             <div className="grid grid-cols-2 gap-6 pt-2">
               <div className="p-5 bg-card rounded-xl border border-border shadow-sm">
                 <span className="text-3xl font-heading font-extrabold text-primary">100%</span>
-                <p className="text-xs font-sans text-muted-foreground mt-1 font-semibold uppercase tracking-wider">HIPAA Compliant Cloud</p>
+                <p className="text-xs font-sans text-muted-foreground mt-1 font-semibold uppercase tracking-wider">DPDP Compliant Cloud</p>
               </div>
               <div className="p-5 bg-card rounded-xl border border-border shadow-sm">
                 <span className="text-3xl font-heading font-extrabold text-secondary">Real-Time</span>

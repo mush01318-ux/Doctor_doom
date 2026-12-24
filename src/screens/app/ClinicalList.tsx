@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Icon } from '@iconify/react';
-import DigiLockerImport from '../../components/DigiLockerImport';
 interface Entry{name:string;detail:string;status:string;doc?:string;audit:string;removal?:boolean}
 const SEED:Record<string,Entry[]>={allergies:[
  {name:'Penicillin',detail:'Severe',status:'Verified',doc:'Allergy report 2023.pdf',audit:'Verified by clinic staff'},
@@ -29,7 +28,7 @@ export default function ClinicalList({kind,onNavigate,toast}:{kind:'allergies'|'
         {removing===e.name&&<div className="space-y-2 pt-2">
           <input value={reason} onChange={x=>setReason(x.target.value)} placeholder="Reason for removal" className="w-full min-w-0 border border-border rounded-lg px-3 py-2 text-xs"/>
           <label className="block text-xs font-bold">Validating document (report / prescription)<input type="file" className="block w-full min-w-0 mt-1" onChange={x=>setRdoc(x.target.files?.[0]?.name||'')}/></label>
-          <DigiLockerImport toast={toast} onImport={n=>setRdoc(n)} />{rdoc&&<p className="text-[11px]">{rdoc} — Verified, source DigiLocker</p>}
+          {rdoc&&<p className="text-[11px]">{rdoc} — Verified, source DigiLocker</p>}
           <div className="flex gap-2"><button onClick={()=>{if(!reason.trim()||!rdoc){toast('Reason and validating document required');return;}save(entries.map(x=>x.name===e.name?{...x,removal:true,doc:rdoc,audit:'Removal requested by you — '+reason}:x));setRemoving(null);toast('Removal pending staff verification — entry stays visible');}} className="bg-destructive text-white px-3 py-2 rounded-full text-xs font-bold cursor-pointer">Confirm removal request</button>
           <button onClick={()=>setRemoving(null)} className="text-xs cursor-pointer">Cancel</button></div></div>}
       </div>)}
@@ -37,7 +36,7 @@ export default function ClinicalList({kind,onNavigate,toast}:{kind:'allergies'|'
         <h2 className="font-bold text-sm">Add entry</h2>
         <input value={name} onChange={e=>setName(e.target.value)} placeholder={kind==='allergies'?'Allergy name':'Condition'} className="w-full min-w-0 border border-border rounded-lg px-3 py-2 text-xs"/>
         <label className="block text-xs font-bold">Validating document<input type="file" className="block w-full min-w-0 mt-1" onChange={e=>setDoc(e.target.files?.[0]?.name||'')}/></label>
-        <DigiLockerImport toast={toast} onImport={n=>setDoc(n)} />{doc&&<p className="text-[11px]">{doc}</p>}
+        {doc&&<p className="text-[11px]">{doc}</p>}
         <button onClick={()=>{if(!name.trim()){toast('Enter a name');return;}save([...entries,{name:name.trim(),detail:'Added by you',status:doc?(doc.includes('DigiLocker')?'Verified — source DigiLocker':'Document submitted — pending verification'):'Pending validating document',doc:doc||undefined,audit:'Added by you'}]);setName('');setDoc('');toast('Added — pending verification');}} className="bg-primary text-primary-foreground px-4 py-2 rounded-full text-xs font-bold cursor-pointer">Add</button>
       </div>}
     </div></div>;
