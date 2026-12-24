@@ -1,8 +1,8 @@
-# Release — alp-0.1.0-alpha
+# Release — alp-0.1.0
 
 | Field | Value |
 |---|---|
-| Release | `alp-0.1.0-alpha` |
+| Release | `alp-0.1.0` |
 | Release start | 2026-12-24 |
 | Branch | `alp` only (backend prototype; audits never on `main` — its `docs/` is public GitHub Pages) |
 | Status | **Alpha prototype — NOT production, NOT ready for deploy** |
@@ -19,7 +19,7 @@ plus its own as "this commit".
 
 | Feature | Version | Commit | Date | Audit |
 |---|---|---|---|---|
-| Foundation (platform/identity) — migration 0012 suspended-user RLS fix | alp-0.1.0-alpha | this commit (backfill next feature) | 2026-12-24 | [docs/reports/audits/2026-12-24-foundation-audit.md](docs/reports/audits/2026-12-24-foundation-audit.md) |
+| Foundation (platform/identity) — migration 0012 suspended-user RLS fix | alp-0.1.0 | b14a2bab82f0c01bd069f983acf2c4c40c49b755 | 2026-12-24 | [docs/reports/audits/2026-12-24-foundation-audit.md](docs/reports/audits/2026-12-24-foundation-audit.md) |
 
 Base before release start: `alp` `e004eb7` (migrations 0001–0011, 2026-12-21).
 

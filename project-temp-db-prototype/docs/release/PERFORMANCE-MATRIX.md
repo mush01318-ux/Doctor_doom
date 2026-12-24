@@ -1,4 +1,4 @@
-# Performance matrix — alp release alp-0.1.0-alpha
+# Performance matrix — alp release alp-0.1.0
 
 Growing feature-by-feature: each feature adds its section after audit + user approval. Foundation section below.
 

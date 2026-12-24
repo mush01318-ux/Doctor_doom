@@ -41,7 +41,7 @@ Option B — SQL editor: paste migrations 0001→0012 in order, then seed.
 Do NOT stop at 0008/0009 — 0009 carries screening authorisation fixes, 0010 the new-UI schema, 0011 the request log, 0012 the suspended-user RLS fix.
 
 ## Release
-Alp release `alp-0.1.0-alpha` started 2026-12-24, feature-by-feature, human-monitored.
+Alp release `alp-0.1.0` started 2026-12-24, feature-by-feature, human-monitored.
 See `RELEASE.md` for version/commit tracking, `docs/release/` for approval + performance
 matrices, `docs/reports/audits/` for per-feature audit reports.
 

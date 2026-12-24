@@ -1,4 +1,4 @@
-# Alp release alp-0.1.0-alpha — Feature: FOUNDATION audit
+# Alp release alp-0.1.0 — Feature: FOUNDATION audit
 
 Date: 2026-12-24 IST · Scope: `0001_platform_identity.sql`, identity RLS/grants in
 `0007`/`0009`, `otp-send` + `_shared/{auth,ratelimit,audit,env}.ts`,
