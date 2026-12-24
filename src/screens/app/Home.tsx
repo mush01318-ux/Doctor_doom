@@ -106,7 +106,7 @@ export default function Home({ onNavigate, toast }: { onNavigate: (s: string) =>
         toast(pillText.split('\n')[0].slice(0, 60) || 'Selected');
         return;
       }
-      // Non-cursor rows with a chevron (e.g. Data Sharing & HIPAA)
+      // Non-cursor rows with a chevron (e.g. Data Sharing & DPDP)
       let row: HTMLElement | null = target;
       while (row && row !== root) {
         const t = (row.innerText || '').replace(/\s+/g, ' ').trim();
@@ -262,7 +262,7 @@ export default function Home({ onNavigate, toast }: { onNavigate: (s: string) =>
             <h4 className="text-xs font-bold text-foreground">Order #CF-8924</h4>
             <p className="text-[11px] text-muted-foreground mt-0.5">3 Prescribed Items • Total ₹425</p>
           </div>
-          <button onClick={() => onNavigate('order-status')} className="flex items-center gap-1 bg-secondary/10 text-secondary-foreground text-[10px] font-bold px-2 py-1 rounded-md hover:bg-secondary/20 transition-all cursor-pointer">
+          <button onClick={() => { try{localStorage.setItem('careflow-open-tracker','1');}catch{} onNavigate('orders'); }} className="flex items-center gap-1 bg-secondary/10 text-secondary-foreground text-[10px] font-bold px-2 py-1 rounded-md hover:bg-secondary/20 transition-all cursor-pointer">
             <Icon icon="lucide:circle-check" className="text-xs" />
             <span>Track Live</span>
           </button>

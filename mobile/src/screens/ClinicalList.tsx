@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { colors } from '../theme'; import { Card, Header, Pill, Toast, s, useToast } from '../components/common';
-import DigiLockerImport from '../components/DigiLockerImport';
 import type { Navigate } from '../navigation'; import { useLang } from '../i18n';
 // Full phone screen like Reports. No ready X: removal needs Manage + reason +
 // validating document, entry stays visible pending staff verification.
@@ -27,7 +26,6 @@ export default function ClinicalList({kind,navigate}:{kind:'allergies'|'history'
       <TextInput value={name} onChangeText={setName} placeholder="Name" style={{borderWidth:1,borderColor:colors.border,borderRadius:10,padding:10}}/>
       <TextInput value={reason} onChangeText={setReason} placeholder="Reason (for removal)" style={{borderWidth:1,borderColor:colors.border,borderRadius:10,padding:10}}/>
       <TextInput value={doc} onChangeText={setDoc} placeholder="Validating document (report etc.)" style={{borderWidth:1,borderColor:colors.border,borderRadius:10,padding:10}}/>
-      <DigiLockerImport onImport={n=>setDoc(n)}/>
       <Pressable style={s.btn} onPress={()=>{ if(!name.trim()){toast.show('Enter a name');return;}
         setItems([...items,{name:name.trim(),detail:'Added by you',status:doc?'Document submitted — pending verification':'Pending validating document',doc:doc||undefined}]); setName(''); }}>
         <Text style={s.btnText}>Add</Text></Pressable></Card>}

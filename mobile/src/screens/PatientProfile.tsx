@@ -145,7 +145,7 @@ export default function PatientProfile({ navigate, guideHighlight }: {
       {row('flask', 'Reports & Lab Test Results', 'Cardiology Panel • Completed Oct 10', () => navigate('reports'))}
       {row('scan', 'X-Ray & Scan Reports', 'Chest X-Ray • Pending review', () => navigate('scans'))}
       <View style={st.divider} />
-      {row('shield-checkmark', 'Vaccination Record', '3 Registered Doses • Verified', () => toast.show('Vaccination record verified — 3 doses on record.'))}
+      {row('shield-checkmark', 'Vaccination Record', '3 Registered Doses • Verified', () => navigate('vaccination'))}
     </Card>
     <Text style={s.h2}>{tr('Allergies & Medical History')}</Text>
     <Card>
@@ -155,13 +155,13 @@ export default function PatientProfile({ navigate, guideHighlight }: {
     </Card>
     <Text style={s.h2}>{tr('Account Settings')}</Text>
     <Card>
-      {row('settings', 'Settings & Preferences', 'Notifications, biometrics, language, HIPAA settings', () => navigate('settings'))}
+      {row('settings', 'Settings & Preferences', 'Notifications, biometrics, language, DPDP settings', () => navigate('settings'))}
       <View style={st.divider} />
       {row('chatbubble-ellipses', 'Raise Query with Staff', 'Message the clinic support team', () => navigate('query'))}
     </Card>
     <Card style={{ backgroundColor: colors.primaryLight }}>
-      <Text style={[s.body, { fontWeight: '800' }]}>🔒 Secure HIPAA Environment</Text>
-      <Text style={s.muted}>Your personal health information (PHI) is encrypted and guarded under strict HIPAA guidelines. CareFlow never shares your clinical history.</Text>
+      <Text style={[s.body, { fontWeight: '800' }]}>🔒 Secure DPDP Environment</Text>
+      <Text style={s.muted}>Your personal health information (PHI) is encrypted and guarded under India's DPDP Act. CareFlow never shares your clinical history.</Text>
     </Card>
 
     <Modal visible={allergyPopup || historyPopup} transparent animationType="slide"

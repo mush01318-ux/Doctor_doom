@@ -57,7 +57,7 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
             <div className="flex flex-col gap-1"><span className="web-h2-sm font-heading font-extrabold text-primary">99.8%</span><span className="text-sm font-sans text-muted-foreground font-semibold">Uptime Guarantee</span></div>
             <div className="flex flex-col gap-1"><span className="web-h2-sm font-heading font-extrabold text-secondary">24/7</span><span className="text-sm font-sans text-muted-foreground font-semibold">Clinical Availability</span></div>
             <div className="flex flex-col gap-1"><span className="web-h2-sm font-heading font-extrabold text-tertiary">15 Min</span><span className="text-sm font-sans text-muted-foreground font-semibold">Avg. Response Time</span></div>
-            <div className="flex flex-col gap-1"><span className="web-h2-sm font-heading font-extrabold text-foreground">100%</span><span className="text-sm font-sans text-muted-foreground font-semibold">HIPAA Compliant</span></div>
+            <div className="flex flex-col gap-1"><span className="web-h2-sm font-heading font-extrabold text-foreground">100%</span><span className="text-sm font-sans text-muted-foreground font-semibold">DPDP Compliant</span></div>
           </div>
         </div>
       </section>

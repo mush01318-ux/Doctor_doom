@@ -48,7 +48,7 @@ export default function PatientSettings({ navigate, onReplayGuide }: {
     </Card>
     <Text style={s.h2}>{tr('Security & Privacy')}</Text>
     <Card>
-      {link('Data Sharing & HIPAA', 'Manage clinician access to your PHI', 'Clinician access controls open with the backend.')}
+      {link('Data Sharing & DPDP', 'Manage clinician access to your PHI', 'Clinician access controls open with the backend.')}
       <View style={st.divider} />
       {link('Change Password', 'Update your clinical account credentials', 'Password reset link sent to your email (demo).')}
     </Card>
@@ -66,8 +66,8 @@ export default function PatientSettings({ navigate, onReplayGuide }: {
         <Ionicons name="chevron-forward" size={18} color={colors.faint} /></Pressable>
     </Card>
     <Card style={{ backgroundColor: colors.primaryLight }}>
-      <Text style={[s.body, { fontWeight: '800' }]}>🔒 Secure HIPAA Environment</Text>
-      <Text style={s.muted}>Your personal health information (PHI) is encrypted and guarded under strict HIPAA guidelines. CareFlow never shares your clinical history.</Text>
+      <Text style={[s.body, { fontWeight: '800' }]}>🔒 Secure DPDP Environment</Text>
+      <Text style={s.muted}>Your personal health information (PHI) is encrypted and guarded under India's DPDP Act. CareFlow never shares your clinical history.</Text>
     </Card>
   </ScrollView>;
 }

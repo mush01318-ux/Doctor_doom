@@ -175,3 +175,11 @@ html, body { overflow-x: clip; }
      (admin tables, portal nav, chip rows). */
   .overflow-x-auto { -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
 }
+
+/* ---- app polish 2026-12-24: phone-only consistency ---- */
+@layer base {
+  /* Comfortable tap targets + no tap flash in the app frame */
+  button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  /* Long names/addresses wrap inside phone-width cards */
+  .break-words { overflow-wrap: anywhere; }
+}

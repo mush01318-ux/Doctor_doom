@@ -9,14 +9,14 @@ export const ORDERS:OrderInfo[]=[
 ];
 export function openOrder(o:OrderInfo){localStorage.setItem('careflow-order',JSON.stringify(o));}
 const STEPS=['Placed','Verified','Packed','Out for Delivery','Delivered'];
-export default function OrderDetail({onNavigate,toast,statusOnly}:{onNavigate:(s:string)=>void;toast:(m:string)=>void;statusOnly?:boolean}) {
+// Order history detail only. Live status = existing Active Order Tracker in My Orders.
+export default function OrderDetail({onNavigate,toast}:{onNavigate:(s:string)=>void;toast:(m:string)=>void}) {
   let o=ORDERS[0]; try{o=JSON.parse(localStorage.getItem('careflow-order')||'')||o;}catch{}
-  if(statusOnly) o=ORDERS[0];
   const idx=Math.max(0,STEPS.indexOf(o.status));
   return <div className="min-h-screen bg-background pb-24">
     <div className="bg-card px-5 py-4 border-b border-border flex items-center gap-3">
-      <button aria-label="Back" onClick={()=>onNavigate(statusOnly?'home':'orders')} className="cursor-pointer"><Icon icon="lucide:arrow-left"/></button>
-      <div><h1 className="text-base font-heading font-bold">{statusOnly?'Medicine Order Status':'Order Details'}</h1><p className="text-[10px] text-muted-foreground">Order #{o.id} · {o.date}</p></div>
+      <button aria-label="Back" onClick={()=>onNavigate('orders')} className="cursor-pointer"><Icon icon="lucide:arrow-left"/></button>
+      <div><h1 className="text-base font-heading font-bold">Order Details</h1><p className="text-[10px] text-muted-foreground">Order #{o.id} · {o.date}</p></div>
     </div>
     <div className="p-5 space-y-4">
       <div className="bg-card border border-border rounded-xl p-4 space-y-3">
