@@ -505,6 +505,26 @@ website/selector are redirected to their store, desktop opens the app
 demo. Full website/app i18n (EN/HI) later — currently the language pill
 persists and translates key labels only.
 
+
+### Scheduled instruction — consolidate duplicated images (added 2026-12-24, TODO later)
+
+**Leave for now — user to do later.** The six user-supplied PNGs
+(splashscreen, privacy-shield, physiotherapy, healthy-bowl, consultation,
+medical-team) are currently duplicated across `assets/`, `public/assets/`
+and (needed for GitHub Pages) `docs/assets/` on `main`. Later:
+1. Consolidate to a single source (e.g. `public/assets/` for web,
+   `mobile/assets/` for React Native; remove root `assets/` duplicates;
+   `docs/` stays build output — enable an Actions build if possible so
+   `docs/assets/` is generated, not manually copied).
+2. Until then, upload/copy the six PNGs into `docs/assets/` on `main`
+   so live Pages images do not 404 (connector is text-only, binaries
+   cannot be pushed from here).
+3. Cherry-pick the PNG commits from `main` to `demonstration`,
+   `ui-enhanced` and `alp` (PNGs only, no code/content leak — themed
+   contents stay on `ui-enhanced`), then remove the embedded
+   base64/data-URI image copies on those branches and switch them to
+   file-path imports like `main`.
+
 ### Architecture decision + scheduled adaptation — bifurcated React, sensitive sections to native post-alpha (added 2026-12-21, timing corrected 2026-12-21)
 
 **Target architecture (decided 2026-12-21): bifurcated React.**
