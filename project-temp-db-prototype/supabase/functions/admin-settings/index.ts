@@ -11,6 +11,7 @@ const ALLOWED: Record<string, "bool" | [number, number]> = {
   pharmacy_enabled: "bool", checkout_freeze: "bool", cod_enabled: "bool",
   consultation_online_payment_enabled: "bool", payment_hold_minutes: [1, 120],
   max_active_reservations: [1, 50], delivery_fee_paise: [0, 100000],
+  help_agent_enabled: "bool", daily_activity_enabled: "bool",
 };
 Deno.serve(async (req) => {
   const pf = preflight(req); if (pf) return pf;

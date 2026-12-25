@@ -20,6 +20,7 @@ plus its own as "this commit".
 | Feature | Version | Commit | Date | Audit |
 |---|---|---|---|---|
 | Foundation (platform/identity) — migration 0012 suspended-user RLS fix | careflow-0.1.0-alp | b14a2bab82f0c01bd069f983acf2c4c40c49b755 | 2026-12-24 | [docs/reports/audits/2026-12-24-foundation-audit.md](docs/reports/audits/2026-12-24-foundation-audit.md) |
+| Backend build setup — 0013 hardening, 0002 fix, deploy/purge/validate scripts | careflow-0.1.0-alp | this commit (backfill hash next commit) | 2026-12-25 | foundation audit MEDIUM #2–#6 + LOW #13 addressed in 0013/admin-settings |
 
 Base before release start: `alp` `e004eb7` (migrations 0001–0011, 2026-12-21).
 
@@ -32,7 +33,8 @@ Base before release start: `alp` `e004eb7` (migrations 0001–0011, 2026-12-21).
 ## Validation state
 Local PostgreSQL 16 + Supabase stubs (2026-12-21): 322/323 statements,
 63 tables, 68 policies, 0 tables without RLS; sole failure `0002` token index
-(fix prepared locally, separate decision, not in this commit). Not executed on
+— fix now in repo (2026-12-25, IST expression), re-run pending. 0013 +
+scripts static-validated only. Not executed on
 live Supabase; real-JWT RLS, auth hook, Edge Functions unproven until
 throwaway-project tests. Build-start defaults remain proposed, not accepted.
 

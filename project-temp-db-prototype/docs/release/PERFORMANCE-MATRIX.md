@@ -34,3 +34,9 @@ Sign-off: Mushashi __________ Date __________
 ## Queued (2026-12-24, pending approval, not measured)
 - Cart operations, report/scan list+viewer, order detail/status: targets to
   be set when each feature is approved and built.
+
+## Backend build setup (2026-12-25)
+| Path | Target | Basis | Measured |
+|---|---|---|---|
+| create_patient_profile | <50 ms idempotent | PK lookups + inserts + audit | — |
+| deploy/purge scripts | dry-run default | purge single TRUNCATE txn | dry-run verified |

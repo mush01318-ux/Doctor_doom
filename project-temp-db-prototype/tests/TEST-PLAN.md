@@ -61,3 +61,22 @@ is production work, out of prototype scope.
 - Suspended patient: current_patient_id() null; own-scoped reads return nothing.
 - Active staff/patient unaffected (role/patient id resolve as before).
 - Reactivation (status back to 'active') restores access without new login role rows.
+
+## Migration 0013 + scripts (2026-12-25)
+- create_patient_profile: fresh OTP user creates profile once; repeat call
+  same patient id; staff account rejected; name/language validation; no
+  role/staff row created; profile.created audit row present.
+- audit_write: non-allowlisted action/entity rejected; settings.* by
+  non-owner rejected; payload >2000 chars rejected.
+- setting_bool/setting_int: anon + authenticated execute denied;
+  public_settings() returns allowlisted keys to anon.
+- app_settings: owner direct insert/update/delete via PostgREST denied;
+  admin-settings Edge Function still updates allowlisted keys incl.
+  help_agent_enabled/daily_activity_enabled.
+- consents: patient insert own (granted_at server time), update revoked_at
+  only, cannot update purpose/version/granted_at, cannot delete; admin
+  cannot delete.
+- scripts: validate.sh passes; deploy.sh/purge.sh dry-run print plan and
+  change nothing; purge --execute without PURGE_CONFIRM_REF/typed confirm
+  refuses; on throwaway project purge --all empties public tables incl.
+  seed, schema/RLS intact, re-seed works.

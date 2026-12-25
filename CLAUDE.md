@@ -63,8 +63,11 @@ keep the blast radius of a bad commit at minimum:
 6. **Verify** by read-back; record commit in `RELEASE.md` tracking table.
 7. Next feature only after the previous one is verified.
 
-Sequence: foundation **done** 2026-12-24 (commit `b14a2ba`, head `15ccac1`
-after version rename) → scheduling → clinical → pharmacy → payments →
+Sequence: foundation **done** 2026-12-24 (commit `b14a2ba`) → backend build
+setup **started** 2026-12-25 at user direction (migration 0013 foundation
+hardening + profile creation, `0002` token-index fix, `scripts/deploy.sh`
+`--clean`, `scripts/purge.sh --all` dry-run-default, secrets names-only;
+scripts only — nothing deployed/purged on any live DB) → scheduling → clinical → pharmacy → payments →
 support → engagement → app_requests/offline. All after foundation are
 **pending user approval**, one at a time.
 
@@ -194,6 +197,7 @@ gantt
     section Alp release
     Release start                    :milestone, 2026-12-24, 0d
     Foundation                       :done, 2026-12-24, 1d
+    Backend build setup              :active, 2026-12-25, 1d
     Scheduling                       :alp2, after 2026-12-24, 7d
     Clinical                         :alp3, after alp2, 7d
     Pharmacy                         :alp4, after alp3, 7d
@@ -205,7 +209,8 @@ gantt
 
 | Alp feature | Status | Commit |
 | --- | --- | --- |
-| Foundation | Done 2026-12-24 | `b14a2ba` (head `15ccac1`) |
+| Foundation | Done 2026-12-24 | `b14a2ba` |
+| Backend build setup (0013, deploy/purge scripts) | In progress 2026-12-25 | this commit |
 | Scheduling | Pending approval | — |
 | Clinical | Pending approval | — |
 | Pharmacy | Pending approval | — |
@@ -521,6 +526,7 @@ that executed the instruction adds the entry; newest entries go at the top.
 
 | Timestamp | Instruction code | Attempt | Result summary | Validation result | Commit / link | Next step |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-25 IST | — | 1 | Alp backend build setup started at user direction: migration 0013 (foundation MEDIUMs: profile creation RPC, audit_write allowlist, setting_* anon revoke, settings direct-write closed, consents append-only), 0002 IST token-index fix, scripts/deploy.sh (--clean) + scripts/purge.sh (--all, dry-run default, typed confirmation) + validate.sh, admin-settings help/daily flags, docs/matrices updated. Scripts only — no live deploy/purge executed, no secret values in repo. | Static validation (shell syntax, TS transpile, secret grep); SQL execution/real-JWT RLS still need throwaway Supabase project. | alp (direct push) | Create throwaway Supabase project, run deploy.sh --execute, RLS/concurrency tests. |
 | 2026-12-15 10:54 IST | — | 1 | Splash and login redesigned to match dashboard theme (ClinicCare, cards, sky/teal tokens); barebones frontend logic: role tabs (Patient/Staff/Admin routing to respective homes), Indian mobile validation, 6-box OTP with auto-advance/paste/backspace, demo OTP 123456, resend countdown, change number, biometric shortcut, terms gate. docs/ rebuilt for Pages. | `npm run build` passes. | main (direct push) | Replace demo OTP with real SMS/OTP backend. |
 | 2026-12-15 10:42 IST | — | 1 | UI fixed in repo: mock content localised to India/INR/DPDP with consistent names and Dec 2026 dates, placeholder brand ClinicCare, all alert() calls replaced with inline status/error messages. | `npm run build` passes; grep confirms no CareFlow/HIPAA/$/+1/2024/alert left in src/screens. | main (direct push) | Backend/API wiring; final branding decision. |
 | 2026-12-15 10:28 IST | — | 1 | Frontend overwritten from supplied my-react-app.zip (structure preserved at repo root: index.html, package.json, src/App.tsx, src/screens/, etc.) merged with original screens/ files into src/screens/; Tailwind v4 + @iconify/react + chart.js deps added, theme index.css reconstructed, truncated WebAdminKPIDashboard.tsx tail repaired, .gitignore added (node_modules, dist, env, logs). | `npm run build` (tsc + vite) passes; dist ~481 kB JS / 35 kB CSS. | main (direct push) | Localise US mock content (BUG-002), replace alert() placeholders (BUG-003). |

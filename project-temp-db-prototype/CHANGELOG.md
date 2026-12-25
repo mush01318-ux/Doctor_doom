@@ -1,5 +1,10 @@
 # Changelog — PROJECT-TEMP backend prototype (`alp`)
 
+## 2026-12-25 — backend build setup (careflow-0.1.0-alp)
+- Migration 0013 foundation hardening + create_patient_profile; 0002 IST token-index fix.
+- scripts/deploy.sh (--clean), scripts/purge.sh (--all incl. seed, dry-run default), scripts/validate.sh.
+- admin-settings allowlist += help_agent_enabled, daily_activity_enabled. Secrets names only.
+
 All notable changes to `project-temp-db-prototype/`. Design history and the
 locked-vs-proposed decision log live in `revisions/REVISIONS.md`; this file
 is the release-facing summary. This prototype is **not production** —

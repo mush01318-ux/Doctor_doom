@@ -20,6 +20,8 @@ supabase/migrations/   0001 platform+identity · 0002 scheduling · 0003 clinica
                        0011 app request log + offline queue (tiered privilege decision,
                        1-day retention, cursor-batched reads, sync-excluded)
                        0012 foundation auth helpers (suspended/closed users lose RLS role)
+                       0013 foundation hardening (profile creation RPC, audit
+                       allowlist, settings/consents tightening)
 seed/                  reference seed + sample/mock seed (never production)
 raw/                   source artifacts used to produce this (+ SOURCES.md)
 revisions/             REVISIONS.md — design history + decision log
@@ -28,17 +30,40 @@ supabase/functions/    Edge Functions (Deno): otp-send, checkout, payment-create
                        payment-webhook, refund, notifications-dispatch,
                        sqlite-snapshot-export, admin-settings, health + _shared/
 supabase/config.toml   per-function verify_jwt settings
+scripts/               deploy.sh (--clean) · purge.sh (--all) · validate.sh
 supabase/.env.example  secret NAMES only (values never committed)
 SECRETS.md             secrets model, placement, rotation
 ```
+
+## Backend build setup (2026-12-25)
+Scripts only — nothing here has been run against a live DB by the agent.
+```bash
+bash scripts/validate.sh                                  # static checks, no DB/network
+SUPABASE_PROJECT_REF=<ref> bash scripts/deploy.sh         # dry-run plan
+SUPABASE_PROJECT_REF=<ref> DATABASE_URL=<direct-uri> \
+  bash scripts/deploy.sh --execute                        # link + db push + seed + functions
+SUPABASE_PROJECT_REF=<ref> DATABASE_URL=<direct-uri> \
+  bash scripts/deploy.sh --execute --clean                # purge all data first, then deploy
+SUPABASE_PROJECT_REF=<ref> DATABASE_URL=<direct-uri> \
+  bash scripts/purge.sh --all                             # dry-run (default)
+SUPABASE_PROJECT_REF=<ref> PURGE_CONFIRM_REF=<ref> DATABASE_URL=<direct-uri> \
+  bash scripts/purge.sh --all --execute                   # truncate ALL public tables incl. seed
+# purge options: --auth (delete auth.users) · --storage (storage.objects metadata)
+```
+Both scripts refuse without explicit project ref; purge/deploy require typed
+confirmation. `DATABASE_URL` is read from env only, never committed.
+Note: Supabase CLI may require timestamp-prefixed migration filenames; if
+`db push` rejects `0001_…` names, rename copies to `<timestamp>_0001_….sql`
+in order (content unchanged) — recorded as a setup step, not done in repo
+so SQL-editor apply order stays readable.
 
 ## Apply (throwaway Supabase project only)
 Option A — Supabase CLI: copy `supabase/migrations/` into your Supabase project's
 `supabase/migrations/` (rename with timestamps if CLI requires), then `supabase db push`
 against the throwaway project. Then run `seed/0001_seed_reference.sql` in SQL editor;
 `seed/0002_seed_sample_mock.sql` only for demo data.
-Option B — SQL editor: paste migrations 0001→0012 in order, then seed.
-Do NOT stop at 0008/0009 — 0009 carries screening authorisation fixes, 0010 the new-UI schema, 0011 the request log, 0012 the suspended-user RLS fix.
+Option B — SQL editor: paste migrations 0001→0013 in order, then seed.
+Do NOT stop at 0008/0009 — 0009 carries screening authorisation fixes, 0010 the new-UI schema, 0011 the request log, 0012 the suspended-user RLS fix, 0013 foundation hardening.
 
 ## Release
 Alp release `careflow-0.1.0-alp` started 2026-12-24, feature-by-feature, human-monitored.

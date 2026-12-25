@@ -36,6 +36,12 @@ ordinary user actions go through the RLS user client.
   verify functions, then confirm old key rejected.
 - Quarterly review: list secrets (`supabase secrets list` shows names/digests), delete unused.
 
+## Deploy / purge scripts
+`SUPABASE_PROJECT_REF`, `DATABASE_URL`, `PURGE_CONFIRM_REF` are env-only
+(names in `.env.example`). DATABASE_URL contains the DB password — shell
+session / secret manager only, never repo, logs, or chat. purge.sh checks
+the URL contains the project ref before any delete.
+
 ## Local development
 `cp supabase/.env.example supabase/.env.local`, fill throwaway-project values,
 `supabase functions serve --env-file supabase/.env.local`. Never use production values locally.

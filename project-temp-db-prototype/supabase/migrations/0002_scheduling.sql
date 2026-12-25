@@ -50,7 +50,9 @@ create table public.appointments (
 -- Slot locking: 1 patient/slot DECIDED (draft 17.4). Count mode = separate migration, never both.
 create unique index appointments_slot_uq on public.appointments(doctor_id, slot_start)
   where status in ('booked','confirmed','checked_in');
-create unique index appointments_token_uq on public.appointments(doctor_id, (slot_start::date), token_number)
+-- Clinic-local day pinned to Asia/Kolkata: timestamptz::date depends on session
+-- timezone (not immutable, rejected in index expressions); daily token is IST day.
+create unique index appointments_token_uq on public.appointments(doctor_id, ((slot_start at time zone 'Asia/Kolkata')::date), token_number)
   where token_number is not null;
 create index appointments_patient_idx on public.appointments(patient_id, slot_start desc);
 create index appointments_doctor_idx on public.appointments(doctor_id, slot_start);
