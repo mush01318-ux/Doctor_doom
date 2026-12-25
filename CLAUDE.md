@@ -546,3 +546,5 @@ Update entry rules:
 
 
 > **GitHub Pages source is `ui-enhanced` branch `/docs`** (recorded 2026-12-24), not `main`. Live demo https://mush01318-ux.github.io/Doctor_doom/ serves ui-enhanced docs.
+
+> **Alp deploy (2026-12-25):** `project-temp-db-prototype/scripts/deploy.sh` is .env-driven (root `.env.example` names only): interactive create+nano, `--yes` CI (no secret generation), `--clean` = local `.deploy-state/`/link only (`.env`/DB untouched), `--dry-run`, staged migrations 0001–0013, functions/secrets/seed×2/smoke. Data purge remains separate `scripts/purge.sh --all`. Throwaway Supabase only; no live deploy executed by agent.

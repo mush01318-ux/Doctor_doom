@@ -1,5 +1,13 @@
 # Changelog — PROJECT-TEMP backend prototype (`alp`)
 
+## 2026-12-25 — deploy.sh .env-driven adaptation (careflow-0.1.0-alp)
+- Adapted user-supplied example pattern (no values/accounts/functions copied):
+  root `.env.example` names-only, interactive create+nano, `--yes` CI mode
+  with no secret generation, generatable secrets saved to `.env`, staged
+  migrations 0001-0013 with trap restore, step markers, seed twice, smoke.
+- `--clean` now LOCAL residues only (.deploy-state/link); data purge stays
+  `purge.sh --all` separate. `.gitignore` += `.deploy-state/`.
+
 ## 2026-12-25 — backend build setup (careflow-0.1.0-alp)
 - Migration 0013 foundation hardening + create_patient_profile; 0002 IST token-index fix.
 - scripts/deploy.sh (--clean), scripts/purge.sh (--all incl. seed, dry-run default), scripts/validate.sh.

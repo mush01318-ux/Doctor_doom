@@ -37,10 +37,16 @@ ordinary user actions go through the RLS user client.
 - Quarterly review: list secrets (`supabase secrets list` shows names/digests), delete unused.
 
 ## Deploy / purge scripts
-`SUPABASE_PROJECT_REF`, `DATABASE_URL`, `PURGE_CONFIRM_REF` are env-only
-(names in `.env.example`). DATABASE_URL contains the DB password — shell
-session / secret manager only, never repo, logs, or chat. purge.sh checks
-the URL contains the project ref before any delete.
+Root `.env` (from `.env.example`, names only in repo, gitignored,
+chmod 600) drives `scripts/deploy.sh`: required project ref, anon +
+service-role keys, DB password; provider keys optional until live.
+`CRON_SHARED_SECRET` / `SQLITE_SYNC_SHARED_SECRET` are generated once by
+interactive deploy and saved back to `.env`; `--yes`/CI never generates
+(copy them from local `.env` into CI secrets). Secrets phase sets only
+non-empty values and never prints them. `DATABASE_URL` (optional; derived
+from ref+password if blank) and `PURGE_CONFIRM_REF` are `.env`-only.
+`--clean` clears local `.deploy-state/`/link marker only — data purge is
+`scripts/purge.sh --all` (separate, guarded, checks URL contains ref).
 
 ## Local development
 `cp supabase/.env.example supabase/.env.local`, fill throwaway-project values,

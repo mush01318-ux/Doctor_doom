@@ -30,28 +30,40 @@ supabase/functions/    Edge Functions (Deno): otp-send, checkout, payment-create
                        payment-webhook, refund, notifications-dispatch,
                        sqlite-snapshot-export, admin-settings, health + _shared/
 supabase/config.toml   per-function verify_jwt settings
-scripts/               deploy.sh (--clean) · purge.sh (--all) · validate.sh
-supabase/.env.example  secret NAMES only (values never committed)
+scripts/               deploy.sh (.env-driven; --yes/--clean/--dry-run) ·
+                       purge.sh (--all, separate) · validate.sh
+.env.example           deploy .env template, NAMES only (values never committed)
+supabase/.env.example  function secret NAMES only
 SECRETS.md             secrets model, placement, rotation
 ```
 
 ## Backend build setup (2026-12-25)
 Scripts only — nothing here has been run against a live DB by the agent.
+`deploy.sh` is .env-driven (pattern adapted from a user-supplied example;
+no values/accounts/functions copied): interactive first run creates `.env`
+from `.env.example` and opens nano; `--yes` is CI mode (no prompts, no
+`.env` creation, **no secret generation** — generatable long-lived secrets
+`CRON_SHARED_SECRET`/`SQLITE_SYNC_SHARED_SECRET` are made once locally,
+saved to `.env`, copied into CI secrets). Phases: reachable+link →
+staged migrations 0001-0013 (hold-back + trap restore) → functions →
+secrets from `.env` (non-empty only, never printed) → reference seed
+twice (idempotence) → smoke checks + manual checklist. Finished steps
+recorded in `.deploy-state/` and skipped on re-run; `.env` +
+`.deploy-state/` gitignored.
 ```bash
-bash scripts/validate.sh                                  # static checks, no DB/network
-SUPABASE_PROJECT_REF=<ref> bash scripts/deploy.sh         # dry-run plan
-SUPABASE_PROJECT_REF=<ref> DATABASE_URL=<direct-uri> \
-  bash scripts/deploy.sh --execute                        # link + db push + seed + functions
-SUPABASE_PROJECT_REF=<ref> DATABASE_URL=<direct-uri> \
-  bash scripts/deploy.sh --execute --clean                # purge all data first, then deploy
-SUPABASE_PROJECT_REF=<ref> DATABASE_URL=<direct-uri> \
-  bash scripts/purge.sh --all                             # dry-run (default)
-SUPABASE_PROJECT_REF=<ref> PURGE_CONFIRM_REF=<ref> DATABASE_URL=<direct-uri> \
-  bash scripts/purge.sh --all --execute                   # truncate ALL public tables incl. seed
-# purge options: --auth (delete auth.users) · --storage (storage.objects metadata)
+bash scripts/validate.sh            # static checks, no DB/network
+bash scripts/deploy.sh --dry-run    # plan only, nothing changed
+bash scripts/deploy.sh              # interactive deploy (throwaway only)
+bash scripts/deploy.sh --yes        # CI/non-interactive (all values set)
+bash scripts/deploy.sh --clean      # LOCAL residues only (.deploy-state/,
+                                    # CLI link marker); .env + DB untouched
+bash scripts/deploy.sh --seed-sample --skip-functions   # options
+bash scripts/purge.sh --all         # SEPARATE data purge, dry-run default
+SUPABASE_PROJECT_REF=<ref> PURGE_CONFIRM_REF=<ref> DATABASE_URL=<uri> \
+  bash scripts/purge.sh --all --execute   # truncate ALL public tables incl. seed
 ```
-Both scripts refuse without explicit project ref; purge/deploy require typed
-confirmation. `DATABASE_URL` is read from env only, never committed.
+**`--clean` changed 2026-12-25:** it no longer purges data (previous
+meaning); clearing data is `purge.sh --all` only, with its own guards.
 Note: Supabase CLI may require timestamp-prefixed migration filenames; if
 `db push` rejects `0001_…` names, rename copies to `<timestamp>_0001_….sql`
 in order (content unchanged) — recorded as a setup step, not done in repo

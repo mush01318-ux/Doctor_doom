@@ -1,8 +1,9 @@
-.env
-.env.local
-supabase/.env
-supabase/.env.local
 *.keystore
 *.sqlite
 *.sqlite3
+.deploy-state/
+.env
+.env.local
 node_modules/
+supabase/.env
+supabase/.env.local

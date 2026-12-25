@@ -20,7 +20,8 @@ plus its own as "this commit".
 | Feature | Version | Commit | Date | Audit |
 |---|---|---|---|---|
 | Foundation (platform/identity) — migration 0012 suspended-user RLS fix | careflow-0.1.0-alp | b14a2bab82f0c01bd069f983acf2c4c40c49b755 | 2026-12-24 | [docs/reports/audits/2026-12-24-foundation-audit.md](docs/reports/audits/2026-12-24-foundation-audit.md) |
-| Backend build setup — 0013 hardening, 0002 fix, deploy/purge/validate scripts | careflow-0.1.0-alp | this commit (backfill hash next commit) | 2026-12-25 | foundation audit MEDIUM #2–#6 + LOW #13 addressed in 0013/admin-settings |
+| Backend build setup — 0013 hardening, 0002 fix, deploy/purge/validate scripts | careflow-0.1.0-alp | 60c7342662f419d104240dcfb471684f674d657f | 2026-12-25 | foundation audit MEDIUM #2–#6 + LOW #13 addressed in 0013/admin-settings |
+| Deploy script .env-driven adaptation (--yes/--clean local-only/--dry-run, staged migrations, seed x2, smoke) | careflow-0.1.0-alp | this commit (backfill hash next commit) | 2026-12-25 | static validate + dry-run/help only; no live deploy |
 
 Base before release start: `alp` `e004eb7` (migrations 0001–0011, 2026-12-21).
 
