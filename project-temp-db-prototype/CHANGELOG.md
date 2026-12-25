@@ -1,5 +1,11 @@
 # Changelog — PROJECT-TEMP backend prototype (`alp`)
 
+## 2026-12-25 — purge.sh same structure (careflow-0.1.0-alp)
+- .env-driven, `--all` required, dry-run default, `--execute` typed
+  confirmation, `--yes` CI safeguards (PURGE_CONFIRM_REF + PURGE_CONFIRM),
+  `--clean` local `.purge-state/`/link only, phases checks→confirm→
+  truncate→storage/auth opt-in→verify zero rows, step markers.
+
 ## 2026-12-25 — deploy.sh .env-driven adaptation (careflow-0.1.0-alp)
 - Adapted user-supplied example pattern (no values/accounts/functions copied):
   root `.env.example` names-only, interactive create+nano, `--yes` CI mode

@@ -46,7 +46,9 @@ interactive deploy and saved back to `.env`; `--yes`/CI never generates
 non-empty values and never prints them. `DATABASE_URL` (optional; derived
 from ref+password if blank) and `PURGE_CONFIRM_REF` are `.env`-only.
 `--clean` clears local `.deploy-state/`/link marker only — data purge is
-`scripts/purge.sh --all` (separate, guarded, checks URL contains ref).
+`scripts/purge.sh --all` (separate, .env-driven, dry-run default, typed
+confirmation; `--yes` needs `PURGE_CONFIRM_REF` + `PURGE_CONFIRM="PURGE
+<ref>"`; `--clean` clears local `.purge-state/` only).
 
 ## Local development
 `cp supabase/.env.example supabase/.env.local`, fill throwaway-project values,

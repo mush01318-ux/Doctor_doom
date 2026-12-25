@@ -59,8 +59,13 @@ bash scripts/deploy.sh --clean      # LOCAL residues only (.deploy-state/,
                                     # CLI link marker); .env + DB untouched
 bash scripts/deploy.sh --seed-sample --skip-functions   # options
 bash scripts/purge.sh --all         # SEPARATE data purge, dry-run default
-SUPABASE_PROJECT_REF=<ref> PURGE_CONFIRM_REF=<ref> DATABASE_URL=<uri> \
-  bash scripts/purge.sh --all --execute   # truncate ALL public tables incl. seed
+bash scripts/purge.sh --all --execute       # interactive typed PURGE <ref>
+bash scripts/purge.sh --all --execute --yes # CI: needs PURGE_CONFIRM_REF=<ref>
+                                    # + PURGE_CONFIRM="PURGE <ref>" in .env
+bash scripts/purge.sh --clean       # local .purge-state/link only, DB untouched
+# purge phases: checks/inventory -> confirmation -> truncate public ->
+# storage/auth (opt-in --storage/--auth) -> verify zero rows; markers in
+# .purge-state/ resume failed purge + block re-purge until --clean
 ```
 **`--clean` changed 2026-12-25:** it no longer purges data (previous
 meaning); clearing data is `purge.sh --all` only, with its own guards.

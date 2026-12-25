@@ -7,3 +7,4 @@
 node_modules/
 supabase/.env
 supabase/.env.local
+.purge-state/

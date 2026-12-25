@@ -13,8 +13,9 @@ for ex in supabase/.env.example .env.example; do
     echo "FAIL: non-empty value in $ex" >&2; exit 1
   fi
 done
-grep -qxF '.env' .gitignore && grep -qxF '.deploy-state/' .gitignore || { echo 'FAIL: .gitignore missing .env/.deploy-state/' >&2; exit 1; }
+grep -qxF '.env' .gitignore && grep -qxF '.deploy-state/' .gitignore && grep -qxF '.purge-state/' .gitignore || { echo 'FAIL: .gitignore missing .env/.deploy-state/' >&2; exit 1; }
 bash scripts/deploy.sh --dry-run >/dev/null && bash scripts/deploy.sh --help >/dev/null || { echo 'FAIL: deploy dry-run/help' >&2; exit 1; }
+bash scripts/purge.sh --all >/dev/null && bash scripts/purge.sh --help >/dev/null || { echo 'FAIL: purge dry-run/help' >&2; exit 1; }
 # Obvious secret patterns in tracked text (names-only references are fine)
 if grep -RInE '(sk_live|rzp_live|service_role[[:space:]]*[:=][[:space:]]*eyJ|-----BEGIN [A-Z ]*PRIVATE KEY)' \
      --exclude-dir=raw --exclude=validate.sh . ; then
