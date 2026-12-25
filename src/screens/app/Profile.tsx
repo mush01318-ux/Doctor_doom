@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { FormEvent, MouseEvent } from 'react';
 import { Icon } from '@iconify/react';
 import DigiLockerImport from '../../components/DigiLockerImport';
+import AppUpdateDev from '../../components/AppUpdateDev';
 
 // Converted faithfully from the supplied sample UI (8-76df34fe.html); persistent header/bottom-nav/status-bar chrome stripped for the parent shell, screen title/controls kept.
 export default function Profile({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
@@ -487,6 +488,7 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
 
     {/* DPDP Compliance Notice */}
     <div className="p-5">
+      <AppUpdateDev toast={toast} />
       <div className="bg-muted/40 border border-border rounded-xl p-4 flex gap-3 items-start">
         <Icon icon="lucide:shield" className="text-tertiary text-lg shrink-0 mt-0.5" />
         <div>

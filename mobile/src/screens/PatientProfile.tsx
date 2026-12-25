@@ -5,6 +5,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { colors } from '../theme';
 import { Card, Pill, Toast, s, useToast } from '../components/common';
 import DigiLockerImport from '../components/DigiLockerImport';
+import AppUpdateDev from '../components/AppUpdateDev';
 import { GuideHighlight, type GuideHighlightId } from '../components/CoachMarkGuide';
 import type { Navigate } from '../navigation';
 import { tr, useLang } from '../i18n';
@@ -245,6 +246,7 @@ export default function PatientProfile({ navigate, guideHighlight }: {
         </View>
       </View>
     </Modal>
+      <AppUpdateDev toast={(m) => toast.show(m)} />
       <DigiLockerImport onImport={(n)=>toast.show(n+' — Verified, source DigiLocker')} />
   </ScrollView>;
 }
