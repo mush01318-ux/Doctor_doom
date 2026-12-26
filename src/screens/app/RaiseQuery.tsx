@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@iconify/react';
 import { loadQueries, newGuidedQuery, saveQueries, threadMessages, ticketExpiryLabel } from '../../utils/queryStore';
 import type { PatientQuery } from '../../utils/queryStore';
@@ -7,13 +7,24 @@ import QueryChat from '../../components/QueryChat';
 // Raise Query with Staff: Messaging-app structure (CareFlow palette, not WhatsApp theme): guided chat. Same thread as
 // website help agent + Staff Inbox via queryStore (same browser demo;
 // backend support module later).
-export default function RaiseQuery({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
+export default function RaiseQuery({ onNavigate, toast, medicine }: { onNavigate: (s: string) => void; toast: (m: string) => void; medicine?: boolean }) {
   void toast;
   const [queries, setQueries] = useState<PatientQuery[]>(loadQueries);
   const [openId, setOpenId] = useState<string | null>(null);
   const open = queries.find(q => q.id === openId) || null;
 
   const persist = (next: PatientQuery[]) => { setQueries(next); saveQueries(next); };
+  // Medicine tab: open straight into chat-based prescription ordering
+  // (no medicine list / add-to-cart). Reuse an open ticket, else start one.
+  const started = useRef(false);
+  useEffect(() => {
+    if (!medicine || started.current) return;
+    started.current = true;
+    const existing = queries.find(q => q.status !== 'Resolved');
+    if (existing) setOpenId(existing.id);
+    else { const q = newGuidedQuery('app', queries); persist([q, ...queries]); setOpenId(q.id); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [medicine]);
   const update = (q: PatientQuery) => persist(queries.map(x => x.id === q.id ? q : x));
   const startNew = () => {
     const q = newGuidedQuery('app', queries);
@@ -28,10 +39,13 @@ export default function RaiseQuery({ onNavigate, toast }: { onNavigate: (s: stri
           className="w-9 h-9 rounded-full bg-muted flex items-center justify-center hover:bg-accent hover:text-primary transition-colors cursor-pointer shrink-0">
           <Icon icon="lucide:arrow-left" className="text-lg" />
         </button>
-        <div className="min-w-0">
-          <h1 className="text-base font-heading font-bold text-foreground truncate">{open.subject || 'New Query'}</h1>
-          <p className="text-[10px] text-muted-foreground">{ticketExpiryLabel(open)}{open.orderId ? ` • Order #${open.orderId}` : ''}</p>
+        <span className="w-10 h-10 rounded-full bg-accent text-primary flex items-center justify-center shrink-0 relative"><Icon icon="lucide:headset" className="text-lg" /><span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-tertiary rounded-full border-2 border-card" /></span>
+        <div className="min-w-0 flex-1">
+          <h1 className="text-base font-heading font-bold text-foreground truncate">{medicine ? 'Medicine' : (open.subject || 'New Query')}</h1>
+          <p className="text-[10px] text-muted-foreground truncate">{medicine ? 'Order by chat · Cash on Delivery' : ticketExpiryLabel(open)}{open.orderId ? ` • Order #${open.orderId}` : ''}</p>
         </div>
+        <button onClick={() => onNavigate('orders')} aria-label="My Orders" className="w-10 h-10 rounded-full bg-muted text-primary flex items-center justify-center hover:bg-accent transition-colors cursor-pointer shrink-0"><Icon icon="lucide:shopping-bag" className="text-lg" /></button>
+        <a href="tel:+919876543210" aria-label="Call Assist" className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center hover:opacity-90 transition-opacity shrink-0"><Icon icon="lucide:phone" className="text-lg" /></a>
       </div>
       <QueryChat query={open} onChange={update} />
     </div>

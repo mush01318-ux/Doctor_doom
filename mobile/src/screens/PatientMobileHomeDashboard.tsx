@@ -2,20 +2,19 @@ import React, { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors, radius } from '../theme';
-import { Avatar, Btn, Card, Pill, Progress, Toast, callAssist, s, useToast } from '../components/common';
+import { Avatar, Btn, Card, Pill, Progress, Toast, s, useToast } from '../components/common';
 import { loadOrders, readChatOrders, subscribeOrders } from '../utils/orderStore';
 import type { Navigate, ScreenKey } from '../navigation';
 import { tr, useLang } from '../i18n';
 import { HEALTH_TIPS, tipIndexForToday } from '../healthTips';
 
-const SERVICES: { label: string; icon: string; target?: ScreenKey; action?: 'call' }[] = [
+const SERVICES: { label: string; icon: string; target?: ScreenKey }[] = [
   { label: 'Book Appointment', icon: 'calendar', target: 'appointments' },
   { label: 'My Appointments', icon: 'list', target: 'appointments' },
   { label: 'My Orders', icon: 'bag-handle', target: 'orders' },
   { label: 'Live Lecture', icon: 'videocam', target: 'lecture' },
   { label: 'Ask Staff', icon: 'chatbubble-ellipses', target: 'query' },
   { label: 'Prescriptions', icon: 'document-text', target: 'prescriptions' },
-  { label: 'Call Assist', icon: 'call', action: 'call' },
 ];
 const STAGES = ['Placed', 'Packed', 'Dispatched', 'On the Way', 'Delivered'];
 
@@ -63,7 +62,7 @@ export default function PatientMobileHomeDashboard({ navigate }: { navigate: Nav
     </Card>
     </Pressable>
     <Text style={s.h2}>{tr('Quick Services')}</Text>
-    <View style={st.grid}>{services.map(x => <Pressable key={tr(x.label)} accessibilityRole="button" accessibilityLabel={tr(x.label)} onPress={() => x.action === 'call' ? callAssist() : x.target && navigate(x.target)} style={st.tile}>
+    <View style={st.grid}>{services.map(x => <Pressable key={tr(x.label)} accessibilityRole="button" accessibilityLabel={tr(x.label)} onPress={() => x.target && navigate(x.target)} style={st.tile}>
       <View style={st.tileIcon}><Ionicons name={x.icon} size={22} color={colors.primary} /></View>
       <Text style={st.tileLabel}>{tr(x.label)}</Text></Pressable>)}
       {services.length === 0 ? <Text style={s.muted}>No services match “{query}”.</Text> : null}</View>

@@ -63,6 +63,7 @@ export default function App() {
         {screen === 'home' && <PatientMobileHomeDashboard navigate={setScreen} />}
         {screen === 'digest' && <DailyDigest navigate={setScreen} />}
         {screen === 'appointments' && <PatientMobileAppointments navigate={setScreen} guideHighlight={guideHighlight} />}
+        {screen === 'medicine' && <RaiseQuery navigate={setScreen} medicine />}
         {screen === 'orders' && <PatientOrders navigate={setScreen} guideHighlight={guideHighlight} />}
         {screen === 'prescriptions' && <PrescriptionHistory navigate={setScreen} />}
         {screen === 'reports' && <Reports navigate={setScreen} />}

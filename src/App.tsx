@@ -41,7 +41,7 @@ import HelpAgent from './components/HelpAgent';
 // Staff are separate portals with different privileges: separate shells,
 // nav and route namespaces (#/admin/…, #/staff/…). Mock separation only —
 // real enforcement is backend RBAC/RLS. Hash routes for GitHub Pages.
-const APP_SCREENS = ['splash','login','otp','home','appointments','digest','orders','profile','settings','prescriptions','reports','scans','lecture','query','onboarding','order-detail','articles','article'];
+const APP_SCREENS = ['splash','login','otp','home','appointments','digest','medicine','orders','profile','settings','prescriptions','reports','scans','lecture','query','onboarding','order-detail','articles','article'];
 const WEB_SCREENS: Record<string,string> = {'web-home':'home','web-services':'services','web-team':'team','web-pricing':'pricing','web-contact':'contact'};
 const ADMIN_SCREENS: Record<string,string> = {'admin-login':'login','admin-dashboard':'dashboard','admin-patients':'patients','admin-staff':'staff','admin-catalogue':'catalogue','admin-reception':'reception','admin-fulfillment':'fulfillment','admin-inbox':'inbox','admin-config':'config'};
 const STAFF_SCREENS: Record<string,string> = {'staff-login':'login','staff-reception':'reception','staff-fulfillment':'fulfillment','staff-inbox':'inbox','staff-patients':'patients','staff-config':'config'};
@@ -72,7 +72,7 @@ const NAV = [
   { key: 'home', icon: 'lucide:house', label: 'Home' },
   { key: 'appointments', icon: 'lucide:calendar', label: 'Appointment' },
   { key: 'digest', icon: 'lucide:newspaper', label: 'Feed' },
-  { key: 'orders', icon: 'lucide:shopping-bag', label: 'My Orders' },
+  { key: 'medicine', icon: 'lucide:pill', label: 'Medicine' },
   { key: 'profile', icon: 'lucide:user', label: 'Profile' },
 ];
 
@@ -200,9 +200,9 @@ export default function App() {
 
   const main = !['splash','login','otp','onboarding'].includes(screen);
   const PROFILE_SECTION = ['profile','settings','reports','scans','prescriptions'];
-  const active = ['order-detail'].includes(screen) ? 'orders'
+  const active = ['orders','order-detail','query'].includes(screen) ? 'medicine'
     : PROFILE_SECTION.includes(screen) ? 'profile'
-    : ['lecture','query','onboarding'].includes(screen) ? 'home'
+    : ['lecture','onboarding'].includes(screen) ? 'home'
     : ['articles','article'].includes(screen) ? 'digest' : screen;
   return (
     <div className="min-h-screen bg-slate-200">
@@ -239,6 +239,7 @@ export default function App() {
           {screen === 'home' && <Home {...props} />}
           {screen === 'appointments' && <Appointments {...props} />}
           {screen === 'digest' && <Digest {...props} />}
+          {screen === 'medicine' && <RaiseQuery {...props} medicine />}
           {screen === 'orders' && <Orders {...props} />}
           {screen === 'profile' && <Profile {...props} />}
           {screen === 'settings' && <Settings {...props} />}

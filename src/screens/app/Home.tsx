@@ -327,13 +327,6 @@ export default function Home({ onNavigate, toast }: { onNavigate: (s: string) =>
           <span className="text-[11px] font-semibold text-foreground leading-tight">Ask Staff</span>
         </button>
 
-        {/* Call Assist */}
-        <a href="tel:+919876543210" aria-label="Call Assist" className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group cursor-pointer">
-          <div className="w-10 h-10 rounded-full bg-muted text-foreground flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
-            <Icon icon="lucide:phone" className="text-lg" />
-          </div>
-          <span className="text-[11px] font-semibold text-foreground leading-tight">Call Assist</span>
-        </a>
 
         {/* My Prescription */}
         <button data-uxm-link="Patient Mobile Prescription History" className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group cursor-pointer">

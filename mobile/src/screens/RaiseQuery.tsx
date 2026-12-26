@@ -28,8 +28,8 @@ const fmtDate = (ts: number) =>
 const statusTone = (status: Ticket['status']) =>
   status === 'Resolved' ? 'green' as const : status === 'Replied' ? 'sky' as const : 'amber' as const;
 
-export default function RaiseQuery({ navigate, guideHighlight }: {
-  navigate: Navigate; guideHighlight?: GuideHighlightId;
+export default function RaiseQuery({ navigate, guideHighlight, medicine }: {
+  navigate: Navigate; guideHighlight?: GuideHighlightId; medicine?: boolean;
 }) {
   useLang();
   const toast = useToast();
@@ -38,6 +38,16 @@ export default function RaiseQuery({ navigate, guideHighlight }: {
   const [draft, setDraft] = useState('');
   const [rxName, setRxName] = useState('');
   useEffect(() => { loadTickets(); return subscribeTickets(() => forceTickets(x => x + 1)); }, []);
+  // Medicine tab: open straight into chat prescription ordering.
+  const startedRef = React.useRef(false);
+  useEffect(() => {
+    if (!medicine || startedRef.current) return;
+    startedRef.current = true;
+    const existing = readTickets().find(t => t.status !== 'Resolved');
+    if (existing) setOpenId(existing.id);
+    else { const ticket = createTicket(m('bot', tr('How can I assist you?'))); setOpenId(ticket.id); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [medicine]);
   const tickets = readTickets();
   const open = tickets.find(t => t.id === openId) || null;
 
@@ -121,9 +131,10 @@ export default function RaiseQuery({ navigate, guideHighlight }: {
         </Pressable>
         <View style={st.avatar}><Ionicons name="headset" size={20} color={colors.primary} /><View style={st.onlineDot} /></View>
         <View style={{ flex: 1 }}>
-          <Text style={{ color: colors.text, fontWeight: '800', fontSize: 15 }}>{tr('Clinic Staff')}</Text>
+          <Text style={{ color: colors.text, fontWeight: '800', fontSize: 15 }}>{tr(medicine ? 'Medicine' : 'Clinic Staff')}</Text>
           <Text style={{ color: colors.teal, fontSize: 11, fontWeight: '700' }}>{tr('online')}</Text>
         </View>
+        <Pressable onPress={() => navigate('orders')} accessibilityLabel={tr('My Orders')} style={st.backBtn}><Ionicons name="bag-handle" size={18} color={colors.primary} /></Pressable>
         <CallAssistButton compact />
       </View>
       <View style={st.ticketBar}>

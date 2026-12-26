@@ -44,7 +44,7 @@ function Card({ title, children }: { title: string; children: React.ReactNode })
 export default function SystemConfiguration({ onNavigate, toast, portal = 'admin' }: Props) {
   const isAdmin = portal === 'admin';
   const [t, setT] = useState<Record<string, boolean>>({
-    consultationOnlinePayment: false, pharmacy: true, checkoutFreeze: false, cod: true,
+    pharmacy: true, checkoutFreeze: false, cod: true,
     whatsappOtp: true, smsFallback: true, reminders: true, orderUpdates: true,
     queueAlerts: true, fulfillmentAlerts: true, inboxAlerts: true, autoPrintLabels: false,
     helpAgent: isHelpAgentEnabled(),
@@ -91,7 +91,7 @@ export default function SystemConfiguration({ onNavigate, toast, portal = 'admin
           <div>
             <h1 className="font-heading font-bold text-lg text-foreground">System Configuration</h1>
             <p className="text-xs text-muted-foreground">{isAdmin
-              ? 'Clinic settings, payment and pharmacy switches, scheduling and notifications.'
+              ? 'Clinic settings, pharmacy switches, scheduling and notifications. Pay at clinic / COD only.'
               : 'Your workspace preferences. Clinic-wide settings are managed by the administrator.'}</p>
           </div>
           <button className={`px-3.5 py-2 min-h-10 ${accent} ${accentFg} text-xs font-semibold rounded-lg hover:opacity-90 flex items-center gap-2 transition-all shadow-sm cursor-pointer`}
@@ -106,11 +106,8 @@ export default function SystemConfiguration({ onNavigate, toast, portal = 'admin
               <Row icon="lucide:clock" title="Appointment Slot Length" sub="Minutes per consultation slot">
                 <span className="flex items-center gap-1.5"><input aria-label="Slot length minutes" type="number" min="5" max="60" className={inputCls} value={fields.slotMinutes} onChange={setF('slotMinutes')} /><span className="text-[11px] text-muted-foreground">min</span></span>
               </Row>
-              <Row icon="lucide:credit-card" title="Consultation Online Payment" sub="Off = pay at clinic. On = slot held pending payment">
-                <Toggle on={t.consultationOnlinePayment} onClick={flip('consultationOnlinePayment', 'Consultation online payment')} />
-              </Row>
-              <Row icon="lucide:hourglass" title="Payment Hold Duration" sub="Minutes a slot is held while payment completes">
-                <span className="flex items-center gap-1.5"><input aria-label="Payment hold minutes" type="number" min="1" max="60" className={inputCls} value={fields.paymentHold} onChange={setF('paymentHold')} /><span className="text-[11px] text-muted-foreground">min</span></span>
+              <Row icon="lucide:banknote" title="Consultation Payment" sub="Pay at clinic only — no online payment / payment gateway">
+                <span className="text-[11px] font-bold text-primary">Pay at Clinic</span>
               </Row>
             </Card>
             <Card title="Pharmacy & Checkout Switches">
@@ -165,16 +162,16 @@ export default function SystemConfiguration({ onNavigate, toast, portal = 'admin
               </Row>
             </Card>
             <Card title="Clinic Configuration (Read-only)">
-              <Row icon="lucide:credit-card" title="Consultation Online Payment" sub="Managed by administrator">
-                <button className="text-[11px] font-bold text-muted-foreground cursor-pointer hover:text-foreground" onClick={adminOnly}>Admin only</button>
+              <Row icon="lucide:banknote" title="Consultation Payment" sub="Pay at clinic only — no online payment">
+                <span className="text-[11px] font-bold text-primary">Pay at Clinic</span>
               </Row>
-              <Row icon="lucide:pill" title="Pharmacy / Checkout / COD Switches" sub="Managed by administrator">
+              <Row icon="lucide:pill" title="Pharmacy / COD Switches" sub="Managed by administrator">
                 <button className="text-[11px] font-bold text-muted-foreground cursor-pointer hover:text-foreground" onClick={adminOnly}>Admin only</button>
               </Row>
               <Row icon="lucide:headset" title="Help agent (website)" sub="Managed by administrator">
                 <button className="text-[11px] font-bold text-muted-foreground cursor-pointer hover:text-foreground" onClick={adminOnly}>Admin only</button>
               </Row>
-              <Row icon="lucide:clock" title="Slot & Payment-hold Settings" sub="Managed by administrator">
+              <Row icon="lucide:clock" title="Slot Settings" sub="Managed by administrator">
                 <button className="text-[11px] font-bold text-muted-foreground cursor-pointer hover:text-foreground" onClick={adminOnly}>Admin only</button>
               </Row>
             </Card>

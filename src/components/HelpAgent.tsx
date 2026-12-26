@@ -57,7 +57,7 @@ export default function HelpAgent({ toast, onNavigate }: { toast: (m: string) =>
                 <p className="text-xs text-muted-foreground">How can I assist you? Prescription Order and ticket chat inside.</p>
               </div>
             </div>
-            <button aria-label="Close" onClick={() => setOpen(false)} className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-foreground hover:bg-muted cursor-pointer shrink-0"><Icon icon="lucide:x" className="text-base" /></button>
+            <span className="flex items-center gap-2 shrink-0"><a href="tel:+919876543210" aria-label="Call Assist" className="w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center hover:opacity-90"><Icon icon="lucide:phone" className="text-base" /></a><button aria-label="Close" onClick={() => setOpen(false)} className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-foreground hover:bg-muted cursor-pointer shrink-0"><Icon icon="lucide:x" className="text-base" /></button></span>
           </div>
           {active && <QueryChat query={active} onChange={q => persist(queries.map(x => x.id === q.id ? q : x))} />}
           <div className="px-5 py-3 border-t border-border bg-card shrink-0 text-center"><button onClick={startNew} className="text-xs font-bold text-primary hover:underline cursor-pointer">New Query</button></div>

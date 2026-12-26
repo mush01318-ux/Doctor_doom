@@ -101,7 +101,7 @@ export default function QueryChat({ query, onChange }: {
     } else if (step === 'rx-upload') {
       push({ prescription: text, message: text, guided: { ...query.guided!, step: 'rx-confirm' } },
         msg('patient', text),
-        msg('bot', `Prescription received: ${text}. Confirm to place the order? Staff verify before packing; payment on delivery or as staff confirm here.`));
+        msg('bot', `Prescription received: ${text}. Confirm to place the order? Staff verify before packing; Cash on Delivery only — no online payment.`));
     } else if (step === 'phone') {
       push({ phone: text, guided: { ...query.guided!, step: 'done', phone: text } },
         msg('patient', text),
@@ -143,7 +143,6 @@ export default function QueryChat({ query, onChange }: {
         )}
       </div>
       <div className="flex items-center gap-2 px-3 sm:px-4 py-3 bg-card border-t border-border shrink-0">
-        <a href="tel:+919876543210" aria-label="Call Assist" className="h-11 px-3 rounded-2xl bg-accent text-primary flex items-center gap-1.5 text-xs font-bold shrink-0"><Icon icon="lucide:phone" className="text-base" />Call Assist</a>
         {step === 'rx-upload' && (
           <label className="w-11 h-11 rounded-2xl bg-muted text-primary flex items-center justify-center cursor-pointer shrink-0" aria-label="Upload prescription">
             <Icon icon="lucide:paperclip" className="text-lg" />
