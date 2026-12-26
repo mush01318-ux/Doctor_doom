@@ -60,7 +60,7 @@ export default function PatientOtp({ navigate }: { navigate: Navigate }) {
         ? <Text style={[s.muted, { textAlign: 'center' }]}>Resend code in {seconds}s</Text>
         : <Pressable onPress={() => { setSeconds(30); setDigits(Array(6).fill('')); refs.current[0]?.focus(); }}>
             <Text style={{ color: colors.primary, fontWeight: '700', textAlign: 'center' }}>{tr('Resend OTP')}</Text></Pressable>}
-      <Text style={[s.small, { textAlign: 'center' }]}>Demo build — any 6-digit code works. Real OTP delivery connects with the backend.</Text>
+      <Text style={[s.small, { textAlign: 'center' }]}>Demo build — any 6-digit code works. WhatsApp OTP only. Real delivery connects with the backend.</Text>
     </Card>
   </ScrollView>;
 }

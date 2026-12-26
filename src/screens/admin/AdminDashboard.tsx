@@ -280,7 +280,6 @@ export default function AdminDashboard({ onNavigate, toast }: { onNavigate: (s: 
                   </div>
                 </div>
               </div>
-              <button className="w-full mt-4 py-2 bg-muted hover:bg-accent text-foreground text-xs font-semibold rounded-lg text-center transition-all cursor-pointer" onClick={() => onNavigate('admin-staff')}>Manage Staff Roster</button>
             </div>
           </div>
           {/* Recent Appointments & Activity Table */}

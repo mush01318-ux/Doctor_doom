@@ -45,7 +45,7 @@ export default function SystemConfiguration({ onNavigate, toast, portal = 'admin
   const isAdmin = portal === 'admin';
   const [t, setT] = useState<Record<string, boolean>>({
     pharmacy: true, checkoutFreeze: false, cod: true,
-    whatsappOtp: true, smsFallback: true, reminders: true, orderUpdates: true,
+    whatsappOtp: true, reminders: true, orderUpdates: true,
     queueAlerts: true, fulfillmentAlerts: true, inboxAlerts: true, autoPrintLabels: false,
     helpAgent: isHelpAgentEnabled(),
   });
@@ -133,11 +133,8 @@ export default function SystemConfiguration({ onNavigate, toast, portal = 'admin
               </Row>
             </Card>
             <Card title="Notifications & Authentication">
-              <Row icon="lucide:message-circle" title="WhatsApp OTP Login" sub="Primary patient login channel">
+              <Row icon="lucide:message-circle" title="WhatsApp OTP Login" sub="Only patient login channel — WhatsApp OTP only">
                 <Toggle on={t.whatsappOtp} onClick={flip('whatsappOtp', 'WhatsApp OTP')} />
-              </Row>
-              <Row icon="lucide:message-square" title="SMS OTP Fallback" sub="Used when WhatsApp delivery fails">
-                <Toggle on={t.smsFallback} onClick={flip('smsFallback', 'SMS fallback')} />
               </Row>
               <Row icon="lucide:bell" title="Appointment Reminders" sub="WhatsApp reminders before consultations">
                 <Toggle on={t.reminders} onClick={flip('reminders', 'Appointment reminders')} />

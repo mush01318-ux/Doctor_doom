@@ -85,7 +85,7 @@ export default function Otp({ onNavigate, toast }: { onNavigate: (s: string) => 
             ? <>Resend code in <span className="font-bold text-foreground">{seconds}s</span></>
             : <button onClick={resend} className="font-bold text-primary cursor-pointer">Resend OTP</button>}
         </div>
-        <p className="mt-8 text-[11px] text-muted-foreground text-center">Demo build — any 6-digit code works. Real OTP delivery connects with the backend.</p>
+        <p className="mt-8 text-[11px] text-muted-foreground text-center">Demo build — any 6-digit code works. WhatsApp OTP only. Real delivery connects with the backend.</p>
       </div>
     </div>
   );

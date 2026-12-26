@@ -25,7 +25,6 @@ import WebPricing from './screens/web/WebPricing';
 import WebContact from './screens/web/WebContact';
 import AdminDashboard from './screens/admin/AdminDashboard';
 import AdminPatients from './screens/admin/AdminPatients';
-import AdminStaff from './screens/admin/AdminStaff';
 import AdminCatalogue from './screens/admin/AdminCatalogue';
 import StaffReception from './screens/admin/StaffReception';
 import StaffFulfillment from './screens/admin/StaffFulfillment';
@@ -40,10 +39,10 @@ import HelpAgent from './components/HelpAgent';
 // Root = selector (Web Public / Web Admin / Web Staff / App). Admin and
 // Staff are separate portals with different privileges: separate shells,
 // nav and route namespaces (#/admin/…, #/staff/…). Mock separation only —
-// real enforcement is backend RBAC/RLS. Hash routes for GitHub Pages.
+// Hash routes for GitHub Pages.
 const APP_SCREENS = ['splash','login','otp','home','appointments','digest','medicine','orders','profile','settings','prescriptions','reports','scans','lecture','query','onboarding','order-detail','articles','article'];
 const WEB_SCREENS: Record<string,string> = {'web-home':'home','web-services':'services','web-team':'team','web-pricing':'pricing','web-contact':'contact'};
-const ADMIN_SCREENS: Record<string,string> = {'admin-login':'login','admin-dashboard':'dashboard','admin-patients':'patients','admin-staff':'staff','admin-catalogue':'catalogue','admin-reception':'reception','admin-fulfillment':'fulfillment','admin-inbox':'inbox','admin-config':'config'};
+const ADMIN_SCREENS: Record<string,string> = {'admin-login':'login','admin-dashboard':'dashboard','admin-patients':'patients','admin-catalogue':'catalogue','admin-reception':'reception','admin-fulfillment':'fulfillment','admin-inbox':'inbox','admin-config':'config'};
 const STAFF_SCREENS: Record<string,string> = {'staff-login':'login','staff-reception':'reception','staff-fulfillment':'fulfillment','staff-inbox':'inbox','staff-patients':'patients','staff-config':'config'};
 
 function routeFromHash(): string {
@@ -179,7 +178,6 @@ export default function App() {
     {screen === 'admin-login' && <PortalLogin portal="admin" onNavigate={navigate} />}
     {screen === 'admin-dashboard' && <AdminDashboard {...props} />}
     {screen === 'admin-patients' && <AdminPatients {...props} portal="admin" />}
-    {screen === 'admin-staff' && <AdminStaff {...props} />}
     {screen === 'admin-catalogue' && <AdminCatalogue {...props} />}
     {screen === 'admin-reception' && <StaffReception {...props} portal="admin" />}
     {screen === 'admin-fulfillment' && <StaffFulfillment {...props} portal="admin" />}

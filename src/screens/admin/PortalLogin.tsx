@@ -37,7 +37,7 @@ export default function PortalLogin({ portal, onNavigate }: {
         </div>
         <h2 className="font-heading font-bold text-base mt-6">{isAdmin ? 'Admin Login' : 'Staff Login'}</h2>
         <p className="text-xs text-muted-foreground mb-5">
-          {isAdmin ? 'Full-privilege access: dashboard, accounts & RBAC, catalogue, system configuration.'
+          {isAdmin ? 'Full-privilege access: dashboard, catalogue, system configuration.'
                    : 'Reception & support access: queue, fulfillment, inbox, patient directory (limited).'}
           {' '}Invited accounts only.
         </p>

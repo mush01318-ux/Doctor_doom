@@ -1,9 +1,8 @@
 // Separate portal shells: Admin and Staff have different privileges, so each
 // portal has its own navigation. Staff nav never links to admin screens
-// (dashboard/accounts/catalogue); both portals have System Configuration
+// (dashboard/catalogue); both portals have System Configuration
 // (admin full, staff limited); admin nav covers the full
 // clinic including reception/fulfillment views. Mock routing only — real
-// enforcement is backend RBAC/RLS.
 import { Icon } from '@iconify/react';
 
 type Props = { active: string; onNavigate: (s: string) => void; toast: (m: string) => void };
@@ -11,7 +10,6 @@ type Props = { active: string; onNavigate: (s: string) => void; toast: (m: strin
 const ADMIN_ITEMS = [
   { key: 'admin-dashboard', icon: 'lucide:layout-dashboard', label: 'Dashboard & Analytics' },
   { key: 'admin-patients', icon: 'lucide:user', label: 'Patient Directory' },
-  { key: 'admin-staff', icon: 'lucide:shield', label: 'Staff Accounts & RBAC' },
   { key: 'admin-catalogue', icon: 'lucide:shopping-cart', label: 'Medicine Catalogue CMS' },
   { key: 'admin-reception', icon: 'lucide:list', label: 'Reception Queue' },
   { key: 'admin-fulfillment', icon: 'lucide:file', label: 'Order Fulfillment Board' },
