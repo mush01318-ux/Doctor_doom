@@ -9,11 +9,6 @@ import { GuideHighlight, type GuideHighlightId } from '../components/CoachMarkGu
 import type { Navigate } from '../navigation';
 import { tr, useLang } from '../i18n';
 
-const VITALS = [
-  { icon: 'calendar' as const, label: 'Next Visit', value: 'Today 2:30 PM' },
-  { icon: 'scale' as const, label: 'Weight', value: '78 kg' },
-  { icon: 'resize' as const, label: 'Height', value: '182 cm' },
-];
 export default function PatientProfile({ navigate, guideHighlight }: {
   navigate: Navigate; guideHighlight?: GuideHighlightId;
 }) {
@@ -34,6 +29,11 @@ export default function PatientProfile({ navigate, guideHighlight }: {
   const initials = profileName.split(/\s+/).map((w: string) => w[0]).slice(0, 2).join('').toUpperCase() || 'AC';
   const bloodGroup: string = profile?.bloodGroup || 'O-Positive';
   const age = profile?.dob ? Math.max(0, Math.floor((Date.now() - new Date(profile.dob).getTime()) / 31557600000)) : 34;
+  const vitals = [
+    { icon: 'gift-outline' as const, label: 'Age', value: `${age} years` },
+    { icon: 'scale' as const, label: 'Weight', value: '78 kg' },
+    { icon: 'resize' as const, label: 'Height', value: '182 cm' },
+  ];
   const row = (icon: string, title: string, sub: string, onPress: () => void, highlight?: GuideHighlightId) => (
     <GuideHighlight active={!!highlight && guideHighlight === highlight} ringRadius={14}>
       <Pressable style={s.between} onPress={onPress}>
@@ -63,7 +63,7 @@ export default function PatientProfile({ navigate, guideHighlight }: {
       </View>
     </View>
     <Toast msg={toast.msg} />
-    <View style={s.row}>{VITALS.map(v => <Card key={tr(v.label)} style={{ flex: 1, alignItems: 'center' }}>
+    <View style={s.row}>{vitals.map(v => <Card key={tr(v.label)} style={{ flex: 1, alignItems: 'center' }}>
       <Ionicons name={v.icon} size={20} color={colors.teal} /><Text style={[s.body, { fontWeight: '800' }]}>{v.value}</Text><Text style={s.small}>{tr(v.label)}</Text></Card>)}</View>
     <Card>
       <Text style={s.small}>{tr('Primary Medical Insurance')}</Text>

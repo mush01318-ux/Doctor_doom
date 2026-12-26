@@ -231,9 +231,9 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
     <div className="px-5 mt-5">
       <div className="grid grid-cols-3 gap-3">
         <div className="bg-card border border-border rounded-xl p-3 text-center shadow-sm">
-          <Icon icon="lucide:calendar" className="text-lg text-primary mb-1" />
-          <p className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">Next Visit</p>
-          <p className="text-sm font-bold text-foreground mt-0.5">Today 2:30 PM</p>
+          <Icon icon="lucide:cake" className="text-lg text-primary mb-1" />
+          <p className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">Age</p>
+          <p className="text-sm font-bold text-foreground mt-0.5">{age} years</p>
         </div>
         <div className="bg-card border border-border rounded-xl p-3 text-center shadow-sm">
           <Icon icon="lucide:scale" className="text-lg text-secondary mb-1" />

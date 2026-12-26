@@ -84,7 +84,7 @@ export const HI: Record<string, string> = {
   'Expired': 'समाप्त', 'Instructions': 'निर्देश', 'Prescription Renewal': 'प्रिस्क्रिप्शन नवीनीकरण',
   'Prescription Verification': 'प्रिस्क्रिप्शन सत्यापन',
   // Profile
-  'My Profile': 'मेरी प्रोफ़ाइल', 'Sign Out': 'साइन आउट', 'Next Visit': 'अगली विज़िट',
+  'My Profile': 'मेरी प्रोफ़ाइल', 'Sign Out': 'साइन आउट', 'Age': 'उम्र',
   'Weight': 'वज़न', 'Height': 'ऊँचाई', 'Primary Medical Insurance': 'प्राथमिक चिकित्सा बीमा',
   'POLICY NUMBER': 'पॉलिसी नंबर', 'CO-PAY STATUS': 'को-पे स्थिति',
   'Manage': 'प्रबंधित करें', 'Done': 'हो गया',
