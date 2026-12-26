@@ -164,10 +164,20 @@
   .cb .cb-l{font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--bar-muted);line-height:1.25}
   .cb .cb-v{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
   .cb.allin .cb-v{color:#ffd166}
+  .cb.net{background:rgba(255,209,102,.16);border:1.5px solid #ffd166;border-radius:12px;padding:6px 10px}
+  .cb.net .cb-l{color:#ffd166}
+  .cb.net .cb-v{font-size:24px;color:#ffd166}
+  .maint-line{margin-top:6px;text-align:center;font-size:12.5px;line-height:1.45;color:var(--bar-muted)}
+  .maint-line b{color:#fff;font-variant-numeric:tabular-nums}
+  .fm.net{background:rgba(255,209,102,.16);border:1.5px solid #ffd166}
+  .fm.net .cb-l,.fm.net .cb-v{color:#ffd166}
+  .net-hl{background:rgba(255,209,102,.35);border-radius:4px;padding:0 4px;font-weight:800}
   @media (max-width:700px){
     body{padding-bottom:calc(158px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     .costbar-in{grid-template-columns:minmax(0,1fr) auto;gap:4px}
     .cb .cb-v{font-size:13.5px}
+    .cb.net .cb-v{font-size:19px}
+    .maint-line{font-size:11.5px}
     .cb .cb-l{font-size:9px}
     .footer-more-btn{padding:8px 10px;font-size:12px}
     .card{padding:14px 12px}
@@ -198,12 +208,12 @@
         </div>
         <div class="params-subhead">Maintenance</div>
         <div class="param">
-          <label for="maintFlat">Maintenance (₹ / yr)</label>
+          <label for="maintFlat">Maintenance (if applicable) (₹ / yr)</label>
           <input type="number" id="maintFlat" min="0" step="50" value="800">
-          <div class="hint">Flat ₹800/yr total, third-party input only, no developer time. Charged once when any platform / Website is selected.</div>
+          <div class="hint">Flat ₹800/yr total if applicable, third-party input only, no developer time. Shown below the highlighted net cost, not inside it.</div>
         </div>
         <div class="maint-out" id="maintOut" aria-live="polite">
-          <div>Maintenance: <b id="maintOutVal">₹800/yr</b> flat total</div>
+          <div>Maintenance (if applicable): <b id="maintOutVal">+₹800/yr</b> (+₹67/mo equiv.)</div>
         </div>
       </div>
       <p class="step-note show" id="freeNote">Backend is Supabase <b>free tier (₹0)</b> — no paid Supabase plan and no compute step-up in this model. Exceeding free-tier limits is an upgrade trigger (see Assumptions), not an automatic charge here.</p>
@@ -265,7 +275,7 @@
         <li><b>Custom Auth (WhatsApp OTP)</b> — not Supabase Auth. Its only third-party cost is the WhatsApp platform ₹500/mo + 35% of the messaging pool; there is no per-MAU auth charge. The trade-off is stability, not money: OTP issuance/verification, session tokens, rate-limiting/abuse controls and account recovery are our own security burden to build and maintain correctly.</li>
         <li><b>Scheduled dump / SQLite snapshot ₹0/mo</b>: no paid monitoring/staging/backup service. A scheduled dump / SQLite snapshot (own job, local/clinic copy) is the restore path on free tier — restore is to the last snapshot only, with staleness since that snapshot; not PITR, and no uptime/error monitoring included.</li>
         <li><b>Stability / criticality after trimming:</b> Backend <b>+20</b> (free-tier limits/pausing still discount it, but workload is now text-only — no reports/scans storage, fitness, DigiLocker or payment data), Custom Auth <b>−2</b> (own-security burden remains, blast radius smaller: no payments/clinical records behind it), snapshot <b>+7</b>. Store (passive) <b>+2</b>, Chat <b>+2</b>, Lectures <b>0</b> — passive/COD/YouTube/ticket-expiry remove stock, storage and retention criticality. Missing dependency −12, not −18.</li>
-        <li><b>Maintenance flat ₹800/yr total</b> (third-party input only, no developer time), charged once when any platform / Website is selected. Editable in More params; in Annual, spread ÷12.</li>
+        <li><b>Maintenance (if applicable) flat ₹800/yr total</b> (third-party input only, no developer time), charged once when any platform / Website is selected. The highlighted <b>net cost excludes maintenance</b>; below it, maintenance +₹800/yr (+₹67/mo equiv.) is added to give the total with maintenance. Editable in More params.</li>
         <li><b>Messaging ~₹0.404/MAU/mo</b> is a WhatsApp-only pool for <b>OTP and order confirmation only</b>, allocated by share: Custom Auth (OTP) 35%, Store (passive) order confirmation 10% (45% allocated; the remaining 55% is not charged). <b>All other notifications — reminders, updates, chat — are app push only, ₹0</b>: Notifications feature is push, no messaging-pool share. Only the shares of features in the structure are charged.</li>
         <li><b>Store (passive)</b>: chat-based prescription ordering only, COD only. No product list and no online ordering page; staff confirm availability and total in chat. Order confirmation goes on WhatsApp (10% of messaging pool); all other order updates are app push.</li>
         <li><b>Live lectures run on YouTube Live — ₹0</b>, no storage/egress charge.</li>
@@ -279,16 +289,20 @@
 <footer class="costbar" id="costbar" aria-label="Cost estimate">
   <div class="footer-more" id="footerMore">
     <div class="fm-grid">
-      <div class="fm"><div class="cb-l">Maintenance / yr</div><div class="cb-v" id="cbMaint">–</div><small id="cbMaintSplit">–</small></div>
+      <div class="fm net"><div class="cb-l">Net cost / mo equiv.</div><div class="cb-v" id="cbNet">–</div><small>without maintenance — highlighted</small></div>
+      <div class="fm"><div class="cb-l">Maintenance (if applicable)</div><div class="cb-v" id="cbMaint">–</div><small id="cbMaintSplit">–</small></div>
+      <div class="fm"><div class="cb-l">Total with maintenance / mo</div><div class="cb-v" id="cbAllIn">–</div><small>net + maintenance/12</small></div>
       <div class="fm"><div class="cb-l">Setup (one-time)</div><div class="cb-v" id="cbSetupMore">–</div><small>not in monthly equivalent</small></div>
       <div class="fm"><div class="cb-l">Fixed / mo</div><div class="cb-v" id="cbFixedMore">–</div><small>hosting, backend</small></div>
-      <div class="fm"><div class="cb-l">Annual / yr</div><div class="cb-v" id="cbAnnualMore">–</div><small id="cbAnnualNote">incl. maintenance</small></div>
+      <div class="fm"><div class="cb-l">Annual / yr (net)</div><div class="cb-v" id="cbAnnualMore">–</div><small id="cbAnnualNote">without maintenance</small></div>
       <div class="fm"><div class="cb-l">Usage / mo</div><div class="cb-v" id="cbUsage">–</div><small>scales with MAU</small></div>
-      <div class="fm"><div class="cb-l">All-in / mo equiv.</div><div class="cb-v" id="cbAllIn">–</div><small>fixed + usage + annual/12</small></div>
     </div>
   </div>
   <div class="costbar-in">
-    <div class="cb allin"><div class="cb-l">Monthly equiv.</div><div class="cb-v" id="cbAllInMain">–</div></div>
+    <div>
+      <div class="cb allin net"><div class="cb-l">Net monthly equiv. (without maintenance)</div><div class="cb-v" id="cbAllInMain">–</div></div>
+      <div class="maint-line" id="maintLine">Maintenance (if applicable) <b>+₹800/yr</b> (+₹67/mo equiv.) · Total with maintenance <b>–</b></div>
+    </div>
     <button class="footer-more-btn" id="footerMoreBtn" aria-expanded="false" aria-controls="footerMore">More ▴</button>
   </div>
 </footer>
@@ -428,7 +442,7 @@
     });
     if(state.android){ setup+=2250; rows.push({name:"Android app column",note:"Play Console, one-time",setup:2250,fixed:0,annual:0,usage:0}); }
     if(state.ios){ annual+=8900; rows.push({name:"iOS app column",note:"Apple Developer ₹8,900/yr",setup:0,fixed:0,annual:8900,usage:0}); }
-    if(maintenance) rows.push({name:"Maintenance",note:"flat total — third-party input only, no developer time",setup:0,fixed:0,annual:maintenance,usage:0});
+    if(maintenance) rows.push({name:"Maintenance (if applicable)",note:"flat total, added below net cost — third-party input only, no developer time",setup:0,fixed:0,annual:maintenance,usage:0});
     annual+=maintenance;
     var miss = missingDeps();
     var stab = 20;
@@ -437,7 +451,8 @@
     stab = Math.max(0, Math.min(100, Math.round(stab)));
     return {mau:mau, setup:setup, fixed:fixed, annual:annual,
             maintenance:maintenance, maintFlat:maintFlat,
-            usage:usage,
+            usage:usage, annualNet:annual-maintenance,
+            net:fixed+usage+(annual-maintenance)/12,
             allIn:fixed+usage+annual/12,
             rows:rows, missing:miss, stab:stab};
   }
@@ -506,7 +521,7 @@
 
     /* breakup */
     $("breakupSub").textContent="At "+c.mau.toLocaleString("en-IN")+" MAU"
-      +". Backend is Supabase free tier (₹0) at every MAU in this model — exceeding free-tier limits is an upgrade trigger, not a step-up charge. Usage scales with MAU; annual is spread into the all-in monthly equivalent.";
+      +". Backend is Supabase free tier (₹0) at every MAU in this model — exceeding free-tier limits is an upgrade trigger, not a step-up charge. Usage scales with MAU; net monthly equivalent excludes maintenance, which is added below it.";
     var rh='<div class="row head"><span>Item</span><span class="num">Setup</span><span class="num">Fixed/mo</span><span class="num">Annual</span><span class="num">Usage/mo</span></div>';
     c.rows.forEach(function(r){
       function cell(v,l){ return '<span class="num'+(v?"":" zero")+'" data-l="'+l+'">'+(v?fmt(v):"—")+"</span>"; }
@@ -514,7 +529,7 @@
         +(r.note?"<small>"+esc(r.note)+"</small>":"")+"</span>"
         +cell(r.setup,"Setup")+cell(r.fixed,"Fixed/mo")+cell(r.annual,"Annual")+cell(r.usage,"Usage/mo")+"</div>";
     });
-    rh+='<div class="row total"><span class="r-name">Totals<small>maintenance '+fmt(c.maintenance)+"/yr ("+fmt(c.maintenance/12)+"/mo equiv. in all-in) · all-in "+fmt(c.allIn)+"/mo equivalent</small></span>"
+    rh+='<div class="row total"><span class="r-name">Totals<small><span class="net-hl">net '+fmt(c.net)+'/mo equiv. (without maintenance)</span> · maintenance (if applicable) +'+fmt(c.maintenance)+"/yr (+"+fmt(c.maintenance/12)+"/mo equiv.) · total with maintenance "+fmt(c.allIn)+"/mo</small></span>"
       +'<span class="num" data-l="Setup">'+fmt(c.setup)+'</span>'
       +'<span class="num" data-l="Fixed/mo">'+fmt(c.fixed)+'</span>'
       +'<span class="num" data-l="Annual">'+fmt(c.annual)+'</span>'
@@ -523,10 +538,12 @@
 
     /* bottom bar + step note */
     $("cbFixedMore").textContent=fmt(c.fixed);
-    $("cbMaint").textContent=fmt(c.maintenance); $("cbSetupMore").textContent=fmt(c.setup); $("cbAnnualMore").textContent=fmt(c.annual); $("cbMaintSplit").textContent="flat total /yr"; $("cbAnnualNote").textContent="incl. maintenance "+fmt(c.maintenance)+"/yr";
-    if($("maintOutVal")) $("maintOutVal").textContent=fmt(c.maintenance)+"/yr";
+    $("cbNet").textContent=fmt(c.net)+"/mo";
+    $("cbMaint").textContent="+"+fmt(c.maintenance)+"/yr"; $("cbSetupMore").textContent=fmt(c.setup); $("cbAnnualMore").textContent=fmt(c.annualNet); $("cbMaintSplit").textContent="+"+fmt(c.maintenance/12)+"/mo equiv."; $("cbAnnualNote").textContent="without maintenance";
+    if($("maintOutVal")) $("maintOutVal").textContent="+"+fmt(c.maintenance)+"/yr";
     $("cbUsage").textContent=fmt(c.usage);
-    $("cbAllIn").textContent=fmt(c.allIn); $("cbAllInMain").textContent=fmt(c.allIn)+"/mo";
+    $("cbAllIn").textContent=fmt(c.allIn)+"/mo"; $("cbAllInMain").textContent=fmt(c.net)+"/mo";
+    $("maintLine").innerHTML="Maintenance (if applicable) <b>+"+fmt(c.maintenance)+"/yr</b> (+"+fmt(c.maintenance/12)+"/mo equiv.) · Total with maintenance <b>"+fmt(c.allIn)+"/mo</b>";
     syncHeaderPadding();
   }
 
