@@ -6,7 +6,7 @@ Cost and quotation documents for the revised demonstration stack.
 - Doctor-Draft_Feature-Cost-Builder.html (original)
 - Doctor-Draft_Feature-Cost-Builder-Revised.html (revised stack)
 - PROJECT-TEMP_Billing-Timeline.html (original)
-- PROJECT-TEMP_Billing-Timeline-Revised.html (revised: Supabase free tier, custom auth, WhatsApp OTP + order confirmation only, push notifications otherwise, no PITR, no SMS/fallback OTP, no payment gateway — pay at clinic / COD only)
+- PROJECT-TEMP_Billing-Timeline-Revised.html (revised: Supabase free tier, custom auth, WhatsApp OTP + order confirmation only, push notifications otherwise, no PITR, no SMS/fallback OTP — pay at clinic / COD only)
 - PROJECT-TEMP_Quotation.md (original quotation draft)
 
 ## Project PPT
