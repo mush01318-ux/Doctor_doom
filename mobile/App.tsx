@@ -4,6 +4,7 @@ import { Pressable, SafeAreaView, StatusBar, StyleSheet, Text, View } from 'reac
 import SplashScreen from './src/screens/SplashScreen';
 import PatientLogin from './src/screens/PatientLogin';
 import PatientMobileHomeDashboard from './src/screens/PatientMobileHomeDashboard';
+import DailyDigest from './src/screens/DailyDigest';
 import PatientMobileAppointments from './src/screens/PatientMobileAppointments';
 import PatientOrders from './src/screens/PatientOrders';
 import PatientMedicineStore from './src/screens/PatientMedicineStore';
@@ -67,6 +68,7 @@ export default function App() {
         {screen === 'login' && <PatientLogin navigate={setScreen} />}
         {screen === 'otp' && <PatientOtp navigate={setScreen} />}
         {screen === 'home' && <PatientMobileHomeDashboard navigate={setScreen} />}
+        {screen === 'digest' && <DailyDigest navigate={setScreen} />}
         {screen === 'appointments' && <PatientMobileAppointments navigate={setScreen} guideHighlight={guideHighlight} />}
         {screen === 'medicine-store' && <PatientMedicineStore navigate={setScreen} guideHighlight={guideHighlight} />}
         {screen === 'orders' && <PatientOrders navigate={setScreen} />}

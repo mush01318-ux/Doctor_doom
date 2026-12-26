@@ -1,5 +1,5 @@
 // Latest Updates & Articles — sample list screen (EN/HI). Opened from the
-// cards open ArticleDetail.
+// Daily Activity feed heading / View All; cards open ArticleDetail.
 import { useEffect, useState } from 'react';
 import { Icon } from '@iconify/react';
 import { physiotherapyImage, healthyBowlImage, consultationImage, medicalTeamImage } from '../../assets/userImages';
@@ -36,7 +36,7 @@ export default function Articles({ onNavigate, toast }: { onNavigate: (s: string
   return (
     <div className="min-h-screen w-full bg-background flex flex-col relative font-sans text-foreground">
       <div className="bg-card px-5 h-[68px] box-border border-b border-border shadow-sm flex items-center gap-3 shrink-0">
-        <button aria-label="Back" onClick={() => onNavigate('home')} className="w-10 h-10 rounded-full bg-muted flex items-center justify-center cursor-pointer hover:bg-accent shrink-0">
+        <button aria-label="Back" onClick={() => onNavigate('digest')} className="w-10 h-10 rounded-full bg-muted flex items-center justify-center cursor-pointer hover:bg-accent shrink-0">
           <Icon icon="lucide:chevron-left" className="text-lg" />
         </button>
         <div className="min-w-0">

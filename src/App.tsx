@@ -4,6 +4,7 @@ import Splash from './screens/app/Splash';
 import Login from './screens/app/Login';
 import Otp from './screens/app/Otp';
 import Home from './screens/app/Home';
+import Digest from './screens/app/Digest';
 import Appointments from './screens/app/Appointments';
 import MedicineStore from './screens/app/MedicineStore';
 import Orders from './screens/app/Orders';
@@ -45,7 +46,7 @@ import HelpAgent from './components/HelpAgent';
 // Staff are separate portals with different privileges: separate shells,
 // nav and route namespaces (#/admin/…, #/staff/…). Mock separation only —
 // real enforcement is backend RBAC/RLS. Hash routes for GitHub Pages.
-const APP_SCREENS = ['splash','login','otp','home','appointments','medicine','orders','profile','settings','prescriptions','reports','scans','lecture','query','onboarding','allergies','history','cart','order-detail','vaccination','articles','article'];
+const APP_SCREENS = ['splash','login','otp','home','appointments','digest','medicine','orders','profile','settings','prescriptions','reports','scans','lecture','query','onboarding','allergies','history','cart','order-detail','vaccination','articles','article'];
 const WEB_SCREENS: Record<string,string> = {'web-home':'home','web-services':'services','web-team':'team','web-pricing':'pricing','web-contact':'contact'};
 const ADMIN_SCREENS: Record<string,string> = {'admin-login':'login','admin-dashboard':'dashboard','admin-patients':'patients','admin-staff':'staff','admin-catalogue':'catalogue','admin-reception':'reception','admin-fulfillment':'fulfillment','admin-inbox':'inbox','admin-config':'config'};
 const STAFF_SCREENS: Record<string,string> = {'staff-login':'login','staff-reception':'reception','staff-fulfillment':'fulfillment','staff-inbox':'inbox','staff-patients':'patients','staff-config':'config'};
@@ -75,6 +76,7 @@ function hashFor(key: string): string {
 const NAV = [
   { key: 'home', icon: 'lucide:house', label: 'Home' },
   { key: 'appointments', icon: 'lucide:calendar', label: 'Appointment' },
+  { key: 'digest', icon: 'lucide:newspaper', label: 'Feed' },
   { key: 'medicine', icon: 'lucide:pill', label: 'Medicine' },
   { key: 'profile', icon: 'lucide:user', label: 'Profile' },
 ];
@@ -205,8 +207,8 @@ export default function App() {
   const PROFILE_SECTION = ['profile','settings','reports','scans','allergies','history','prescriptions','vaccination'];
   const active = ['orders','cart','order-detail'].includes(screen) ? 'medicine'
     : PROFILE_SECTION.includes(screen) ? 'profile'
-    : ['lecture','query','onboarding','articles','article'].includes(screen) ? 'home'
-    : screen;
+    : ['lecture','query','onboarding'].includes(screen) ? 'home'
+    : ['articles','article'].includes(screen) ? 'digest' : screen;
   const [cartInfo,setCartInfo]=useState(()=>cartTotals());
   useEffect(()=>{const f=()=>setCartInfo(cartTotals(readCart()));window.addEventListener('careflow-cart',f);return()=>window.removeEventListener('careflow-cart',f);},[]);
   const cartHidden = PROFILE_SECTION.includes(screen) || screen==='appointments';
@@ -244,6 +246,7 @@ export default function App() {
           {screen === 'otp' && <Otp {...props} />}
           {screen === 'home' && <Home {...props} />}
           {screen === 'appointments' && <Appointments {...props} />}
+          {screen === 'digest' && <Digest {...props} />}
           {screen === 'medicine' && <MedicineStore {...props} />}
           {screen === 'orders' && <Orders {...props} />}
           {screen === 'profile' && <Profile {...props} />}

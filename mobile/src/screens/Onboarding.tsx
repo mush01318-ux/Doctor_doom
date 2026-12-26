@@ -19,6 +19,7 @@ const FEATURES = [
   { icon: 'medkit', title: 'Medicine Store', sub: 'Order medicines and track delivery' },
   { icon: 'videocam', title: 'Live Lectures', sub: 'Join live sessions with your clinic team' },
   { icon: 'chatbubble-ellipses', title: 'Raise Query with Staff', sub: 'Message the clinic support team' },
+  { icon: 'newspaper', title: 'Feed', sub: 'Health tips and clinic updates' },
 ];
 const BLOOD = ['O-Positive', 'O-Negative', 'A-Positive', 'A-Negative', 'B-Positive', 'B-Negative', 'AB-Positive', 'AB-Negative'];
 const GENDERS = ['Female', 'Male', 'Other', 'Prefer not to say'];

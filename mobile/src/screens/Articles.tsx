@@ -1,5 +1,5 @@
 // Latest Updates & Articles — sample list + detail screens (EN/HI).
-// detail reads the selected id from
+// Opened from the Daily Activity feed; detail reads the selected id from
 // module state set by the list / feed cards.
 import React, { useState } from 'react';
 import { Image, Pressable, ScrollView, Text, View } from 'react-native';
@@ -30,7 +30,7 @@ export default function Articles({ navigate }: { navigate: Navigate }) {
   const cats = ['All', ...Array.from(new Set(ARTICLES.map(a => a.tag)))];
   const shown = ARTICLES.filter(a => cat === 'All' || a.tag === cat);
   return <ScrollView style={s.page} contentContainerStyle={s.content}>
-    <Header title="Latest Updates & Articles" sub={hi ? 'आपकी देखभाल टीम से नमूना लेख' : 'Sample articles from your care team'} onBack={() => navigate('home')} />
+    <Header title="Latest Updates & Articles" sub={hi ? 'आपकी देखभाल टीम से नमूना लेख' : 'Sample articles from your care team'} onBack={() => navigate('digest')} />
     <Toast msg={toast.msg} />
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
       {cats.map(c => <Pressable key={c} onPress={() => setCat(c)} accessibilityState={{ selected: cat === c }}
