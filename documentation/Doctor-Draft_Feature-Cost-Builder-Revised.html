@@ -167,8 +167,9 @@
   .cb.net{background:rgba(255,209,102,.16);border:1.5px solid #ffd166;border-radius:12px;padding:6px 10px}
   .cb.net .cb-l{color:#ffd166}
   .cb.net .cb-v{font-size:24px;color:#ffd166}
-  .maint-line{margin-top:6px;text-align:center;font-size:12.5px;line-height:1.45;color:var(--bar-muted)}
-  .maint-line b{color:#fff;font-variant-numeric:tabular-nums}
+  .maint-row,.total-row{margin-top:6px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:13px;line-height:1.45;color:var(--bar-muted)}
+  .maint-row b,.total-row b{color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .total-row{border-top:1px dashed rgba(186,230,253,.45);padding-top:5px;font-weight:800;color:#fff}
   .fm.net{background:rgba(255,209,102,.16);border:1.5px solid #ffd166}
   .fm.net .cb-l,.fm.net .cb-v{color:#ffd166}
   .net-hl{background:rgba(255,209,102,.35);border-radius:4px;padding:0 4px;font-weight:800}
@@ -177,7 +178,7 @@
     .costbar-in{grid-template-columns:minmax(0,1fr) auto;gap:4px}
     .cb .cb-v{font-size:13.5px}
     .cb.net .cb-v{font-size:19px}
-    .maint-line{font-size:11.5px}
+    .maint-row,.total-row{font-size:12px}
     .cb .cb-l{font-size:9px}
     .footer-more-btn{padding:8px 10px;font-size:12px}
     .card{padding:14px 12px}
@@ -300,8 +301,9 @@
   </div>
   <div class="costbar-in">
     <div>
-      <div class="cb allin net"><div class="cb-l">Net monthly equiv. (without maintenance)</div><div class="cb-v" id="cbAllInMain">–</div></div>
-      <div class="maint-line" id="maintLine">Maintenance (if applicable) <b>+₹800/yr</b> (+₹67/mo equiv.) · Total with maintenance <b>–</b></div>
+      <div class="cb allin net"><div class="cb-l">Net monthly equivalent</div><div class="cb-v" id="cbAllInMain">–</div></div>
+      <div class="maint-row"><span>Maintenance (if applicable)</span><b id="maintLine">+(₹800/12)</b></div>
+      <div class="total-row"><span>Total</span><b id="totalLine">–</b></div>
     </div>
     <button class="footer-more-btn" id="footerMoreBtn" aria-expanded="false" aria-controls="footerMore">More ▴</button>
   </div>
@@ -543,7 +545,7 @@
     if($("maintOutVal")) $("maintOutVal").textContent="+"+fmt(c.maintenance)+"/yr";
     $("cbUsage").textContent=fmt(c.usage);
     $("cbAllIn").textContent=fmt(c.allIn)+"/mo"; $("cbAllInMain").textContent=fmt(c.net)+"/mo";
-    $("maintLine").innerHTML="Maintenance (if applicable) <b>+"+fmt(c.maintenance)+"/yr</b> (+"+fmt(c.maintenance/12)+"/mo equiv.) · Total with maintenance <b>"+fmt(c.allIn)+"/mo</b>";
+    $("maintLine").textContent="+(₹"+c.maintenance.toLocaleString("en-IN")+"/12)"; $("totalLine").textContent=fmt(c.allIn)+"/mo";
     syncHeaderPadding();
   }
 
