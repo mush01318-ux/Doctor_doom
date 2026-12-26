@@ -8,7 +8,7 @@ import { tr, useLang } from '../i18n';
 import type { Navigate } from '../navigation';
 import { addChatOrder } from '../utils/orderStore';
 import {
-  createTicket, loadTickets, readTickets, subscribeTickets, takePendingOpenTicket, ticketExpiry,
+  activeOrderTicket, createTicket, deleteTicket, isUntouchedTicket, loadTickets, readTickets, subscribeTickets, takePendingOpenTicket, ticketExpiry,
   updateTicket, type Ticket, type TicketMsg,
 } from '../utils/ticketStore';
 
@@ -50,10 +50,22 @@ export default function RaiseQuery({ navigate, guideHighlight, medicine }: {
     else { const ticket = createTicket(m('bot', tr('How can I assist you?'))); setOpenId(ticket.id); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [medicine]);
-  const tickets = readTickets();
+  const tickets = readTickets().filter(t => !isUntouchedTicket(t) || t.id === openId);
   const open = tickets.find(t => t.id === openId) || null;
+  const openRef = React.useRef(open); openRef.current = open;
+  useEffect(() => () => {
+    const o = openRef.current;
+    if (o && isUntouchedTicket(o)) deleteTicket(o.id);
+  }, []);
+  const leaveChat = () => {
+    if (open && isUntouchedTicket(open)) deleteTicket(open.id);
+    setOpenId(null);
+  };
 
+  const activeOrder = activeOrderTicket(tickets);
+  const [dupWarn, setDupWarn] = useState(false);
   const startNew = () => {
+    if (activeOrder) { setDupWarn(true); return; }
     const ticket = createTicket(m('bot', tr('How can I assist you?')));
     setRxName('');
     setOpenId(ticket.id);
@@ -87,6 +99,7 @@ export default function RaiseQuery({ navigate, guideHighlight, medicine }: {
 
   const confirmOrder = () => {
     if (!open || !open.prescriptionName) return;
+    if (activeOrderTicket(tickets, open.id) && !open.orderId) { setDupWarn(true); return; }
     const order = addChatOrder({ prescriptionName: open.prescriptionName, ticketId: open.id });
     updateTicket({ ...open, step: 'done', status: 'Open', orderId: order.id,
       messages: [...open.messages, m('patient', tr('Confirm order')),
@@ -128,7 +141,7 @@ export default function RaiseQuery({ navigate, guideHighlight, medicine }: {
   if (open) return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <View style={st.chatHead}>
-        <Pressable onPress={() => setOpenId(null)} accessibilityLabel={tr('Back')} style={st.backBtn}>
+        <Pressable onPress={leaveChat} accessibilityLabel={tr('Back')} style={st.backBtn}>
           <Ionicons name="arrow-back" size={18} color={colors.text} />
         </Pressable>
         <View style={st.avatar}><Ionicons name="headset" size={20} color={colors.primary} /><View style={st.onlineDot} /></View>
@@ -180,7 +193,14 @@ export default function RaiseQuery({ navigate, guideHighlight, medicine }: {
             </View>
           </Card>
         ) : null}
-        {open.step === 'rx-confirm' ? (
+        {open.step === 'rx-confirm' && activeOrderTicket(tickets, open.id) && !open.orderId ? (
+          <Card>
+            <Text style={[s.body, { fontWeight: '800', color: '#92400e' }]}>{tr('Active order ticket already exists')}</Text>
+            <Text style={s.small}>{tr('Ticket')} {activeOrderTicket(tickets, open.id)!.id} · {activeOrderTicket(tickets, open.id)!.status} · {tr('Order')} #{activeOrderTicket(tickets, open.id)!.orderId}. {tr('Confirming here would duplicate that order, so it is blocked.')}</Text>
+            <Btn label="View existing ticket" onPress={() => setOpenId(activeOrderTicket(tickets, open.id)!.id)} />
+          </Card>
+        ) : null}
+        {open.step === 'rx-confirm' && !(activeOrderTicket(tickets, open.id) && !open.orderId) ? (
           <Card>
             <Text style={s.h2}>{tr('Confirm prescription order')}</Text>
             <Text style={s.muted}>{tr('Prescription')}: {open.prescriptionName}</Text>
@@ -215,13 +235,21 @@ export default function RaiseQuery({ navigate, guideHighlight, medicine }: {
   );
 
   return <ScrollView style={s.page} contentContainerStyle={s.content}>
-    <Header title="Raise Query with Staff" sub="Message the clinic support team" onBack={() => navigate('profile')} />
+    <Header title="Raise Query with Staff" sub="Message the clinic support team" />
     <Toast msg={toast.msg} />
     <CallAssistButton />
+    {activeOrder ? (
+      <Card>
+        <Text style={[s.body, { fontWeight: '800', color: '#92400e' }]}>{tr('You already have an active order ticket')}</Text>
+        <Text style={s.small}>{tr('Ticket')} {activeOrder.id} · {activeOrder.status} · {tr('Order')} #{activeOrder.orderId} — {tr('starting a new order may duplicate it.')}</Text>
+        <Btn label="View existing ticket" onPress={() => setOpenId(activeOrder.id)} />
+        {dupWarn ? <Text style={[s.small, { fontWeight: '800', color: '#92400e' }]}>{tr('New ticket not created. View the existing ticket, or resolve it first to place a new order.')}</Text> : null}
+      </Card>
+    ) : null}
     <GuideHighlight active={guideHighlight === 'raise-query'}>
       <Btn label="New Query" onPress={startNew} />
     </GuideHighlight>
-    <Text style={s.h2}>{tr('My Tickets')}</Text>
+    <Text style={s.h2}>{tr('Ticket History')}</Text>
     <Text style={s.small}>{tr('Resolved tickets disappear after 7 days; inactive tickets after 30 days.')}</Text>
     {tickets.map(t => (
       <Card key={t.id}>

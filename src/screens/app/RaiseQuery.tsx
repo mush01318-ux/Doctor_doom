@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@iconify/react';
-import { loadQueries, newGuidedQuery, peekPendingOpenQuery, saveQueries, setPendingOpenQuery, threadMessages, ticketExpiryLabel } from '../../utils/queryStore';
+import { activeOrderTicket, isUntouchedTicket, loadQueries, newGuidedQuery, peekPendingOpenQuery, saveQueries, setPendingOpenQuery, threadMessages, ticketExpiryLabel } from '../../utils/queryStore';
 import type { PatientQuery } from '../../utils/queryStore';
 import QueryChat from '../../components/QueryChat';
 
@@ -28,7 +28,23 @@ export default function RaiseQuery({ onNavigate, toast, medicine }: { onNavigate
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [medicine]);
   const update = (q: PatientQuery) => persist(queries.map(x => x.id === q.id ? q : x));
+  // Leaving with an untouched new ticket discards it (not displayed).
+  const queriesRef = useRef(queries); queriesRef.current = queries;
+  const openRef = useRef(open); openRef.current = open;
+  useEffect(() => () => {
+    const o = openRef.current;
+    if (o && isUntouchedTicket(o)) saveQueries(queriesRef.current.filter(q => q.id !== o.id));
+  }, []);
+  const leaveChat = () => {
+    if (open && isUntouchedTicket(open)) persist(queries.filter(q => q.id !== open.id));
+    setOpenId(null);
+  };
+  const activeOrder = activeOrderTicket(queries);
+  const [dupWarn, setDupWarn] = useState(false);
   const startNew = () => {
+    // Duplicate guard: an active order ticket already exists — warn and
+    // offer View existing instead of silently starting another order.
+    if (activeOrder) { setDupWarn(true); return; }
     const q = newGuidedQuery('app', queries);
     persist([q, ...queries]);
     setOpenId(q.id);
@@ -37,7 +53,7 @@ export default function RaiseQuery({ onNavigate, toast, medicine }: { onNavigate
   if (open) return (
     <div className="h-[100dvh] w-full bg-background flex flex-col relative font-sans text-foreground pb-[72px]">
       <div className="bg-card px-4 py-3 border-b border-border shadow-sm flex items-center gap-3 shrink-0">
-        <button onClick={() => setOpenId(null)} aria-label="Back"
+        <button onClick={leaveChat} aria-label="Back"
           className="w-9 h-9 rounded-full bg-muted flex items-center justify-center hover:bg-accent hover:text-primary transition-colors cursor-pointer shrink-0">
           <Icon icon="lucide:arrow-left" className="text-lg" />
         </button>
@@ -49,7 +65,7 @@ export default function RaiseQuery({ onNavigate, toast, medicine }: { onNavigate
         <button onClick={() => onNavigate('orders')} aria-label="My Orders" className="w-10 h-10 rounded-full bg-muted text-primary flex items-center justify-center hover:bg-accent transition-colors cursor-pointer shrink-0"><Icon icon="lucide:shopping-bag" className="text-lg" /></button>
         <a href="tel:+919876543210" aria-label="Call Assist" className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center hover:opacity-90 transition-opacity shrink-0"><Icon icon="lucide:phone" className="text-lg" /></a>
       </div>
-      <QueryChat query={open} onChange={update} />
+      <QueryChat query={open} onChange={update} activeOrder={activeOrderTicket(queries, open.id)} onViewExisting={id => setOpenId(id)} />
     </div>
   );
 
@@ -57,24 +73,28 @@ export default function RaiseQuery({ onNavigate, toast, medicine }: { onNavigate
     <div className="min-h-screen w-full bg-background flex flex-col relative font-sans text-foreground">
       <div className="flex-1 overflow-y-auto pb-24">
         <div className="bg-card px-5 py-4 border-b border-border shadow-sm flex items-center gap-3">
-          <button onClick={() => onNavigate('profile')} aria-label="Back"
-            className="w-9 h-9 rounded-full bg-muted flex items-center justify-center hover:bg-accent hover:text-primary transition-colors cursor-pointer shrink-0">
-            <Icon icon="lucide:arrow-left" className="text-lg" />
-          </button>
           <div>
             <h1 className="text-base font-heading font-bold text-foreground">Raise Query with Staff</h1>
             <p className="text-[10px] text-muted-foreground">Ticket chat — resolved tickets disappear after 7 days</p>
           </div>
         </div>
         <div className="px-5 mt-6 space-y-6">
+          {activeOrder && (
+            <div role="alert" className="bg-amber-50 border border-amber-300 rounded-2xl p-4 space-y-2">
+              <p className="text-xs font-bold text-amber-900 flex items-center gap-1.5"><Icon icon="lucide:triangle-alert" className="text-base" />You already have an active order ticket</p>
+              <p className="text-[11px] text-amber-800">Ticket {activeOrder.id} · {activeOrder.status}{activeOrder.orderId ? ` · Order #${activeOrder.orderId}` : ''} — starting a new order may duplicate it.</p>
+              <button onClick={() => setOpenId(activeOrder.id)} className="bg-amber-600 text-white text-xs font-bold px-4 py-2 rounded-full cursor-pointer">View existing ticket</button>
+              {dupWarn && <p className="text-[11px] font-bold text-amber-900">New ticket not created. View the existing ticket, or resolve it first to place a new order.</p>}
+            </div>
+          )}
           <button data-guide="query-form" onClick={startNew}
             className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-bold py-3.5 rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-primary/15 transition-all cursor-pointer">
             <Icon icon="lucide:message-circle" className="text-lg" /><span>New Ticket</span>
           </button>
           <div className="space-y-2.5">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">My Queries</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Ticket History</h3>
             <div className="space-y-3">
-              {queries.map(q => {
+              {queries.filter(q => !isUntouchedTicket(q)).map(q => {
                 const last = threadMessages(q).slice(-1)[0];
                 return (
                 <button key={q.id} onClick={() => setOpenId(q.id)} aria-label="View query thread"

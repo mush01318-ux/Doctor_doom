@@ -5,7 +5,7 @@ import { colors, radius } from '../theme';
 import { Btn, Card, Header, Pill, Toast, s, useToast } from '../components/common';
 import type { Navigate } from '../navigation';
 import { tr, useLang } from '../i18n';
-import { createRefillTicket, refillTemplate } from '../utils/ticketStore';
+import { activeOrderTicket, createRefillTicket, readTickets, refillTemplate } from '../utils/ticketStore';
 
 type Rx = { id: string; name: string; kind: string; status: 'Active' | 'Expired'; dose: string; doctor: string; issued: string; refills: string; instructions: string };
 const RX: Rx[] = [
@@ -46,6 +46,8 @@ export default function PrescriptionHistory({ navigate }: { navigate: Navigate }
           ? <Btn label={ordered.includes(r.id) ? 'Refill Sent ✓' : 'Order Refill'} onPress={() => {
               const at = new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
               const mm = (from: 'patient' | 'bot', text: string) => ({ id: Math.random().toString(36).slice(2, 9), from, text, at });
+              const active = activeOrderTicket(readTickets());
+              if (active) { toast.show(`Active order ticket ${active.id} already exists — view it instead of duplicating`); navigate('medicine'); return; }
               createRefillTicket(r, mm('bot', tr('How can I assist you?')), mm('patient', refillTemplate(r)),
                 mm('bot', `Prescription ${r.id} received. Confirm to place the refill order? Staff will verify it before packing; Cash on Delivery only.`));
               setOrdered(o => o.includes(r.id) ? o : [...o, r.id]);

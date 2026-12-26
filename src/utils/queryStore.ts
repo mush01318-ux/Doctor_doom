@@ -64,6 +64,20 @@ export function appendMessage(queries: PatientQuery[], id: string, m: ChatMessag
   return updateQuery(queries, id, { ...patch, messages: [...threadMessages(q), m] });
 }
 
+// Active order ticket: prescription/medicine order placed, not resolved.
+// Used to warn + reuse instead of accidental duplicate orders.
+export const isActiveOrderTicket = (q: PatientQuery) =>
+  q.status !== 'Resolved' && !!q.orderId &&
+  (q.kind === 'prescription-order' || /prescription order|medicine order/i.test(q.category));
+export const activeOrderTicket = (qs: PatientQuery[], excludeId?: string) =>
+  qs.find(q => q.id !== excludeId && isActiveOrderTicket(q));
+
+// Untouched new ticket: only bot greeting, nothing sent/picked yet.
+// Discarded on leaving Raise Query and pruned on load — never displayed.
+export const isUntouchedTicket = (q: PatientQuery) =>
+  !q.category && !q.subject && !q.orderId && (q.guided?.step ?? 'category') === 'category' &&
+  !threadMessages(q).some(m => m.from !== 'bot');
+
 export const QUERY_CATEGORIES = ['Appointment', 'Joint Pain & Rehab', 'Medicine Order', 'Prescription', 'Billing', 'Other'];
 
 // New guided chat: staff bot greets and asks for a category first.
@@ -132,7 +146,7 @@ export function loadQueries(): PatientQuery[] {
     if (!raw) return SEED_QUERIES;
     const parsed = JSON.parse(raw) as PatientQuery[];
     if (!Array.isArray(parsed)) return SEED_QUERIES;
-    const alive = parsed.map(normalize).filter(q => ticketExpiry(q) > Date.now());
+    const alive = parsed.map(normalize).filter(q => ticketExpiry(q) > Date.now() && !isUntouchedTicket(q));
     if (alive.length !== parsed.length) saveQueries(alive);
     return alive;
   } catch {

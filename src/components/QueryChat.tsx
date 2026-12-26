@@ -46,9 +46,11 @@ export function ChatBubbles({ messages, mine }: { messages: ChatMessage[]; mine:
   );
 }
 
-export default function QueryChat({ query, onChange }: {
+export default function QueryChat({ query, onChange, activeOrder, onViewExisting }: {
   query: PatientQuery;
   onChange: (q: PatientQuery) => void;
+  activeOrder?: PatientQuery;
+  onViewExisting?: (id: string) => void;
 }) {
   const [draft, setDraft] = useState('');
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -69,6 +71,7 @@ export default function QueryChat({ query, onChange }: {
     msg('bot', 'Sure. Upload your prescription, or type the medicine names and quantities. Staff will verify it before packing.'),
   );
   const confirmOrder = () => {
+    if (activeOrder && !query.orderId) return; // duplicate guard, banner below
     const orderId = query.orderId || newOrderId();
     addChatOrder({ id: orderId, date: 'Today', status: 'Placed', total: 0, ticketId: query.id,
       prescription: query.prescription || 'Prescription shared in chat',
@@ -135,7 +138,14 @@ export default function QueryChat({ query, onChange }: {
             ))}
           </div>
         )}
-        {step === 'rx-confirm' && (
+        {step === 'rx-confirm' && activeOrder && !query.orderId && (
+          <div role="alert" className="ml-9 bg-amber-50 border border-amber-300 rounded-2xl p-4 space-y-2">
+            <p className="text-xs font-bold text-amber-900">Active order ticket already exists</p>
+            <p className="text-[11px] text-amber-800">Ticket {activeOrder.id} · {activeOrder.status} · Order #{activeOrder.orderId}. Confirming here would duplicate that order, so it is blocked.</p>
+            <button onClick={() => onViewExisting?.(activeOrder.id)} className="bg-amber-600 text-white text-xs font-bold px-4 py-2 rounded-full cursor-pointer">View existing ticket</button>
+          </div>
+        )}
+        {step === 'rx-confirm' && !(activeOrder && !query.orderId) && (
           <div className="flex flex-wrap gap-2 pt-1 pl-9">
             <button onClick={confirmOrder} className="px-3.5 py-2 min-h-10 rounded-full bg-primary text-primary-foreground text-xs font-bold cursor-pointer">Confirm order</button>
             <button onClick={() => push({ guided: { ...query.guided!, step: 'rx-upload' } }, msg('patient', 'Change prescription'), msg('bot', 'No problem — upload or type the corrected prescription.'))} className="px-3.5 py-2 min-h-10 rounded-full bg-card border border-primary/40 text-primary text-xs font-bold cursor-pointer">Change</button>

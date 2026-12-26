@@ -27,6 +27,11 @@ export type Ticket = {
   orderId?: string;
 };
 
+export const isActiveOrderTicket = (t: Ticket) =>
+  t.status !== 'Resolved' && !!t.orderId && /prescription order|medicine order/i.test(t.category);
+export const activeOrderTicket = (ts: Ticket[], excludeId?: string) =>
+  ts.find(t => t.id !== excludeId && isActiveOrderTicket(t));
+
 export const DAY_MS = 24 * 60 * 60 * 1000;
 export const RESOLVED_RETENTION_MS = 7 * DAY_MS;
 export const INACTIVE_RETENTION_MS = 30 * DAY_MS;
@@ -44,9 +49,16 @@ export function isTicketExpired(t: Ticket, now: number = Date.now()): boolean {
   return ticketExpiry(t) <= now;
 }
 
+export const isUntouchedTicket = (t: Ticket) =>
+  !t.category && !t.subject && !t.orderId && t.step === 'category' &&
+  !t.messages.some(m => m.from !== 'bot');
+export function deleteTicket(id: string): void {
+  tickets = tickets.filter(t => t.id !== id); persist(); emit();
+}
+
 /** Drop resolved tickets older than 7 days and tickets inactive 30+ days. */
 export function pruneTickets(list: Ticket[], now: number = Date.now()): Ticket[] {
-  return list.filter(t => !isTicketExpired(t, now));
+  return list.filter(t => !isTicketExpired(t, now) && !isUntouchedTicket(t));
 }
 
 const KEY = 'careflow_tickets_v1';

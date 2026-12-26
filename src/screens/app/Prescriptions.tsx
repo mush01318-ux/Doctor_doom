@@ -1,6 +1,6 @@
 import type { FormEvent, MouseEvent } from 'react';
 import { Icon } from '@iconify/react';
-import { loadQueries, newRefillQuery, saveQueries, setPendingOpenQuery } from '../../utils/queryStore';
+import { activeOrderTicket, loadQueries, newRefillQuery, saveQueries, setPendingOpenQuery } from '../../utils/queryStore';
 
 // Converted faithfully from the supplied sample UI (10.html); persistent header/bottom-nav/status-bar chrome stripped for the parent shell, screen title/controls kept.
 export default function Prescriptions({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
@@ -124,6 +124,8 @@ export default function Prescriptions({ onNavigate, toast }: { onNavigate: (s: s
       const d = btn.dataset;
       const rx = { id: d.rxId || 'RX-UNKNOWN', name: d.rxName || 'Prescription', dose: d.rxDose || '', doctor: d.rxDoctor || '', issued: d.rxIssued || '', refills: d.rxRefills || '' };
       const queries = loadQueries();
+      const active = activeOrderTicket(queries);
+      if (active) { setPendingOpenQuery(active.id); toast(`Active order ticket ${active.id} already exists — view it instead of duplicating`); onNavigate('medicine'); return; }
       const ticket = newRefillQuery(rx, queries);
       saveQueries([ticket, ...queries]);
       setPendingOpenQuery(ticket.id);
