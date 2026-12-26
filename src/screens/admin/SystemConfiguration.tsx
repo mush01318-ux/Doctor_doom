@@ -45,7 +45,7 @@ export default function SystemConfiguration({ onNavigate, toast, portal = 'admin
   const isAdmin = portal === 'admin';
   const [t, setT] = useState<Record<string, boolean>>({
     pharmacy: true, checkoutFreeze: false, cod: true,
-    whatsappOtp: true, reminders: true, orderUpdates: true,
+    whatsappOtp: true, whatsappOrderConfirmation: true, reminders: true, orderUpdates: true,
     queueAlerts: true, fulfillmentAlerts: true, inboxAlerts: true, autoPrintLabels: false,
     helpAgent: isHelpAgentEnabled(),
   });
@@ -136,22 +136,26 @@ export default function SystemConfiguration({ onNavigate, toast, portal = 'admin
               <Row icon="lucide:message-circle" title="WhatsApp OTP Login" sub="Only patient login channel — WhatsApp OTP only">
                 <Toggle on={t.whatsappOtp} onClick={flip('whatsappOtp', 'WhatsApp OTP')} />
               </Row>
-              <Row icon="lucide:bell" title="Appointment Reminders" sub="WhatsApp reminders before consultations">
+              <Row icon="lucide:bell" title="Appointment Reminders" sub="App push notifications only — no WhatsApp/SMS">
                 <Toggle on={t.reminders} onClick={flip('reminders', 'Appointment reminders')} />
               </Row>
-              <Row icon="lucide:package" title="Order Status Updates" sub="WhatsApp updates for medicine orders">
+              <Row icon="lucide:message-circle" title="WhatsApp Order Confirmation" sub="Order confirmation on WhatsApp — with OTP, the only WhatsApp notifications">
+                <Toggle on={t.whatsappOrderConfirmation} onClick={flip('whatsappOrderConfirmation', 'WhatsApp order confirmation')} />
+              </Row>
+              <Row icon="lucide:package" title="Order Status Updates" sub="App push notifications only — no WhatsApp/SMS">
                 <Toggle on={t.orderUpdates} onClick={flip('orderUpdates', 'Order updates')} />
               </Row>
+              <p className="text-[11px] text-muted-foreground pt-2">All other notifications (reminders, order status, alerts) are app push only.</p>
             </Card>
           </>) : (<>
             <Card title="Workspace Preferences">
-              <Row icon="lucide:bell" title="Reception Queue Alerts" sub="Notify when a patient checks in">
+              <Row icon="lucide:bell" title="Reception Queue Alerts" sub="In-portal / app push alert when a patient checks in">
                 <Toggle on={t.queueAlerts} onClick={flip('queueAlerts', 'Queue alerts')} />
               </Row>
-              <Row icon="lucide:package" title="Fulfillment Alerts" sub="Notify when a new order needs packing">
+              <Row icon="lucide:package" title="Fulfillment Alerts" sub="In-portal / app push alert when a new order needs packing">
                 <Toggle on={t.fulfillmentAlerts} onClick={flip('fulfillmentAlerts', 'Fulfillment alerts')} />
               </Row>
-              <Row icon="lucide:message-circle" title="Inbox Alerts" sub="Notify on new patient queries">
+              <Row icon="lucide:message-circle" title="Inbox Alerts" sub="In-portal / app push alert on new patient queries">
                 <Toggle on={t.inboxAlerts} onClick={flip('inboxAlerts', 'Inbox alerts')} />
               </Row>
               <Row icon="lucide:printer" title="Auto-print Shipping Labels" sub="Print label when an order is dispatched">
@@ -166,6 +170,9 @@ export default function SystemConfiguration({ onNavigate, toast, portal = 'admin
                 <button className="text-[11px] font-bold text-muted-foreground cursor-pointer hover:text-foreground" onClick={adminOnly}>Admin only</button>
               </Row>
               <Row icon="lucide:headset" title="Help agent (website)" sub="Managed by administrator">
+                <button className="text-[11px] font-bold text-muted-foreground cursor-pointer hover:text-foreground" onClick={adminOnly}>Admin only</button>
+              </Row>
+              <Row icon="lucide:bell" title="Notifications" sub="App push only; WhatsApp only for OTP & order confirmation">
                 <button className="text-[11px] font-bold text-muted-foreground cursor-pointer hover:text-foreground" onClick={adminOnly}>Admin only</button>
               </Row>
               <Row icon="lucide:clock" title="Slot Settings" sub="Managed by administrator">

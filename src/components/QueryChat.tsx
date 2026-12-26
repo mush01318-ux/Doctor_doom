@@ -75,7 +75,7 @@ export default function QueryChat({ query, onChange }: {
       items: [{ name: query.prescription || 'Prescription medicines (staff to confirm)', qty: 1, price: 0, stamp: 'Rx' }] });
     push({ orderId, status: 'Open', guided: { ...query.guided!, step: 'done' } },
       msg('patient', 'Confirm order'),
-      msg('bot', `Ticket ${query.id} created. Order #${orderId} is placed and visible in My Orders. Staff will verify your prescription and confirm the amount here. This ticket disappears 7 days after it is resolved.`));
+      msg('bot', `Ticket ${query.id} created. Order #${orderId} is placed and visible in My Orders. Staff will verify your prescription and confirm the amount here. Order confirmation will be sent on WhatsApp. All other updates come as app push notifications. This ticket disappears 7 days after it is resolved.`));
   };
   const pickCategory = (c: string) => push(
     { category: c, guided: { ...query.guided!, step: 'subject' } },

@@ -36,7 +36,8 @@ Rules that do not bend:
   confirmed only by verified webhook.
 - Current UI is mock/local state, not wired to the `alp` backend yet.
   Real auth = Supabase email+password+MFA (staff/admin, invited only),
-  phone OTP WhatsApp-first (patients); enforcement = backend RBAC/RLS,
+  phone OTP on WhatsApp only (patients); notifications app push only
+except WhatsApp OTP and WhatsApp order confirmation; enforcement = backend RBAC/RLS,
   never UI hiding alone.
 
 ## 2. Branches and publishing
@@ -134,7 +135,8 @@ a year**, not per iOS release:
   refunds capped at captured amount, two-person approval above
   threshold.
 - OTP abuse monitoring: rate limits, cooldowns, message-pumping spend
-  alerts (WhatsApp-first, SMS fallback).
+  alerts (WhatsApp OTP only, no SMS fallback; all other notifications
+  app push only, except WhatsApp order confirmation).
 - Audit log review weekly; append-only hash chain verified; exports
   owner-approved and logged.
 - Stock integrity: append-only ledger, nightly projection

@@ -224,26 +224,10 @@ export default function Settings({ onNavigate, toast }: { onNavigate: (s: string
               </div>
               <div>
                 <p className="text-xs font-bold text-foreground">Push Notifications</p>
-                <p className="text-[10px] text-muted-foreground">Reminders for appointments &amp; orders</p>
+                <p className="text-[10px] text-muted-foreground">App push only for reminders &amp; order updates. WhatsApp only for OTP &amp; order confirmation.</p>
               </div>
             </div>
             <div className="w-9 h-5.5 bg-primary rounded-full relative p-0.5 cursor-pointer flex items-center justify-end transition-all">
-              <div className="w-4.5 h-4.5 bg-card rounded-full shadow-sm"></div>
-            </div>
-          </div>
-
-          {/* Email Notifications */}
-          <div className="p-3.5 flex items-center justify-between hover:bg-muted/10 transition-colors">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
-                <Icon icon="lucide:mail" className="text-base" />
-              </div>
-              <div>
-                <p className="text-xs font-bold text-foreground">Email Summaries</p>
-                <p className="text-[10px] text-muted-foreground">Weekly rehab progress &amp; joint-health newsletters</p>
-              </div>
-            </div>
-            <div className="w-9 h-5.5 bg-muted rounded-full relative p-0.5 cursor-pointer flex items-center justify-start transition-all">
               <div className="w-4.5 h-4.5 bg-card rounded-full shadow-sm"></div>
             </div>
           </div>

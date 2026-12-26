@@ -14,7 +14,6 @@ export default function PatientSettings({ navigate, onReplayGuide }: {
   useLang();
   const toast = useToast();
   const [push, setPush] = useState(true);
-  const [email, setEmail] = useState(true);
   const lang = useLang(); const language = lang === 'HI' ? 'हिन्दी' : 'English';
   const toggle = (label: string, value: boolean, set: (v: boolean) => void, sub: string) => (
     <View style={s.between}><View style={{ flex: 1 }}><Text style={[s.body, { fontWeight: '700' }]}>{tr(label)}</Text><Text style={s.small}>{tr(sub)}</Text></View>
@@ -30,9 +29,7 @@ export default function PatientSettings({ navigate, onReplayGuide }: {
     <Toast msg={toast.msg} />
     <Text style={s.h2}>{tr('App Preferences')}</Text>
     <Card>
-      {toggle('Push Notifications', push, setPush, 'Reminders for appointments & orders')}
-      <View style={st.divider} />
-      {toggle('Email Summaries', email, setEmail, 'Weekly health reports & clinic newsletters')}
+      {toggle('Push Notifications', push, setPush, 'App push only for reminders & order updates. WhatsApp only for OTP & order confirmation.')}
       <View style={st.divider} />
       <Pressable style={s.between} onPress={() => { const next = lang === 'EN' ? 'HI' : 'EN'; setLang(next); toast.show(next === 'HI' ? 'भाषा: हिन्दी' : 'Language: English'); }}>
         <View><Text style={[s.body, { fontWeight: '700' }]}>{tr('App Language')}</Text><Text style={s.small}>{tr('Change default medical terminology')}</Text></View>

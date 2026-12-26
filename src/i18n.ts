@@ -108,8 +108,7 @@ export const HI: Record<string, string> = {
   // Settings
   'Manage your notifications, security, and data preferences': 'अपनी सूचनाएँ, सुरक्षा और डेटा प्राथमिकताएँ प्रबंधित करें',
   'App Preferences': 'ऐप प्राथमिकताएँ', 'Push Notifications': 'पुश सूचनाएँ',
-  'Reminders for appointments & orders': 'अपॉइंटमेंट और ऑर्डर के लिए अनुस्मारक',
-  'Email Summaries': 'ईमेल सारांश', 'Weekly health reports & clinic newsletters': 'साप्ताहिक स्वास्थ्य रिपोर्ट और क्लिनिक न्यूज़लेटर',
+  'App push only for reminders & order updates. WhatsApp only for OTP & order confirmation.': 'अनुस्मारक और ऑर्डर अपडेट केवल ऐप पुश से। WhatsApp केवल OTP और ऑर्डर पुष्टि के लिए।',
   'App Language': 'ऐप भाषा', 'Change default medical terminology': 'डिफ़ॉल्ट चिकित्सा शब्दावली बदलें',
   'English': 'हिन्दी', 'Security & Privacy': 'सुरक्षा और गोपनीयता',
   'Data Sharing & DPDP': 'डेटा साझाकरण और DPDP', 'Manage clinician access to your PHI': 'अपने PHI तक चिकित्सक पहुँच प्रबंधित करें',

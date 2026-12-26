@@ -88,7 +88,7 @@ export default function RaiseQuery({ navigate, guideHighlight, medicine }: {
     const order = addChatOrder({ prescriptionName: open.prescriptionName, ticketId: open.id });
     updateTicket({ ...open, step: 'done', status: 'Open', orderId: order.id,
       messages: [...open.messages, m('patient', tr('Confirm order')),
-        m('bot', `${tr('Ticket created')}: ${open.id}. ${tr('Your prescription order')} #${order.id} ${tr('has been placed and now appears in My Orders. Staff will verify your prescription before dispatch.')}`)] });
+        m('bot', `${tr('Ticket created')}: ${open.id}. ${tr('Your prescription order')} #${order.id} ${tr('has been placed and now appears in My Orders. Staff will verify your prescription before dispatch.')} ${tr('Order confirmation will be sent on WhatsApp. All other updates come as app push notifications.')}`)] });
     toast.show(`${tr('Order placed')} #${order.id} · ${tr('Ticket')} ${open.id}`);
   };
 

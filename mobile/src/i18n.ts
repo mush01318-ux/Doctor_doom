@@ -106,8 +106,7 @@ export const HI: Record<string, string> = {
   // Settings
   'Manage your notifications, security, and data preferences': 'अपनी सूचनाएँ, सुरक्षा और डेटा प्राथमिकताएँ प्रबंधित करें',
   'App Preferences': 'ऐप प्राथमिकताएँ', 'Push Notifications': 'पुश सूचनाएँ',
-  'Reminders for appointments & orders': 'अपॉइंटमेंट और ऑर्डर के लिए अनुस्मारक',
-  'Email Summaries': 'ईमेल सारांश', 'Weekly health reports & clinic newsletters': 'साप्ताहिक स्वास्थ्य रिपोर्ट और क्लिनिक न्यूज़लेटर',
+  'App push only for reminders & order updates. WhatsApp only for OTP & order confirmation.': 'अनुस्मारक और ऑर्डर अपडेट केवल ऐप पुश से। WhatsApp केवल OTP और ऑर्डर पुष्टि के लिए।',
   'App Language': 'ऐप भाषा', 'Change default medical terminology': 'डिफ़ॉल्ट चिकित्सा शब्दावली बदलें',
   'English': 'हिन्दी', 'Security & Privacy': 'सुरक्षा और गोपनीयता',
   'Data Sharing & DPDP': 'डेटा साझाकरण और DPDP', 'Manage clinician access to your PHI': 'अपने PHI तक चिकित्सक पहुँच प्रबंधित करें',
@@ -203,6 +202,7 @@ export const HI: Record<string, string> = {
   'Staff will verify your prescription before dispatch. Price is confirmed after verification.': 'भेजने से पहले स्टाफ आपका प्रिस्क्रिप्शन सत्यापित करेगा। कीमत सत्यापन के बाद पुष्ट होती है।',
   'Ticket created': 'टिकट बन गया', 'Your prescription order': 'आपका प्रिस्क्रिप्शन ऑर्डर',
   'has been placed and now appears in My Orders. Staff will verify your prescription before dispatch.': 'हो गया है और अब मेरे ऑर्डर में दिख रहा है। भेजने से पहले स्टाफ आपका प्रिस्क्रिप्शन सत्यापित करेगा।',
+  'Order confirmation will be sent on WhatsApp. All other updates come as app push notifications.': 'ऑर्डर पुष्टि WhatsApp पर भेजी जाएगी। बाकी सभी अपडेट ऐप पुश नोटिफ़िकेशन से आएंगे।',
   'Order placed': 'ऑर्डर हो गया', 'View My Orders': 'मेरे ऑर्डर देखें',
   'Complete the prescription step above': 'ऊपर प्रिस्क्रिप्शन चरण पूरा करें',
   'Ticket': 'टिकट', 'My Tickets': 'मेरे टिकट', 'Expires': 'समाप्ति', 'Resolved': 'हल हो गया',
