@@ -4,7 +4,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors } from '../theme';
 import { Btn, CallAssistButton, Card, Header, Pill, Toast, s, useToast } from '../components/common';
 import { GuideHighlight, type GuideHighlightId } from '../components/CoachMarkGuide';
-import { tr, useLang } from '../i18n';
+import { setLang, tr, useLang } from '../i18n';
 import type { Navigate } from '../navigation';
 import { addChatOrder } from '../utils/orderStore';
 import {
@@ -101,7 +101,7 @@ export default function RaiseQuery({ navigate, guideHighlight, medicine }: {
     if (!open || !open.prescriptionName) return;
     if (activeOrderTicket(tickets, open.id) && !open.orderId) { setDupWarn(true); return; }
     const order = addChatOrder({ prescriptionName: open.prescriptionName, ticketId: open.id });
-    updateTicket({ ...open, step: 'done', status: 'Open', orderId: order.id,
+    updateTicket({ ...open, step: 'done', status: 'Open', assignedTo: 'Clinic Staff', orderId: order.id,
       messages: [...open.messages, m('patient', tr('Confirm order')),
         m('bot', `${tr('Ticket created')}: ${open.id}. ${tr('Your prescription order')} #${order.id} ${tr('has been placed and now appears in My Orders. Staff will verify your prescription before dispatch.')} ${tr('Order confirmation will be sent on WhatsApp. All other updates come as app push notifications.')}`)] });
     toast.show(`${tr('Order placed')} #${order.id} · ${tr('Ticket')} ${open.id}`);
@@ -161,7 +161,12 @@ export default function RaiseQuery({ navigate, guideHighlight, medicine }: {
       <Toast msg={toast.msg} />
       <ScrollView contentContainerStyle={{ padding: 16, gap: 10 }}>
         <View style={st.dateWrap}><Text style={st.datePill}>{tr('Today')}</Text></View>
-        {open.messages.map(x => {
+        
+      {open.assignedTo && !open.preferredLanguage ? <View style={{padding:12,borderRadius:16,backgroundColor:'#e0f2fe',gap:8}}>
+        <Text style={{fontWeight:'800'}}>{tr('Staff assigned · Select your preferred language')}</Text>
+        <View style={{flexDirection:'row',gap:8}}>{(['EN','HI'] as const).map(l=><Btn key={l} label={l==='HI'?'हिन्दी (HI)':'English (EN)'} onPress={()=>{setLang(l);updateTicket({...open,preferredLanguage:l,messages:[...open.messages,m('patient',l==='HI'?'हिन्दी':'English'),m('bot',l==='HI'?'ठीक है, आगे के संदेश हिन्दी में होंगे।':'Okay, further messages will be in English.')]})}} />)}</View>
+      </View> : null}
+{open.messages.map(x => {
           const right = x.from === 'patient';
           return (
             <View key={x.id} style={[st.bubble, right ? st.bubbleRight : st.bubbleLeft, x.from === 'bot' && st.bubbleBot]}>

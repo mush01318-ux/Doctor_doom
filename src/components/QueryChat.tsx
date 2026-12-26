@@ -9,6 +9,7 @@ import { Icon } from '@iconify/react';
 import { QUERY_CATEGORIES, msg, threadMessages, ticketExpiryLabel } from '../utils/queryStore';
 import { addChatOrder, newOrderId } from '../utils/orderStore';
 import type { ChatMessage, PatientQuery } from '../utils/queryStore';
+import { LANG_KEY, type Lang } from '../i18n';
 
 export function ChatBubbles({ messages, mine }: { messages: ChatMessage[]; mine: 'patient' | 'staff' }) {
   return (
@@ -127,6 +128,16 @@ export default function QueryChat({ query, onChange, activeOrder, onViewExisting
       <div ref={scrollRef} className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-5 py-4 space-y-3">
         <ChatBubbles messages={messages} mine="patient" />
         <p className="text-[10px] text-muted-foreground pl-9">{ticketExpiryLabel(query)}{query.orderId ? ` · Order #${query.orderId}` : ''}</p>
+        
+        {query.assignedTo && !query.preferredLanguage && (
+          <div className="ml-9 bg-accent rounded-2xl p-4 space-y-2">
+            <p className="text-xs font-bold">Staff assigned · Select your preferred language</p>
+            <div className="flex gap-2">{(['EN','HI'] as Lang[]).map(l=>(
+              <button key={l} onClick={()=>{localStorage.setItem(LANG_KEY,l);window.dispatchEvent(new Event('careflow-lang'));push({preferredLanguage:l},msg('patient',l==='HI'?'हिन्दी':'English'),msg('bot',l==='HI'?'ठीक है, आगे के संदेश हिन्दी में होंगे।':'Okay, further messages will be in English.'));}}
+                className="px-4 py-2 min-h-10 rounded-full bg-primary text-primary-foreground text-xs font-bold cursor-pointer">{l==='HI'?'हिन्दी (HI)':'English (EN)'}</button>))}
+            </div>
+          </div>
+        )}
         {step === 'category' && (
           <div className="flex flex-wrap gap-2 pt-1 pl-9">
             <button onClick={pickPrescriptionOrder} className="px-3.5 py-2 min-h-10 rounded-full bg-primary text-primary-foreground text-xs font-bold cursor-pointer">Prescription Order</button>

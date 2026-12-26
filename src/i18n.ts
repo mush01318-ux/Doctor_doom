@@ -432,7 +432,43 @@ export const HI: Record<string, string> = {
   'Your prescriptions and physio plan stay together in the CareFlow app. When you log pain scores or rehab exercises, our rheumatologists, surgeons and physiotherapists see the same record and can adjust your treatment.': 'आपके एक्स-रे, लैब रिपोर्ट, प्रिस्क्रिप्शन और फिज़ियो योजना CareFlow ऐप में साथ रहते हैं। जब आप दर्द स्कोर या पुनर्वास व्यायाम दर्ज करते हैं, हमारे रुमेटोलॉजिस्ट, सर्जन और फिज़ियोथेरेपिस्ट वही रिकॉर्ड देखते हैं और उपचार समायोजित कर सकते हैं।',
   'patients treated for joint, bone and spine conditions.': 'जोड़, हड्डी और रीढ़ स्थितियों के लिए उपचारित रोगी।',
 
+  // Revised chat / refill / tickets
+  'How can I assist you?':'मैं आपकी कैसे सहायता कर सकता हूँ?','Prescription Order':'प्रिस्क्रिप्शन ऑर्डर','Call Assist':'कॉल असिस्ट',
+  'Order by chat · Cash on Delivery':'चैट से ऑर्डर · डिलीवरी पर नकद','Ticket History':'टिकट इतिहास','New Ticket':'नया टिकट',
+  'Ticket chat — resolved tickets disappear after 7 days':'टिकट चैट — हल किए गए टिकट 7 दिनों बाद गायब हो जाते हैं',
+  'You already have an active order ticket':'आपके पास पहले से एक सक्रिय ऑर्डर टिकट है','Active order ticket already exists':'सक्रिय ऑर्डर टिकट पहले से मौजूद है',
+  'View existing ticket':'मौजूदा टिकट देखें','New ticket not created. View the existing ticket, or resolve it first to place a new order.':'नया टिकट नहीं बना। मौजूदा टिकट देखें, या नया ऑर्डर करने से पहले उसे हल करें।',
+  'Confirm order':'ऑर्डर की पुष्टि करें','Change prescription':'प्रिस्क्रिप्शन बदलें',  'No problem — upload or type the corrected prescription.':'कोई बात नहीं — सही प्रिस्क्रिप्शन अपलोड करें या लिखें।',
+  'Sure. Upload your prescription, or type the medicine names and quantities. Staff will verify it before packing.':'ठीक है। अपना प्रिस्क्रिप्शन अपलोड करें, या दवाओं के नाम और मात्रा लिखें। पैक करने से पहले स्टाफ सत्यापित करेगा।',
+  'Medicine names & quantities, or attach prescription':'दवाओं के नाम और मात्रा, या प्रिस्क्रिप्शन जोड़ें','Tap Confirm order above':'ऊपर ऑर्डर की पुष्टि करें टैप करें',
+  'Send':'भेजें','Read':'पढ़ा गया',
+  'Thanks. Please describe your query in detail — for joint or bone concerns, mention where it hurts and since when.':'धन्यवाद। कृपया अपना प्रश्न विस्तार से बताएँ — जोड़ या हड्डी की समस्या हो तो बताएँ कहाँ दर्द है और कब से है।',
+  'Prescription shared in chat':'चैट में साझा प्रिस्क्रिप्शन','Prescription medicines (staff to confirm)':'प्रिस्क्रिप्शन दवाएँ (स्टाफ पुष्टि करेगा)',
+  'Chat Orders':'चैट ऑर्डर','Staff verify prescription and confirm amount in chat.':'स्टाफ प्रिस्क्रिप्शन सत्यापित कर चैट में राशि पुष्ट करता है।',
+  'Order History':'ऑर्डर इतिहास','Reorder via Prescription Order chat':'प्रिस्क्रिप्शन ऑर्डर चैट से फिर ऑर्डर करें','On Way':'रास्ते में',
+  'Track prescriptions & pharmacy orders':'प्रिस्क्रिप्शन और फ़ार्मेसी ऑर्डर ट्रैक करें','years':'वर्ष','Staff assigned · Select your preferred language':'स्टाफ सौंपा गया · अपनी पसंदीदा भाषा चुनें','English (EN)':'English (EN)','Okay, further messages will be in English.':'ठीक है, आगे के संदेश अंग्रेज़ी में होंगे।','1 tablet once weekly, with folic acid as advised':'सप्ताह में एक बार 1 गोली, सलाह अनुसार फोलिक एसिड के साथ','1 tablet daily after breakfast':'रोज़ नाश्ते के बाद 1 गोली',
 };
+
+
+function translatePattern(t:string):string{
+ let m;
+ if(m=t.match(/^Order refill request\nPrescription ID: (.+)\nMedicine: (.+)\nDosage: (.+)\nPrescribed by: (.+)\n(.+) · (.+)\nPlease refill this prescription\. Cash on Delivery\.$/s))
+  return `रिफ़िल ऑर्डर अनुरोध\nप्रिस्क्रिप्शन ID: ${m[1]}\nदवा: ${m[2]}\nखुराक: ${HI[m[3]]||m[3]}\nनिर्धारित करने वाले: ${m[4]}\n${translatePattern(m[5])} · ${translatePattern(m[6])}\nकृपया इस प्रिस्क्रिप्शन को रिफ़िल करें। डिलीवरी पर नकद।`;
+ if(m=t.match(/^Ticket (\S+) created\. Order #(\S+) is placed and visible in My Orders\. Staff will verify your prescription and confirm the amount here\. Order confirmation will be sent on WhatsApp\. All other updates come as app push notifications\. This ticket disappears 7 days after it is resolved\.$/))
+  return `टिकट ${m[1]} बन गया। ऑर्डर #${m[2]} हो गया है और मेरे ऑर्डर में दिख रहा है। स्टाफ आपका प्रिस्क्रिप्शन सत्यापित कर राशि यहाँ पुष्ट करेगा। ऑर्डर पुष्टि WhatsApp पर भेजी जाएगी। बाकी अपडेट ऐप पुश नोटिफ़िकेशन से आएंगे। हल होने के 7 दिनों बाद यह टिकट गायब हो जाएगा।`;
+ if(m=t.match(/^Prescription (\S+) received\. Confirm to place the refill order\? Staff will verify it before packing; Cash on Delivery only\.$/))
+  return `प्रिस्क्रिप्शन ${m[1]} मिल गया। रिफ़िल ऑर्डर की पुष्टि करें? पैक करने से पहले स्टाफ सत्यापित करेगा; केवल डिलीवरी पर नकद।`;
+ if(m=t.match(/^Prescription received: (.+)\. Confirm to place the order\? Staff verify before packing; Cash on Delivery only — no online payment\.$/s))
+  return `प्रिस्क्रिप्शन मिल गया: ${m[1]}। ऑर्डर की पुष्टि करें? पैक करने से पहले स्टाफ सत्यापित करेगा; केवल डिलीवरी पर नकद — कोई ऑनलाइन भुगतान नहीं।`;
+ if(m=t.match(/^Prescription received: (.+)\. Confirm to place the order\? Staff verify before packing\.$/s))
+  return `प्रिस्क्रिप्शन मिल गया: ${m[1]}। ऑर्डर की पुष्टि करें? पैक करने से पहले स्टाफ सत्यापित करेगा।`;
+ if(m=t.match(/^Ticket (\S+) · (\w+) · disappears (.+)$/)) return `टिकट ${m[1]} · ${HI[m[2]]||m[2]} · ${m[3]} को गायब होगा`;
+ if(m=t.match(/^Prescription ID: (.+)$/)) return `प्रिस्क्रिप्शन ID: ${m[1]}`;
+ if(m=t.match(/^Issued (.+)$/)) return `जारी: ${m[1]}`;
+ if(m=t.match(/^(\d+) refills? left$/)) return `${m[1]} रिफ़िल बचे हैं`;
+ if(m=t.match(/^(\d+) years$/)) return `${m[1]} वर्ष`;
+ return HI[t]||t;
+}
 
 const originals = new WeakMap<Node, string>();
 const attrOriginals = new WeakMap<Element, Record<string, string>>();
@@ -446,11 +482,11 @@ function translateTextNode(node: Text, lang: Lang) {
   // new English string — rebase instead of restoring stale text (this was
   // breaking EN/HI switching across Web Public pages).
   const cur = node.nodeValue || '';
-  const rendered = HI[orig.trim()] ? orig.replace(orig.trim(), HI[orig.trim()]) : orig;
+  const rendered = translatePattern(orig.trim())!==orig.trim() ? orig.replace(orig.trim(), translatePattern(orig.trim())) : orig;
   if (cur !== orig && cur !== rendered) { originals.set(node, cur); orig = cur; }
   if (lang === 'EN') { if (node.nodeValue !== orig) node.nodeValue = orig; return; }
   const trimmed = orig.trim();
-  const hi = HI[trimmed];
+  const hi = translatePattern(trimmed)!==trimmed ? translatePattern(trimmed) : undefined;
   if (hi) {
     const next = orig.replace(trimmed, hi);
     if (node.nodeValue !== next) node.nodeValue = next;

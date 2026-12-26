@@ -29,7 +29,7 @@ export type PatientQuery = {
   status: QueryStatus;
   when: string;
   reply?: string;
-  assignedTo?: string;
+  assignedTo?: string; preferredLanguage?: 'EN'|'HI';
   // Shared thread: same messages in app My Queries, website help agent
   // and Staff Inbox (same-browser demo; backend support module later).
   messages?: ChatMessage[];

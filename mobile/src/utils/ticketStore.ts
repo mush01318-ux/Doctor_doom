@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // Ticket store for staff chat (RaiseQuery). Every chat is a ticket with an
@@ -24,7 +25,7 @@ export type Ticket = {
   resolvedAt?: number;
   prescriptionName?: string;
   prescriptionId?: string;
-  orderId?: string;
+  orderId?: string; assignedTo?: string; preferredLanguage?: 'EN'|'HI';
 };
 
 export const isActiveOrderTicket = (t: Ticket) =>
@@ -147,7 +148,7 @@ export type RefillRx = { id: string; name: string; dose: string; doctor: string;
 // Order Refill: autofilled chat template carrying the prescription ID,
 // sent as the patient's first message in a new prescription-order ticket.
 export const refillTemplate = (rx: RefillRx) =>
-  `Order refill request\nPrescription ID: ${rx.id}\nMedicine: ${rx.name}\nDosage: ${rx.dose}\nPrescribed by: ${rx.doctor}\n${rx.issued} · ${rx.refills}\nPlease refill this prescription. Cash on Delivery.`;
+  `${tr('Order refill request')}\n${tr('Prescription ID')}: ${rx.id}\n${tr('Medicine')}: ${rx.name}\n${tr('Dosage')}: ${tr(rx.dose)}\n${tr('Prescribed by')}: ${rx.doctor}\n${tr(rx.issued)} · ${tr(rx.refills)}\n${tr('Please refill this prescription. Cash on Delivery.')}`;
 let pendingOpenTicketId: string | null = null;
 export const takePendingOpenTicket = () => { const id = pendingOpenTicketId; pendingOpenTicketId = null; return id; };
 export function createRefillTicket(rx: RefillRx, greeting: TicketMsg, patientMsg: TicketMsg, botMsg: TicketMsg): Ticket {

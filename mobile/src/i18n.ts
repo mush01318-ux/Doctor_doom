@@ -211,6 +211,32 @@ export const HI: Record<string, string> = {
   'To be confirmed': 'पुष्ट होना है', 'Order Details': 'ऑर्डर विवरण', 'Items': 'वस्तुएँ',
   'Download invoice': 'चालान डाउनलोड करें', 'Prescription verification': 'प्रिस्क्रिप्शन सत्यापन',
 
+  'Choose your language.':'अपनी भाषा चुनें।','Who should the clinic contact in an emergency?':'आपातकाल में क्लिनिक किससे संपर्क करे?',
+  'Active order ticket already exists':'सक्रिय ऑर्डर टिकट पहले से मौजूद है','You already have an active order ticket':'आपके पास पहले से एक सक्रिय ऑर्डर टिकट है',
+  'Confirming here would duplicate that order, so it is blocked.':'यहाँ पुष्टि करने से वह ऑर्डर दोहराया जाएगा, इसलिए यह रोका गया है।',
+  'starting a new order may duplicate it.':'नया ऑर्डर शुरू करने से यह दोहराया जा सकता है।','Send':'भेजें','Staff assigned · Select your preferred language':'स्टाफ सौंपा गया · अपनी पसंदीदा भाषा चुनें','Ticket History':'टिकट इतिहास',
+  'New ticket not created. View the existing ticket, or resolve it first to place a new order.':'नया टिकट नहीं बना। मौजूदा टिकट देखें, या नया ऑर्डर करने से पहले उसे हल करें।',
+  'View existing ticket':'मौजूदा टिकट देखें','Prescription ID':'प्रिस्क्रिप्शन ID','Prescribed by':'निर्धारित करने वाले',
+  'Order refill request':'रिफ़िल ऑर्डर अनुरोध','Medicine':'दवा','Dosage':'खुराक','Please refill this prescription. Cash on Delivery.':'कृपया इस प्रिस्क्रिप्शन को रिफ़िल करें। डिलीवरी पर नकद।',
+  'received. Confirm to place the refill order? Staff will verify it before packing; Cash on Delivery only.':'मिल गया। रिफ़िल ऑर्डर की पुष्टि करें? पैक करने से पहले स्टाफ सत्यापित करेगा; केवल डिलीवरी पर नकद।',
+  'Refill request sent in chat':'चैट में रिफ़िल अनुरोध भेजा गया','Refill Sent ✓':'रिफ़िल भेजा गया ✓','Refill Expired':'रिफ़िल समाप्त','Instructions':'निर्देश','Hide Instructions':'निर्देश छिपाएँ',
+  'Active':'सक्रिय','Expired':'समाप्त','Past & Expired':'पुराने और समाप्त','Search prescriptions, doctors...':'प्रिस्क्रिप्शन, डॉक्टर खोजें...',
+  '1 tablet once weekly, same day each week':'सप्ताह में एक बार 1 गोली, हर सप्ताह उसी दिन','1 tablet daily after lunch':'रोज़ दोपहर के भोजन के बाद 1 गोली','2 tablets daily with food for 5 days':'5 दिनों तक भोजन के साथ रोज़ 2 गोलियाँ',
+  'Issued Oct 12, 2024':'जारी: 12 अक्टूबर 2024','Issued Sep 05, 2024':'जारी: 05 सितंबर 2024','Issued Jun 15, 2024':'जारी: 15 जून 2024',
+  '2 refills left':'2 रिफ़िल बचे हैं','1 refill left':'1 रिफ़िल बचा है','0 refills left':'0 रिफ़िल बचे हैं',
+  'already exists — view it instead of duplicating':'पहले से मौजूद है — दोहराने के बजाय उसे देखें','has expired — book an appointment to renew it.':'समाप्त हो गया है — नवीनीकरण के लिए अपॉइंटमेंट बुक करें।',
+
+  'Delivered ✓':'डिलीवर हो गया ✓','● Live Sync':'● लाइव सिंक','100% Covered':'100% कवर','Sample articles from your care team':'आपकी देखभाल टीम के नमूना लेख',
+  'Voucher Claimed ✓':'वाउचर प्राप्त ✓','● LIVE':'● लाइव','Send WhatsApp OTP':'WhatsApp OTP भेजें','Verify & Sign In':'सत्यापित करें और साइन इन करें','Get Started  →':'शुरू करें  →',
+  'Track and manage your scheduled clinic visits':'अपनी निर्धारित क्लिनिक विज़िट ट्रैक और प्रबंधित करें','Secure clinic reservation in 3 steps':'3 चरणों में सुरक्षित क्लिनिक आरक्षण',
+  'View Summary':'सारांश देखें','Book Again':'फिर बुक करें','Rebook Appointment':'अपॉइंटमेंट फिर बुक करें','On Way':'रास्ते में','Show Less':'कम दिखाएँ',
+  'DMARD • Weekly Tablet':'DMARD • साप्ताहिक गोली','Bone Health • Oral Tablet':'हड्डी स्वास्थ्य • मौखिक गोली','Corticosteroid • Oral Tablet':'कॉर्टिकोस्टेरॉइड • मौखिक गोली',
+  'Take once a week only — never daily. Take folic acid as prescribed and attend regular blood tests.':'सप्ताह में केवल एक बार लें — रोज़ कभी नहीं। निर्धारित फोलिक एसिड लें और नियमित रक्त परीक्षण कराएँ।',
+  'Take after lunch for bone strength. Keep up weight-bearing exercise and sunlight exposure as advised.':'हड्डी मज़बूती के लिए दोपहर के भोजन के बाद लें। सलाह अनुसार भार-वहन व्यायाम और धूप जारी रखें।',
+  'Take 2 tablets daily with food for 5 days. Do not stop abruptly without consulting your clinician.':'5 दिनों तक भोजन के साथ रोज़ 2 गोलियाँ लें। चिकित्सक से पूछे बिना अचानक बंद न करें।',
+  'Orders containing prescription-only medicines require validation by our clinical staff before packaging. Check status in your clinical inbox.':'प्रिस्क्रिप्शन-केवल दवाओं वाले ऑर्डर को पैक करने से पहले हमारे क्लिनिकल स्टाफ द्वारा सत्यापन आवश्यक है। स्थिति अपने क्लिनिकल इनबॉक्स में देखें।',
+  "Your personal health information (PHI) is encrypted and guarded under India's DPDP Act. CareFlow never shares your clinical history.":'आपकी व्यक्तिगत स्वास्थ्य जानकारी (PHI) एन्क्रिप्टेड है और भारत के DPDP अधिनियम के तहत सुरक्षित है। CareFlow आपका क्लिनिकल इतिहास कभी साझा नहीं करता।',
+
 };
 
 export function tr(text: string): string {

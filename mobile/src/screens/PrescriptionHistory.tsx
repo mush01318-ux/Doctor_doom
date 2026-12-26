@@ -25,33 +25,33 @@ export default function PrescriptionHistory({ navigate }: { navigate: Navigate }
     && (r.name + ' ' + r.doctor).toLowerCase().includes(query.toLowerCase()));
   return <ScrollView style={s.page} contentContainerStyle={s.content}>
     <Header onBack={() => navigate('home')} title="Prescription History" />
-    <TextInput style={s.input} placeholder="Search prescriptions, doctors..." value={query} onChangeText={setQuery} />
+    <TextInput style={s.input} placeholder={tr("Search prescriptions, doctors...")} value={query} onChangeText={setQuery} />
     <View style={st.seg}>{(['Active', 'Past & Expired'] as const).map(t => <Pressable key={t} onPress={() => setTab(t)} style={[st.segBtn, tab === t && st.segOn]}>
-      <Text style={[st.segText, tab === t && { color: '#fff' }]}>{t}</Text></Pressable>)}</View>
+      <Text style={[st.segText, tab === t && { color: '#fff' }]}>{tr(t)}</Text></Pressable>)}</View>
     <Toast msg={toast.msg} />
     {list.map(r => <Card key={r.name}>
       <View style={s.between}><View style={{ flex: 1 }}>
         <Text style={[s.body, { fontWeight: '800', fontSize: 16 }]}>{r.name}</Text>
-        <Text style={s.muted}>{r.kind}</Text>
-        <Text style={{ color: colors.primary, fontWeight: '700', fontSize: 11 }}>Prescription ID: {r.id}</Text></View>
+        <Text style={s.muted}>{tr(r.kind)}</Text>
+        <Text style={{ color: colors.primary, fontWeight: '700', fontSize: 11 }}>{tr('Prescription ID')}: {r.id}</Text></View>
         <Pill label={r.status} tone={r.status === 'Active' ? 'green' : 'red'} /></View>
-      <View style={s.row}><Ionicons name="time-outline" size={16} color={colors.muted} /><Text style={s.body}>{r.dose}</Text></View>
+      <View style={s.row}><Ionicons name="time-outline" size={16} color={colors.muted} /><Text style={s.body}>{tr(r.dose)}</Text></View>
       <View style={s.row}><Ionicons name="person-outline" size={16} color={colors.muted} />
-        <Text style={s.muted}>Prescribed by <Text style={{ color: colors.text, fontWeight: '700' }}>{r.doctor}</Text></Text></View>
+        <Text style={s.muted}>{tr('Prescribed by')} <Text style={{ color: colors.text, fontWeight: '700' }}>{r.doctor}</Text></Text></View>
       <View style={s.row}><Ionicons name="calendar-outline" size={16} color={colors.muted} />
-        <Text style={s.muted}>{r.issued} • {r.refills}</Text></View>
-      {open === r.name ? <Text style={s.muted}>{r.instructions}</Text> : null}
+        <Text style={s.muted}>{tr(r.issued)} • {tr(r.refills)}</Text></View>
+      {open === r.name ? <Text style={s.muted}>{tr(r.instructions)}</Text> : null}
       <View style={s.row}>
         {r.status === 'Active'
           ? <Btn label={ordered.includes(r.id) ? 'Refill Sent ✓' : 'Order Refill'} onPress={() => {
               const at = new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
               const mm = (from: 'patient' | 'bot', text: string) => ({ id: Math.random().toString(36).slice(2, 9), from, text, at });
               const active = activeOrderTicket(readTickets());
-              if (active) { toast.show(`Active order ticket ${active.id} already exists — view it instead of duplicating`); navigate('medicine'); return; }
+              if (active) { toast.show(`${tr('Active order ticket already exists')} ${active.id} — ${tr('already exists — view it instead of duplicating')}`); navigate('medicine'); return; }
               createRefillTicket(r, mm('bot', tr('How can I assist you?')), mm('patient', refillTemplate(r)),
-                mm('bot', `Prescription ${r.id} received. Confirm to place the refill order? Staff will verify it before packing; Cash on Delivery only.`));
+                mm('bot', `${tr('Prescription Order')} ${r.id} ${tr('received. Confirm to place the refill order? Staff will verify it before packing; Cash on Delivery only.')}`));
               setOrdered(o => o.includes(r.id) ? o : [...o, r.id]);
-              toast.show(`Refill request sent in chat · ${r.id}`);
+              toast.show(`${tr('Refill request sent in chat')} · ${r.id}`);
               navigate('medicine');
             }} />
           : <Btn label="Refill Expired" outline onPress={() => toast.show(`${r.name} has expired — book an appointment to renew it.`)} />}
