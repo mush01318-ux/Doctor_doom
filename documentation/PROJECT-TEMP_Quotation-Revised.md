@@ -1,163 +1,118 @@
-# Doctor Draft — Quotation (Revised)
+# PROJECT-TEMP — Revised Draft Quotation (Hybrid)
 
-**Healthcare / clinic management ecosystem** · Prepared 27 Dec 2026
-Revised, trimmed scope. One approach only: **Hybrid** — patient app,
-admin/staff portals and public website on one backend.
-Build cost (labour) and input cost (third-party charges) are shown
-separately. Service charge and GST are excluded throughout.
+**REVISED DRAFT** · Prepared 27 Dec 2026
+Hybrid approach only: patient app (React Native) + admin portal +
+staff portal + website sync on one central database.
+Basic/input costs only — developer build cost, developer hours,
+service charge and GST excluded.
 
-## 1. What is being built
+Colour code: 🔴 absolutely necessary · 🟡 preventive (smooth
+operations) · 🟢 ease/UX boost (cut first).
 
-One system, four surfaces, one central database:
+Features accounted: OTP login (WhatsApp only, custom auth) ·
+appointments · Store (passive) chat prescription ordering ·
+prescriptions / My Orders · Help Desk ticket chat · live lectures ·
+latest updates & articles · admin portal · staff portal ·
+website sync.
 
-- **Patient app** (Android + iOS, React Native, phone only): WhatsApp
-  OTP login, appointment booking, prescriptions, My Orders, Help Desk
-  ticket chat, Order Meds, live lectures, latest updates & articles,
-  EN/HI
-- **Admin web portal** (tablet/desktop): dashboard, patient directory,
-  catalogue/content, system configuration, reception, fulfilment,
-  ticket inbox
-- **Staff web portal** (tablet/desktop): reception, fulfilment,
-  Help Desk ticket inbox, limited directory/configuration
-- **Public website**: services, medical team, pricing, contact,
-  booking/query into the same database, EN/HI
+## 1. Fixed setup cost (one-time)
 
-Working frontend prototype exists on the `revised_demonstration_stack`
-branch (React web + React Native, mock data). Backend connection is
-the main remaining build.
-
-## 2. Revised scope — included features
-
-| Feature | Detail | Input cost |
+| Item | Class | Cost |
 | --- | --- | ---: |
-| Backend | Supabase free tier — Postgres, storage, Edge Functions. Limits: 500 MB DB, 1 GB storage, 5 GB egress, shared compute, pauses after inactivity | ₹0/mo |
-| Scheduled dump / SQLite snapshot | Own scheduled job, local/clinic copy, read-only outage fallback; restore to last snapshot only | ₹0 |
-| Custom Auth (WhatsApp OTP) | Custom-built OTP login, WhatsApp only, no fallback channel. WhatsApp platform fee + 35% of messaging pool | ₹500/mo + usage |
-| Notifications | App push only — reminders, updates, chat alerts. WhatsApp used only for OTP and order confirmation | ₹0 |
-| Admin & staff portals | Tablet/desktop, same backend | ₹0 extra |
-| Appointment system | Booking, slots, push reminders; pay at clinic | ₹0 extra |
-| Store (passive) | Chat-based prescription ordering: patient sends prescription in chat, staff confirm availability/total in chat, cash on delivery. Order confirmation on WhatsApp (10% of messaging pool), other updates by push. Refill from Prescriptions autofills the chat template with prescription ID | usage only |
-| Help Desk chat | Ticket-based support chat, staff assignment, preferred-language prompt (EN/HI), ticket history, duplicate-order guard, resolved tickets disappear after 7 days / inactive after 30 days, Call Assist in chat header | ₹0 extra |
-| Public website | Domain + hosting of public pages | ₹1,050 setup + ₹1,050/yr |
-| Live lectures | YouTube Live, scheduled from Admin portal | ₹0 |
-| Latest updates & articles | Feed/articles published via Admin CMS | ₹0 extra |
+| Google Play Console | 🔴 Necessary | ~₹2,250 |
+| Domain (first year) | 🔴 Necessary | ₹1,050 |
+| SSL certificate | 🔴 Necessary | ₹0 |
+| WhatsApp Business API onboarding | 🔴 Necessary | ₹0 |
+| **Fixed setup total** | | **~₹3,300** |
 
-## 3. Workflow
+## 2. Monthly / annual cost (fixed, usage-independent)
 
-| Phase | Work | Output |
-| --- | --- | --- |
-| 1. Sign-off | Scope freeze, branding | Signed scope |
-| 2. Design | Final UI/UX from prototype | Approved screens |
-| 3. Backend | Database, custom auth/WhatsApp OTP, tickets, snapshot job | Working backend |
-| 4. Patient app | Booking, prescriptions, Order Meds chat, Help Desk, lectures, articles | App on test devices |
-| 5. Portals + website | Admin, staff, website sync | Web portals live on staging |
-| 6. Messaging | WhatsApp OTP + order confirmation, app push | End-to-end notifications |
-| 7. QA | Functional, real-device, regression, fixes | Release candidate |
-| 8. Launch | Play Store + App Store submission, deployment, training | Live system |
-| 9. Support | Bug-fix period, then maintenance as agreed | Handover complete |
+| Item | Class | Cost | Period |
+| --- | --- | ---: | --- |
+| Backend + database (free tier) | 🔴 Necessary | ₹0 | monthly |
+| WhatsApp platform fee | 🔴 Necessary | ₹500 | monthly |
+| Scheduled dump / SQLite snapshot | 🟡 Preventive | ₹0 | monthly |
+| Apple Developer Program | 🔴 Necessary | ₹8,900 | annual |
+| Domain renewal | 🔴 Necessary | ₹1,050 | annual |
 
-Medicine order workflow: patient taps Order Meds / Medicine → chat
-opens with prescription order auto-selected → sends prescription (or
-refill template with prescription ID) → staff confirm availability
-and total in chat → ticket created, order appears in My Orders →
-cash on delivery. An active order ticket blocks a duplicate order.
+Fixed monthly subtotal (excl. usage, excl. Apple/domain amortised):
+**₹500/mo.**
+Fixed annual subtotal: **₹9,950/yr** (Apple + domain).
 
-Appointment workflow: patient picks doctor/slot → slot held in
-central database → push reminder → reception check-in → consultation
-→ pay at clinic → prescription issued to the app.
+Backend free-tier limits: 500 MB database, 1 GB file storage,
+5 GB egress/mo, shared compute; project pauses after ~1 week
+inactivity. The scheduled dump / SQLite snapshot is the restore
+path, to the last snapshot only.
 
-## 4. Input costs (third-party charges only)
+## 3. Usage-based cost (scales with users)
 
-Paid to providers, not to the builder. Full revised feature set,
-Android + iOS + website.
+Messaging pool ₹0.404/MAU/mo, of which 45% is charged: WhatsApp
+OTP login 35% + order confirmation 10%. All other notifications
+(reminders, updates, chat alerts) are app push only.
 
-### One-time setup
+| Item | Class | Rate | @15k/mo | @50k/mo |
+| --- | --- | ---: | ---: | ---: |
+| WhatsApp OTP login (custom auth) | 🔴 Necessary | 35% of pool | ~₹2,121 | ~₹7,070 |
+| WhatsApp order confirmation | 🔴 Necessary | 10% of pool | ~₹606 | ~₹2,020 |
+| Push notifications | 🟢 Ease | free | ₹0 | ₹0 |
 
-| Item | Cost |
+Usage subtotal: **~₹2,727/mo @15k users; ~₹9,090/mo @50k users.**
+
+## 4. Net monthly total (fixed + usage + annual/12)
+
+| Scale | Net monthly equivalent |
 | --- | ---: |
-| Google Play Console | ₹2,250 |
-| Website domain (setup) | ₹1,050 |
-| **Total setup** | **₹3,300** |
+| 1,000 users | **~₹1,511/mo** |
+| 2,000 users | **~₹1,693/mo** |
+| 5,000 users | **~₹2,238/mo** |
+| 10,000 users | **~₹3,147/mo** |
+| 15,000 users | **~₹4,056/mo** |
+| 30,000 users | **~₹6,783/mo** |
+| 50,000 users | **~₹10,419/mo** |
 
-### Fixed monthly
+Maintenance (if applicable): +(₹800/12) ≈ +₹67/mo.
+Total with maintenance @15k users: **~₹4,123/mo**;
+@50k users: **~₹10,486/mo.**
+Setup ₹3,300 one-time is not included above.
 
-| Item | Cost |
-| --- | ---: |
-| Backend (free tier) | ₹0 |
-| WhatsApp platform fee | ₹500/mo |
-| **Total fixed** | **₹500/mo** |
+## 5. Year-1 basic-cost summary
 
-### Annual
+| | @15k users | @50k users |
+| --- | ---: | ---: |
+| Fixed setup (one-time) | ₹3,300 | ₹3,300 |
+| Fixed annual (Apple + domain) | ₹9,950 | ₹9,950 |
+| 12 × monthly (fixed + usage) | ₹38,724 | ₹1,15,080 |
+| **Year-1 net total** | **~₹51,974** | **~₹1,28,330** |
+| Maintenance (if applicable) | +₹800 | +₹800 |
+| **Year-1 total with maintenance** | **~₹52,774** | **~₹1,29,130** |
 
-| Item | Cost |
-| --- | ---: |
-| Apple Developer | ₹8,900/yr |
-| Website domain renewal | ₹1,050/yr |
-| **Total annual (net)** | **₹9,950/yr** |
+## 6. Notes
 
-### Usage (scales with MAU)
+- WhatsApp OTP is the only login channel (custom auth); there is
+  no alternate OTP channel. A patient who loses access to their
+  WhatsApp number cannot log in until staff re-verify them.
+- Notifications are app push only, except OTP and order
+  confirmation on WhatsApp. Patients who disable push miss
+  reminders.
+- Store (passive): prescription ordering is chat-based and manual —
+  patient sends prescription (or refill template with prescription
+  ID) in chat, staff confirm availability/total in chat, order
+  appears in My Orders, cash on delivery. Appointments are
+  pay at clinic. An active order ticket blocks a duplicate order.
+- Chat is ticket-based: resolved tickets disappear after 7 days,
+  inactive after 30 days — not a permanent record. On staff
+  assignment the user is prompted to select preferred language
+  (EN/HI).
+- Free-tier backend suits the trimmed, text-only workload at small
+  MAU. Upgrade trigger: database or egress approaching limits, or
+  a backup/uptime guarantee being required.
+- Single clinic. Excluded: developer build cost/hours, service
+  charge, GST, clinic staff/hardware, content entry, marketing,
+  legal/DPDP, security audit.
 
-Messaging pool ₹0.404/MAU/mo, of which 45% is charged: Custom Auth
-OTP 35% + Store order confirmation 10%. Everything else is app push
-at ₹0.
+## 7. Maintenance
 
-| MAU | Usage/mo | Net monthly equivalent* | Maintenance (if applicable) | Total with maintenance |
-| ---: | ---: | ---: | ---: | ---: |
-| 1,000 | ₹182 | ₹1,511 | +(₹800/12) | ₹1,578 |
-| 2,000 | ₹364 | ₹1,693 | +(₹800/12) | ₹1,759 |
-| 5,000 | ₹909 | ₹2,238 | +(₹800/12) | ₹2,305 |
-| 10,000 | ₹1,818 | ₹3,147 | +(₹800/12) | ₹3,214 |
-| 15,000 | ₹2,727 | ₹4,056 | +(₹800/12) | ₹4,123 |
-| 30,000 | ₹5,454 | ₹6,783 | +(₹800/12) | ₹6,850 |
-| 50,000 | ₹9,090 | ₹10,419 | +(₹800/12) | ₹10,486 |
-
-\* Net monthly equivalent = fixed ₹500 + usage + annual ₹9,950/12.
-Setup ₹3,300 is one-time and not included. Maintenance is a flat
-₹800/yr if applicable, shown separately below the net cost.
-
-## 5. Year-1 input cost (setup + 12 months, full feature set)
-
-| MAU | Net year-1 input | With maintenance (if applicable) |
-| ---: | ---: | ---: |
-| 1,000 | ₹21,432 | ₹22,232 |
-| 15,000 | ₹51,972 | ₹52,772 |
-| 50,000 | ₹1,28,328 | ₹1,29,128 |
-
-## 6. Build cost (labour)
-
-Quoted separately against the frozen revised scope above — design,
-development, QA and deployment labour. The trimmed scope removes the
-heaviest build and maintenance items from the original quotation, so
-the original build figures do not carry over; a revised build figure
-will be issued on scope sign-off. Excludes service charge and GST.
-
-## 7. Bottlenecks & assumptions
-
-- Free-tier backend: 500 MB DB / 1 GB storage / 5 GB egress, shared
-  compute, project pauses after ~1 week inactivity, no managed
-  backups — the scheduled dump/SQLite snapshot is the only restore
-  path, to the last snapshot only. Upgrade trigger: DB or egress
-  approaching limits, or a backup/uptime guarantee being required.
-- WhatsApp OTP only, no fallback channel: a patient who loses access
-  to their WhatsApp number cannot log in until staff re-verify them.
-- Custom auth: OTP, sessions, rate-limiting and recovery are built
-  and secured in-house, not by the backend provider.
-- Store (passive) is manual: staff confirm every prescription order
-  in chat; order volume is bounded by staff chat capacity.
-- Pay at clinic / cash on delivery only — no online collection.
-- Notifications are app push except OTP and order confirmation;
-  patients who disable push miss reminders.
-- Chat is ticket-based and expires: resolved tickets disappear after
-  7 days, inactive after 30 days — not a permanent record.
-- Single clinic. Content entry, hardware, clinic staff time and
-  legal/DPDP drafting are excluded.
-
-## 8. Exclusions & next step
-
-Excluded: service charge, GST, WhatsApp marketing blasts, hardware,
-clinic staff time, content entry beyond agreed catalogue, legal/DPDP
-drafting, security audit (VAPT) — available as add-ons on request.
-Anything not listed in §2 is out of scope for this quotation.
-
-Next step: confirm the revised scope; detailed schedule and revised
-build figure will be issued against it.
+Flat **₹800/yr if applicable**, shown separately below the net
+cost in §4–§5 and not included in the net monthly equivalent.
+Covers periodic iOS/Android compatibility checks and resubmission
+for the trimmed feature set.
