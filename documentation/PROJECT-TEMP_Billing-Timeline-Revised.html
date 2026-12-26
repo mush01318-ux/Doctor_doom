@@ -20,7 +20,7 @@ td{padding:6px 8px;border:1px solid #e2e8f0;text-align:right}td:first-child{text
 .bars{display:flex;align-items:flex-end;gap:4px;height:190px;border-bottom:2px solid #cbd5e1;padding-top:12px}
 .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
 .stack{width:100%;max-width:44px;display:flex;flex-direction:column-reverse;border-radius:5px 5px 0 0;overflow:hidden}
-.seg{width:100%}.s-setup{background:#7c3aed}.s-annual{background:#db2777}.s-fixed{background:#f87171}.s-usage{background:#facc15}.s-mac{background:#4ade80}
+.seg{width:100%}.s-setup{background:#7c3aed}.s-annual{background:#db2777}.s-fixed{background:#f87171}.s-usage{background:#facc15}.s-maint{background:#4ade80}
 .mlab{font-size:10px;color:#64748b;margin-top:5px}.vlab{font-size:9.5px;font-weight:700;margin-bottom:3px;white-space:nowrap}
 .legend{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;color:#475569;margin-top:10px}
 .dot2{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
@@ -68,7 +68,7 @@ canvas{width:100%;height:320px;display:block}
 <span><span class="dot2" style="background:#db2777"></span>Annual Apple/domain</span>
 <span><span class="dot2" style="background:#f87171"></span>Monthly fixed</span>
 <span><span class="dot2" style="background:#facc15"></span>Usage messaging</span>
-<span><span class="dot2" style="background:#4ade80"></span>Cloud Mac (iOS cycle)</span>
+<span><span class="dot2" style="background:#4ade80"></span>Maintenance</span>
 </div>
 <div id="cftable" style="margin-top:16px"></div>
 <div class="note"></div>
@@ -89,7 +89,7 @@ canvas{width:100%;height:320px;display:block}
 <div class="card"><canvas id="cfChart"></canvas>
 <div class="legend">
 <span><span class="ldot" style="background:#16a34a"></span>Revenue</span>
-<span><span class="ldot" style="background:#dc2626"></span>Required cashflow per month (purple dot = bump month: setup, renewals, Cloud Mac, compute step-up)</span>
+<span><span class="ldot" style="background:#dc2626"></span>Required cashflow per month (purple dot = bump month: setup, renewals, maintenance)</span>
 </div></div>
 
 <h2>Semi-annual paired histogram — revenue vs cost, cumulative net</h2>
@@ -106,7 +106,7 @@ canvas{width:100%;height:320px;display:block}
 
 <h2>Growth table — month by month</h2>
 <div id="gtbl"></div>
-<div class="note">Growth cost model: WhatsApp OTP + order confirmation ~₹0.182/MAU/mo; fixed ₹500/mo WhatsApp platform, Supabase free tier ₹0, scheduled dump/SQLite snapshot ₹0; setup/annual/Cloud Mac as above. Revenue counts only the medicine-buyer fraction of MAU (default 25% × ₹150/buyer/month ≈ ₹37.5 effective per MAU); consultation revenue excluded unless added to ₹/buyer. Editable planning assumption, not measured data. Funnel percentages are typical clinic-app planning values.</div>
+<div class="note">Growth cost model: WhatsApp OTP + order confirmation ~₹0.182/MAU/mo; fixed ₹500/mo WhatsApp platform, Supabase free tier ₹0, scheduled dump/SQLite snapshot ₹0; setup/annual/maintenance (flat ₹800/yr) as above. Revenue counts only the medicine-buyer fraction of MAU (default 25% × ₹150/buyer/month ≈ ₹37.5 effective per MAU); consultation revenue excluded unless added to ₹/buyer. Editable planning assumption, not measured data. Funnel percentages are typical clinic-app planning values.</div>
 </div>
 <script>
 var FLAGS=[
@@ -114,7 +114,7 @@ var FLAGS=[
  {x:4,dir:"down",cls:"red",month:1,label:"Month 1 · Annual",title:"🔴 Annual fixed — ₹9,500–10,400/yr",rows:[["Apple Developer Program (M1, M13)","₹8,900/yr"],["Domain renewal (M12, M24)","₹600–1,500/yr"]]},
  {x:14,dir:"up",cls:"red",month:2,label:"Monthly fixed",title:"🔴🟡 Monthly fixed — ₹500/mo",rows:[["Supabase free tier 🔴","₹0"],["WhatsApp platform fee 🔴","₹500"],["Scheduled dump / SQLite snapshot 🟡","₹0"],["Snapshot restore only 🟡","₹0"],["Daily backups / PITR","None — free tier"]]},
 
- {x:53,dir:"down",cls:"yel",month:6,label:"Cloud Mac · iOS cycle",title:"🟡 Cloud Mac testing — periodic, iOS update/patch cycle",rows:[["Quarterly minor/patch: 1 day","~₹400"],["Annual major iOS release: 2 days","~₹800"],["Total","~6 days/yr ≈ ₹2,400/yr"],["Real-device checks","Physical iPhone + TestFlight"]]},
+ {x:53,dir:"down",cls:"yel",month:6,label:"Maintenance",title:"🟡 Maintenance — flat ₹800/yr total",rows:[["Maintenance","₹800/yr flat total"],["Charged","Once a year (M6, M18)"]]},
  {x:68,dir:"up",cls:"grn",month:12,label:"Scale 15k→50k",title:"🟢 Scaling 15k → 50k MAU (logarithmic, see graphs)",rows:[["DB","Free tier 500 MB — upgrade trigger"],["Compute","Free tier — upgrade trigger"],["Messaging @50k","~₹9,100/mo (₹0.182/MAU)"]]},
 
  {x:100,dir:"up",cls:"red",month:24,label:"Month 24 · Renewal",title:"🔴 Month 24 — renewals due",rows:[["Domain renewal","₹600–1,500"],["Apple renewal","Month 25 (₹8,900)"],["Setup cost","Does not repeat"]]}
@@ -133,7 +133,7 @@ FLAGS.forEach(function(f,fi){
   var dyn={
    'Monthly fixed':[['Month', 'M'+m],['BaaS hosting+backend+database',fmt(0)],['WhatsApp platform fee','₹500'],['Scheduled dump / SQLite snapshot','₹0'],['Total this month',fmt(500)]],
    'Usage: messaging':[['Month','M'+m],['MAU',mau.toLocaleString('en-IN')],['WhatsApp OTP + order confirmation (~₹0.182/MAU)',fmt(Math.round(mau*0.182))]],
-   'Cloud Mac · iOS cycle':[['Month','M'+m],['This month',fmt(macM[m]||0)],['Cycle','Quarterly patch 1 day; major iOS release 2 days']],
+   'Maintenance':[['Month','M'+m],['This month',fmt(maintM[m]||0)],['Rate','₹800/yr flat total']],
    'Month 1 · Annual':[['Month','M'+m],['Charged this month',fmt((m===1||m===13)?8900:1050)],['Apple Developer Program (M1, M13)','₹8,900/yr'],['Domain renewal (M12, M24)','₹600–1,500/yr (model uses ₹1,050)']],
    'Scale 15k→50k':[['Month','M'+m],['MAU this month',mau.toLocaleString('en-IN')],['Backend','Supabase free tier ₹0 — upgrade on limits'],['Messaging this month',fmt(Math.round(mau*0.182))],['DB','500 MB free tier']],
 
@@ -169,13 +169,13 @@ function selectMonth(m){selectedMonth=m;
  var shown=0;
  FLAGS.forEach(function(f,i){
   // every expense component charged that month gets its flag
-  var macMonths=[3,6,9,12,15,18,21,24];
+  var maintMonths=[6,18];
   var show={
    'Month 0 · Setup': m===0,
    'Month 1 · Annual': [1,12,13,24].indexOf(m)>=0,
    'Monthly fixed': m>=1,
    'Usage: messaging': m>=1,
-   'Cloud Mac · iOS cycle': macMonths.indexOf(m)>=0,
+   'Maintenance': maintMonths.indexOf(m)>=0,
    'Scale 15k→50k': m>=12,
    'Year 2 · Usage grows': m>=13,
    'Month 24 · Renewal': m===24
@@ -189,7 +189,7 @@ function selectMonth(m){selectedMonth=m;
 selectMonth(0);
 function fmt(n){return '₹'+n.toLocaleString('en-IN')}
 // --- Cashflow (growth-weighted) ---
-var macM={3:400,6:400,9:1200,12:400,15:400,18:400,21:1200,24:400};
+var maintM={6:800,18:800};
 function mauAt(m,ceil,start){
  if(m<1)return 0;
  // dampened saturation: approaches ~62% of ceiling, growth stagnates
@@ -203,9 +203,9 @@ function renderCashflow(){
   var setup=m===0?5800:0;
   var annual=(m===1||m===13)?8900:((m===12||m===24)?1050:0);
   var fixed=m===0?0:(500);
-  var usage=Math.round(mau*0.182), mac=macM[m]||0;
-  var total=setup+annual+fixed+usage+mac; cum+=total;
-  months.push({m:m,mau:mau,setup:setup,annual:annual,fixed:fixed,usage:usage,mac:mac,total:total,cum:cum});
+  var usage=Math.round(mau*0.182), maint=maintM[m]||0;
+  var total=setup+annual+fixed+usage+maint; cum+=total;
+  months.push({m:m,mau:mau,setup:setup,annual:annual,fixed:fixed,usage:usage,maint:maint,total:total,cum:cum});
  }
  var maxT=Math.max.apply(null,months.map(function(d){return d.total}));
  var bars=document.getElementById('bars');bars.innerHTML='';
@@ -213,12 +213,12 @@ function renderCashflow(){
   var col=document.createElement('div');col.className='col';
   function seg(v,c){return v?'<div class="seg '+c+'" style="height:'+(v/maxT*150)+'px"></div>':''}
   col.innerHTML='<div class="vlab">₹'+(d.total/1000).toFixed(1)+'k</div><div class="stack">'
-   +seg(d.setup,'s-setup')+seg(d.annual,'s-annual')+seg(d.fixed,'s-fixed')+seg(d.usage,'s-usage')+seg(d.mac,'s-mac')
+   +seg(d.setup,'s-setup')+seg(d.annual,'s-annual')+seg(d.fixed,'s-fixed')+seg(d.usage,'s-usage')+seg(d.maint,'s-maint')
    +'</div><div class="mlab">M'+d.m+'</div>';
   bars.appendChild(col);
  });
- document.getElementById('cftable').innerHTML='<table><tr><th>Month</th><th>MAU</th><th>Fixed setup</th><th>Annual</th><th>Monthly fixed</th><th>Usage (scales)</th><th>Cloud Mac</th><th>Total</th><th>Cumulative</th></tr>'
-  +months.map(function(d){return '<tr><td>Month '+d.m+'</td><td>'+d.mau.toLocaleString('en-IN')+'</td><td>'+(d.setup?fmt(d.setup):'—')+'</td><td>'+(d.annual?fmt(d.annual):'—')+'</td><td>'+(d.fixed?fmt(d.fixed):'—')+'</td><td>'+(d.usage?fmt(d.usage):'—')+'</td><td>'+(d.mac?fmt(d.mac):'—')+'</td><td><b>'+fmt(d.total)+'</b></td><td>'+fmt(d.cum)+'</td></tr>'}).join('')
+ document.getElementById('cftable').innerHTML='<table><tr><th>Month</th><th>MAU</th><th>Fixed setup</th><th>Annual</th><th>Monthly fixed</th><th>Usage (scales)</th><th>Maintenance</th><th>Total</th><th>Cumulative</th></tr>'
+  +months.map(function(d){return '<tr><td>Month '+d.m+'</td><td>'+d.mau.toLocaleString('en-IN')+'</td><td>'+(d.setup?fmt(d.setup):'—')+'</td><td>'+(d.annual?fmt(d.annual):'—')+'</td><td>'+(d.fixed?fmt(d.fixed):'—')+'</td><td>'+(d.usage?fmt(d.usage):'—')+'</td><td>'+(d.maint?fmt(d.maint):'—')+'</td><td><b>'+fmt(d.total)+'</b></td><td>'+fmt(d.cum)+'</td></tr>'}).join('')
   +'<tr><td>2 years</td><td colspan="6"></td><td><b>'+fmt(cum)+'</b></td><td></td></tr></table>';
 }
 // --- Growth model ---
@@ -232,10 +232,10 @@ function model(){
   var fixed=m===0?0:(500);
   var setup=m===0?5800:0;
   var annual=(m===1||m===13)?8900:((m===12||m===24)?1050:0);
-  var mac=macM[m]||0;
-  var cash=setup+annual+fixed+messaging+mac;
+  var maint=maintM[m]||0;
+  var cash=setup+annual+fixed+messaging+maint;
   var net=revenue-cash;cumNet+=net;
-  rows.push({m:m,mau:mau,revenue:revenue,fixed:fixed,messaging:messaging,extra:setup+annual+mac,cash:cash,net:net,cumNet:cumNet,bump:!!(setup||annual||mac>=1200)});
+  rows.push({m:m,mau:mau,revenue:revenue,fixed:fixed,messaging:messaging,extra:setup+annual+maint,cash:cash,net:net,cumNet:cumNet,bump:!!(setup||annual||maint)});
  }
  return rows;
 }
@@ -345,7 +345,7 @@ function render(){
  document.getElementById('funnel').innerHTML=stages.map(function(s){
   return '<div class="stage" style="background:'+s[2]+'"><b>'+s[1].toLocaleString('en-IN')+'</b>'+s[0]+'<br><span>'+s[3]+'</span></div>'}).join('');
  document.getElementById('funnelNote').textContent='At Month 24 ('+mau.toLocaleString('en-IN')+' MAU): registered → active → patient → booker/orderer → repeat chronic care. Repeat cohort drives predictable revenue; convert MAU→active patients (first booking) and orderers→repeat.';
- document.getElementById('gtbl').innerHTML='<table><tr><th>Month</th><th>MAU</th><th>Revenue</th><th>Fixed</th><th>Messaging</th><th>Setup/annual/Mac</th><th>Cashflow req.</th><th>Net</th><th>Cumulative net (semi-annual)</th></tr>'
+ document.getElementById('gtbl').innerHTML='<table><tr><th>Month</th><th>MAU</th><th>Revenue</th><th>Fixed</th><th>Messaging</th><th>Setup/annual/maintenance</th><th>Cashflow req.</th><th>Net</th><th>Cumulative net (semi-annual)</th></tr>'
   +r.map(function(d){return '<tr><td>M'+d.m+'</td><td>'+d.mau.toLocaleString('en-IN')+'</td><td>'+fmt(d.revenue)+'</td><td>'+(d.fixed?fmt(d.fixed):'—')+'</td><td>'+(d.messaging?fmt(d.messaging):'—')+'</td><td>'+(d.extra?fmt(d.extra):'—')+'</td><td><b>'+fmt(d.cash)+'</b></td><td>'+fmt(d.net)+'</td><td>'+([6,12,18,24].indexOf(d.m)>=0?'<b>'+fmt(d.cumNet)+'</b>':'—')+'</td></tr>'}).join('')+'</table>';
 }
 ['ceil','start','rev','buyerpct'].forEach(function(id){document.getElementById(id).addEventListener('input',render);});
@@ -365,7 +365,7 @@ window.addEventListener('resize',render);
     +'<br>Revenue: '+fmt(d.revenue)
     +'<br>Required cashflow: '+fmt(d.cash)
     +'<br>&nbsp;&nbsp;Fixed '+fmt(d.fixed)+' · Usage '+fmt(d.messaging)
-    +(d.extra?'<br>&nbsp;&nbsp;Setup/annual/Mac '+fmt(d.extra):'')
+    +(d.extra?'<br>&nbsp;&nbsp;Setup/annual/maintenance '+fmt(d.extra):'')
     +'<br>Net: '+fmt(d.net);
    tip.style.left=(e.pageX+14)+'px';tip.style.top=(e.pageY+14)+'px';tip.style.opacity=1;
   });

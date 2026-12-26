@@ -196,52 +196,14 @@
           <input type="number" id="msgRate" min="0" step="0.001" value="0.404">
           <div class="hint">WhatsApp pool for OTP + order confirmation only. All other notifications are app push only (₹0).</div>
         </div>
-        <div class="params-subhead">Maintenance frequency — cycles × test days × rate (third-party input only)</div>
+        <div class="params-subhead">Maintenance</div>
         <div class="param">
-          <label for="iosRel">iOS maintenance cycles / yr</label>
-          <input type="number" id="iosRel" min="0" step="1" value="2">
-          <div class="hint">Two iOS release/policy cycles/yr. Trimmed stack: no HealthKit, DigiLocker, payment SDK, biometric or store/cart native surface to re-test.</div>
-        </div>
-        <div class="param">
-          <label for="iosDays">iOS test days / cycle</label>
-          <input type="number" id="iosDays" min="0" step="0.5" value="1">
-          <div class="hint">Cloud Mac days per cycle. Default 2 × 1 = 2 days/yr — smaller native surface, shorter regression.</div>
-        </div>
-        <div class="param">
-          <label for="cloudMacDay">Cloud Mac (₹ / day)</label>
-          <input type="number" id="cloudMacDay" min="0" step="50" value="400">
-          <div class="hint">Third-party input only, no developer time. Default 2 days × ₹400 = ₹800/yr.</div>
-        </div>
-        <div class="param">
-          <label for="andRel">Android maintenance cycles / yr</label>
-          <input type="number" id="andRel" min="0" step="1" value="1">
-          <div class="hint">One Android / Play policy cycle/yr. No Health Connect, payment or DigiLocker surface.</div>
-        </div>
-        <div class="param">
-          <label for="andDays">Android test days / cycle</label>
-          <input type="number" id="andDays" min="0" step="0.5" value="0.5">
-          <div class="hint">Device-testing days per cycle.</div>
-        </div>
-        <div class="param">
-          <label for="andDayRate">Android device testing (₹ / day)</label>
-          <input type="number" id="andDayRate" min="0" step="50" value="0">
-          <div class="hint">₹0 by default: own-device testing, no third-party charge. Default 1 × 0.5 × ₹0 = ₹0/yr.</div>
-        </div>
-        <div class="param">
-          <label for="webCycles">Web maintenance cycles / yr</label>
-          <input type="number" id="webCycles" min="0" step="1" value="2">
-          <div class="hint">Browser-compat checks. Web is lowest — continuous deploy, no review queue.</div>
-        </div>
-        <div class="param">
-          <label for="webCycleCost">Web maintenance (₹ / cycle)</label>
-          <input type="number" id="webCycleCost" min="0" step="50" value="0">
-          <div class="hint">₹0 by default: covered by existing hosting, no extra third-party charge.</div>
+          <label for="maintFlat">Maintenance (₹ / yr)</label>
+          <input type="number" id="maintFlat" min="0" step="50" value="800">
+          <div class="hint">Flat ₹800/yr total, third-party input only, no developer time. Charged once when any platform / Website is selected.</div>
         </div>
         <div class="maint-out" id="maintOut" aria-live="polite">
-          <div>iOS maintenance: <b id="maintIosOut">₹800/yr</b> <span id="maintIosFormula">(2 cycles × 1 day × ₹400/day)</span></div>
-          <div>Android maintenance: <b id="maintAndroidOut">₹0/yr</b> <span id="maintAndroidFormula">(1 cycle × 0.5 days × ₹0/day)</span></div>
-          <div>Web maintenance: <b id="maintWebOut">₹0/yr</b> <span id="maintWebFormula">(2 cycles × ₹0/cycle)</span></div>
-          <div class="hint">Charged only when that platform column / Website is selected.</div>
+          <div>Maintenance: <b id="maintOutVal">₹800/yr</b> flat total</div>
         </div>
       </div>
       <p class="step-note show" id="freeNote">Backend is Supabase <b>free tier (₹0)</b> — no paid Supabase plan and no compute step-up in this model. Exceeding free-tier limits is an upgrade trigger (see Assumptions), not an automatic charge here.</p>
@@ -303,7 +265,7 @@
         <li><b>Custom Auth (WhatsApp OTP)</b> — not Supabase Auth. Its only third-party cost is the WhatsApp platform ₹500/mo + 35% of the messaging pool; there is no per-MAU auth charge. The trade-off is stability, not money: OTP issuance/verification, session tokens, rate-limiting/abuse controls and account recovery are our own security burden to build and maintain correctly.</li>
         <li><b>Scheduled dump / SQLite snapshot ₹0/mo</b>: no paid monitoring/staging/backup service. A scheduled dump / SQLite snapshot (own job, local/clinic copy) is the restore path on free tier — restore is to the last snapshot only, with staleness since that snapshot; not PITR, and no uptime/error monitoring included.</li>
         <li><b>Stability / criticality after trimming:</b> Backend <b>+20</b> (free-tier limits/pausing still discount it, but workload is now text-only — no reports/scans storage, fitness, DigiLocker or payment data), Custom Auth <b>−2</b> (own-security burden remains, blast radius smaller: no payments/clinical records behind it), snapshot <b>+7</b>. Store (passive) <b>+2</b>, Chat <b>+2</b>, Lectures <b>0</b> — passive/COD/YouTube/ticket-expiry remove stock, storage and retention criticality. Missing dependency −12, not −18.</li>
-        <li><b>Maintenance frequency lowered for trimmed stack</b> (third-party input only): no HealthKit/Health Connect, DigiLocker, payment SDK, biometric, store/cart or reports storage to re-test each OS/policy cycle, so regression is shorter. iOS: Apple ₹8,900/yr + 2 cycles × 1 Cloud Mac day × ₹400 = <b>₹800/yr</b>; Android: own-device testing, <b>₹0/yr</b>; Web 2 cycles ₹0. Editable in More params; in Annual, spread ÷12.</li>
+        <li><b>Maintenance flat ₹800/yr total</b> (third-party input only, no developer time), charged once when any platform / Website is selected. Editable in More params; in Annual, spread ÷12.</li>
         <li><b>Messaging ~₹0.404/MAU/mo</b> is a WhatsApp-only pool for <b>OTP and order confirmation only</b>, allocated by share: Custom Auth (OTP) 35%, Store (passive) order confirmation 10% (45% allocated; the remaining 55% is not charged). <b>All other notifications — reminders, updates, chat — are app push only, ₹0</b>: Notifications feature is push, no messaging-pool share. Only the shares of features in the structure are charged.</li>
         <li><b>Store (passive)</b>: chat-based prescription ordering only, COD only. No product list and no online ordering page; staff confirm availability and total in chat. Order confirmation goes on WhatsApp (10% of messaging pool); all other order updates are app push.</li>
         <li><b>Live lectures run on YouTube Live — ₹0</b>, no storage/egress charge.</li>
@@ -448,18 +410,9 @@
 
   function compute(){
     var mau=num("mauNum"), msgRate=num("msgRate");
-    /* Maintenance frequency — third-party input only, no developer time.
-       iOS highest (release cycles + Cloud Mac), Android lower, Web lowest. */
-    var iosRel=num("iosRel"), iosDays=num("iosDays"), cloudMacDay=num("cloudMacDay"),
-        andRel=num("andRel"), andDays=num("andDays"), andDayRate=num("andDayRate"),
-        webCycles=num("webCycles"), webCycleCost=num("webCycleCost");
-    var maintIosRaw = iosRel*iosDays*cloudMacDay;
-    var maintAndroidRaw = andRel*andDays*andDayRate;
-    var maintWebRaw = webCycles*webCycleCost;
-    var maintIos = state.ios ? maintIosRaw : 0;
-    var maintAndroid = state.android ? maintAndroidRaw : 0;
-    var maintWeb = state.selected.website ? maintWebRaw : 0;
-    var maintenance = maintIos+maintAndroid+maintWeb;
+    /* Maintenance: flat total, third-party input only, no developer time. */
+    var maintFlat=num("maintFlat");
+    var maintenance = (state.ios||state.android||state.selected.website) ? maintFlat : 0;
     var setup=0, fixed=0, annual=0, usage=0, rows=[];
     FEATURES.forEach(function(f){
       if(!state.selected[f.id]) return;
@@ -475,9 +428,7 @@
     });
     if(state.android){ setup+=2250; rows.push({name:"Android app column",note:"Play Console, one-time",setup:2250,fixed:0,annual:0,usage:0}); }
     if(state.ios){ annual+=8900; rows.push({name:"iOS app column",note:"Apple Developer ₹8,900/yr",setup:0,fixed:0,annual:8900,usage:0}); }
-    if(state.ios) rows.push({name:"iOS maintenance",note:iosRel+" cycles/yr × "+iosDays+" Cloud Mac days × "+fmt(cloudMacDay)+"/day — third-party input only, no developer time",setup:0,fixed:0,annual:maintIos,usage:0});
-    if(state.android) rows.push({name:"Android maintenance",note:andRel+" cycles/yr × "+andDays+" device-test days × "+fmt(andDayRate)+"/day — third-party input only, no developer time",setup:0,fixed:0,annual:maintAndroid,usage:0});
-    if(state.selected.website) rows.push({name:"Web maintenance",note:webCycles+" cycles/yr × "+fmt(webCycleCost)+"/cycle — lowest, ₹0 extra by default (in hosting)",setup:0,fixed:0,annual:maintWeb,usage:0});
+    if(maintenance) rows.push({name:"Maintenance",note:"flat total — third-party input only, no developer time",setup:0,fixed:0,annual:maintenance,usage:0});
     annual+=maintenance;
     var miss = missingDeps();
     var stab = 20;
@@ -485,7 +436,7 @@
     stab -= 12*miss.pairs.length;
     stab = Math.max(0, Math.min(100, Math.round(stab)));
     return {mau:mau, setup:setup, fixed:fixed, annual:annual,
-            maintenance:maintenance, maintIos:maintIos, maintAndroid:maintAndroid, maintWeb:maintWeb, maintIosRaw:maintIosRaw, maintAndroidRaw:maintAndroidRaw, maintWebRaw:maintWebRaw, iosRel:iosRel, iosDays:iosDays, cloudMacDay:cloudMacDay, andRel:andRel, andDays:andDays, andDayRate:andDayRate, webCycles:webCycles, webCycleCost:webCycleCost,
+            maintenance:maintenance, maintFlat:maintFlat,
             usage:usage,
             allIn:fixed+usage+annual/12,
             rows:rows, missing:miss, stab:stab};
@@ -572,10 +523,8 @@
 
     /* bottom bar + step note */
     $("cbFixedMore").textContent=fmt(c.fixed);
-    $("cbMaint").textContent=fmt(c.maintenance); $("cbSetupMore").textContent=fmt(c.setup); $("cbAnnualMore").textContent=fmt(c.annual); $("cbMaintSplit").textContent="iOS "+fmt(c.maintIos)+" · Android "+fmt(c.maintAndroid)+" · Web "+fmt(c.maintWeb)+" /yr"; $("cbAnnualNote").textContent="incl. maintenance "+fmt(c.maintenance)+"/yr";
-    if($("maintIosOut")){ $("maintIosOut").textContent=fmt(c.maintIosRaw)+"/yr"; $("maintIosFormula").textContent="("+c.iosRel+" cycles × "+c.iosDays+" days × "+fmt(c.cloudMacDay)+"/day)"+(state.ios?"":" — iOS not selected"); }
-    if($("maintAndroidOut")){ $("maintAndroidOut").textContent=fmt(c.maintAndroidRaw)+"/yr"; $("maintAndroidFormula").textContent="("+c.andRel+" cycles × "+c.andDays+" days × "+fmt(c.andDayRate)+"/day)"+(state.android?"":" — Android not selected"); }
-    if($("maintWebOut")){ $("maintWebOut").textContent=fmt(c.maintWebRaw)+"/yr"; $("maintWebFormula").textContent="("+c.webCycles+" cycles × "+fmt(c.webCycleCost)+"/cycle)"+(state.selected.website?"":" — Website not selected"); }
+    $("cbMaint").textContent=fmt(c.maintenance); $("cbSetupMore").textContent=fmt(c.setup); $("cbAnnualMore").textContent=fmt(c.annual); $("cbMaintSplit").textContent="flat total /yr"; $("cbAnnualNote").textContent="incl. maintenance "+fmt(c.maintenance)+"/yr";
+    if($("maintOutVal")) $("maintOutVal").textContent=fmt(c.maintenance)+"/yr";
     $("cbUsage").textContent=fmt(c.usage);
     $("cbAllIn").textContent=fmt(c.allIn); $("cbAllInMain").textContent=fmt(c.allIn)+"/mo";
     syncHeaderPadding();
@@ -678,11 +627,11 @@
     var legW=(WORLD_W-PAD*2-20)/3;
     legRects=[
       {id:"ios",label:"iOS app",x:PAD,y:legY,w:legW,h:legH,on:state.ios,
-       cost:state.ios?"Apple ₹8,900/yr + maintenance "+fmt(c.maintIos)+"/yr":"not included",web:false},
+       cost:state.ios?"Apple ₹8,900/yr":"not included",web:false},
       {id:"web",label:"Web Public",x:PAD+legW+10,y:legY,w:legW,h:legH,on:rigState.webOn,
        cost:rigState.webOn?"Domain ₹1,050 + ₹1,050/yr":"not included",web:true},
       {id:"android",label:"Android app",x:PAD+2*(legW+10),y:legY,w:legW,h:legH,on:state.android,
-       cost:state.android?"Play ₹2,250 + maintenance "+fmt(c.maintAndroid)+"/yr":"not included",web:false}
+       cost:state.android?"Play ₹2,250":"not included",web:false}
     ];
     if(!viewInit) fitView();
   }
@@ -1002,7 +951,7 @@
     var v=num("mauNum"); if(v<=100000) $("mauRange").value=Math.max(500,v);
     render(false);
   });
-  ["msgRate","iosRel","iosDays","cloudMacDay","andRel","andDays","andDayRate","webCycles","webCycleCost"].forEach(function(id){
+  ["msgRate","maintFlat"].forEach(function(id){
     $(id).addEventListener("input",function(){ render(false); });
   });
 
