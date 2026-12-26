@@ -66,11 +66,6 @@ export default function QueryChat({ query, onChange, activeOrder, onViewExisting
   const push = (patch: Partial<PatientQuery>, ...ms: ChatMessage[]) =>
     onChange({ ...query, ...patch, messages: [...messages, ...ms] });
 
-  const pickPrescriptionOrder = () => push(
-    { category: 'Prescription Order', kind: 'prescription-order', subject: 'Prescription Order', guided: { ...query.guided!, step: 'rx-upload' } },
-    msg('patient', 'Prescription Order'),
-    msg('bot', 'Sure. Upload your prescription, or type the medicine names and quantities. Staff will verify it before packing.'),
-  );
   const confirmOrder = () => {
     if (activeOrder && !query.orderId) return; // duplicate guard, banner below
     const orderId = query.orderId || newOrderId();
@@ -140,7 +135,6 @@ export default function QueryChat({ query, onChange, activeOrder, onViewExisting
         )}
         {step === 'category' && (
           <div className="flex flex-wrap gap-2 pt-1 pl-9">
-            <button onClick={pickPrescriptionOrder} className="px-3.5 py-2 min-h-10 rounded-full bg-primary text-primary-foreground text-xs font-bold cursor-pointer">Prescription Order</button>
             {QUERY_CATEGORIES.map(c => (
               <button key={c} onClick={() => pickCategory(c)}
                 className="px-3.5 py-2 min-h-10 rounded-full bg-card border border-primary/40 text-primary text-xs font-bold hover:bg-accent transition-all cursor-pointer">

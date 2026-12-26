@@ -78,7 +78,7 @@ export const isUntouchedTicket = (q: PatientQuery) =>
   !q.category && !q.subject && !q.orderId && (q.guided?.step ?? 'category') === 'category' &&
   !threadMessages(q).some(m => m.from !== 'bot');
 
-export const QUERY_CATEGORIES = ['Appointment', 'Joint Pain & Rehab', 'Medicine Order', 'Prescription', 'Billing', 'Other'];
+export const QUERY_CATEGORIES = ['Appointment', 'Joint Pain & Rehab', 'Billing', 'Other'];
 
 // New guided chat: staff bot greets and asks for a category first.
 // Guided state lives on the query, so it resumes across app/website.

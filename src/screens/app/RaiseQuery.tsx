@@ -22,9 +22,16 @@ export default function RaiseQuery({ onNavigate, toast, medicine }: { onNavigate
     started.current = true;
     const pending = peekPendingOpenQuery(queries);
     if (pending) { setOpenId(pending); setPendingOpenQuery(null); return; }
-    const existing = queries.find(q => q.status !== 'Resolved');
-    if (existing) setOpenId(existing.id);
-    else { const q = newGuidedQuery('app', queries); persist([q, ...queries]); setOpenId(q.id); }
+    const active = activeOrderTicket(queries);
+    if (active) { setOpenId(active.id); return; }
+    // Auto-select Prescription Order (no pill option in chat).
+    const base = newGuidedQuery('app', queries);
+    const q: PatientQuery = { ...base, category: 'Prescription Order', subject: 'Prescription Order', kind: 'prescription-order',
+      guided: { step: 'rx-upload', source: 'app' },
+      messages: [...(base.messages || []),
+        { id: 'om1', from: 'patient', text: 'Prescription Order', at: 'Just now' },
+        { id: 'om2', from: 'bot', text: 'Sure. Upload your prescription, or type the medicine names and quantities. Staff will verify it before packing.', at: 'Just now' }] };
+    persist([q, ...queries]); setOpenId(q.id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [medicine]);
   const update = (q: PatientQuery) => persist(queries.map(x => x.id === q.id ? q : x));

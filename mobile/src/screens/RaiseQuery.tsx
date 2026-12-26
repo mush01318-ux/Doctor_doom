@@ -19,7 +19,7 @@ import {
 // upload prescription (name entry / demo attach) -> confirm -> ticket is
 // created/updated and the order appears in My Orders (orderStore).
 // No Medicine Store / Cart. Local-state mock; backend support module later.
-const CATEGORIES = ['Prescription Order', 'Appointment', 'Billing', 'Other'];
+const CATEGORIES = ['Appointment', 'Billing', 'Other'];
 const nowTime = () => new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
 const m = (from: TicketMsg['from'], text: string): TicketMsg =>
   ({ id: Math.random().toString(36).slice(2, 9), from, text, at: nowTime() });
@@ -45,9 +45,14 @@ export default function RaiseQuery({ navigate, guideHighlight, medicine }: {
     startedRef.current = true;
     const pending = takePendingOpenTicket();
     if (pending && readTickets().some(t => t.id === pending)) { setOpenId(pending); return; }
-    const existing = readTickets().find(t => t.status !== 'Resolved');
-    if (existing) setOpenId(existing.id);
-    else { const ticket = createTicket(m('bot', tr('How can I assist you?'))); setOpenId(ticket.id); }
+    const active = activeOrderTicket(readTickets());
+    if (active) { setOpenId(active.id); return; }
+    // Auto-select Prescription Order (no pill option in chat).
+    const ticket = createTicket(m('bot', tr('How can I assist you?')));
+    updateTicket({ ...ticket, category: 'Prescription Order', subject: 'Prescription Order', step: 'rx-upload',
+      messages: [...ticket.messages, m('patient', tr('Prescription Order')),
+        m('bot', tr('Please upload your prescription. Enter the prescription file name, or use the demo attach button.'))] });
+    setOpenId(ticket.id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [medicine]);
   const tickets = readTickets().filter(t => !isUntouchedTicket(t) || t.id === openId);
