@@ -106,7 +106,7 @@ export default function SystemConfiguration({ onNavigate, toast, portal = 'admin
               <Row icon="lucide:clock" title="Appointment Slot Length" sub="Minutes per consultation slot">
                 <span className="flex items-center gap-1.5"><input aria-label="Slot length minutes" type="number" min="5" max="60" className={inputCls} value={fields.slotMinutes} onChange={setF('slotMinutes')} /><span className="text-[11px] text-muted-foreground">min</span></span>
               </Row>
-              <Row icon="lucide:banknote" title="Consultation Payment" sub="Pay at clinic only — no online payment / payment gateway">
+              <Row icon="lucide:banknote" title="Consultation Payment" sub="Pay at clinic only">
                 <span className="text-[11px] font-bold text-primary">Pay at Clinic</span>
               </Row>
             </Card>

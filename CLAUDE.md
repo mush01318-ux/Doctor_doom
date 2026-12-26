@@ -240,7 +240,7 @@ flowchart LR
 - Architecture: Patient-Centric vs Clinic-Centric vs **Hybrid** — undecided;
   deck pricing is based on Hybrid (5 weeks, zero float; the other two are
   quoted at 4 weeks accelerated). Hybrid: decoupled, tiered SQL + blob,
-  isolated scaling/vaults, unified API gateway, multi-branch capable,
+  isolated scaling/vaults, unified API layer, multi-branch capable,
   offline local cache + sync.
 - Backend hosting (decided on `revised_demonstration_stack`, superseding the
   deck's Cloud VPS vs BaaS comparison): **Supabase free tier** for
@@ -443,7 +443,7 @@ Cost summary (keep updated, from Current):
 | Recurring — per month | ~12,200 quoted |
 | Recurring — per year | ~1,55,100 quoted (12,200×12 + 8,700) |
 
-Unpriced/unclear in the deck: GST, payment-gateway fees, legal/DPDP work,
+Unpriced/unclear in the deck: GST, legal/DPDP work,
 security testing, training, content entry, data migration, support hours/SLA,
 backup/disaster recovery, IP/source-code handover terms. See `HANDOFF.md`
 for the full pricing evaluation (lean MVP est. ₹5–8 lakh / 8–12 weeks;
@@ -535,8 +535,8 @@ persists and translates key labels only.
   (Android) behind typed interfaces — credentials, biometrics, health
   data, attestation. Everything else stays React/shared logic.
 - **LTS posture:** pin React Native + Xcode versions, one deliberate
-  upgrade a year (not per iOS release), periodic Cloud Mac testing tied
-  to iOS update/patch cycles. Flutter and full-native (SwiftUI/Kotlin)
+  upgrade a year (not per iOS release); maintenance is a flat
+  ₹800/yr total. Flutter and full-native (SwiftUI/Kotlin)
   rewrites were reviewed 2026-12-21 and **not adopted** — cost without
   proportional gain at this scope; Ruby/CocoaPods remains build-machine
   only and never ships in the app.
@@ -636,7 +636,7 @@ Update entry rules:
 
 ### Scheduled instruction — app request log + offline support (added 2026-12-21)
 
-**Request gateway (DB migration 0011 on `alp`):** every write/sensitive
+**Request log (DB migration 0011 on `alp`):** every write/sensitive
 action is first logged in `app_requests`, then decided by user +
 privileges before execution. Tier 1 (payments, refunds, Rx, exports,
 config, role changes) always log+decide synchronously, online only.

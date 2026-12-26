@@ -92,12 +92,12 @@ Pin React Native, Xcode and key libraries. Upgrade **deliberately once
 a year**, not per iOS release:
 
 1. Read RN/Xcode release notes; bump in a scratch copy first.
-2. Periodic Cloud Mac testing tied to iOS update/patch cycles
-   (~6 days/yr in costing) — native compile is not done on Linux.
+2. Maintenance is a flat ₹800/yr total in costing — native compile
+   is not done on Linux.
 3. Native-module checklist after any OS/RN bump: Keychain/Keystore
    read/write + biometric gate (on and off), secure wipe, HealthKit /
    Health Connect permissions + anchored queries, attestation,
-   notifications, OTP flow, payment gateway flow, screenshot guards.
+   notifications, OTP flow, screenshot guards.
 4. Web: `tsc && vite build`; RN: typecheck + Metro bundles both
    platforms. A passing build proves compile, not looks — screenshot
    check selector + one screen per surface before release.
@@ -232,7 +232,7 @@ i18n beyond current Home-label translation.
 | Weekly | Audit log review; Grade A stock cycle count; outbox/notification failures | Staff + maintainer |
 | Monthly | Dependency patches; Grade B count; secrets/access review; cost vs budget check | Maintainer |
 | Quarterly | Grade C count; restore-drill rehearsal; privilege matrix re-check | Maintainer |
-| Annual | RN/Xcode/OS deliberate upgrade + Cloud Mac test; secret rotation; architecture/LTS review | Maintainer |
+| Annual | RN/Xcode/OS deliberate upgrade; secret rotation; architecture/LTS review | Maintainer |
 
 Keep this guide short enough to actually use. Update it in the same
 change whenever a rule above changes.
