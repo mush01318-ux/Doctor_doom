@@ -13,7 +13,13 @@ export type ChatMessage = {
   at: string; // display time, e.g. 2:30 PM
 };
 
-export type GuidedStep = 'category' | 'subject' | 'details' | 'phone' | 'done';
+export type GuidedStep = 'category' | 'subject' | 'details' | 'phone' | 'rx-upload' | 'rx-confirm' | 'done';
+// Ticket lifecycle: every chat is a ticket. Resolved tickets disappear
+// 7 days after resolution; any ticket inactive 30 days disappears.
+export const RESOLVED_TTL_MS = 7 * 24 * 3600 * 1000;
+export const INACTIVE_TTL_MS = 30 * 24 * 3600 * 1000;
+export const ticketExpiry = (q: PatientQuery) => q.status === 'Resolved' && q.resolvedAt ? q.resolvedAt + RESOLVED_TTL_MS : (q.updatedAt || q.createdAt || Date.now()) + INACTIVE_TTL_MS;
+export const ticketExpiryLabel = (q: PatientQuery) => 'Ticket ' + q.id + ' · ' + q.status + ' · disappears ' + new Date(ticketExpiry(q)).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
 
 export type PatientQuery = {
   id: string;
@@ -31,6 +37,9 @@ export type PatientQuery = {
   source?: 'app' | 'website';
   patientName?: string;
   phone?: string;
+  kind?: 'query' | 'prescription-order';
+  createdAt?: number; updatedAt?: number; resolvedAt?: number;
+  orderId?: string; prescription?: string;
 };
 
 export const nowTime = () =>
@@ -64,7 +73,8 @@ export function newGuidedQuery(source: 'app' | 'website', existing: PatientQuery
     id: `Q-${1043 + existing.length}`,
     category: '', subject: '', message: '', status: 'Open', when: 'Just now',
     source, guided: { step: 'category', source },
-    messages: [msg('bot', 'Hello! I am the clinic assistant. Ask about joint pain, appointments, medicines or rehab — please select a category.')],
+    createdAt: Date.now(), updatedAt: Date.now(), kind: 'query',
+    messages: [msg('bot', 'How can I assist you?')],
   };
 }
 
@@ -80,7 +90,7 @@ export const SEED_QUERIES: PatientQuery[] = [
     id: 'Q-1042', category: 'Medicine Order',
     subject: 'Delivery time for order #CF-8924',
     message: 'Please confirm the delivery time for my calcium and vitamin D order today.',
-    status: 'Replied', when: 'Yesterday',
+    status: 'Replied', when: 'Yesterday', kind: 'query', createdAt: Date.now() - 86400000, updatedAt: Date.now() - 86400000,
     reply: 'Your order is out for delivery and should reach you by 4:00 PM today. Thank you for checking.',
   },
 ];
@@ -102,7 +112,10 @@ export function loadQueries(): PatientQuery[] {
     const raw = localStorage.getItem(KEY);
     if (!raw) return SEED_QUERIES;
     const parsed = JSON.parse(raw) as PatientQuery[];
-    return Array.isArray(parsed) && parsed.length ? parsed.map(normalize) : SEED_QUERIES;
+    if (!Array.isArray(parsed)) return SEED_QUERIES;
+    const alive = parsed.map(normalize).filter(q => ticketExpiry(q) > Date.now());
+    if (alive.length !== parsed.length) saveQueries(alive);
+    return alive;
   } catch {
     return SEED_QUERIES;
   }
@@ -129,7 +142,7 @@ export function queryCounts(queries: PatientQuery[]): QueryCounts {
 
 // Patch one query and persist; returns the next list for setState.
 export function updateQuery(queries: PatientQuery[], id: string, patch: Partial<PatientQuery>): PatientQuery[] {
-  const next = queries.map(q => (q.id === id ? { ...q, ...patch } : q));
+  const next = queries.map(q => (q.id === id ? { ...q, ...patch, updatedAt: Date.now(), resolvedAt: patch.status === 'Resolved' ? (q.resolvedAt || Date.now()) : patch.status ? undefined : q.resolvedAt } : q)).filter(q => ticketExpiry(q) > Date.now());
   saveQueries(next);
   return next;
 }

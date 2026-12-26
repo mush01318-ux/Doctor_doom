@@ -11,7 +11,7 @@ export const PROFILE_KEY = 'careflow_profile';
 
 const FEATURES = [
   { icon: 'lucide:calendar', title: 'Appointments', sub: 'Book rheumatology, orthopaedics and physio visits' },
-  { icon: 'lucide:pill', title: 'Medicine Store', sub: 'Order joint medicines, calcium and vitamin D' },
+  { icon: 'lucide:message-circle', title: 'Prescription Order', sub: 'Order medicines by chat — upload your prescription, track in My Orders' },
   { icon: 'lucide:video', title: 'Live Lectures', sub: 'Join live sessions on arthritis and joint health' },
   { icon: 'lucide:message-circle', title: 'Raise Query with Staff', sub: 'Message the clinic support team' },
   { icon: 'lucide:newspaper', title: 'Feed', sub: 'Joint, bone and mobility tips and clinic updates' },

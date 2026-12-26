@@ -60,7 +60,7 @@ export default function StaffInbox({ onNavigate, toast, portal = 'staff', readOn
   const resolveQuery = () => {
     if (!appSelected || isReadOnly) return;
     setAppQueries(updateQuery(appQueries, appSelected.id, { status: 'Resolved' }));
-    toast(`Resolved — status visible in the patient's app (${appSelected.id})`);
+    toast(`Resolved — ticket ${appSelected.id} disappears in 7 days`);
   };
   const reopenQuery = () => {
     if (!appSelected || isReadOnly) return;

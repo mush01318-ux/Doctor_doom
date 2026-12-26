@@ -6,7 +6,8 @@
 // the same conversation continues in app, website and Staff Inbox.
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@iconify/react';
-import { QUERY_CATEGORIES, msg, threadMessages } from '../utils/queryStore';
+import { QUERY_CATEGORIES, msg, threadMessages, ticketExpiryLabel } from '../utils/queryStore';
+import { addChatOrder, newOrderId } from '../utils/orderStore';
 import type { ChatMessage, PatientQuery } from '../utils/queryStore';
 
 export function ChatBubbles({ messages, mine }: { messages: ChatMessage[]; mine: 'patient' | 'staff' }) {
@@ -62,6 +63,20 @@ export default function QueryChat({ query, onChange }: {
   const push = (patch: Partial<PatientQuery>, ...ms: ChatMessage[]) =>
     onChange({ ...query, ...patch, messages: [...messages, ...ms] });
 
+  const pickPrescriptionOrder = () => push(
+    { category: 'Prescription Order', kind: 'prescription-order', subject: 'Prescription Order', guided: { ...query.guided!, step: 'rx-upload' } },
+    msg('patient', 'Prescription Order'),
+    msg('bot', 'Sure. Upload your prescription, or type the medicine names and quantities. Staff will verify it before packing.'),
+  );
+  const confirmOrder = () => {
+    const orderId = query.orderId || newOrderId();
+    addChatOrder({ id: orderId, date: 'Today', status: 'Placed', total: 0, ticketId: query.id,
+      prescription: query.prescription || 'Prescription shared in chat',
+      items: [{ name: query.prescription || 'Prescription medicines (staff to confirm)', qty: 1, price: 0, stamp: 'Rx' }] });
+    push({ orderId, status: 'Open', guided: { ...query.guided!, step: 'done' } },
+      msg('patient', 'Confirm order'),
+      msg('bot', `Ticket ${query.id} created. Order #${orderId} is placed and visible in My Orders. Staff will verify your prescription and confirm the amount here. This ticket disappears 7 days after it is resolved.`));
+  };
   const pickCategory = (c: string) => push(
     { category: c, guided: { ...query.guided!, step: 'subject' } },
     msg('patient', c),
@@ -83,6 +98,10 @@ export default function QueryChat({ query, onChange }: {
         msg('bot', next === 'phone'
           ? 'Almost done. What phone number can staff reach you on?'
           : 'Thank you! Your query has been sent to clinic staff. You can continue chatting here.'));
+    } else if (step === 'rx-upload') {
+      push({ prescription: text, message: text, guided: { ...query.guided!, step: 'rx-confirm' } },
+        msg('patient', text),
+        msg('bot', `Prescription received: ${text}. Confirm to place the order? Staff verify before packing; payment on delivery or as staff confirm here.`));
     } else if (step === 'phone') {
       push({ phone: text, guided: { ...query.guided!, step: 'done', phone: text } },
         msg('patient', text),
@@ -96,14 +115,18 @@ export default function QueryChat({ query, onChange }: {
     : step === 'subject' ? 'Type a short subject'
     : step === 'details' ? 'Describe your query'
     : step === 'phone' ? 'Your phone number'
+    : step === 'rx-upload' ? 'Medicine names & quantities, or attach prescription'
+    : step === 'rx-confirm' ? 'Tap Confirm order above'
     : 'Type a message';
 
   return (
     <div className="flex flex-col min-h-0 flex-1 bg-background font-sans">
       <div ref={scrollRef} className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-5 py-4 space-y-3">
         <ChatBubbles messages={messages} mine="patient" />
+        <p className="text-[10px] text-muted-foreground pl-9">{ticketExpiryLabel(query)}{query.orderId ? ` · Order #${query.orderId}` : ''}</p>
         {step === 'category' && (
           <div className="flex flex-wrap gap-2 pt-1 pl-9">
+            <button onClick={pickPrescriptionOrder} className="px-3.5 py-2 min-h-10 rounded-full bg-primary text-primary-foreground text-xs font-bold cursor-pointer">Prescription Order</button>
             {QUERY_CATEGORIES.map(c => (
               <button key={c} onClick={() => pickCategory(c)}
                 className="px-3.5 py-2 min-h-10 rounded-full bg-card border border-primary/40 text-primary text-xs font-bold hover:bg-accent transition-all cursor-pointer">
@@ -112,8 +135,21 @@ export default function QueryChat({ query, onChange }: {
             ))}
           </div>
         )}
+        {step === 'rx-confirm' && (
+          <div className="flex flex-wrap gap-2 pt-1 pl-9">
+            <button onClick={confirmOrder} className="px-3.5 py-2 min-h-10 rounded-full bg-primary text-primary-foreground text-xs font-bold cursor-pointer">Confirm order</button>
+            <button onClick={() => push({ guided: { ...query.guided!, step: 'rx-upload' } }, msg('patient', 'Change prescription'), msg('bot', 'No problem — upload or type the corrected prescription.'))} className="px-3.5 py-2 min-h-10 rounded-full bg-card border border-primary/40 text-primary text-xs font-bold cursor-pointer">Change</button>
+          </div>
+        )}
       </div>
       <div className="flex items-center gap-2 px-3 sm:px-4 py-3 bg-card border-t border-border shrink-0">
+        <a href="tel:+919876543210" aria-label="Call Assist" className="h-11 px-3 rounded-2xl bg-accent text-primary flex items-center gap-1.5 text-xs font-bold shrink-0"><Icon icon="lucide:phone" className="text-base" />Call Assist</a>
+        {step === 'rx-upload' && (
+          <label className="w-11 h-11 rounded-2xl bg-muted text-primary flex items-center justify-center cursor-pointer shrink-0" aria-label="Upload prescription">
+            <Icon icon="lucide:paperclip" className="text-lg" />
+            <input type="file" accept="image/*,.pdf" className="hidden" onChange={e => { const f = e.target.files?.[0]; if (f) { push({ prescription: f.name, message: f.name, guided: { ...query.guided!, step: 'rx-confirm' } }, msg('patient', `📎 ${f.name}`), msg('bot', `Prescription received: ${f.name}. Confirm to place the order? Staff verify before packing.`)); } }} />
+          </label>
+        )}
         <input value={draft} onChange={e => setDraft(e.target.value)}
           onKeyDown={e => { if (e.key === 'Enter') send(); }}
           disabled={step === 'category'}

@@ -27,11 +27,11 @@ const STEPS: Step[] = [
     },
   },
   {
-    screen: 'medicine', target: 'medicine-add-cart',
+    screen: 'query', target: 'query-form',
     title: { EN: 'Order medicines', HI: 'दवाएँ ऑर्डर करें' },
     body: {
-      EN: 'In the Medicine Store, tap Add to Cart on the medicine you need. Items marked "Prescription required" are checked at checkout. Track the order from My Orders.',
-      HI: 'दवा स्टोर में ज़रूरी दवा पर कार्ट में जोड़ें पर टैप करें। "प्रिस्क्रिप्शन आवश्यक" वाली दवाओं की जाँच चेकआउट पर होती है। मेरे ऑर्डर से ऑर्डर ट्रैक करें।',
+      EN: 'Tap Prescription Order in chat, upload your prescription and confirm. Staff verify it, and the order appears in My Orders.',
+      HI: 'चैट में प्रिस्क्रिप्शन ऑर्डर पर टैप करें, प्रिस्क्रिप्शन अपलोड करके पुष्टि करें। स्टाफ जाँच करेंगे और ऑर्डर मेरे ऑर्डर में दिखेगा।',
     },
   },
   {

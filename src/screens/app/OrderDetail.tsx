@@ -1,6 +1,6 @@
 import { Icon } from '@iconify/react';
 import MedicineStamp from '../../components/MedicineStamp';
-import type { MedicineStamp as Stamp } from '../../utils/cartStore';
+import type { MedicineStamp as Stamp } from '../../utils/orderStore';
 export interface OrderInfo { id:string; date:string; status:string; total:number; items:{name:string;qty:number;price:number;stamp:Stamp}[] }
 export const ORDERS:OrderInfo[]=[
  {id:'CF-8924',date:'Today',status:'Out for Delivery',total:425,items:[{name:'Lipitor 10mg Tablets',qty:1,price:245,stamp:'Rx'},{name:'Vitamin C 500mg',qty:1,price:99,stamp:'OTC'},{name:'Cough Syrup 150ml',qty:1,price:81,stamp:'OTC'}]},

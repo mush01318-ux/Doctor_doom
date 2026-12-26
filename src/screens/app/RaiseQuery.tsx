@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Icon } from '@iconify/react';
-import { loadQueries, newGuidedQuery, saveQueries, threadMessages } from '../../utils/queryStore';
+import { loadQueries, newGuidedQuery, saveQueries, threadMessages, ticketExpiryLabel } from '../../utils/queryStore';
 import type { PatientQuery } from '../../utils/queryStore';
 import QueryChat from '../../components/QueryChat';
 
@@ -30,7 +30,7 @@ export default function RaiseQuery({ onNavigate, toast }: { onNavigate: (s: stri
         </button>
         <div className="min-w-0">
           <h1 className="text-base font-heading font-bold text-foreground truncate">{open.subject || 'New Query'}</h1>
-          <p className="text-[10px] text-muted-foreground">{open.id}{open.category ? ` • ${open.category}` : ''} • {open.status}</p>
+          <p className="text-[10px] text-muted-foreground">{ticketExpiryLabel(open)}{open.orderId ? ` • Order #${open.orderId}` : ''}</p>
         </div>
       </div>
       <QueryChat query={open} onChange={update} />
@@ -47,13 +47,13 @@ export default function RaiseQuery({ onNavigate, toast }: { onNavigate: (s: stri
           </button>
           <div>
             <h1 className="text-base font-heading font-bold text-foreground">Raise Query with Staff</h1>
-            <p className="text-[10px] text-muted-foreground">Ask about joint pain, medicines or rehab</p>
+            <p className="text-[10px] text-muted-foreground">Ticket chat — resolved tickets disappear after 7 days</p>
           </div>
         </div>
         <div className="px-5 mt-6 space-y-6">
           <button data-guide="query-form" onClick={startNew}
             className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-bold py-3.5 rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-primary/15 transition-all cursor-pointer">
-            <Icon icon="lucide:message-circle" className="text-lg" /><span>New Query</span>
+            <Icon icon="lucide:message-circle" className="text-lg" /><span>New Ticket</span>
           </button>
           <div className="space-y-2.5">
             <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">My Queries</h3>
@@ -69,7 +69,7 @@ export default function RaiseQuery({ onNavigate, toast }: { onNavigate: (s: stri
                   </div>
                   <p className="text-xs font-bold text-foreground mt-1">{q.subject || 'New Query'}</p>
                   {last && <p className="text-[11px] text-muted-foreground mt-0.5 truncate">{last.text}</p>}
-                  <p className="text-[10px] text-muted-foreground mt-0.5">{q.when}{q.assignedTo ? ` • Assigned to ${q.assignedTo}` : ''}</p>
+                  <p className="text-[10px] text-muted-foreground mt-0.5">{q.when} • {ticketExpiryLabel(q)}{q.assignedTo ? ` • Assigned to ${q.assignedTo}` : ''}</p>
                 </button>
                 );
               })}

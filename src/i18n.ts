@@ -67,7 +67,6 @@ export const HI: Record<string, string> = {
   'Steps': 'कदम', 'Calories': 'कैलोरी', 'Active Time': 'सक्रिय समय', 'Distance': 'दूरी',
   'Live Sync': 'लाइव सिंक', 'Free Virtual Nutrition Consultation': 'मुफ़्त वर्चुअल पोषण परामर्श',
   // Medicine / orders
-  'Medicine Store': 'दवा स्टोर', 'Order History': 'ऑर्डर इतिहास',
   'View All': 'सभी देखें', 'Reorder': 'फिर से ऑर्डर करें', 'Call Courier': 'कूरियर को कॉल करें',
   'Live Map Track': 'लाइव मैप ट्रैक', 'Shipped': 'भेजा गया', 'Arrived': 'पहुँच गया',
   'Total Amount Paid': 'कुल भुगतान राशि', 'Order Refill': 'रिफ़िल ऑर्डर करें',
@@ -89,7 +88,6 @@ export const HI: Record<string, string> = {
   'Clinical Records': 'क्लिनिकल रिकॉर्ड', 'Lab Test Results': 'लैब परीक्षण परिणाम',
   'Manage': 'प्रबंधित करें', 'Done': 'हो गया',
   'Verified': 'सत्यापित', 'Cancel': 'रद्द करें',
-  'Cart': 'कार्ट', 'View Cart': 'कार्ट देखें', 'Your cart is empty': 'आपकी कार्ट खाली है', 'Browse medicines': 'दवाएँ देखें',
   'Bill summary': 'बिल सारांश', 'Subtotal': 'उप-योग', 'Delivery': 'डिलीवरी', 'Checkout': 'चेकआउट', 'Keep': 'रखें',
   'Order Details': 'ऑर्डर विवरण', 'Download invoice': 'चालान डाउनलोड करें', 'Items': 'वस्तुएँ',
   'Specific': 'विशिष्ट', 'Prescription required — upload at cart/checkout': 'पर्चा आवश्यक — कार्ट/चेकआउट पर अपलोड करें',

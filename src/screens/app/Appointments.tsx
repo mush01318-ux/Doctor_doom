@@ -14,7 +14,6 @@ export default function Appointments({ onNavigate, toast }: { onNavigate: (s: st
     'Patient Mobile Home Dashboard': 'home',
     'Patient Mobile Appointment Booking': 'appointments',
     'Patient Mobile My Orders': 'orders',
-    'Patient Mobile Medicine Store': 'medicine',
     'Patient Mobile Profile': 'profile',
     'Patient Mobile Settings': 'settings',
     'Patient Mobile Prescription History': 'prescriptions',

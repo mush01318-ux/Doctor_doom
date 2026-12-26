@@ -13,7 +13,7 @@ class ErrorBoundary extends Component<{children:ReactNode},{err:boolean}> {
       <div style={{fontFamily:'system-ui',padding:24,maxWidth:430,margin:'40px auto',textAlign:'center'}}>
         <h1 style={{fontSize:20}}>CareFlow Pro</h1>
         <p>Something went wrong loading the app. This is usually a stale cached version.</p>
-        <button onClick={()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('careflow')).forEach(k=>localStorage.removeItem(k));}catch{} location.reload();}}
+        <button onClick={()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('careflow')).forEach(k=>localStorage.removeItem(k));}catch{} try{sessionStorage.clear();}catch{} location.hash='#/'; location.reload();}}
           style={{padding:'12px 20px',borderRadius:999,border:0,background:'#0284c7',color:'#fff',fontWeight:700}}>Clear cache &amp; reload</button>
       </div>);
     return this.props.children;

@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from 'react';
 
-import { Pressable, SafeAreaView, StatusBar, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView, StatusBar, StyleSheet, View } from 'react-native';
 import SplashScreen from './src/screens/SplashScreen';
 import PatientLogin from './src/screens/PatientLogin';
 import PatientMobileHomeDashboard from './src/screens/PatientMobileHomeDashboard';
 import DailyDigest from './src/screens/DailyDigest';
 import PatientMobileAppointments from './src/screens/PatientMobileAppointments';
 import PatientOrders from './src/screens/PatientOrders';
-import PatientMedicineStore from './src/screens/PatientMedicineStore';
 import PatientOtp from './src/screens/PatientOtp';
 import PrescriptionHistory from './src/screens/PrescriptionHistory';
 import Reports from './src/screens/Reports';
@@ -17,10 +16,10 @@ import PatientSettings from './src/screens/PatientSettings';
 import LiveLecture from './src/screens/LiveLecture';
 import RaiseQuery from './src/screens/RaiseQuery';
 import Onboarding from './src/screens/Onboarding';
-import Cart from './src/screens/Cart';
 import OrderDetail from './src/screens/OrderDetail';
 import Articles, { ArticleDetail } from './src/screens/Articles';
-import { cartTotals, readCart, subscribeCart } from './src/utils/cartStore';
+import { loadOrders } from './src/utils/orderStore';
+import { loadTickets } from './src/utils/ticketStore';
 import { BottomNav, PatientHeader } from './src/components/common';
 import {
   CoachMarkGuide, GUIDE_STEPS, hasSeenGuide, markGuideSeen,
@@ -31,9 +30,10 @@ import { initLang } from './src/i18n';
 
 // Simple state navigation (no navigation library yet):
 // Splash -> Login -> Home; AC/Welcome header on Home only + fixed bottom nav
-// (Home/Appointment/Feed/Medicine/Profile) on all post-login screens, outside
-// the scroll area; Prescription History from Home Quick
-// Services, My Orders inside Medicine Store (Medicine tab stays active),
+// (Home/Appointment/Feed/My Orders/Profile) on all post-login screens,
+// outside the scroll area; Prescription History from Home Quick Services.
+// No Medicine Store / Cart: prescription orders are placed in the staff
+// chat (RaiseQuery) and tracked in My Orders;
 // Settings from Profile, sign out -> Login. No dev switcher.
 // Coach-mark guide: App owns the step, navigates to each step's real screen
 // and passes guideHighlight so that screen rings the target control; the
@@ -43,7 +43,7 @@ import { initLang } from './src/i18n';
 export default function App() {
   const [screen, setScreen] = useState<ScreenKey>('splash');
   const [guideStep, setGuideStep] = useState<number | null>(null);
-  useEffect(() => { initLang(); }, []);
+  useEffect(() => { initLang(); loadOrders(); loadTickets(); }, []); // loadTickets prunes expired tickets
   const startGuide = () => { setGuideStep(0); setScreen(GUIDE_STEPS[0].screen); };
   const goGuideStep = (i: number) => { setGuideStep(i); setScreen(GUIDE_STEPS[i].screen); };
   const endGuide = () => { markGuideSeen(); setGuideStep(null); setScreen('home'); };
@@ -51,11 +51,6 @@ export default function App() {
     if (!(await hasSeenGuide())) startGuide();
   };
   const guideHighlight = guideStep !== null ? GUIDE_STEPS[guideStep].highlight : undefined;
-  const [, forceCart] = useState(0);
-  useEffect(() => subscribeCart(() => forceCart(x => x + 1)), []);
-  const cartInfo = cartTotals(readCart());
-  const PROFILE_SECTION = ['profile','settings','reports','scans','prescriptions','query'];
-  const cartHidden = PROFILE_SECTION.includes(screen) || screen === 'appointments';
   const main = screen !== 'splash' && screen !== 'login' && screen !== 'otp' && screen !== 'onboarding';
   return (
     <SafeAreaView style={styles.container}>
@@ -68,8 +63,7 @@ export default function App() {
         {screen === 'home' && <PatientMobileHomeDashboard navigate={setScreen} />}
         {screen === 'digest' && <DailyDigest navigate={setScreen} />}
         {screen === 'appointments' && <PatientMobileAppointments navigate={setScreen} guideHighlight={guideHighlight} />}
-        {screen === 'medicine-store' && <PatientMedicineStore navigate={setScreen} guideHighlight={guideHighlight} />}
-        {screen === 'orders' && <PatientOrders navigate={setScreen} />}
+        {screen === 'orders' && <PatientOrders navigate={setScreen} guideHighlight={guideHighlight} />}
         {screen === 'prescriptions' && <PrescriptionHistory navigate={setScreen} />}
         {screen === 'reports' && <Reports navigate={setScreen} />}
         {screen === 'scans' && <Scans navigate={setScreen} />}
@@ -78,15 +72,9 @@ export default function App() {
         {screen === 'lecture' && <LiveLecture navigate={setScreen} guideHighlight={guideHighlight} />}
         {screen === 'query' && <RaiseQuery navigate={setScreen} guideHighlight={guideHighlight} />}
         {screen === 'onboarding' && <Onboarding navigate={setScreen} onComplete={onOnboardingComplete} />}
-        {screen === 'cart' && <Cart navigate={setScreen} />}
         {screen === 'order-detail' && <OrderDetail navigate={setScreen} />}
         {screen === 'articles' && <Articles navigate={setScreen} />}
         {screen === 'article' && <ArticleDetail navigate={setScreen} />}
-        {main && cartInfo.count > 0 && !cartHidden && screen !== 'cart' && (
-          <Pressable onPress={() => setScreen('cart')} style={styles.cartBar}>
-            <Text style={styles.cartText}>{cartInfo.count} item{cartInfo.count > 1 ? 's' : ''} · ₹{cartInfo.total}</Text>
-            <Text style={styles.cartText}>View Cart →</Text>
-          </Pressable>)}
         {main && <BottomNav active={screen} navigate={setScreen} />}
         {guideStep !== null && <CoachMarkGuide step={guideStep}
           onBack={() => goGuideStep(Math.max(0, guideStep - 1))}
@@ -99,6 +87,4 @@ export default function App() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
-  cartBar: { position: 'absolute', bottom: 76, left: 12, right: 12, backgroundColor: colors.primary, borderRadius: 999, paddingHorizontal: 20, paddingVertical: 13, flexDirection: 'row', justifyContent: 'space-between', elevation: 6 },
-  cartText: { color: '#fff', fontWeight: '800', fontSize: 13 },
 });

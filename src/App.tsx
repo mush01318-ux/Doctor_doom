@@ -6,7 +6,6 @@ import Otp from './screens/app/Otp';
 import Home from './screens/app/Home';
 import Digest from './screens/app/Digest';
 import Appointments from './screens/app/Appointments';
-import MedicineStore from './screens/app/MedicineStore';
 import Orders from './screens/app/Orders';
 import Profile from './screens/app/Profile';
 import Settings from './screens/app/Settings';
@@ -16,11 +15,9 @@ import Scans from './screens/app/Scans';
 import LiveLecture from './screens/app/LiveLecture';
 import RaiseQuery from './screens/app/RaiseQuery';
 import Onboarding from './screens/app/Onboarding';
-import Cart from './screens/app/Cart';
 import OrderDetail from './screens/app/OrderDetail';
 import Articles from './screens/app/Articles';
 import ArticleDetail from './screens/app/ArticleDetail';
-import { readCart, cartTotals } from './utils/cartStore';
 import WebHome from './screens/web/WebHome';
 import WebServices from './screens/web/WebServices';
 import WebTeam from './screens/web/WebTeam';
@@ -44,7 +41,7 @@ import HelpAgent from './components/HelpAgent';
 // Staff are separate portals with different privileges: separate shells,
 // nav and route namespaces (#/admin/…, #/staff/…). Mock separation only —
 // real enforcement is backend RBAC/RLS. Hash routes for GitHub Pages.
-const APP_SCREENS = ['splash','login','otp','home','appointments','digest','medicine','orders','profile','settings','prescriptions','reports','scans','lecture','query','onboarding','cart','order-detail','articles','article'];
+const APP_SCREENS = ['splash','login','otp','home','appointments','digest','orders','profile','settings','prescriptions','reports','scans','lecture','query','onboarding','order-detail','articles','article'];
 const WEB_SCREENS: Record<string,string> = {'web-home':'home','web-services':'services','web-team':'team','web-pricing':'pricing','web-contact':'contact'};
 const ADMIN_SCREENS: Record<string,string> = {'admin-login':'login','admin-dashboard':'dashboard','admin-patients':'patients','admin-staff':'staff','admin-catalogue':'catalogue','admin-reception':'reception','admin-fulfillment':'fulfillment','admin-inbox':'inbox','admin-config':'config'};
 const STAFF_SCREENS: Record<string,string> = {'staff-login':'login','staff-reception':'reception','staff-fulfillment':'fulfillment','staff-inbox':'inbox','staff-patients':'patients','staff-config':'config'};
@@ -75,7 +72,7 @@ const NAV = [
   { key: 'home', icon: 'lucide:house', label: 'Home' },
   { key: 'appointments', icon: 'lucide:calendar', label: 'Appointment' },
   { key: 'digest', icon: 'lucide:newspaper', label: 'Feed' },
-  { key: 'medicine', icon: 'lucide:pill', label: 'Medicine' },
+  { key: 'orders', icon: 'lucide:shopping-bag', label: 'My Orders' },
   { key: 'profile', icon: 'lucide:user', label: 'Profile' },
 ];
 
@@ -203,13 +200,10 @@ export default function App() {
 
   const main = !['splash','login','otp','onboarding'].includes(screen);
   const PROFILE_SECTION = ['profile','settings','reports','scans','prescriptions'];
-  const active = ['orders','cart','order-detail'].includes(screen) ? 'medicine'
+  const active = ['order-detail'].includes(screen) ? 'orders'
     : PROFILE_SECTION.includes(screen) ? 'profile'
     : ['lecture','query','onboarding'].includes(screen) ? 'home'
     : ['articles','article'].includes(screen) ? 'digest' : screen;
-  const [cartInfo,setCartInfo]=useState(()=>cartTotals());
-  useEffect(()=>{const f=()=>setCartInfo(cartTotals(readCart()));window.addEventListener('careflow-cart',f);return()=>window.removeEventListener('careflow-cart',f);},[]);
-  const cartHidden = PROFILE_SECTION.includes(screen) || screen==='appointments';
   return (
     <div className="min-h-screen bg-slate-200">
       <div className="mx-auto w-full max-w-[430px] shadow-2xl bg-background relative min-h-screen">
@@ -245,7 +239,6 @@ export default function App() {
           {screen === 'home' && <Home {...props} />}
           {screen === 'appointments' && <Appointments {...props} />}
           {screen === 'digest' && <Digest {...props} />}
-          {screen === 'medicine' && <MedicineStore {...props} />}
           {screen === 'orders' && <Orders {...props} />}
           {screen === 'profile' && <Profile {...props} />}
           {screen === 'settings' && <Settings {...props} />}
@@ -255,20 +248,10 @@ export default function App() {
           {screen === 'lecture' && <LiveLecture {...props} />}
           {screen === 'query' && <RaiseQuery {...props} />}
           {screen === 'onboarding' && <Onboarding {...props} />}
-          {screen === 'cart' && <Cart {...props} />}
           {screen === 'order-detail' && <OrderDetail {...props} />}
           {screen === 'articles' && <Articles {...props} />}
           {screen === 'article' && <ArticleDetail {...props} />}
         </div>
-        {main && cartInfo.count>0 && !cartHidden && screen!=='cart' && (
-          <button onClick={()=>navigate('cart')} aria-label="View cart"
-            className="fixed bottom-[76px] left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[406px] z-50 bg-primary text-primary-foreground rounded-full shadow-xl px-5 py-3 flex items-center gap-3 cursor-pointer">
-            <Icon icon="lucide:shopping-cart" className="text-lg shrink-0"/>
-            <span className="text-xs font-bold flex-1 text-left">{cartInfo.count} item{cartInfo.count>1?'s':''} · ₹{cartInfo.total}</span>
-            <span className="text-xs font-bold">View Cart</span>
-            <Icon icon="lucide:arrow-right" className="text-base shrink-0"/>
-          </button>
-        )}
         {main && (
           <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-card border-t border-border py-2 px-4 flex justify-between items-center z-50 shadow-lg">
             {NAV.map(n => (

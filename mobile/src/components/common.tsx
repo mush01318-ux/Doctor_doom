@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors, radius, shadow } from '../theme';
 import type { Navigate, ScreenKey } from '../navigation';
@@ -50,17 +50,28 @@ export function Avatar({ initials, size = 48 }: { initials: string; size?: numbe
 export function Progress({ pct, color = colors.teal }: { pct: number; color?: string }) {
   return <View style={s.track}><View style={[s.fill, { width: `${Math.min(100, pct)}%`, backgroundColor: color }]} /></View>;
 }
+export const CALL_ASSIST_NUMBER = '+919876543210';
+export function callAssist(): void {
+  Linking.openURL(`tel:${CALL_ASSIST_NUMBER}`).catch(() => undefined);
+}
+export function CallAssistButton({ compact }: { compact?: boolean }) {
+  useLang();
+  return <Pressable onPress={callAssist} accessibilityRole="button"
+    accessibilityLabel={tr('Call Assist')} style={compact ? s.callAssistCompact : s.callAssist}>
+    <Ionicons name="call" size={compact ? 16 : 18} color="#fff" />
+    <Text style={s.callAssistText}>{tr('Call Assist')}</Text></Pressable>;
+}
 const TABS: { key: ScreenKey; label: string; icon: string }[] = [
   { key: 'home', label: 'Home', icon: 'home' },
   { key: 'appointments', label: 'Appointment', icon: 'calendar' },
   { key: 'digest', label: 'Feed', icon: 'newspaper' },
-  { key: 'medicine-store', label: 'Medicine', icon: 'medkit' },
+  { key: 'orders', label: 'My Orders', icon: 'bag-handle' },
   { key: 'profile', label: 'Profile', icon: 'person' },
 ];
 export function BottomNav({ active, navigate }: { active: ScreenKey; navigate: Navigate }) {
   useLang();
   return <View style={s.nav}>{TABS.map(t => {
-    const on = active === t.key || (t.key === 'digest' && ['articles','article'].includes(active)) || (t.key === 'profile' && ['settings','query','reports','scans','prescriptions'].includes(active)) || (t.key === 'home' && (active === 'lecture')) || (t.key === 'medicine-store' && ['orders','cart','order-detail'].includes(active));
+    const on = active === t.key || (t.key === 'digest' && ['articles','article'].includes(active)) || (t.key === 'profile' && ['settings','query','reports','scans','prescriptions'].includes(active)) || (t.key === 'home' && (active === 'lecture')) || (t.key === 'orders' && active === 'order-detail');
     return <Pressable key={t.key} onPress={() => navigate(t.key)} accessibilityState={{ selected: on }} style={[s.navItem, on && s.navItemActive]}>
       <Ionicons name={t.icon} size={22} color={on ? colors.primary : colors.faint} />
       <Text style={[s.navLabel, on && { color: colors.primary, fontWeight: '700' }]}>{tr(t.label)}</Text></Pressable>;
@@ -104,6 +115,9 @@ export const s = StyleSheet.create({
   navItem: { flex: 1, alignItems: 'center', gap: 3, borderWidth: 1, borderColor: 'transparent', borderRadius: 12, paddingVertical: 4, marginHorizontal: 2 },
   navItemActive: { borderColor: colors.primary },
   navLabel: { fontSize: 10, color: colors.faint },
+  callAssist: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: colors.teal, borderRadius: radius.md, paddingVertical: 12, paddingHorizontal: 16 },
+  callAssistCompact: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: colors.teal, borderRadius: 999, paddingVertical: 8, paddingHorizontal: 12 },
+  callAssistText: { color: '#fff', fontWeight: '800', fontSize: 13 },
   input: { backgroundColor: colors.inputBg, borderRadius: radius.md, paddingHorizontal: 14, paddingVertical: 12, fontSize: 14, color: colors.text, borderWidth: 1, borderColor: colors.border },
   label: { fontSize: 13, fontWeight: '700', color: colors.text, marginBottom: 6 },
 });

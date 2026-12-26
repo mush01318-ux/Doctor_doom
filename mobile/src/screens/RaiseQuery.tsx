@@ -1,60 +1,116 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors } from '../theme';
-import { Btn, Card, Header, Pill, Toast, s, useToast } from '../components/common';
+import { Btn, CallAssistButton, Card, Header, Pill, Toast, s, useToast } from '../components/common';
 import { GuideHighlight, type GuideHighlightId } from '../components/CoachMarkGuide';
 import { tr, useLang } from '../i18n';
 import type { Navigate } from '../navigation';
+import { addChatOrder } from '../utils/orderStore';
+import {
+  createTicket, loadTickets, readTickets, subscribeTickets, ticketExpiry,
+  updateTicket, type Ticket, type TicketMsg,
+} from '../utils/ticketStore';
 
-// Raise Query with Staff: native integrated messaging UI (CareFlow design
-// system): guided chat (bot asks category
-// chips -> subject -> details, then free chat). Local-state mock; shared
-// thread connects to backend support module later.
-type Msg = { id: string; from: 'patient' | 'staff' | 'bot'; text: string; at: string };
-type Step = 'category' | 'subject' | 'details' | 'done';
-type Query = { id: string; category: string; subject: string; status: string; when: string; step: Step; messages: Msg[] };
-const CATEGORIES = ['Appointment', 'Medicine Order', 'Prescription', 'Billing', 'Other'];
-const now = () => new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
-const m = (from: Msg['from'], text: string): Msg => ({ id: Math.random().toString(36).slice(2, 9), from, text, at: now() });
-const SEED: Query[] = [{
-  id: 'Q-1042', category: 'Medicine Order', subject: 'Delivery time for methotrexate order #CF-8924',
-  status: 'Replied', when: 'Yesterday', step: 'done',
-  messages: [
-    { id: 'a', from: 'patient', text: 'Please confirm the expected delivery time today.', at: 'Yesterday' },
-    { id: 'b', from: 'staff', text: 'Your order is out for delivery and should reach you by 4:00 PM today. Thank you for checking.', at: 'Yesterday' },
-  ],
-}];
+// Raise Query with Staff: native integrated messaging. Every chat is a
+// ticket (id / status / expiry shown; resolved tickets disappear after
+// 7 days, inactive ones after 30 days — pruned on load in ticketStore).
+// Prescription Order pill runs the chat-ordering workflow:
+// upload prescription (name entry / demo attach) -> confirm -> ticket is
+// created/updated and the order appears in My Orders (orderStore).
+// No Medicine Store / Cart. Local-state mock; backend support module later.
+const CATEGORIES = ['Prescription Order', 'Appointment', 'Billing', 'Other'];
+const nowTime = () => new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
+const m = (from: TicketMsg['from'], text: string): TicketMsg =>
+  ({ id: Math.random().toString(36).slice(2, 9), from, text, at: nowTime() });
+const fmtDate = (ts: number) =>
+  new Date(ts).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+const statusTone = (status: Ticket['status']) =>
+  status === 'Resolved' ? 'green' as const : status === 'Replied' ? 'sky' as const : 'amber' as const;
 
 export default function RaiseQuery({ navigate, guideHighlight }: {
   navigate: Navigate; guideHighlight?: GuideHighlightId;
 }) {
   useLang();
   const toast = useToast();
-  const [queries, setQueries] = useState<Query[]>(SEED);
+  const [, forceTickets] = useState(0);
   const [openId, setOpenId] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
-  const open = queries.find(q => q.id === openId) || null;
-  const update = (q: Query) => setQueries(queries.map(x => x.id === q.id ? q : x));
+  const [rxName, setRxName] = useState('');
+  useEffect(() => { loadTickets(); return subscribeTickets(() => forceTickets(x => x + 1)); }, []);
+  const tickets = readTickets();
+  const open = tickets.find(t => t.id === openId) || null;
 
   const startNew = () => {
-    const q: Query = {
-      id: `Q-${1043 + queries.length - SEED.length}`, category: '', subject: '',
-      status: 'Open', when: 'Just now', step: 'category',
-      messages: [m('bot', tr('Hello! I am the clinic assistant. What is your query about? Please select a category.'))],
-    };
-    setQueries([q, ...queries]); setOpenId(q.id);
+    const ticket = createTicket(m('bot', tr('How can I assist you?')));
+    setRxName('');
+    setOpenId(ticket.id);
   };
-  const pick = (c: string) => open && update({ ...open, category: c, step: 'subject',
-    messages: [...open.messages, m('patient', tr(c)), m('bot', tr('Got it. Please give your query a short subject.'))] });
+
+  const pick = (c: string) => {
+    if (!open) return;
+    if (c === 'Prescription Order') {
+      updateTicket({ ...open, category: c, subject: 'Prescription Order', step: 'rx-upload',
+        messages: [...open.messages, m('patient', tr(c)),
+          m('bot', tr('Please upload your prescription. Enter the prescription file name, or use the demo attach button.'))] });
+    } else {
+      updateTicket({ ...open, category: c, step: 'subject',
+        messages: [...open.messages, m('patient', tr(c)), m('bot', tr('Got it. Please give your query a short subject.'))] });
+    }
+  };
+
+  const attachDemo = () => {
+    if (!rxName.trim()) setRxName('prescription-demo.pdf');
+    toast.show(tr('Prescription attached (demo)'));
+  };
+
+  const submitPrescription = () => {
+    if (!open) return;
+    const name = rxName.trim();
+    if (!name) { toast.show(tr('Enter a prescription name or attach the demo prescription first')); return; }
+    updateTicket({ ...open, prescriptionName: name, step: 'rx-confirm',
+      messages: [...open.messages, m('patient', `${tr('Uploaded prescription')}: ${name}`),
+        m('bot', tr('Please confirm your prescription order. Staff will verify the prescription before dispatch.'))] });
+  };
+
+  const confirmOrder = () => {
+    if (!open || !open.prescriptionName) return;
+    const order = addChatOrder({ prescriptionName: open.prescriptionName, ticketId: open.id });
+    updateTicket({ ...open, step: 'done', status: 'Open', orderId: order.id,
+      messages: [...open.messages, m('patient', tr('Confirm order')),
+        m('bot', `${tr('Ticket created')}: ${open.id}. ${tr('Your prescription order')} #${order.id} ${tr('has been placed and now appears in My Orders. Staff will verify your prescription before dispatch.')}`)] });
+    toast.show(`${tr('Order placed')} #${order.id} · ${tr('Ticket')} ${open.id}`);
+  };
+
+  const editPrescription = () => {
+    if (!open) return;
+    setRxName(open.prescriptionName || '');
+    updateTicket({ ...open, step: 'rx-upload',
+      messages: [...open.messages, m('bot', tr('Please upload your prescription. Enter the prescription file name, or use the demo attach button.'))] });
+  };
+
+  const toggleResolved = () => {
+    if (!open) return;
+    if (open.status === 'Resolved') {
+      updateTicket({ ...open, status: 'Open', resolvedAt: undefined,
+        messages: [...open.messages, m('bot', tr('Ticket reopened.'))] });
+    } else {
+      updateTicket({ ...open, status: 'Resolved', resolvedAt: Date.now(),
+        messages: [...open.messages, m('bot', tr('Ticket marked resolved. It will disappear after 7 days.'))] });
+    }
+  };
+
   const send = () => {
     if (!open || !draft.trim()) return;
     const text = draft.trim(); setDraft('');
-    if (open.step === 'subject') update({ ...open, subject: text, step: 'details',
+    const reopened = open.status === 'Resolved'
+      ? { status: 'Open' as const, resolvedAt: undefined } : {};
+    if (open.step === 'subject') updateTicket({ ...open, ...reopened, subject: text, step: 'details',
       messages: [...open.messages, m('patient', text), m('bot', tr('Thanks. Please describe your query in detail.'))] });
-    else if (open.step === 'details') update({ ...open, step: 'done',
-      messages: [...open.messages, m('patient', text), m('bot', tr('Thank you! Your query has been sent to clinic staff. You can continue chatting here.'))] });
-    else update({ ...open, messages: [...open.messages, m('patient', text)] });
+    else if (open.step === 'details') updateTicket({ ...open, ...reopened, step: 'done',
+      messages: [...open.messages, m('patient', text),
+        m('bot', `${tr('Thank you! Your query has been sent to clinic staff. You can continue chatting here.')} ${tr('Ticket')}: ${open.id}`)] });
+    else updateTicket({ ...open, ...reopened, messages: [...open.messages, m('patient', text)] });
   };
 
   if (open) return (
@@ -68,8 +124,15 @@ export default function RaiseQuery({ navigate, guideHighlight }: {
           <Text style={{ color: colors.text, fontWeight: '800', fontSize: 15 }}>{tr('Clinic Staff')}</Text>
           <Text style={{ color: colors.teal, fontSize: 11, fontWeight: '700' }}>{tr('online')}</Text>
         </View>
-        <Text style={{ color: colors.muted, fontSize: 11, fontWeight: '700' }}>{open.id}</Text>
+        <CallAssistButton compact />
       </View>
+      <View style={st.ticketBar}>
+        <Text style={st.ticketText}>{tr('Ticket')} {open.id}</Text>
+        <Pill label={open.status} tone={statusTone(open.status)} />
+        <Text style={st.ticketText}>{tr('Expires')} {fmtDate(ticketExpiry(open))}</Text>
+        {open.orderId ? <Text style={st.ticketText}>{tr('Order')} #{open.orderId}</Text> : null}
+      </View>
+      <Toast msg={toast.msg} />
       <ScrollView contentContainerStyle={{ padding: 16, gap: 10 }}>
         <View style={st.dateWrap}><Text style={st.datePill}>{tr('Today')}</Text></View>
         {open.messages.map(x => {
@@ -84,15 +147,52 @@ export default function RaiseQuery({ navigate, guideHighlight }: {
         })}
         {open.step === 'category' ? (
           <View style={st.wrap}>{CATEGORIES.map(c => (
-            <Pressable key={c} onPress={() => pick(c)} style={st.chip}>
-              <Text style={st.chipText}>{tr(c)}</Text>
+            <Pressable key={c} onPress={() => pick(c)} accessibilityRole="button"
+              accessibilityLabel={tr(c)}
+              style={[st.chip, c === 'Prescription Order' && st.chipPrimary]}>
+              <Text style={[st.chipText, c === 'Prescription Order' && { color: '#fff' }]}>{tr(c)}</Text>
             </Pressable>))}
           </View>
         ) : null}
+        {open.step === 'rx-upload' ? (
+          <Card>
+            <Text style={s.h2}>{tr('Upload prescription')}</Text>
+            <Text style={s.muted}>{tr('Enter the prescription file name, or attach the demo prescription.')}</Text>
+            <TextInput value={rxName} onChangeText={setRxName}
+              placeholder={tr('Prescription file name (e.g. prescription.pdf)')}
+              placeholderTextColor={colors.faint} style={s.input} />
+            <View style={s.row}>
+              <Btn label="Attach demo prescription" outline onPress={attachDemo} />
+              <Btn label="Upload prescription" onPress={submitPrescription} />
+            </View>
+          </Card>
+        ) : null}
+        {open.step === 'rx-confirm' ? (
+          <Card>
+            <Text style={s.h2}>{tr('Confirm prescription order')}</Text>
+            <Text style={s.muted}>{tr('Prescription')}: {open.prescriptionName}</Text>
+            <Text style={s.muted}>{tr('Ticket')} {open.id} · {tr('Staff will verify your prescription before dispatch. Price is confirmed after verification.')}</Text>
+            <View style={s.row}>
+              <Btn label="Edit prescription" outline onPress={editPrescription} />
+              <Btn label="Confirm order" onPress={confirmOrder} />
+            </View>
+          </Card>
+        ) : null}
+        {open.step === 'done' && open.orderId ? (
+          <Btn label="View My Orders" onPress={() => navigate('orders')} />
+        ) : null}
+        {open.step === 'done' ? (
+          <Btn label={open.status === 'Resolved' ? 'Reopen ticket' : 'Mark resolved'}
+            outline onPress={toggleResolved} />
+        ) : null}
       </ScrollView>
       <View style={st.inputBar}>
-        <TextInput value={draft} onChangeText={setDraft} editable={open.step !== 'category'}
-          placeholder={tr(open.step === 'category' ? 'Select a category above' : open.step === 'subject' ? 'Type a short subject' : open.step === 'details' ? 'Describe your query' : 'Type a message')}
+        <TextInput value={draft} onChangeText={setDraft}
+          editable={open.step !== 'category' && open.step !== 'rx-upload' && open.step !== 'rx-confirm'}
+          placeholder={tr(open.step === 'category' ? 'Select an option above'
+            : open.step === 'rx-upload' || open.step === 'rx-confirm' ? 'Complete the prescription step above'
+            : open.step === 'subject' ? 'Type a short subject'
+            : open.step === 'details' ? 'Describe your query' : 'Type a message')}
           placeholderTextColor={colors.faint} style={st.input} onSubmitEditing={send} />
         <Pressable onPress={send} accessibilityLabel={tr('Send')} style={st.sendBtn}>
           <Ionicons name="send" size={18} color="#fff" />
@@ -104,28 +204,32 @@ export default function RaiseQuery({ navigate, guideHighlight }: {
   return <ScrollView style={s.page} contentContainerStyle={s.content}>
     <Header title="Raise Query with Staff" sub="Message the clinic support team" onBack={() => navigate('profile')} />
     <Toast msg={toast.msg} />
+    <CallAssistButton />
     <GuideHighlight active={guideHighlight === 'raise-query'}>
       <Btn label="New Query" onPress={startNew} />
     </GuideHighlight>
-    <Text style={s.h2}>{tr('My Queries')}</Text>
-    {queries.map(q => (
-      <Card key={q.id}>
-        <Pressable onPress={() => setOpenId(q.id)} accessibilityLabel="View query thread">
+    <Text style={s.h2}>{tr('My Tickets')}</Text>
+    <Text style={s.small}>{tr('Resolved tickets disappear after 7 days; inactive tickets after 30 days.')}</Text>
+    {tickets.map(t => (
+      <Card key={t.id}>
+        <Pressable onPress={() => { setRxName(t.prescriptionName || ''); setOpenId(t.id); }} accessibilityLabel="View query thread">
           <View style={s.between}>
-            <Text style={s.small}>{q.id}{q.category ? ` • ${tr(q.category)}` : ''}</Text>
-            <Pill label={q.status} tone={q.status === 'Open' ? 'sky' : 'green'} />
+            <Text style={s.small}>{tr('Ticket')} {t.id}{t.category ? ` • ${tr(t.category)}` : ''}</Text>
+            <Pill label={t.status} tone={statusTone(t.status)} />
           </View>
-          <Text style={[s.body, { fontWeight: '800', marginTop: 4 }]}>{q.subject || tr('New Query')}</Text>
-          <Text style={s.small} numberOfLines={1}>{q.messages[q.messages.length - 1]?.text}</Text>
-          <Text style={s.small}>{tr(q.when)}</Text>
+          <Text style={[s.body, { fontWeight: '800', marginTop: 4 }]}>{t.subject || tr('New Query')}</Text>
+          <Text style={s.small} numberOfLines={1}>{t.messages[t.messages.length - 1]?.text}</Text>
+          <Text style={s.small}>{tr('Expires')} {fmtDate(ticketExpiry(t))}{t.orderId ? ` · ${tr('Order')} #${t.orderId}` : ''}</Text>
         </Pressable>
       </Card>
     ))}
-    {queries.length === 0 ? <Text style={s.muted}>{tr('No queries yet')}</Text> : null}
+    {tickets.length === 0 ? <Text style={s.muted}>{tr('No queries yet')}</Text> : null}
   </ScrollView>;
 }
 const st = StyleSheet.create({
   chatHead: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.card, borderBottomWidth: 1, borderBottomColor: colors.border, paddingHorizontal: 16, paddingVertical: 12 },
+  ticketBar: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8, backgroundColor: colors.primaryLight, paddingHorizontal: 16, paddingVertical: 8 },
+  ticketText: { fontSize: 11, fontWeight: '800', color: colors.primaryDark },
   backBtn: { width: 36, height: 36, borderRadius: 18, backgroundColor: colors.inputBg, alignItems: 'center', justifyContent: 'center' },
   avatar: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.primaryLight, alignItems: 'center', justifyContent: 'center' },
   onlineDot: { position: 'absolute', bottom: 0, right: 0, width: 12, height: 12, borderRadius: 6, backgroundColor: '#0d9488', borderWidth: 2, borderColor: colors.card },
@@ -139,6 +243,7 @@ const st = StyleSheet.create({
   time: { fontSize: 10, color: colors.muted, textAlign: 'right', marginTop: 4 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingTop: 8 },
   chip: { borderWidth: 1, borderColor: colors.primary, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8, backgroundColor: '#fff' },
+  chipPrimary: { backgroundColor: colors.primary },
   chipText: { fontSize: 12, fontWeight: '700', color: colors.primary },
   inputBar: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingVertical: 12, backgroundColor: colors.card, borderTopWidth: 1, borderTopColor: colors.border },
   input: { flex: 1, backgroundColor: colors.inputBg, borderRadius: 16, borderWidth: 1, borderColor: colors.border, paddingHorizontal: 16, paddingVertical: 11, fontSize: 14, color: colors.text },

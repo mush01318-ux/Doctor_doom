@@ -1,19 +1,21 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors, radius } from '../theme';
-import { Avatar, Btn, Card, Pill, Progress, Toast, s, useToast } from '../components/common';
+import { Avatar, Btn, Card, Pill, Progress, Toast, callAssist, s, useToast } from '../components/common';
+import { loadOrders, readChatOrders, subscribeOrders } from '../utils/orderStore';
 import type { Navigate, ScreenKey } from '../navigation';
 import { tr, useLang } from '../i18n';
 import { HEALTH_TIPS, tipIndexForToday } from '../healthTips';
 
-const SERVICES: { label: string; icon: string; target: ScreenKey }[] = [
+const SERVICES: { label: string; icon: string; target?: ScreenKey; action?: 'call' }[] = [
   { label: 'Book Appointment', icon: 'calendar', target: 'appointments' },
   { label: 'My Appointments', icon: 'list', target: 'appointments' },
   { label: 'My Orders', icon: 'bag-handle', target: 'orders' },
   { label: 'Live Lecture', icon: 'videocam', target: 'lecture' },
   { label: 'Ask Staff', icon: 'chatbubble-ellipses', target: 'query' },
   { label: 'Prescriptions', icon: 'document-text', target: 'prescriptions' },
+  { label: 'Call Assist', icon: 'call', action: 'call' },
 ];
 const STAGES = ['Placed', 'Packed', 'Dispatched', 'On the Way', 'Delivered'];
 
@@ -37,9 +39,12 @@ export default function PatientMobileHomeDashboard({ navigate }: { navigate: Nav
       return n;
     });
   };
+  const [, forceOrders] = useState(0);
+  useEffect(() => { loadOrders(); return subscribeOrders(() => forceOrders(x => x + 1)); }, []);
+  const latestChatOrder = readChatOrders()[0];
   const services = SERVICES.filter(x => x.label.toLowerCase().includes(query.toLowerCase()));
   return <ScrollView style={s.page} contentContainerStyle={s.content}>
-    <TextInput style={s.input} placeholder={tr('Search doctors, medicines, guides...')} value={query} onChangeText={setQuery} />
+    <TextInput style={s.input} placeholder={tr('Search doctors, guides...')} value={query} onChangeText={setQuery} />
     <Toast msg={toast.msg} />
     <Card>
       <View style={s.between}><Text style={s.h2}>{tr('Upcoming Appointment')}</Text><Pill label="Confirmed" tone="green" /></View>
@@ -50,15 +55,15 @@ export default function PatientMobileHomeDashboard({ navigate }: { navigate: Nav
     </Card>
     <Pressable onPress={() => navigate('orders')} accessibilityRole="button" accessibilityLabel={tr('Medicine Order Status')}>
     <Card>
-      <View style={s.between}><Text style={s.h2}>{tr('Medicine Order Status')}</Text><Pill label={STAGES[stage]} tone="amber" /></View>
-      <Text style={s.muted}>Order #CF-8924 · 3 Prescribed Items • Total ₹425</Text>
-      <Progress pct={(stage + 1) * 20} />
-      <View style={s.between}>{STAGES.map((x, i) => <Text key={x} style={[st.stage, i <= stage && { color: colors.teal, fontWeight: '700' }]}>{x}</Text>)}</View>
+      <View style={s.between}><Text style={s.h2}>{tr('Medicine Order Status')}</Text><Pill label={latestChatOrder ? latestChatOrder.status : STAGES[stage]} tone="amber" /></View>
+      <Text style={s.muted}>{latestChatOrder ? `Order #${latestChatOrder.id} · ${latestChatOrder.prescriptionName || ''}` : 'Order #CF-8924 · 3 Prescribed Items • Total ₹425'}</Text>
+      <Progress pct={latestChatOrder ? 20 : (stage + 1) * 20} />
+      <View style={s.between}>{STAGES.map((x, i) => <Text key={x} style={[st.stage, i <= (latestChatOrder ? 0 : stage) && { color: colors.teal, fontWeight: '700' }]}>{x}</Text>)}</View>
       <View style={s.btn}><Text style={s.btnText}>{tr(stage >= 4 ? 'Delivered ✓' : 'Track Live')}</Text></View>
     </Card>
     </Pressable>
     <Text style={s.h2}>{tr('Quick Services')}</Text>
-    <View style={st.grid}>{services.map(x => <Pressable key={tr(x.label)} onPress={() => navigate(x.target)} style={st.tile}>
+    <View style={st.grid}>{services.map(x => <Pressable key={tr(x.label)} accessibilityRole="button" accessibilityLabel={tr(x.label)} onPress={() => x.action === 'call' ? callAssist() : x.target && navigate(x.target)} style={st.tile}>
       <View style={st.tileIcon}><Ionicons name={x.icon} size={22} color={colors.primary} /></View>
       <Text style={st.tileLabel}>{tr(x.label)}</Text></Pressable>)}
       {services.length === 0 ? <Text style={s.muted}>No services match “{query}”.</Text> : null}</View>

@@ -16,7 +16,7 @@ import { tr, useLang } from '../i18n';
 export const GUIDE_SEEN_KEY = 'careflow_guide_seen';
 
 export type GuideHighlightId =
-  | 'booking' | 'add-to-cart' | 'raise-query' | 'join-live';
+  | 'booking' | 'my-orders' | 'raise-query' | 'join-live';
 
 export type GuideStep = {
   screen: ScreenKey;
@@ -36,15 +36,15 @@ export const GUIDE_STEPS: GuideStep[] = [
     target: 'New Appointment button',
   },
   {
-    screen: 'medicine-store', highlight: 'add-to-cart', icon: 'medkit', cardAt: 'bottom',
-    title: 'Order medicines',
-    body: 'Tap Add to Cart on any medicine. Prescription items are checked at checkout, and My Orders (top right) tracks delivery.',
-    target: 'Add to Cart button',
+    screen: 'orders', highlight: 'my-orders', icon: 'bag-handle', cardAt: 'bottom',
+    title: 'Order medicines in chat',
+    body: 'Open Ask Staff, tap Prescription Order and upload your prescription. The confirmed order appears here in My Orders for verification and delivery tracking. Need help fast? Use Call Assist.',
+    target: 'My Orders',
   },
   {
     screen: 'query', highlight: 'raise-query', icon: 'chatbubble-ellipses', cardAt: 'bottom',
     title: 'Raise a query with staff',
-    body: 'Pick a category, add a subject and message, then Submit Query. Staff replies appear in My Queries below.',
+    body: 'How can I assist you? Pick Prescription Order to order medicines, or another category for a query. Every chat is a ticket with an id, status and expiry.',
     target: 'New Query form',
   },
   {

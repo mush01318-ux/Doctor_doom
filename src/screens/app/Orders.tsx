@@ -3,6 +3,7 @@ import { Icon } from '@iconify/react';
 
 // Converted faithfully from the supplied sample UI (7-1a4f5902.html); persistent header/bottom-nav/status-bar chrome stripped for the parent shell, screen title/controls kept.
 import { ORDERS, openOrder } from './OrderDetail';
+import { loadChatOrders } from '../../utils/orderStore';
 export default function Orders({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
   // Home "Medicine Order Status / Track Live" reuses this existing Active
   // Order Tracker (no duplicate order-status screen): scroll it into view.
@@ -20,7 +21,6 @@ export default function Orders({ onNavigate, toast }: { onNavigate: (s: string) 
     'Patient Mobile Home Dashboard': 'home',
     'Patient Mobile Appointment Booking': 'appointments',
     'Patient Mobile My Orders': 'orders',
-    'Patient Mobile Medicine Store': 'medicine',
     'Patient Mobile Profile': 'profile',
     'Patient Mobile Settings': 'settings',
     'Patient Mobile Prescription History': 'prescriptions',
@@ -152,7 +152,7 @@ export default function Orders({ onNavigate, toast }: { onNavigate: (s: string) 
     if (/View Summary|View Details/.test(text)) { toast('Summary opened'); return; }
     if (/Track Live|Live Map Track/.test(text)) { toast('Live tracking opened'); return; }
     if (/Call Courier|कूरियर को कॉल करें/.test(text)) { toast('Calling courier…'); return; }
-    if (/^Reorder$/.test(text)) { btn.innerText = 'Added ✓'; toast('Items added to a new order'); return; }
+    if (/^Reorder$/.test(text)) { toast('Reorder via Prescription Order chat'); onNavigate('query'); return; }
     if (/Read Full|पूरा लेख पढ़ें|पूरी गाइड पढ़ें/.test(text)) { toast('Article opened'); return; }
     if (/Live Lecture/.test(text)) { toast(`${text} opened`); return; }
     if (/Instructions|निर्देश/.test(text)) {
@@ -207,7 +207,7 @@ export default function Orders({ onNavigate, toast }: { onNavigate: (s: string) 
     {/* Header */}
     <div className="bg-card px-5 py-4 border-b border-border flex items-center justify-between">
       <div className="flex items-center gap-3">
-        <button data-nav="medicine" aria-label="Back to Medicine Store" className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-accent hover:text-primary transition-all cursor-pointer">
+        <button data-nav="home" aria-label="Back to Home" className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-accent hover:text-primary transition-all cursor-pointer">
           <Icon icon="lucide:arrow-left" className="text-base" />
         </button>
         <div>
@@ -284,6 +284,18 @@ export default function Orders({ onNavigate, toast }: { onNavigate: (s: string) 
       </div>
     </div>
 
+    {loadChatOrders().length > 0 && (
+      <div className="px-5 space-y-3 pb-5">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Chat Orders</h3>
+        {loadChatOrders().map(o => (
+          <div key={o.id} role="button" onClick={() => { openOrder(o); onNavigate('order-detail'); }} className="cursor-pointer bg-card border border-primary/30 rounded-xl p-4 shadow-sm space-y-1">
+            <div className="flex justify-between"><h4 className="text-xs font-bold">Order #{o.id}</h4><span className="bg-accent text-accent-foreground text-[10px] font-bold px-2 py-0.5 rounded-full">{o.status}</span></div>
+            <p className="text-[11px] text-muted-foreground">{o.prescription} · Ticket {o.ticketId}</p>
+            <p className="text-[10px] text-muted-foreground">Staff verify prescription and confirm amount in chat.</p>
+          </div>
+        ))}
+      </div>
+    )}
     {/* Order History Section */}
     <div className="px-5 space-y-3">
       <div className="flex justify-between items-center">
