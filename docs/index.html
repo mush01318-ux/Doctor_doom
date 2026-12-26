@@ -4,10 +4,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CareFlow Pro</title>
-    <script type="module" crossorigin src="./assets/index-B27n7KSh.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CRo8mFaO.css">
+    <script type="module" crossorigin src="./assets/index-B6YEa5I1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CSADfuyI.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><p style="font-family:system-ui;padding:24px;text-align:center">Loading CareFlow Pro…</p></div>
+    <script>
+      // Never-blank guard: if the bundle fails (stale cache / old storage),
+      // show a clear-cache recovery instead of a blank page.
+      setTimeout(function () {
+        var r = document.getElementById('root');
+        if (r && /Loading CareFlow/.test(r.textContent || '')) {
+          r.innerHTML = '<div style="font-family:system-ui;padding:24px;max-width:430px;margin:40px auto;text-align:center">' +
+            '<h1 style="font-size:20px">CareFlow Pro</h1><p>Something went wrong loading the app. This is usually a stale cached version.</p>' +
+            '<button id="cf-clear" style="padding:12px 20px;border-radius:999px;border:0;background:#0284c7;color:#fff;font-weight:700">Clear cache &amp; reload</button></div>';
+          document.getElementById('cf-clear').onclick = function () {
+            try { Object.keys(localStorage).filter(function (k) { return k.indexOf('careflow') === 0; }).forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
+            try { sessionStorage.clear(); } catch (e) {}
+            location.hash = '#/'; location.reload();
+          };
+        }
+      }, 6000);
+    </script>
   </body>
 </html>
