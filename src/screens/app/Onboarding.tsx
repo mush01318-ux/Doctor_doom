@@ -14,7 +14,6 @@ const FEATURES = [
   { icon: 'lucide:pill', title: 'Medicine Store', sub: 'Order joint medicines, calcium and vitamin D' },
   { icon: 'lucide:video', title: 'Live Lectures', sub: 'Join live sessions on arthritis and joint health' },
   { icon: 'lucide:message-circle', title: 'Raise Query with Staff', sub: 'Message the clinic support team' },
-  { icon: 'lucide:newspaper', title: 'Feed', sub: 'Joint, bone and mobility tips and clinic updates' },
 ];
 const BLOOD = ['O-Positive', 'O-Negative', 'A-Positive', 'A-Negative', 'B-Positive', 'B-Negative', 'AB-Positive', 'AB-Negative'];
 const inputCls = 'mt-1 w-full bg-muted border border-border rounded-xl px-3 py-2.5 text-xs text-foreground outline-none focus:border-primary';

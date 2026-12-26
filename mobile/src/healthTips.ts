@@ -82,7 +82,7 @@ export const HEALTH_TIPS: HealthTip[] = [
       HI: 'रोग-परिवर्तनकारी दवाएँ तभी काम करती हैं जब नियमित ली जाएँ — मेथोट्रेक्सेट हफ़्ते में एक बार है, रोज़ कभी नहीं। रिमाइंडर लगाएँ और डॉक्टर से पूछे बिना अचानक बंद न करें।',
     },
     guide: {
-      EN: 'Use the Course Curator reminders in this app, take folic acid as prescribed, attend blood tests, and tell your clinic about side effects instead of skipping doses.',
+      EN: 'Use the medication reminders in this app, take folic acid as prescribed, attend blood tests, and tell your clinic about side effects instead of skipping doses.',
       HI: 'इस ऐप के कोर्स क्यूरेटर रिमाइंडर का उपयोग करें, निर्धारित फ़ोलिक एसिड लें, रक्त परीक्षण कराएँ, और खुराक छोड़ने के बजाय दुष्प्रभावों की जानकारी क्लिनिक को दें।',
     },
   },

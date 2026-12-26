@@ -1,5 +1,5 @@
 // Article detail — sample screen (EN/HI), opened from Latest Updates &
-// Articles list or the Daily Activity feed cards.
+// Articles list.
 import { Icon } from '@iconify/react';
 import { ARTICLES, openArticle, useArticleLang } from './Articles';
 import LikeButton from '../../components/LikeButton';

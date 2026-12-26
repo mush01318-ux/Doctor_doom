@@ -45,10 +45,8 @@ export const HI: Record<string, string> = {
   'Track Live': 'लाइव ट्रैक करें', 'Placed': 'ऑर्डर किया', 'Packed': 'पैक किया',
   'Dispatched': 'भेजा गया', 'On the Way': 'रास्ते में है', 'Delivered': 'डिलीवर हो गया',
   'Quick Services': 'त्वरित सेवाएँ', 'My Appointments': 'मेरे अपॉइंटमेंट',
-  'Order Medicine': 'दवा ऑर्डर करें', 'My Orders': 'मेरे ऑर्डर', 'Live Lecture': 'लाइव व्याख्यान',
-  'Prescriptions': 'प्रिस्क्रिप्शन', 'Daily Activity': 'दैनिक गतिविधि',
-  'Course Curator': 'कोर्स क्यूरेटर',
-  'Updated Daily': 'प्रतिदिन अपडेट',
+  'My Orders': 'मेरे ऑर्डर', 'Live Lecture': 'लाइव व्याख्यान',
+  'Prescriptions': 'प्रिस्क्रिप्शन',   'Updated Daily': 'प्रतिदिन अपडेट',
   'Keep Joints Moving Daily': 'जोड़ों को रोज़ गतिशील रखें', 'Read Full Guide': 'पूरी गाइड पढ़ें',
   // Login / OTP / splash
   'Sign in with Email': 'ईमेल से साइन इन करें', 'Use Face ID / Biometrics': 'Face ID / बायोमेट्रिक्स का उपयोग करें',

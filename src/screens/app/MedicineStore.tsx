@@ -6,7 +6,7 @@ import MedicineStamp from '../../components/MedicineStamp';
 
 // Medicine Store — kept from the previous build (not in the new sample set),
 // adapted to onNavigate/toast props. Reached from the bottom-nav "Medicine"
-// tab (parent shell, Medicine active) and Home "Order Medicine".
+// tab (parent shell, Medicine active).
 // "My Orders" button below visits the orders screen; Orders back returns here.
 const CATEGORIES = ['All', 'Prescription', 'Vitamins', 'Pain Relief', 'Cold & Flu'];
 const PRODUCTS = [

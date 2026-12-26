@@ -15,11 +15,9 @@ export default function Home({ onNavigate, toast }: { onNavigate: (s: string) =>
     'Patient Mobile Appointment Booking': 'appointments',
     'Patient Mobile My Orders': 'orders',
     'Patient Mobile Medicine Store': 'medicine',
-    'Patient Mobile Feed Digest': 'digest',
     'Patient Mobile Profile': 'profile',
     'Patient Mobile Settings': 'settings',
     'Patient Mobile Prescription History': 'prescriptions',
-    'Patient Mobile Course Curator': 'course',
     'Web Staff Reception Workspace': 'staff',
     'Web Admin KPI Dashboard': 'admin',
   };
@@ -123,7 +121,6 @@ export default function Home({ onNavigate, toast }: { onNavigate: (s: string) =>
     const text = btn.innerText.replace(/\s+/g, ' ').trim();
     const aria = btn.getAttribute('aria-label') || '';
     if (btn.dataset.nav) { onNavigate(btn.dataset.nav); return; }
-    if (/Order Medicine|दवा ऑर्डर करें/.test(text)) { onNavigate('medicine'); return; }
     if (/Order Refill|रिफ़िल ऑर्डर करें/.test(text)) { toast('Refill added to your orders'); onNavigate('orders'); return; }
     if (/Sign in with Email|ईमेल से साइन इन करें/.test(text)) { onNavigate('otp'); return; }
     if (/Face ID|Biometric/.test(text)) { toast('Biometric sign-in (demo)'); onNavigate('home'); return; }
@@ -152,7 +149,6 @@ export default function Home({ onNavigate, toast }: { onNavigate: (s: string) =>
     if (/^Reorder$/.test(text)) { btn.innerText = 'Added ✓'; toast('Items added to a new order'); return; }
     if (/Read Full|पूरा लेख पढ़ें|पूरी गाइड पढ़ें/.test(text)) { toast('Article opened'); return; }
     if (/Live Lecture/.test(text)) { toast(`${text} opened`); return; }
-    if (/Daily Activity|दैनिक गतिविधि/.test(text)) { onNavigate('digest'); return; }
     if (/Instructions|निर्देश/.test(text)) {
       const card = btn.closest('div[class*="rounded-xl"]');
       const name = card?.querySelector('h3')?.innerText || 'Prescription';
@@ -308,13 +304,6 @@ export default function Home({ onNavigate, toast }: { onNavigate: (s: string) =>
           <span className="text-[11px] font-semibold text-foreground leading-tight">My Appointments</span>
         </button>
 
-        {/* Order Medicine */}
-        <button data-uxm-link="Patient Mobile Feed Digest" className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group cursor-pointer" data-uxm-link-frame="6b23ea22f1617fd132f2c4aa">
-          <div className="w-10 h-10 rounded-full bg-muted text-foreground flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
-            <Icon icon="lucide:pill" className="text-lg" />
-          </div>
-          <span className="text-[11px] font-semibold text-foreground leading-tight">Order Medicine</span>
-        </button>
 
         {/* My Orders */}
         <button data-uxm-link="Patient Mobile My Orders" className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group cursor-pointer">
@@ -348,21 +337,7 @@ export default function Home({ onNavigate, toast }: { onNavigate: (s: string) =>
           <span className="text-[11px] font-semibold text-foreground leading-tight">Prescriptions</span>
         </button>
 
-        {/* Daily Activity */}
-        <button className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group cursor-pointer">
-          <div className="w-10 h-10 rounded-full bg-muted text-foreground flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
-            <Icon icon="lucide:activity" className="text-lg" />
-          </div>
-          <span className="text-[11px] font-semibold text-foreground leading-tight">Daily Activity</span>
-        </button>
 
-        {/* Course Curator */}
-        <button data-uxm-link="Patient Mobile Course Curator" className="bg-card hover:bg-accent/30 border border-primary/20 rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group cursor-pointer">
-          <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
-            <Icon icon="lucide:clock" className="text-lg" />
-          </div>
-          <span className="text-[11px] font-semibold text-foreground leading-tight">Course Curator</span>
-        </button>
 
       </div>
     </div>

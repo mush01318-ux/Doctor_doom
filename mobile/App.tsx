@@ -4,9 +4,7 @@ import { Pressable, SafeAreaView, StatusBar, StyleSheet, Text, View } from 'reac
 import SplashScreen from './src/screens/SplashScreen';
 import PatientLogin from './src/screens/PatientLogin';
 import PatientMobileHomeDashboard from './src/screens/PatientMobileHomeDashboard';
-import CourseCurator from './src/screens/CourseCurator';
 import PatientMobileAppointments from './src/screens/PatientMobileAppointments';
-import DailyDigest from './src/screens/DailyDigest';
 import PatientOrders from './src/screens/PatientOrders';
 import PatientMedicineStore from './src/screens/PatientMedicineStore';
 import PatientOtp from './src/screens/PatientOtp';
@@ -35,7 +33,7 @@ import { initLang } from './src/i18n';
 // Simple state navigation (no navigation library yet):
 // Splash -> Login -> Home; AC/Welcome header on Home only + fixed bottom nav
 // (Home/Appointment/Feed/Medicine/Profile) on all post-login screens, outside
-// the scroll area; Course Curator + Prescription History from Home Quick
+// the scroll area; Prescription History from Home Quick
 // Services, My Orders inside Medicine Store (Medicine tab stays active),
 // Settings from Profile, sign out -> Login. No dev switcher.
 // Coach-mark guide: App owns the step, navigates to each step's real screen
@@ -69,9 +67,7 @@ export default function App() {
         {screen === 'login' && <PatientLogin navigate={setScreen} />}
         {screen === 'otp' && <PatientOtp navigate={setScreen} />}
         {screen === 'home' && <PatientMobileHomeDashboard navigate={setScreen} />}
-        {screen === 'course' && <CourseCurator navigate={setScreen} />}
         {screen === 'appointments' && <PatientMobileAppointments navigate={setScreen} guideHighlight={guideHighlight} />}
-        {screen === 'digest' && <DailyDigest navigate={setScreen} />}
         {screen === 'medicine-store' && <PatientMedicineStore navigate={setScreen} guideHighlight={guideHighlight} />}
         {screen === 'orders' && <PatientOrders navigate={setScreen} />}
         {screen === 'prescriptions' && <PrescriptionHistory navigate={setScreen} />}

@@ -15,11 +15,9 @@ export default function Appointments({ onNavigate, toast }: { onNavigate: (s: st
     'Patient Mobile Appointment Booking': 'appointments',
     'Patient Mobile My Orders': 'orders',
     'Patient Mobile Medicine Store': 'medicine',
-    'Patient Mobile Feed Digest': 'digest',
     'Patient Mobile Profile': 'profile',
     'Patient Mobile Settings': 'settings',
     'Patient Mobile Prescription History': 'prescriptions',
-    'Patient Mobile Course Curator': 'course',
     'Web Staff Reception Workspace': 'staff',
     'Web Admin KPI Dashboard': 'admin',
   };
@@ -123,7 +121,6 @@ export default function Appointments({ onNavigate, toast }: { onNavigate: (s: st
     const text = btn.innerText.replace(/\s+/g, ' ').trim();
     const aria = btn.getAttribute('aria-label') || '';
     if (btn.dataset.nav) { onNavigate(btn.dataset.nav); return; }
-    if (/Order Medicine|दवा ऑर्डर करें/.test(text)) { onNavigate('medicine'); return; }
     if (/Order Refill|रिफ़िल ऑर्डर करें/.test(text)) { toast('Refill added to your orders'); onNavigate('orders'); return; }
     if (/Sign in with Email|ईमेल से साइन इन करें/.test(text)) { onNavigate('otp'); return; }
     if (/Face ID|Biometric/.test(text)) { toast('Biometric sign-in (demo)'); onNavigate('home'); return; }
@@ -152,7 +149,6 @@ export default function Appointments({ onNavigate, toast }: { onNavigate: (s: st
     if (/^Reorder$/.test(text)) { btn.innerText = 'Added ✓'; toast('Items added to a new order'); return; }
     if (/Read Full|पूरा लेख पढ़ें|पूरी गाइड पढ़ें/.test(text)) { toast('Article opened'); return; }
     if (/Live Lecture/.test(text)) { toast(`${text} opened`); return; }
-    if (/Daily Activity|दैनिक गतिविधि/.test(text)) { onNavigate('digest'); return; }
     if (/Instructions|निर्देश/.test(text)) {
       const card = btn.closest('div[class*="rounded-xl"]');
       const name = card?.querySelector('h3')?.innerText || 'Prescription';

@@ -10,13 +10,10 @@ import { HEALTH_TIPS, tipIndexForToday } from '../healthTips';
 const SERVICES: { label: string; icon: string; target: ScreenKey }[] = [
   { label: 'Book Appointment', icon: 'calendar', target: 'appointments' },
   { label: 'My Appointments', icon: 'list', target: 'appointments' },
-  { label: 'Order Medicine', icon: 'medkit', target: 'medicine-store' },
   { label: 'My Orders', icon: 'bag-handle', target: 'orders' },
   { label: 'Live Lecture', icon: 'videocam', target: 'lecture' },
   { label: 'Ask Staff', icon: 'chatbubble-ellipses', target: 'query' },
   { label: 'Prescriptions', icon: 'document-text', target: 'prescriptions' },
-  { label: 'Daily Activity', icon: 'fitness', target: 'digest' },
-  { label: 'Course Curator', icon: 'alarm', target: 'course' },
 ];
 const STAGES = ['Placed', 'Packed', 'Dispatched', 'On the Way', 'Delivered'];
 
