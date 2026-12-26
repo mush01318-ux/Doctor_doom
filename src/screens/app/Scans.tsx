@@ -69,8 +69,7 @@ export default function Scans({ onNavigate, toast }: { onNavigate: (s: string) =
             <input type="file" accept=".pdf,image/*,.dcm" className="hidden" aria-label="Upload scan document"
               onChange={(e) => { const n = e.target.files?.[0]?.name || ''; setUploaded(n); if (n) toast('Document uploaded — pending staff verification'); }} />
           </label>
-          <p className="text-[11px] text-muted-foreground mt-3">Use this report as a validating document for allergy / medical-history changes from your Profile.</p>
-        </div>
+                  </div>
       </div>
     </div>
   );

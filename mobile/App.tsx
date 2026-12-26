@@ -18,8 +18,6 @@ import LiveLecture from './src/screens/LiveLecture';
 import RaiseQuery from './src/screens/RaiseQuery';
 import Onboarding from './src/screens/Onboarding';
 import Cart from './src/screens/Cart';
-import Vaccination from './src/screens/Vaccination';
-import ClinicalList from './src/screens/ClinicalList';
 import OrderDetail from './src/screens/OrderDetail';
 import Articles, { ArticleDetail } from './src/screens/Articles';
 import { cartTotals, readCart, subscribeCart } from './src/utils/cartStore';
@@ -56,7 +54,7 @@ export default function App() {
   const [, forceCart] = useState(0);
   useEffect(() => subscribeCart(() => forceCart(x => x + 1)), []);
   const cartInfo = cartTotals(readCart());
-  const PROFILE_SECTION = ['profile','settings','reports','scans','allergies','history','prescriptions','query','vaccination'];
+  const PROFILE_SECTION = ['profile','settings','reports','scans','prescriptions','query'];
   const cartHidden = PROFILE_SECTION.includes(screen) || screen === 'appointments';
   const main = screen !== 'splash' && screen !== 'login' && screen !== 'otp' && screen !== 'onboarding';
   return (
@@ -80,10 +78,7 @@ export default function App() {
         {screen === 'lecture' && <LiveLecture navigate={setScreen} guideHighlight={guideHighlight} />}
         {screen === 'query' && <RaiseQuery navigate={setScreen} guideHighlight={guideHighlight} />}
         {screen === 'onboarding' && <Onboarding navigate={setScreen} onComplete={onOnboardingComplete} />}
-        {screen === 'allergies' && <ClinicalList kind="allergies" navigate={setScreen} />}
-        {screen === 'history' && <ClinicalList kind="history" navigate={setScreen} />}
         {screen === 'cart' && <Cart navigate={setScreen} />}
-        {screen === 'vaccination' && <Vaccination navigate={setScreen} />}
         {screen === 'order-detail' && <OrderDetail navigate={setScreen} />}
         {screen === 'articles' && <Articles navigate={setScreen} />}
         {screen === 'article' && <ArticleDetail navigate={setScreen} />}

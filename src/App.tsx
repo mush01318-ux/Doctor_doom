@@ -17,9 +17,7 @@ import LiveLecture from './screens/app/LiveLecture';
 import RaiseQuery from './screens/app/RaiseQuery';
 import Onboarding from './screens/app/Onboarding';
 import Cart from './screens/app/Cart';
-import Vaccination from './screens/app/Vaccination';
 import OrderDetail from './screens/app/OrderDetail';
-import ClinicalList from './screens/app/ClinicalList';
 import Articles from './screens/app/Articles';
 import ArticleDetail from './screens/app/ArticleDetail';
 import { readCart, cartTotals } from './utils/cartStore';
@@ -46,7 +44,7 @@ import HelpAgent from './components/HelpAgent';
 // Staff are separate portals with different privileges: separate shells,
 // nav and route namespaces (#/admin/…, #/staff/…). Mock separation only —
 // real enforcement is backend RBAC/RLS. Hash routes for GitHub Pages.
-const APP_SCREENS = ['splash','login','otp','home','appointments','digest','medicine','orders','profile','settings','prescriptions','reports','scans','lecture','query','onboarding','allergies','history','cart','order-detail','vaccination','articles','article'];
+const APP_SCREENS = ['splash','login','otp','home','appointments','digest','medicine','orders','profile','settings','prescriptions','reports','scans','lecture','query','onboarding','cart','order-detail','articles','article'];
 const WEB_SCREENS: Record<string,string> = {'web-home':'home','web-services':'services','web-team':'team','web-pricing':'pricing','web-contact':'contact'};
 const ADMIN_SCREENS: Record<string,string> = {'admin-login':'login','admin-dashboard':'dashboard','admin-patients':'patients','admin-staff':'staff','admin-catalogue':'catalogue','admin-reception':'reception','admin-fulfillment':'fulfillment','admin-inbox':'inbox','admin-config':'config'};
 const STAFF_SCREENS: Record<string,string> = {'staff-login':'login','staff-reception':'reception','staff-fulfillment':'fulfillment','staff-inbox':'inbox','staff-patients':'patients','staff-config':'config'};
@@ -204,7 +202,7 @@ export default function App() {
   </>);
 
   const main = !['splash','login','otp','onboarding'].includes(screen);
-  const PROFILE_SECTION = ['profile','settings','reports','scans','allergies','history','prescriptions','vaccination'];
+  const PROFILE_SECTION = ['profile','settings','reports','scans','prescriptions'];
   const active = ['orders','cart','order-detail'].includes(screen) ? 'medicine'
     : PROFILE_SECTION.includes(screen) ? 'profile'
     : ['lecture','query','onboarding'].includes(screen) ? 'home'
@@ -257,10 +255,7 @@ export default function App() {
           {screen === 'lecture' && <LiveLecture {...props} />}
           {screen === 'query' && <RaiseQuery {...props} />}
           {screen === 'onboarding' && <Onboarding {...props} />}
-          {screen === 'allergies' && <ClinicalList kind="allergies" {...props} />}
-          {screen === 'history' && <ClinicalList kind="history" {...props} />}
           {screen === 'cart' && <Cart {...props} />}
-          {screen === 'vaccination' && <Vaccination {...props} />}
           {screen === 'order-detail' && <OrderDetail {...props} />}
           {screen === 'articles' && <Articles {...props} />}
           {screen === 'article' && <ArticleDetail {...props} />}

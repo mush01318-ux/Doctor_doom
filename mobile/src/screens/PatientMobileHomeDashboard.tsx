@@ -13,7 +13,6 @@ const SERVICES: { label: string; icon: string; target: ScreenKey }[] = [
   { label: 'My Orders', icon: 'bag-handle', target: 'orders' },
   { label: 'Live Lecture', icon: 'videocam', target: 'lecture' },
   { label: 'Ask Staff', icon: 'chatbubble-ellipses', target: 'query' },
-  { label: 'Feed', icon: 'newspaper', target: 'digest' },
   { label: 'Prescriptions', icon: 'document-text', target: 'prescriptions' },
 ];
 const STAGES = ['Placed', 'Packed', 'Dispatched', 'On the Way', 'Delivered'];

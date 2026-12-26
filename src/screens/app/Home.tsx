@@ -14,7 +14,6 @@ export default function Home({ onNavigate, toast }: { onNavigate: (s: string) =>
     'Patient Mobile Home Dashboard': 'home',
     'Patient Mobile Appointment Booking': 'appointments',
     'Patient Mobile My Orders': 'orders',
-    'Patient Mobile Feed Digest': 'digest',
     'Patient Mobile Medicine Store': 'medicine',
     'Patient Mobile Profile': 'profile',
     'Patient Mobile Settings': 'settings',
@@ -339,14 +338,6 @@ export default function Home({ onNavigate, toast }: { onNavigate: (s: string) =>
         </button>
 
 
-
-        {/* Feed */}
-        <button data-uxm-link="Patient Mobile Feed Digest" className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group cursor-pointer">
-          <div className="w-10 h-10 rounded-full bg-muted text-foreground flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
-            <Icon icon="lucide:newspaper" className="text-lg" />
-          </div>
-          <span className="text-[11px] font-semibold text-foreground leading-tight">Feed</span>
-        </button>
 
       </div>
     </div>

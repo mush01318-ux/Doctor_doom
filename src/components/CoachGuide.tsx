@@ -19,22 +19,6 @@ type Step = {
 
 const STEPS: Step[] = [
   {
-    screen: 'profile', target: 'profile-allergies',
-    title: { EN: 'Add your allergies', HI: 'अपनी एलर्जी जोड़ें' },
-    body: {
-      EN: 'Tap Active Allergies, type each allergy (e.g. Penicillin, Ibuprofen), pick its severity — Mild, Moderate or Severe — and tap Add. Your clinic team sees this before prescribing.',
-      HI: 'सक्रिय एलर्जी पर टैप करें, हर एलर्जी लिखें (जैसे पेनिसिलिन, इबुप्रोफ़ेन), उसकी गंभीरता चुनें — हल्की, मध्यम या गंभीर — और जोड़ें पर टैप करें। दवा लिखने से पहले आपकी क्लिनिक टीम यह देखती है।',
-    },
-  },
-  {
-    screen: 'profile', target: 'profile-history',
-    title: { EN: 'Add your medical history', HI: 'अपना चिकित्सा इतिहास जोड़ें' },
-    body: {
-      EN: 'Tap Medical History and add past conditions (e.g. Rheumatoid Arthritis, Knee Osteoarthritis) with a short detail such as the year. This helps your doctor plan safe treatment.',
-      HI: 'चिकित्सा इतिहास पर टैप करें और पिछली स्थितियाँ (जैसे रूमेटॉइड गठिया, घुटने का ऑस्टियोआर्थराइटिस) वर्ष जैसे संक्षिप्त विवरण के साथ जोड़ें। इससे आपके डॉक्टर को सुरक्षित उपचार की योजना बनाने में मदद मिलती है।',
-    },
-  },
-  {
     screen: 'appointments', target: 'appt-new',
     title: { EN: 'Book an appointment', HI: 'अपॉइंटमेंट बुक करें' },
     body: {

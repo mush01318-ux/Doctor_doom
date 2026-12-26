@@ -83,8 +83,7 @@ export default function Reports({ onNavigate, toast }: { onNavigate: (s: string)
               <Icon icon="lucide:share-2" className="text-sm" /> Share
             </button>
           </div>
-          <p className="text-[11px] text-muted-foreground mt-3">Use this report as a validating document for allergy / medical-history changes from your Profile.</p>
-        </div>
+                  </div>
       </div>
     </div>
   );
@@ -95,7 +94,7 @@ export default function Reports({ onNavigate, toast }: { onNavigate: (s: string)
           <Icon icon="lucide:chevron-left" className="text-base" /> My Profile
         </button>
         <h1 className="text-lg font-heading font-bold">Reports &amp; Lab Test Results</h1>
-        <p className="text-xs text-muted-foreground mt-1 mb-4">Your verified clinic reports. Attach them as validating documents when updating allergies or medical history.</p>
+        <p className="text-xs text-muted-foreground mt-1 mb-4">Your verified clinic reports, in one place.</p>
         <div className="space-y-3">
           {REPORTS.map(r => (
             <button key={r.id} onClick={() => setSelected(r)}

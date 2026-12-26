@@ -64,10 +64,9 @@ export default function Reports({ navigate }: { navigate: Navigate }) {
             onPress={() => toast.show('Report link copied (demo)')}>
             <Text style={{ fontWeight: '700' }}>{tr('Share')}</Text></Pressable>
         </View>
-        <Text style={s.small}>Use this report as a validating document for allergy / medical-history changes from your Profile.</Text>
       </Card>
     ) : (<>
-      <Text style={s.muted}>{tr('Your verified clinic reports. Attach them as validating documents when updating allergies or medical history.')}</Text>
+      <Text style={s.muted}>{tr('Your verified clinic reports, in one place.')}</Text>
       <Pressable onPress={() => navigate('scans')}>
         <Card><View style={s.between}>
           <View style={[s.row, { flex: 1, minWidth: 0 }]}>

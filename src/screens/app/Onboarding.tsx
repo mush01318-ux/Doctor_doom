@@ -26,8 +26,6 @@ export default function Onboarding({ onNavigate, toast }: { onNavigate: (s: stri
   const [dob, setDob] = useState('');
   const [gender, setGender] = useState('Prefer not to say');
   const [blood, setBlood] = useState('O-Positive');
-  const [allergies, setAllergies] = useState('');
-  const [history, setHistory] = useState('');
   const [emergencyName, setEmergencyName] = useState('');
   const [emergencyPhone, setEmergencyPhone] = useState('');
   const [lang, setLang] = useState<'EN' | 'HI'>(() => localStorage.getItem('careflow_web_lang') === 'HI' ? 'HI' : 'EN');
@@ -43,8 +41,6 @@ export default function Onboarding({ onNavigate, toast }: { onNavigate: (s: stri
     if (save) {
       localStorage.setItem(PROFILE_KEY, JSON.stringify({
         name: name.trim() || 'Alex Carter', dob, gender, bloodGroup: blood,
-        allergies: allergies.split(',').map(s => s.trim()).filter(Boolean),
-        medicalHistory: history.split(',').map(s => s.trim()).filter(Boolean),
         emergencyName: emergencyName.trim(), emergencyPhone: emergencyPhone.trim(),
       }));
       localStorage.setItem('careflow_biometric_enabled', String(biometric));
@@ -144,12 +140,8 @@ export default function Onboarding({ onNavigate, toast }: { onNavigate: (s: stri
         {step === 3 && (
           <div>
             <h1 className="text-2xl font-heading font-bold text-foreground">Health & Emergency</h1>
-            <p className="text-sm text-muted-foreground mt-2">Allergies and history appear in your Profile. Separate entries with commas.</p>
+            <p className="text-sm text-muted-foreground mt-2">Who should the clinic contact in an emergency?</p>
             <div className="mt-5 space-y-3">
-              <div><label className={labelCls} htmlFor="ob-allergies">Allergies</label>
-                <input id="ob-allergies" value={allergies} onChange={e => setAllergies(e.target.value)} placeholder="e.g. Penicillin, Ibuprofen" aria-label="Allergies" className={inputCls} /></div>
-              <div><label className={labelCls} htmlFor="ob-history">Medical History</label>
-                <input id="ob-history" value={history} onChange={e => setHistory(e.target.value)} placeholder="e.g. Rheumatoid Arthritis, Knee Osteoarthritis" aria-label="Medical History" className={inputCls} /></div>
               <div><label className={labelCls} htmlFor="ob-em-name">Emergency Contact Name</label>
                 <input id="ob-em-name" value={emergencyName} onChange={e => setEmergencyName(e.target.value)} placeholder="Emergency Contact Name" aria-label="Emergency Contact Name" className={inputCls} /></div>
               <div><label className={labelCls} htmlFor="ob-em-phone">Emergency Contact Phone</label>

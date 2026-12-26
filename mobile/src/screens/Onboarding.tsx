@@ -36,8 +36,6 @@ export default function Onboarding({ navigate, onComplete }: {
   const [dob, setDob] = useState('');
   const [gender, setGender] = useState('Prefer not to say');
   const [blood, setBlood] = useState('O-Positive');
-  const [allergies, setAllergies] = useState('');
-  const [history, setHistory] = useState('');
   const [emergencyName, setEmergencyName] = useState('');
   const [emergencyPhone, setEmergencyPhone] = useState('');
   const [biometric, setBiometric] = useState(true);
@@ -48,8 +46,6 @@ export default function Onboarding({ navigate, onComplete }: {
       if (save) {
         await AsyncStorage.setItem(PROFILE_KEY, JSON.stringify({
           name: name.trim() || 'Alex Carter', dob, gender, bloodGroup: blood,
-          allergies: allergies.split(',').map(x => x.trim()).filter(Boolean),
-          medicalHistory: history.split(',').map(x => x.trim()).filter(Boolean),
           emergencyName: emergencyName.trim(), emergencyPhone: emergencyPhone.trim(),
           biometric,
         }));
@@ -139,12 +135,8 @@ export default function Onboarding({ navigate, onComplete }: {
 
     {step === 3 && (<>
       <Text style={st.title}>{tr('Health & Emergency')}</Text>
-      <Text style={s.muted}>{tr('Allergies and history appear in your Profile. Separate entries with commas.')}</Text>
+      <Text style={s.muted}>{tr('Who should the clinic contact in an emergency?')}</Text>
       <Card>
-        <Text style={s.label}>{tr('Allergies')}</Text>
-        <TextInput value={allergies} onChangeText={setAllergies} placeholder="e.g. Penicillin, Peanuts" placeholderTextColor={colors.faint} style={s.input} />
-        <Text style={s.label}>{tr('Medical History')}</Text>
-        <TextInput value={history} onChangeText={setHistory} placeholder="e.g. Rheumatoid Arthritis, Knee Osteoarthritis" placeholderTextColor={colors.faint} style={s.input} />
         <Text style={s.label}>{tr('Emergency Contact Name')}</Text>
         <TextInput value={emergencyName} onChangeText={setEmergencyName} placeholder={tr('Emergency Contact Name')} placeholderTextColor={colors.faint} style={s.input} />
         <Text style={s.label}>{tr('Emergency Contact Phone')}</Text>

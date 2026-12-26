@@ -61,7 +61,6 @@ export default function Scans({ navigate }: { navigate: Navigate }) {
             onPress={() => toast.show('Scan report link copied (demo)')}>
             <Text style={{ fontWeight: '700' }}>{tr('Share')}</Text></Pressable>
         </View>
-        <Text style={s.small}>Use this report as a validating document for allergy / medical-history changes from your Profile.</Text>
       </Card>
     ) : (<>
       <Text style={s.muted}>{tr('Your X-ray, CT, MRI and ultrasound reports with radiologist impression.')}</Text>

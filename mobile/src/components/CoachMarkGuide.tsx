@@ -16,7 +16,7 @@ import { tr, useLang } from '../i18n';
 export const GUIDE_SEEN_KEY = 'careflow_guide_seen';
 
 export type GuideHighlightId =
-  | 'allergies' | 'history' | 'booking' | 'add-to-cart' | 'raise-query' | 'join-live';
+  | 'booking' | 'add-to-cart' | 'raise-query' | 'join-live';
 
 export type GuideStep = {
   screen: ScreenKey;
@@ -29,18 +29,6 @@ export type GuideStep = {
 };
 
 export const GUIDE_STEPS: GuideStep[] = [
-  {
-    screen: 'profile', highlight: 'allergies', icon: 'alert-circle', cardAt: 'top',
-    title: 'Add your allergies',
-    body: 'In Profile, tap Active Allergies, choose Mild, Moderate or Severe, type the allergy and tap Add. Your clinic team sees this before prescribing.',
-    target: 'Active Allergies row',
-  },
-  {
-    screen: 'profile', highlight: 'history', icon: 'pulse', cardAt: 'top',
-    title: 'Add your medical history',
-    body: 'Tap Medical History, enter a condition and a short detail (for example the year), then tap Add. Remove any entry with the × on its row.',
-    target: 'Medical History row',
-  },
   {
     screen: 'appointments', highlight: 'booking', icon: 'calendar', cardAt: 'bottom',
     title: 'Book an appointment',

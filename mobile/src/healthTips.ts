@@ -133,8 +133,8 @@ export const HEALTH_TIPS: HealthTip[] = [
   {
     title: { EN: 'Stay Up to Date on Vaccines', HI: 'टीकाकरण अद्यतन रखें' },
     body: {
-      EN: 'On immunosuppressant medicines, vaccines matter even more. Check your vaccination record in Profile and ask the clinic what is due.',
-      HI: 'प्रतिरक्षा-दमनकारी दवाओं पर टीके और भी महत्वपूर्ण हैं। प्रोफ़ाइल में अपना टीकाकरण रिकॉर्ड देखें और क्लिनिक से पूछें कि क्या देय है।',
+      EN: 'On immunosuppressant medicines, vaccines matter even more. Ask the clinic which vaccines are due for you.',
+      HI: 'प्रतिरक्षा-दमनकारी दवाओं पर टीके और भी महत्वपूर्ण हैं। क्लिनिक से पूछें कि आपके लिए कौन-से टीके देय हैं।',
     },
     guide: {
       EN: 'Seasonal flu, pneumococcal and age-based vaccines are easy to miss — bring your record to your next appointment and confirm before starting a new biologic.',
