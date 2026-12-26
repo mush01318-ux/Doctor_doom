@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Doctor Draft — Feature Cost Builder</title>
+<style>
+  :root{
+    --bg:#f8fafc; --panel:#ffffff; --panel2:#f8fafc; --ink:#0f172a; --muted:#64748b;
+    --line:#e2e8f0; --teal:#0284c7; --teal-d:#0369a1; --blue:#0369a1; --amber:#a16207;
+    --red:#b91c1c; --green:#15803d; --chip:#e0f2fe; --shadow:0 6px 18px rgba(3,105,161,.14);
+    --bar:#0f172a; --bar-ink:#ffffff; --bar-muted:#bae6fd;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#f8fafc;color:#0f172a;
+    font-family:system-ui,-apple-system,sans-serif;
+    padding-top:132px; /* title 54 + fixed MAU bar; JS syncs exact height */
+    padding-bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+  /* floating title bar: fixed, white like the original document, never hides on scroll */
+  .topbar{position:fixed !important;top:0;left:0;right:0;height:54px;z-index:2147483000;background:#ffffff;
+    border-bottom:1px solid #e2e8f0;box-shadow:0 2px 10px rgba(3,105,161,.10);
+    transform:translateZ(0);-webkit-transform:translateZ(0)}
+  .topbar-in{max-width:1100px;margin:0 auto;padding:13px 14px;display:flex;align-items:center}
+  .topbar h1{font-size:17px;margin:0;letter-spacing:.1px;white-space:nowrap;color:#0369a1}
+  .topbar h1 span{color:#0f172a}
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:1100px;margin:0 auto;padding:14px 14px 28px}
+
+  /* ---------- floating top params ---------- */
+  /* MAU bar is part of fixed header: pinned directly under title, always visible on scroll */
+  .params{position:fixed !important;top:54px;left:50%;transform:translateX(-50%);
+    width:min(1072px,calc(100% - 28px));z-index:60;background:#ffffff;border:1px solid var(--line);
+    border-radius:0 0 12px 12px;box-shadow:var(--shadow);padding:10px 14px;
+    max-height:calc(100vh - 62px);overflow-y:auto}
+  .params-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .mau{display:flex;align-items:center;gap:10px;flex:1 1 260px;min-width:0}
+  .mau label{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+  .mau input[type=range]{flex:1;min-width:90px;accent-color:var(--teal);min-height:36px}
+  .mau input[type=number]{width:96px;padding:7px 8px;border:1px solid var(--line);border-radius:9px;
+    background:var(--panel2);font-weight:800;text-align:right;min-height:38px}
+  .toggle-btn{border:1px solid var(--line);background:var(--chip);border-radius:999px;
+    padding:8px 14px;font-weight:700;font-size:13px;min-height:38px}
+  .params-more{display:none;border-top:1px dashed var(--line);margin-top:10px;padding-top:12px}
+  .params.open .params-more{display:block}
+  .param-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+  .param label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px}
+  .param .hint{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.35}
+  .params-subhead{grid-column:1/-1;font-weight:700;color:var(--blue,#0369a1);margin-top:6px}
+  .maint-out{grid-column:1/-1;background:#f0f9ff;border:1px dashed #7dd3fc;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.6}
+  .param input[type=number]{width:100%;padding:8px;border:1px solid var(--line);border-radius:9px;
+    background:var(--panel2);font-weight:700;min-height:38px}
+  .step-note{font-size:12.5px;color:var(--amber);font-weight:700;margin-top:10px;display:none}
+  .step-note.show{display:block}
+
+  /* ---------- layout ---------- */
+  .grid{display:grid;grid-template-columns:minmax(0,920px);justify-content:center;gap:18px;margin-top:18px}
+  .card{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .card h2{margin:0 0 4px;font-size:16px;color:#0369a1}
+  .card .sub{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.45}
+
+  /* stability meter */
+  .meter-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .meter-score{font-size:30px;font-weight:900;line-height:1}
+  .meter-band{font-weight:800;font-size:13px}
+  .meter{height:14px;border-radius:999px;background:var(--chip);overflow:hidden;margin:8px 0 4px;border:1px solid var(--line)}
+  .meter-fill{height:100%;width:0;border-radius:999px;background:var(--green);transition:width .45s ease,background .3s}
+  .meter-note{font-size:12px;color:var(--muted);margin:0 0 14px}
+
+  .warn{display:none;border:1.5px solid var(--red);border-radius:14px;padding:12px 14px;margin-bottom:14px;
+    background:color-mix(in srgb,var(--red) 8%,var(--panel))}
+  .warn.show{display:block}
+  .warn p{margin:0 0 10px;font-size:13.5px;line-height:1.5}
+  .warn b{color:var(--red)}
+  .fix-btn{background:var(--red);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:800;min-height:42px}
+
+  /* ---------- zoomable canvas rig ---------- */
+  .rig-row{display:flex;align-items:stretch;gap:0}
+  /* wide scroll gutters: touch here scrolls the page, never pans/zooms canvas */
+  .scroll-gutter{flex:0 0 clamp(48px,8vw,76px);touch-action:pan-y;cursor:ns-resize;user-select:none;-webkit-user-select:none;
+    background-image:radial-gradient(circle,#cbd5e1 1.6px,transparent 1.7px);background-size:10px 18px;background-position:center}
+  .rig-wrap{position:relative;flex:1 1 auto;min-width:0;border:1px solid var(--line);border-radius:14px;background:#f8fafc;overflow:hidden}
+  #rigCanvas{display:block;width:100%;height:min(68vh,640px);min-height:420px;touch-action:none;cursor:grab}
+  #rigCanvas:active{cursor:grabbing}
+  .zoom-ctl{position:absolute;top:10px;right:10px;display:flex;gap:6px;z-index:5}
+  .zoom-ctl button{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:#fff;
+    font-size:19px;font-weight:900;color:#0369a1;box-shadow:var(--shadow);display:grid;place-items:center}
+  .zoom-ctl button.reset{width:auto;padding:0 12px;font-size:13px}
+  .zoom-ctl button#panLock svg{width:19px;height:19px;display:block}
+  .zoom-ctl button#panLock[aria-pressed="true"]{background:#0369a1;border-color:#0369a1;color:#fff}
+  #rigCanvas.view-locked{cursor:default}
+  #rigCanvas.view-locked:active{cursor:default}
+  .zoom-ctl button:disabled{opacity:.38;cursor:not-allowed}
+  .zoom-ctl button svg{width:19px;height:19px;display:block}
+  .rig-wrap:fullscreen{background:#f8fafc;border:0;border-radius:0}
+  .rig-wrap:fullscreen #rigCanvas{height:100vh;min-height:0}
+  .rig-wrap.expanded{position:fixed;inset:0;z-index:2147482000;border:0;border-radius:0;background:#f8fafc}
+  .rig-wrap.expanded #rigCanvas{height:100%;min-height:0}
+  #exitFsBtn{display:none;position:absolute;top:10px;left:10px;z-index:50;align-items:center;gap:7px;
+    height:46px;padding:0 16px;border-radius:12px;border:2px solid #0369a1;background:#fff;color:#0369a1;
+    font-size:15px;font-weight:900;box-shadow:var(--shadow);cursor:pointer}
+  #exitFsBtn .x{font-size:20px;line-height:1}
+  .rig-wrap.expanded #exitFsBtn,.rig-wrap:fullscreen #exitFsBtn{display:inline-flex}
+  .rig-foot{font-size:12px;color:var(--muted);text-align:center;margin:10px 2px 0;line-height:1.45}
+  @media (max-width:700px){#rigCanvas{height:min(62vh,560px);min-height:380px}}
+
+  /* ---------- feature list ---------- */
+  .group-title{font-size:12px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;
+    color:var(--teal-d);margin:18px 0 8px}
+  .group-title:first-of-type{margin-top:2px}
+  .feat{width:100%;text-align:left;display:flex;gap:10px;align-items:flex-start;background:var(--panel2);
+    border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:8px;min-height:52px}
+  .feat .dot{flex:0 0 22px;width:22px;height:22px;border-radius:7px;border:2px solid var(--line);
+    margin-top:1px;display:grid;place-items:center;font-size:14px;font-weight:900;color:#fff}
+  .feat[aria-pressed="true"]{border-color:var(--teal)}
+  .feat[aria-pressed="true"] .dot{background:var(--teal);border-color:var(--teal)}
+  .feat .f-main{flex:1;min-width:0}
+  .feat .f-name{font-weight:800;font-size:14.5px}
+  .feat .f-desc{font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:2px}
+  .feat .f-deps{font-size:11.5px;margin-top:4px;color:var(--muted)}
+  .feat .f-deps b{color:var(--amber)}
+  .feat .f-side{text-align:right;flex:0 0 auto}
+  .feat .f-cost{font-size:12px;font-weight:800}
+  .feat .f-stab{font-size:11.5px;font-weight:800;margin-top:3px}
+  .pos{color:var(--green)} .neg{color:var(--red)}
+
+  /* ---------- breakup + notes ---------- */
+  .below{margin-top:18px;display:grid;grid-template-columns:minmax(0,920px);justify-content:center;gap:18px}
+  @media (max-width:820px){ .below{grid-template-columns:minmax(0,1fr)} }
+  .rows{display:flex;flex-direction:column}
+  .row{display:grid;grid-template-columns:1.5fr .8fr .8fr .8fr .9fr;gap:8px;padding:9px 4px;
+    border-bottom:1px solid var(--line);font-size:13px;align-items:baseline}
+  .row.head{font-weight:900;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.6px}
+  .row .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .row.total{font-weight:900;border-top:2px solid var(--ink);border-bottom:0}
+  .row .r-name small{display:block;color:var(--muted);font-size:11.5px;line-height:1.35}
+  @media (max-width:560px){
+    .row{grid-template-columns:1fr auto;row-gap:2px}
+    .row.head{display:none}
+    .row .num{text-align:right}
+    .row .num::before{content:attr(data-l) " ";color:var(--muted);font-size:11px;font-weight:700}
+    .row .num.zero{display:none}
+  }
+  .notes p,.notes li{font-size:13px;line-height:1.55;color:var(--ink)}
+  .notes ul{margin:6px 0;padding-left:19px}
+
+  /* ---------- floating bottom cost bar ---------- */
+  .costbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bar);color:var(--bar-ink);
+    box-shadow:0 -8px 26px rgba(0,0,0,.28);
+    padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .costbar-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+  .footer-more-btn{border:1px solid rgba(186,230,253,.55);background:rgba(255,255,255,.10);color:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:13px;min-height:38px;white-space:nowrap}
+  .footer-more{display:none;max-width:1180px;margin:0 auto 10px;border-bottom:1px dashed rgba(186,230,253,.45);padding-bottom:10px;max-height:46vh;overflow-y:auto}
+  .costbar.open .footer-more{display:block}
+  .fm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+  .fm{background:rgba(255,255,255,.07);border:1px solid rgba(186,230,253,.28);border-radius:10px;padding:8px 10px;text-align:center;min-width:0}
+  .fm .cb-l{font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--bar-muted);line-height:1.25}
+  .fm .cb-v{font-size:16px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .fm small{display:block;color:var(--bar-muted);font-size:11px;line-height:1.4;margin-top:2px}
+  .cb{text-align:center;min-width:0}
+  .cb .cb-l{font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--bar-muted);line-height:1.25}
+  .cb .cb-v{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .cb.net{padding:6px 10px}
+  .cb.net .cb-v{font-size:24px}
+  .maint-row,.total-row{margin-top:6px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:13px;line-height:1.45;color:var(--bar-muted)}
+  .maint-row b,.total-row b{color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .total-row{border-top:1px dashed rgba(186,230,253,.45);padding-top:5px;font-weight:800;color:#fff}
+  @media (max-width:700px){
+    body{padding-bottom:calc(158px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .costbar-in{grid-template-columns:minmax(0,1fr) auto;gap:4px}
+    .cb .cb-v{font-size:13.5px}
+    .cb.net .cb-v{font-size:19px}
+    .maint-row,.total-row{font-size:12px}
+    .cb .cb-l{font-size:9px}
+    .footer-more-btn{padding:8px 10px;font-size:12px}
+    .card{padding:14px 12px}
+    .topbar h1{font-size:15px}
+  }
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in"><h1>Doctor Draft <span>Feature Cost Builder</span></h1></div></header>
+<div class="wrap">
+
+  <!-- Floating top: MAU + editable assumptions (hide / unhide) -->
+  <section class="params" id="params" aria-label="Assumptions">
+    <div class="params-row">
+      <div class="mau">
+        <label for="mauRange">MAUs</label>
+        <input type="range" id="mauRange" min="500" max="100000" step="500" value="15000" aria-label="Monthly active users slider">
+        <input type="number" id="mauNum" min="0" max="1000000" step="500" value="15000" aria-label="Monthly active users">
+      </div>
+      <button class="toggle-btn" id="paramsToggle" aria-expanded="false">More params ▾</button>
+    </div>
+    <div class="params-more" id="paramsMore">
+      <div class="param-grid">
+        <div class="param">
+          <label for="msgRate">Messaging (₹ / MAU / mo)</label>
+          <input type="number" id="msgRate" min="0" step="0.001" value="0.404">
+          <div class="hint">WhatsApp pool for OTP + order confirmation only. All other notifications are app push only (₹0).</div>
+        </div>
+        <div class="params-subhead">Maintenance</div>
+        <div class="param">
+          <label for="maintFlat">Maintenance (if applicable) (₹ / yr)</label>
+          <input type="number" id="maintFlat" min="0" step="50" value="800">
+          <div class="hint">Flat ₹800/yr total if applicable, third-party input only, no developer time. Shown below the net cost, not inside it.</div>
+        </div>
+        <div class="maint-out" id="maintOut" aria-live="polite">
+          <div>Maintenance (if applicable): <b id="maintOutVal">+₹800/yr</b> (+₹67/mo equiv.)</div>
+        </div>
+      </div>
+      <p class="step-note show" id="freeNote">Backend is Supabase <b>free tier (₹0)</b> — no paid Supabase plan and no compute step-up in this model. Exceeding free-tier limits is an upgrade trigger (see Assumptions), not an automatic charge here.</p>
+    </div>
+  </section>
+
+  <div class="grid">
+    <!-- Tower -->
+    <section class="card" aria-label="Feature structure">
+
+      <div class="meter-head">
+        <div><span class="meter-score" id="stabScore">–</span> <span class="meter-band" id="stabBand"></span></div>
+        <div class="meter-band" id="stabDelta"></div>
+      </div>
+      <div class="meter" role="img" aria-label="Stability meter"><div class="meter-fill" id="stabFill"></div></div>
+      <p class="meter-note">Stability / functioning score. Foundation blocks add the most; complex features add load; each missing dependency costs −12 (lower criticality: no payments, clinical records or stock to corrupt).</p>
+
+      <div class="warn" id="warn" role="alert">
+        <p id="warnText"></p>
+        <button class="fix-btn" id="fixBtn">Add all missing dependencies</button>
+      </div>
+
+      <div class="rig-row">
+      <div class="scroll-gutter" aria-hidden="true" title="Scroll page"></div>
+      <div class="rig-wrap" id="rigWrap">
+        <canvas id="rigCanvas" aria-label="Zoomable feature structure canvas. Pinch or scroll to zoom, drag to pan, tap a feature slot to add or remove it."></canvas>
+        <button id="exitFsBtn" aria-label="Exit full screen" title="Exit full screen (Esc)"><span class="x" aria-hidden="true">✕</span> Exit full screen</button>
+        <div class="zoom-ctl">
+          <button id="fullscreenBtn" aria-label="Full screen" aria-pressed="false" title="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+          <button id="panLock" aria-label="Lock pan and zoom" aria-pressed="false" title="Lock pan and zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path id="panLockShackle" d="M8 11V8a4 4 0 0 1 7.8-1.3"></path></svg></button>
+        </div>
+      </div>
+      <div class="scroll-gutter" aria-hidden="true" title="Scroll page"></div>
+      </div>
+    </section>
+
+    <!-- Feature list -->
+    <section class="card" aria-label="Features">
+      <h2>Features</h2>
+      <p class="sub">Tap to add or remove. Costs are third-party input costs only — no developer time, service charge or margin. “Stability” is each feature’s effect on the functioning score.</p>
+      <div id="featList"></div>
+    </section>
+  </div>
+
+  <div class="below">
+    <section class="card" aria-label="Cost breakup">
+      <h2>Per-feature cost breakup</h2>
+      <p class="sub" id="breakupSub"></p>
+      <div class="rows" id="rows"></div>
+    </section>
+
+    <section class="card notes" aria-label="Assumptions and notes">
+      <h2>Assumptions</h2>
+      <ul>
+        <li><b>Input costs only</b> — third-party charges (hosting/backend, app platforms, messaging). No developer time, service charge or margin anywhere in these numbers.</li>
+        <li><b>Setup ₹3,300</b> at full stack: Play Console ₹2,250 + domain ₹600–1,500 (mid ₹1,050, on Website). WhatsApp-only messaging carries no registration setup fee.</li>
+        <li><b>Backend: Supabase free tier — ₹0/mo.</b> No paid Supabase plan, and no compute step-up charge in this model at any MAU. Fixed cost at full stack is therefore <b>₹500/mo</b> = Backend ₹0 + Custom Auth WhatsApp platform ₹500 + scheduled dump/SQLite snapshot ₹0.</li>
+        <li><b>Free-tier limits (the price of ₹0):</b> 500 MB database, 1 GB file storage, 5 GB egress/mo, shared nano compute, project <b>pausing after inactivity</b>, and <b>no daily backups and no PITR</b>. (Supabase Auth's 50k MAU cap is listed for completeness but does not govern here — auth is custom, not Supabase Auth; database size, egress and shared compute are expected to bind first.) <b>Upgrade trigger:</b> approaching any of those limits, pausing becoming unacceptable for a live clinic, or needing daily backups/PITR — at that point the backend must move to a paid plan and this builder's ₹0 backend (and its stability score) must be repriced; nothing steps up automatically.</li>
+        <li><b>Custom Auth (WhatsApp OTP)</b> — not Supabase Auth. Its only third-party cost is the WhatsApp platform ₹500/mo + 35% of the messaging pool; there is no per-MAU auth charge. The trade-off is stability, not money: OTP issuance/verification, session tokens, rate-limiting/abuse controls and account recovery are our own security burden to build and maintain correctly.</li>
+        <li><b>Scheduled dump / SQLite snapshot ₹0/mo</b>: no paid monitoring/staging/backup service. A scheduled dump / SQLite snapshot (own job, local/clinic copy) is the restore path on free tier — restore is to the last snapshot only, with staleness since that snapshot; not PITR, and no uptime/error monitoring included.</li>
+        <li><b>Stability / criticality after trimming:</b> Backend <b>+20</b> (free-tier limits/pausing still discount it, but workload is now text-only — no reports/scans storage, fitness, DigiLocker or payment data), Custom Auth <b>−2</b> (own-security burden remains, blast radius smaller: no payments/clinical records behind it), snapshot <b>+7</b>. Store (passive) <b>+2</b>, Chat <b>+2</b>, Lectures <b>0</b> — passive/COD/YouTube/ticket-expiry remove stock, storage and retention criticality. Missing dependency −12, not −18.</li>
+        <li><b>Maintenance (if applicable) flat ₹800/yr total</b> (third-party input only, no developer time), charged once when any platform / Website is selected. The <b>net cost excludes maintenance</b>; below it, maintenance +₹800/yr (+₹67/mo equiv.) is added to give the total with maintenance. Editable in More params.</li>
+        <li><b>Messaging ~₹0.404/MAU/mo</b> is a WhatsApp-only pool for <b>OTP and order confirmation only</b>, allocated by share: Custom Auth (OTP) 35%, Store (passive) order confirmation 10% (45% allocated; the remaining 55% is not charged). <b>All other notifications — reminders, updates, chat — are app push only, ₹0</b>: Notifications feature is push, no messaging-pool share. Only the shares of features in the structure are charged.</li>
+        <li><b>Store (passive)</b>: chat-based prescription ordering only, COD only. No product list and no online ordering page; staff confirm availability and total in chat. Order confirmation goes on WhatsApp (10% of messaging pool); all other order updates are app push.</li>
+        <li><b>Live lectures run on YouTube Live — ₹0</b>, no storage/egress charge.</li>
+        <li>Features with ₹0 input cost still move the stability score and can pull in dependencies that do cost money.</li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<!-- Floating bottom cost estimate -->
+<footer class="costbar" id="costbar" aria-label="Cost estimate">
+  <div class="footer-more" id="footerMore">
+    <div class="fm-grid">
+      <div class="fm net"><div class="cb-l">Net cost / mo equiv.</div><div class="cb-v" id="cbNet">–</div><small>without maintenance</small></div>
+      <div class="fm"><div class="cb-l">Maintenance (if applicable)</div><div class="cb-v" id="cbMaint">–</div><small id="cbMaintSplit">–</small></div>
+      <div class="fm"><div class="cb-l">Total with maintenance / mo</div><div class="cb-v" id="cbAllIn">–</div><small>net + maintenance/12</small></div>
+      <div class="fm"><div class="cb-l">Setup (one-time)</div><div class="cb-v" id="cbSetupMore">–</div><small>not in monthly equivalent</small></div>
+      <div class="fm"><div class="cb-l">Fixed / mo</div><div class="cb-v" id="cbFixedMore">–</div><small>hosting, backend</small></div>
+      <div class="fm"><div class="cb-l">Annual / yr (net)</div><div class="cb-v" id="cbAnnualMore">–</div><small id="cbAnnualNote">without maintenance</small></div>
+      <div class="fm"><div class="cb-l">Usage / mo</div><div class="cb-v" id="cbUsage">–</div><small>scales with MAU</small></div>
+    </div>
+  </div>
+  <div class="costbar-in">
+    <div>
+      <div class="cb allin net"><div class="cb-l">Net monthly equivalent</div><div class="cb-v" id="cbAllInMain">–</div></div>
+      <div class="maint-row"><span>Maintenance (if applicable)</span><b id="maintLine">+(₹800/12)</b></div>
+      <div class="total-row"><span>Total</span><b id="totalLine">–</b></div>
+    </div>
+    <button class="footer-more-btn" id="footerMoreBtn" aria-expanded="false" aria-controls="footerMore">More ▴</button>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* Feature catalogue. Costs are third-party input costs from the billing
+     timeline. msgShare = share of the ₹0.404/MAU messaging pool.
+     deps = explicit JSON dependency list per feature; layout depth is
+     COMPUTED from deps (0 = no deps, else 1 + deepest dependency).
+     Same-depth blocks share a row and are independent of each other. */
+  var FEATURES = [
+    {id:"backend", group:"Foundation", name:"Backend (Supabase free tier)", stab:20, color:"#0369a1",
+     desc:"Supabase free tier — Postgres, storage, Edge Functions for ₹0, no paid plan. Limits: 500 MB DB, 1 GB storage, 5 GB egress, shared nano compute, pausing after inactivity, no daily backups/PITR. Stability +20 (discounted for those limits, offset by text-only trimmed workload). The rectangular base every other block stands on.",
+     deps:[], fixed:0, costLabel:"₹0/mo (free tier)"},
+    {id:"snapshot", group:"Foundation", name:"Scheduled dump / SQLite snapshot", stab:7, color:"#0284c7",
+     desc:"Scheduled dump / SQLite snapshot ₹0 — own job, local/clinic copy, read-only outage fallback. Only restore path on free tier (no daily backups/PITR): restore to last snapshot only, staleness since snapshot. No paid monitoring/staging.",
+     deps:["backend"], fixed:0, costLabel:"₹0"},
+    {id:"auth", group:"Foundation", name:"Custom Auth (WhatsApp OTP)", stab:-2, color:"#38bdf8",
+     desc:"Custom-built WhatsApp OTP login (not Supabase Auth) — one of only two WhatsApp uses (OTP + order confirmation). Only cost: WhatsApp platform ₹500/mo + 35% of the messaging pool, no per-MAU auth charge. Stability −2: OTP, sessions, rate-limiting and recovery are our own security burden.",
+     deps:["backend"], fixed:500, msgShare:0.35, costLabel:"₹500/mo + 35% msg"},
+    {id:"notifications", group:"Foundation", name:"Notifications (app push)", stab:6, color:"#22c55e",
+     desc:"App push notifications only — reminders, updates, chat alerts. Except OTP and order confirmation (WhatsApp), no WhatsApp/SMS notifications. ₹0, no messaging-pool share.",
+     deps:["backend"], costLabel:"₹0 extra (push)"},
+    {id:"admin", group:"Foundation", name:"Admin & staff portals", stab:7, color:"#2563eb",
+     desc:"Tablet/desktop portals for admin and staff. No extra third-party cost on the same backend.",
+     deps:["backend","auth"], costLabel:"₹0 extra"},
+    {id:"appointments", group:"Care", name:"Appointment system", stab:5, color:"#0891b2",
+     desc:"Booking, slots, reminders — reminders by app push only, ₹0 messaging.",
+     deps:["backend","auth","admin"], costLabel:"₹0 extra (push reminders)"},
+    {id:"store", group:"Care", name:"Store (passive)", stab:2, color:"#ea580c",
+     desc:"Chat-based prescription ordering only: the patient sends a prescription in chat and staff confirm availability and total in chat. COD only — no product list and no online ordering page. Separate from Chat/support. Order confirmation on WhatsApp (10% of messaging pool); other order updates app push only.",
+     deps:["backend","auth","admin"], msgShare:0.10, costLabel:"10% msg (order confirm)"},
+    {id:"website", group:"Engagement & content", name:"Public website", stab:4, color:"#4ade80",
+     desc:"Domain ₹1,050 setup (mid of ₹600–1,500) + ₹1,050/yr renewal. Barebones: rests directly on Backend. Add Admin & staff: rises to rest on Admin (CMS content). Add hosted features (booking, chat/query, prescription ordering): rises above them as the public surface hosting them. Articles initially rest on Web Public, above this block.",
+     deps:["backend"], dynamicAdmin:true, setup:1050, annual:1050, costLabel:"₹1,050 + ₹1,050/yr"},
+    {id:"lectures", group:"Engagement & content", name:"Live lectures", stab:0, color:"#9333ea",
+     desc:"Live classes via YouTube Live, scheduled/hosted from the Admin portal for authenticated patients. YouTube Live is free — ₹0, no storage/egress charge.",
+     deps:["backend","auth","admin"], costLabel:"₹0 extra (YouTube Live)"},
+    {id:"chat", group:"Engagement & content", name:"Chat / support", stab:2, color:"#0284c7",
+     desc:"Guided in-app support chat — lands in the Admin/Staff portal inbox, so it needs that portal. Separate from Store (passive) prescription ordering. In-app chat is ₹0: no messaging-pool share, no WhatsApp charge.",
+     deps:["backend","auth","admin"], costLabel:"₹0 extra (in-app)"},
+    {id:"articles", group:"Engagement & content", name:"Latest updates & articles", stab:3, color:"#059669",
+     desc:"Joint, bone & mobility feed and health articles. Initially rests on Web Public (Public website). Once iOS app + Android app + Admin & staff portal are all present, it becomes independent: own column over Admin/Backend, published via the Admin CMS, not on Website.",
+     deps:["backend","website"], dynamicArticles:true, costLabel:"₹0 extra"}
+  ];
+  var BY_ID = {};
+  FEATURES.forEach(function(f){ BY_ID[f.id]=f; });
+  /* dependency depth computed from deps data, not hand-set tiers */
+  (function(){
+    var memo={};
+    function depth(id,seen){
+      if(memo[id]!=null) return memo[id];
+      if(seen[id]) return 0; /* cycle guard */
+      seen[id]=true;
+      var f=BY_ID[id], d=0;
+      f.deps.forEach(function(dep){ d=Math.max(d,depth(dep,seen)+1); });
+      return memo[id]=d;
+    }
+    FEATURES.forEach(function(f){ f.depth=depth(f.id,{}); });
+  })();
+
+  /* Public website is dynamic, level by level, always resting on
+     something (its column is over Backend, then Admin, then a blank support over Admin, shown only while selected):
+       barebones            -> depth 1, directly on Backend
+       + Admin & staff      -> depth 3, directly on Admin (CMS content)
+       + hosted features    -> depth 4, above the features it hosts
+         (appointments booking, chat/query, prescription ordering),
+         resting on the blank support box in its column over Admin. */
+  var WEBSITE_HOSTS=["appointments","chat","store"]; /* articles excluded: it rests ON Website initially, not under it */
+  function websiteHosts(){ return WEBSITE_HOSTS.filter(function(id){return state.selected[id];}); }
+  /* Articles is dynamic like Website:
+       initially                 -> rests on Web Public/Website
+                                    (same column, one level above it)
+       iOS + Android + Admin     -> independent: own column over
+                                    Admin/Backend, not on Website */
+  function articlesIndependent(){ return !!(state.ios && state.android && state.selected.admin); }
+  function effectiveDeps(f){
+    if(f.dynamicArticles) return articlesIndependent() ? ["backend","admin"] : ["backend","website"];
+    if(f.dynamicAdmin){
+      var hosts=websiteHosts(), deps=["backend"];
+      if(state.selected.admin || hosts.length) deps.push("admin");
+      return deps.concat(hosts);
+    }
+    return f.deps;
+  }
+  function effectiveDepth(f){
+    if(f.dynamicAdmin){
+      if(websiteHosts().length) return 4;
+      return state.selected.admin ? 3 : 1;
+    }
+    if(f.dynamicArticles) return articlesIndependent() ? 3 : effectiveDepth(BY_ID.website)+1;
+    return f.depth;
+  }
+
+  var state = {
+    /* default: Website + Backend — Web Public needs Backend.
+       No other feature, no iOS/Android columns. */
+    selected:{backend:true, website:true},
+    android:false, ios:false
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function num(id){ var v=parseFloat($(id).value); return isFinite(v)&&v>0?v:0; }
+  function fmt(n){ return "₹"+Math.round(n).toLocaleString("en-IN"); }
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+  function missingDeps(){
+    var missing={}, pairs=[];
+    FEATURES.forEach(function(f){
+      if(!state.selected[f.id]) return;
+      effectiveDeps(f).forEach(function(d){
+        if(!state.selected[d]){ missing[d]=true; pairs.push({feature:f.id, dep:d}); }
+      });
+    });
+    return {ids:Object.keys(missing), pairs:pairs};
+  }
+
+  function compute(){
+    var mau=num("mauNum"), msgRate=num("msgRate");
+    /* Maintenance: flat total, third-party input only, no developer time. */
+    var maintFlat=num("maintFlat");
+    var maintenance = (state.ios||state.android||state.selected.website) ? maintFlat : 0;
+    var setup=0, fixed=0, annual=0, usage=0, rows=[];
+    FEATURES.forEach(function(f){
+      if(!state.selected[f.id]) return;
+      var r={name:f.name, note:"", setup:f.setup||0, fixed:f.fixed||0,
+             annual:f.annual||0, usage:0};
+      if(f.id==="backend") r.note="Supabase free tier — 500 MB DB · 1 GB storage · 5 GB egress · pauses when inactive · no daily backups/PITR";
+      if(f.id==="snapshot") r.note="scheduled dump/SQLite snapshot ₹0 — restore to last snapshot only";
+      if(f.id==="auth") r.note="custom auth (not Supabase Auth) — WhatsApp platform only, no per-MAU auth charge";
+      if(f.msgShare) r.usage += mau*msgRate*f.msgShare;
+      if(f.usageFlat) r.usage += f.usageFlat;
+      setup+=r.setup; fixed+=r.fixed; annual+=r.annual; usage+=r.usage;
+      rows.push(r);
+    });
+    if(state.android){ setup+=2250; rows.push({name:"Android app column",note:"Play Console, one-time",setup:2250,fixed:0,annual:0,usage:0}); }
+    if(state.ios){ annual+=8900; rows.push({name:"iOS app column",note:"Apple Developer ₹8,900/yr",setup:0,fixed:0,annual:8900,usage:0}); }
+    if(maintenance) rows.push({name:"Maintenance (if applicable)",note:"flat total, added below net cost — third-party input only, no developer time",setup:0,fixed:0,annual:maintenance,usage:0});
+    annual+=maintenance;
+    var miss = missingDeps();
+    var stab = 20;
+    FEATURES.forEach(function(f){ if(state.selected[f.id]) stab+=f.stab; });
+    stab -= 12*miss.pairs.length;
+    stab = Math.max(0, Math.min(100, Math.round(stab)));
+    return {mau:mau, setup:setup, fixed:fixed, annual:annual,
+            maintenance:maintenance, maintFlat:maintFlat,
+            usage:usage, annualNet:annual-maintenance,
+            net:fixed+usage+(annual-maintenance)/12,
+            allIn:fixed+usage+annual/12,
+            rows:rows, missing:miss, stab:stab};
+  }
+
+  var lastStab=null;
+  function syncHeaderPadding(){
+    var p=$("params"); if(p) document.body.style.paddingTop=(54+p.offsetHeight+14)+"px";
+  }
+  function render(shake){
+    var c=compute();
+
+    /* feature list */
+    var html="", group="";
+    FEATURES.forEach(function(f){
+      if(f.group!==group){ group=f.group; html+='<div class="group-title">'+group+"</div>"; }
+      var on=!!state.selected[f.id];
+      var deps=effectiveDeps(f).length?effectiveDeps(f).map(function(d){
+        var ok=!!state.selected[d];
+        return ok?esc(BY_ID[d].name.split(" (")[0]):"<b>"+esc(BY_ID[d].name.split(" (")[0])+" ✕</b>";
+      }).join(" · "):"no dependencies — the base";
+      html+='<button class="feat" data-id="'+f.id+'" aria-pressed="'+on+'">'
+        +'<span class="dot">'+(on?"✓":"")+"</span>"
+        +'<span class="f-main"><span class="f-name">'+esc(f.name)+"</span>"
+        +'<span class="f-desc" style="display:block">'+esc(f.desc)+"</span>"
+        +'<span class="f-deps" style="display:block">Needs: '+deps+(f.dynamicAdmin?(websiteHosts().length?" (hosting surface — sits above hosted features, on blank support over Admin)":state.selected.admin?" (CMS content — rests on Admin)":" (barebones — rests directly on Backend)"):f.dynamicArticles?(articlesIndependent()?" (independent — iOS + Android + Admin & staff present; own column over Admin, not on Website)":" (initially rests on Web Public / Public website; becomes independent with iOS + Android + Admin & staff)"):"")+"</span></span>"
+        +'<span class="f-side"><span class="f-cost">'+esc(f.costLabel)+"</span>"
+        +'<span class="f-stab '+(f.stab>=0?"pos":"neg")+'" style="display:block">stability '
+        +(f.stab>=0?"+":"")+f.stab+"</span></span></button>";
+    });
+    $("featList").innerHTML=html;
+    Array.prototype.forEach.call(document.querySelectorAll(".feat"),function(b){
+      b.addEventListener("click",function(){ toggleFeature(b.getAttribute("data-id")); });
+    });
+
+    /* canvas rig: layout + draw (zoom/pan state lives outside render) */
+    var missingSet={};
+    c.missing.pairs.forEach(function(p){ missingSet[p.feature]=true; });
+    layoutRig(c, missingSet);
+    drawRig(shake && c.missing.pairs.length>0);
+
+    /* stability */
+    $("stabScore").textContent=c.stab+"/100";
+    var band = c.stab>=75?["Stable","var(--green)"]:c.stab>=55?["Workable","var(--teal-d)"]
+             : c.stab>=35?["Wobbly","var(--amber)"]:["Crumble risk","var(--red)"];
+    $("stabBand").textContent="— "+band[0];
+    $("stabBand").style.color=band[1];
+    $("stabFill").style.width=c.stab+"%";
+    $("stabFill").style.background=band[1];
+    if(lastStab!==null && lastStab!==c.stab){
+      var d=c.stab-lastStab;
+      $("stabDelta").textContent=(d>0?"▲ +":"▼ ")+d+" stability";
+      $("stabDelta").style.color=d>0?"var(--green)":"var(--red)";
+    }
+    lastStab=c.stab;
+
+    /* warning */
+    var warn=$("warn");
+    if(c.missing.pairs.length){
+      var names=c.missing.ids.map(function(id){return BY_ID[id].name;}).join(", ");
+      $("warnText").innerHTML="<b>The structure is destabilising.</b> "+c.missing.pairs.length
+        +" missing dependenc"+(c.missing.pairs.length===1?"y":"ies")
+        +" ("+esc(names)+") — stability −"+(12*c.missing.pairs.length)
+        +". Blocks outlined in red are standing on air.";
+      warn.className="warn show";
+    }else{ warn.className="warn"; }
+
+    /* breakup */
+    $("breakupSub").textContent="At "+c.mau.toLocaleString("en-IN")+" MAU"
+      +". Backend is Supabase free tier (₹0) at every MAU in this model — exceeding free-tier limits is an upgrade trigger, not a step-up charge. Usage scales with MAU; net monthly equivalent excludes maintenance, which is added below it.";
+    var rh='<div class="row head"><span>Item</span><span class="num">Setup</span><span class="num">Fixed/mo</span><span class="num">Annual</span><span class="num">Usage/mo</span></div>';
+    c.rows.forEach(function(r){
+      function cell(v,l){ return '<span class="num'+(v?"":" zero")+'" data-l="'+l+'">'+(v?fmt(v):"—")+"</span>"; }
+      rh+='<div class="row"><span class="r-name">'+esc(r.name)
+        +(r.note?"<small>"+esc(r.note)+"</small>":"")+"</span>"
+        +cell(r.setup,"Setup")+cell(r.fixed,"Fixed/mo")+cell(r.annual,"Annual")+cell(r.usage,"Usage/mo")+"</div>";
+    });
+    rh+='<div class="row total"><span class="r-name">Totals<small><span>net '+fmt(c.net)+'/mo equiv. (without maintenance)</span> · maintenance (if applicable) +'+fmt(c.maintenance)+"/yr (+"+fmt(c.maintenance/12)+"/mo equiv.) · total with maintenance "+fmt(c.allIn)+"/mo</small></span>"
+      +'<span class="num" data-l="Setup">'+fmt(c.setup)+'</span>'
+      +'<span class="num" data-l="Fixed/mo">'+fmt(c.fixed)+'</span>'
+      +'<span class="num" data-l="Annual">'+fmt(c.annual)+'</span>'
+      +'<span class="num" data-l="Usage/mo">'+fmt(c.usage)+"</span></div>";
+    $("rows").innerHTML=rh;
+
+    /* bottom bar + step note */
+    $("cbFixedMore").textContent=fmt(c.fixed);
+    $("cbNet").textContent=fmt(c.net)+"/mo";
+    $("cbMaint").textContent="+"+fmt(c.maintenance)+"/yr"; $("cbSetupMore").textContent=fmt(c.setup); $("cbAnnualMore").textContent=fmt(c.annualNet); $("cbMaintSplit").textContent="+"+fmt(c.maintenance/12)+"/mo equiv."; $("cbAnnualNote").textContent="without maintenance";
+    if($("maintOutVal")) $("maintOutVal").textContent="+"+fmt(c.maintenance)+"/yr";
+    $("cbUsage").textContent=fmt(c.usage);
+    $("cbAllIn").textContent=fmt(c.allIn)+"/mo"; $("cbAllInMain").textContent=fmt(c.net)+"/mo";
+    $("maintLine").textContent="+(₹"+c.maintenance.toLocaleString("en-IN")+"/12)"; $("totalLine").textContent=fmt(c.allIn)+"/mo";
+    syncHeaderPadding();
+  }
+
+  /* ===== Zoomable canvas rig =====
+     World coordinates: 920 wide. Tiers stack bottom-up (tier 0 lowest,
+     just above foundation deck), then legs iOS|Web Public|Android.
+     view = {scale, tx, ty}: screen = world*scale + t (CSS px). */
+  var WORLD_W=1180, ROW_H=86, ROW_GAP=8, PAD=44, STACK_W=WORLD_W-PAD*2;
+  var canvas=$("rigCanvas"), ctx=canvas.getContext("2d");
+  var view={scale:1,tx:0,ty:0}, viewInit=false;
+  var slots=[], blankCells=[], legRects=[], rigState={missing:{},tilt:0,shakeUntil:0,webOn:false};
+  var worldH=700;
+
+  function weightOf(f,c){
+    var w=(f.fixed||0)+(f.usageFlat||0)+(f.annual||0)/12+(f.setup||0)/12;
+    if(f.msgShare) w+=c.mau*num("msgRate")*f.msgShare;
+    return Math.sqrt(Math.max(w,180));
+  }
+  function layoutRig(c,missingSet){
+    rigState.missing=missingSet;
+    rigState.tilt=Math.min(c.missing.pairs.length*1.1,5);
+    rigState.webOn=!!state.selected.website;
+    /* Column-based placement. Every feature rests on its actual
+       dependency below, a blank support box (only under a selected
+       feature that needs one), or the foundation deck — never on an
+       unrelated feature, never floating, no two slots sharing a cell:
+         0-4  depth-3 care/engagement features over Admin (depth 2),
+              which rests on Auth (depth 1) over Backend (depth 0)
+         5    Articles when independent (iOS + Android + Admin):
+              depth 3 over Admin, own column
+         next Public website: depth 1 on Backend (barebones),
+              depth 3 on Admin, depth 4 on blank support over Admin
+              when hosting selected features. Articles initially share
+              this column one level above Website, so the Website
+              column shifts right by one only when Articles becomes
+              independent — no empty column is left behind either way
+         last Snapshot, Notifications (depth 1, on Backend)
+       Auth/Admin spans end before the Website column while Website
+       sits at depth 1 (so nothing rests on it), and extend under it
+       once Website has risen above Admin. */
+    var webCol = articlesIndependent() ? 5 : 4;
+    var totalCols = webCol + 3; /* + Snapshot + Notifications */
+    var COL_W = [];
+    for(var cw=0; cw<totalCols; cw++) COL_W.push(cw<4 ? 1.25 : 1.1);
+    var webDepth = effectiveDepth(BY_ID.website);
+    var portalSpan = (webDepth===1 ? webCol : webCol+1); /* cols 0..portalSpan-1 */
+    var PLACE={ /* id: [firstCol, span] ; row = computed dependency depth */
+      backend:[0,totalCols],
+      auth:[0,portalSpan], snapshot:[webCol+1,1], notifications:[webCol+2,1],
+      admin:[0,portalSpan],
+      appointments:[0,1], store:[1,1],
+      lectures:[2,1], chat:[3,1],
+      articles:articlesIndependent() ? [4,1] : [webCol,1],
+      website:[webCol,1]
+    };
+    var totalUnits=COL_W.reduce(function(a,b){return a+b;},0);
+    var colX=[PAD];
+    COL_W.forEach(function(u){ colX.push(colX[colX.length-1]+STACK_W*u/totalUnits); });
+    var maxDepth=Math.max(4,Math.max.apply(null,FEATURES.map(function(f){return effectiveDepth(f);})));
+    var rowsH=(maxDepth+1)*(ROW_H+ROW_GAP)-ROW_GAP;
+    var deckY=PAD+rowsH+8, legY=deckY+22, legH=150;
+    worldH=legY+legH+26;
+    function rowY(depth){ return PAD+(maxDepth-depth)*(ROW_H+ROW_GAP); }
+    slots=[]; blankCells=[];
+    var occupied={};
+    FEATURES.forEach(function(f){
+      var pl=PLACE[f.id]; if(!pl) return;
+      var x=colX[pl[0]]+3, w=colX[pl[0]+pl[1]]-colX[pl[0]]-6;
+      var fd=effectiveDepth(f);
+      slots.push({id:f.id,x:x,y:rowY(fd),w:w,h:ROW_H,f:f,col:pl[0],span:pl[1],depth:fd});
+      occupied[fd]=occupied[fd]||{};
+      for(var ci=pl[0];ci<pl[0]+pl[1];ci++) occupied[fd][ci]=true;
+    });
+    /* Blank support boxes ONLY where a SELECTED upper feature needs
+       support: directly under its column(s), cascading down until the
+       blank rests on an occupied slot or the foundation deck (depth<0).
+       Everywhere else is empty space — no permanent blank grid, and no
+       blank above a feature or under an unselected/empty slot.
+       Blanks are not tappable. */
+    var blankSeen={};
+    slots.forEach(function(sl){
+      if(!state.selected[sl.id]) return;
+      for(var ci=sl.col;ci<sl.col+sl.span;ci++){
+        for(var d=sl.depth-1;d>=0;d--){
+          if(occupied[d]&&occupied[d][ci]) break;
+          var key=d+":"+ci;
+          if(!blankSeen[key]){
+            blankSeen[key]=true;
+            blankCells.push({x:colX[ci]+3,y:rowY(d),
+              w:colX[ci+1]-colX[ci]-6,h:ROW_H,depth:d,col:ci,forId:sl.id});
+          }
+          /* continue cascading: this blank itself needs support below */
+        }
+      }
+    });
+    rigState.stackW=STACK_W;
+    rigState.deckY=deckY;
+    var legW=(WORLD_W-PAD*2-20)/3;
+    legRects=[
+      {id:"ios",label:"iOS app",x:PAD,y:legY,w:legW,h:legH,on:state.ios,
+       cost:state.ios?"Apple ₹8,900/yr":"not included",web:false},
+      {id:"web",label:"Web Public",x:PAD+legW+10,y:legY,w:legW,h:legH,on:rigState.webOn,
+       cost:rigState.webOn?"Domain ₹1,050 + ₹1,050/yr":"not included",web:true},
+      {id:"android",label:"Android app",x:PAD+2*(legW+10),y:legY,w:legW,h:legH,on:state.android,
+       cost:state.android?"Play ₹2,250":"not included",web:false}
+    ];
+    if(!viewInit) fitView();
+  }
+  function canvasSize(){
+    var r=canvas.getBoundingClientRect();
+    return {w:r.width,h:r.height};
+  }
+  function fitView(){
+    var s=canvasSize(); if(!s.w||!s.h) return;
+    view.scale=Math.min(s.w/WORLD_W,s.h/worldH);
+    view.tx=(s.w-WORLD_W*view.scale)/2;
+    view.ty=(s.h-worldH*view.scale)/2;
+    viewInit=true;
+  }
+  function clampView(){
+    view.scale=Math.max(0.15,Math.min(4,view.scale));
+    var s=canvasSize(), m=120;
+    view.tx=Math.max(m-WORLD_W*view.scale,Math.min(s.w-m,view.tx));
+    view.ty=Math.max(m-worldH*view.scale,Math.min(s.h-m,view.ty));
+  }
+  function zoomAt(px,py,factor){
+    if(viewLocked) return;
+    var ns=Math.max(0.15,Math.min(4,view.scale*factor));
+    var k=ns/view.scale;
+    view.tx=px-(px-view.tx)*k; view.ty=py-(py-view.ty)*k; view.scale=ns;
+    clampView(); drawRig(false);
+  }
+  function rr(x,y,w,h,r){
+    r=Math.min(r,w/2,h/2); ctx.beginPath();
+    ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+  }
+  function wrap(text,maxW){
+    var words=text.split(" "),lines=[],line="";
+    words.forEach(function(wd){
+      var t=line?line+" "+wd:wd;
+      if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=wd;}else line=t;
+    });
+    if(line)lines.push(line);
+    return lines;
+  }
+  /* Canvas text is drawn in world coordinates under ctx.scale(view.scale),
+     so on-screen font size grows/shrinks with zoom. fitLines picks the
+     largest world font (<= base) whose wrapped lines fit maxW within
+     maxLines, shrinking for long words (Appointments, Notifications...)
+     instead of overflowing the box. */
+  function fitLines(text,maxW,maxLines,base,weight){
+    var size=base,lines=[];
+    while(size>8.5){
+      ctx.font=weight+" "+size+"px system-ui,sans-serif";
+      lines=wrap(text,maxW);
+      var widest=0;
+      lines.forEach(function(l){widest=Math.max(widest,ctx.measureText(l).width);});
+      if(lines.length<=maxLines&&widest<=maxW) break;
+      size-=0.5;
+    }
+    ctx.font=weight+" "+size+"px system-ui,sans-serif";
+    lines=wrap(text,maxW).slice(0,maxLines).map(function(l){
+      if(ctx.measureText(l).width<=maxW) return l;
+      while(l.length>1&&ctx.measureText(l+"…").width>maxW) l=l.slice(0,-1);
+      return l+"…";
+    });
+    return {size:size,lines:lines,lh:size*1.18};
+  }
+  function drawFitted(text,x,y,maxW,maxLines,base,weight){
+    var f=fitLines(text,maxW,maxLines,base,weight);
+    f.lines.forEach(function(l,i){ctx.fillText(l,x,y+i*f.lh);});
+    return f;
+  }
+  function drawRig(shake){
+    if(shake) rigState.shakeUntil=Date.now()+550;
+    var dpr=window.devicePixelRatio||1, s=canvasSize();
+    if(canvas.width!==Math.round(s.w*dpr)||canvas.height!==Math.round(s.h*dpr)){
+      canvas.width=Math.round(s.w*dpr); canvas.height=Math.round(s.h*dpr);
+    }
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.fillStyle="#f8fafc"; ctx.fillRect(0,0,s.w,s.h);
+    var shakeX=0;
+    if(Date.now()<rigState.shakeUntil){
+      shakeX=Math.sin(Date.now()/28)*5;
+      requestAnimationFrame(function(){drawRig(false);});
+    }
+    ctx.translate(view.tx+shakeX,view.ty); ctx.scale(view.scale,view.scale);
+
+    /* deck group (slots+foundation) tilts on missing dependencies */
+    ctx.save();
+    ctx.translate(WORLD_W/2,rigState.deckY+16);
+    ctx.rotate(rigState.tilt*Math.PI/180);
+    ctx.translate(-WORLD_W/2,-(rigState.deckY+16));
+
+    var SHORT={backend:"Backend",auth:"Auth",admin:"Admin/Staff",snapshot:"Snapshot",notifications:"Notifications",appointments:"Appointments",store:"Store (passive)",website:"Website",lectures:"Lectures",chat:"Chat",articles:"Articles"};
+    var ABBR={backend:"Backend",auth:"Auth",admin:"Admin",snapshot:"Snapshot",notifications:"Notify",appointments:"Appts",store:"Store",website:"Website",lectures:"Lectures",chat:"Chat",articles:"Articles"};
+    var needsText=function(f){var ed=effectiveDeps(f);return ed.length?"Needs: "+ed.map(function(d){return ABBR[d]||d;}).join("+"):"Needs: none";};
+    var costText=function(f){return f.costLabel.replace("messaging","msg")+" · stab "+(f.stab>=0?"+":"")+f.stab;};
+    var drawSlot=function(sl){
+      var f=sl.f,on=!!state.selected[f.id],miss=!!rigState.missing[f.id];
+      /* dotted container slot */
+      ctx.save();
+      if(miss){ctx.translate(sl.x+sl.w/2,sl.y+sl.h/2);ctx.rotate(-1.6*Math.PI/180);ctx.translate(-sl.x-sl.w/2,-sl.y-sl.h/2);}
+      ctx.setLineDash([2,5]); ctx.lineWidth=2.5; ctx.strokeStyle=f.color;
+      if(!on){ctx.fillStyle="rgba(255,255,255,.55)";rr(sl.x,sl.y,sl.w,sl.h,10);ctx.fill();}
+      rr(sl.x,sl.y,sl.w,sl.h,10); ctx.stroke(); ctx.setLineDash([]);
+      if(on){
+        ctx.fillStyle=f.color; rr(sl.x+3,sl.y+3,sl.w-6,sl.h-6,7); ctx.fill();
+        if(miss){ctx.lineWidth=3;ctx.strokeStyle="#b91c1c";rr(sl.x-1,sl.y-1,sl.w+2,sl.h+2,11);ctx.stroke();}
+        ctx.fillStyle="#fff"; ctx.textAlign="left";
+        var nameF=drawFitted((sl.w>170?f.name:(SHORT[f.id]||f.name))+(miss?" ⚠":""),sl.x+10,sl.y+20,sl.w-46,2,15,"800");
+        ctx.globalAlpha=.94;
+        drawFitted(costText(f),sl.x+10,sl.y+20+nameF.lines.length*nameF.lh+3,sl.w-20,2,11,"600");
+        ctx.globalAlpha=1;
+        ctx.fillStyle=miss?"#fecaca":"rgba(255,255,255,.92)";
+        var needF=fitLines(needsText(f),sl.w-20,2,10.5,"700");
+        needF.lines.forEach(function(l,i,arr){ctx.fillText(l,sl.x+10,sl.y+sl.h-7-(arr.length-1-i)*needF.lh);});
+        /* x badge */
+        ctx.fillStyle="rgba(255,255,255,.28)"; rr(sl.x+sl.w-34,sl.y+7,26,26,8); ctx.fill();
+        ctx.fillStyle="#fff"; ctx.font="900 16px system-ui,sans-serif"; ctx.textAlign="center";
+        ctx.fillText("×",sl.x+sl.w-21,sl.y+26);
+      }else{
+        ctx.fillStyle="#64748b"; ctx.textAlign="left";
+        drawFitted("+ "+(sl.w>170?f.name:(SHORT[f.id]||f.name)),sl.x+10,sl.y+20,sl.w-20,2,14,"800");
+        var needF2=fitLines(needsText(f),sl.w-20,2,10.5,"700");
+        needF2.lines.forEach(function(l,i,arr){ctx.fillText(l,sl.x+10,sl.y+sl.h-22-(arr.length-1-i)*needF2.lh);});
+        drawFitted("empty slot — tap to add",sl.x+10,sl.y+sl.h-8,sl.w-20,1,10.5,"600");
+      }
+      ctx.restore();
+    };
+    /* blank support boxes — only under selected features that need them (drawn first, behind feature slots) */
+    blankCells.forEach(function(b){
+      ctx.save();
+      ctx.setLineDash([3,6]); ctx.lineWidth=1.6; ctx.strokeStyle="#94a3b8";
+      ctx.fillStyle="rgba(226,232,240,.9)";
+      rr(b.x,b.y,b.w,b.h,10); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle="#94a3b8"; ctx.textAlign="center";
+      var bf=fitLines("blank support",b.w-12,2,10.5,"700");
+      bf.lines.forEach(function(l,i,arr){ctx.fillText(l,b.x+b.w/2,b.y+b.h/2+(i-(arr.length-1)/2)*bf.lh+4);});
+      ctx.restore();
+    });
+    slots.forEach(drawSlot);
+    /* horizontal foundation deck */
+    var g=ctx.createLinearGradient(PAD,0,WORLD_W-PAD,0);
+    g.addColorStop(0,"#bae6fd");g.addColorStop(.5,"#0284c7");g.addColorStop(1,"#bae6fd");
+    ctx.fillStyle=g; rr(PAD-30,rigState.deckY,rigState.stackW+60,16,6); ctx.fill();
+    ctx.strokeStyle="#0369a1"; ctx.lineWidth=1; ctx.stroke();
+    ctx.restore();
+
+    /* platform legs iOS | Web Public | Android */
+    legRects.forEach(function(leg){
+      ctx.save();
+      rr(leg.x,leg.y,leg.w,leg.h,10); ctx.clip();
+      ctx.fillStyle=leg.on?(leg.web?"#bbf7d0":"#e0f2fe"):"rgba(255,255,255,.4)";
+      ctx.fillRect(leg.x,leg.y,leg.w,leg.h);
+      ctx.restore();
+      ctx.setLineDash(leg.on?[]:[6,5]);
+      ctx.strokeStyle=leg.on?(leg.web?"#15803d":"#0369a1"):"#cbd5e1"; ctx.lineWidth=2.5;
+      rr(leg.x,leg.y,leg.w,leg.h,10); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle=leg.on?(leg.web?"#14532d":"#0c4a6e"):"#64748b"; ctx.textAlign="center";
+      drawFitted(leg.label,leg.x+leg.w/2,leg.y+leg.h-58,leg.w-24,1,17,"900");
+      drawFitted(leg.cost,leg.x+leg.w/2,leg.y+leg.h-38,leg.w-24,2,12,"600");
+      /* toggle pill */
+      var pw=104,px=leg.x+(leg.w-pw)/2,py=leg.y+leg.h-30;
+      ctx.fillStyle=leg.on?"#e0f2fe":"#ffffff"; rr(px,py,pw,24,12); ctx.fill();
+      ctx.strokeStyle="#cbd5e1";ctx.lineWidth=1;ctx.stroke();
+      ctx.fillStyle="#0f172a";ctx.font="800 12px system-ui,sans-serif";
+      ctx.fillText(leg.on?"Remove":"Add column",leg.x+leg.w/2,py+16);
+    });
+    /* ground */
+    ctx.fillStyle="rgba(148,163,184,.6)";
+    rr(PAD,worldH-16,WORLD_W-PAD*2,10,5); ctx.fill();
+  }
+
+  /* --- pointer: pan / pinch / tap / double-tap --- */
+  var pointers={}, pinchDist=0, downAt=0, downPos=null, moved=false, lastTap={t:0,x:0,y:0};
+  var viewLocked=false;
+  function localPos(e){var r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+  function worldPos(p){return{x:(p.x-view.tx)/view.scale,y:(p.y-view.ty)/view.scale};}
+  function hitTest(p){
+    var w=worldPos(p),i;
+    for(i=0;i<slots.length;i++){var s=slots[i];
+      if(w.x>=s.x&&w.x<=s.x+s.w&&w.y>=s.y&&w.y<=s.y+s.h)return{type:"feature",id:s.id};}
+    for(i=0;i<legRects.length;i++){var l=legRects[i];
+      if(w.x>=l.x&&w.x<=l.x+l.w&&w.y>=l.y&&w.y<=l.y+l.h)return{type:"leg",id:l.id};}
+    return null;
+  }
+  canvas.addEventListener("pointerdown",function(e){
+    canvas.setPointerCapture(e.pointerId);
+    pointers[e.pointerId]=localPos(e);
+    var ids=Object.keys(pointers);
+    if(ids.length===1){downAt=Date.now();downPos=pointers[e.pointerId];moved=false;}
+    if(ids.length===2){
+      var a=pointers[ids[0]],b=pointers[ids[1]];
+      pinchDist=Math.hypot(a.x-b.x,a.y-b.y); moved=true;
+    }
+  });
+  canvas.addEventListener("pointermove",function(e){
+    if(!pointers[e.pointerId])return;
+    var prev=pointers[e.pointerId], cur=localPos(e);
+    pointers[e.pointerId]=cur;
+    var ids=Object.keys(pointers);
+    if(ids.length===2){
+      var a=pointers[ids[0]],b=pointers[ids[1]];
+      var d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(pinchDist>0) zoomAt((a.x+b.x)/2,(a.y+b.y)/2,d/pinchDist);
+      pinchDist=d; moved=true;
+    }else if(ids.length===1){
+      var dx=cur.x-prev.x, dy=cur.y-prev.y;
+      if(downPos&&Math.hypot(cur.x-downPos.x,cur.y-downPos.y)>6)moved=true;
+      if(moved&&!viewLocked){view.tx+=dx;view.ty+=dy;clampView();drawRig(false);}
+    }
+  });
+  function endPointer(e){
+    var wasTap=Object.keys(pointers).length===1&&!moved&&Date.now()-downAt<400;
+    var pos=pointers[e.pointerId]||localPos(e);
+    delete pointers[e.pointerId]; pinchDist=0;
+    if(!wasTap)return;
+    var now=Date.now();
+    if(now-lastTap.t<320&&Math.hypot(pos.x-lastTap.x,pos.y-lastTap.y)<40){
+      lastTap={t:0,x:0,y:0};
+      var fitS=Math.min(canvasSize().w/WORLD_W,canvasSize().h/worldH);
+      if(viewLocked){/* zoom locked: tap still toggles below via single-tap path */}
+      else if(view.scale>fitS*1.4){fitView();drawRig(false);}
+      else zoomAt(pos.x,pos.y,2.2);
+      if(viewLocked){lastTap={t:now,x:pos.x,y:pos.y};setTimeout(function(){if(lastTap.t!==now)return;var hit=hitTest(pos);if(!hit)return;if(hit.type==="feature")toggleFeature(hit.id);else if(hit.id==="web")toggleFeature("website");else if(hit.id==="ios"){state.ios=!state.ios;render(false);}else if(hit.id==="android"){state.android=!state.android;render(false);}},330);}
+      return;
+    }
+    lastTap={t:now,x:pos.x,y:pos.y};
+    /* delay single tap briefly so double-tap can cancel it */
+    setTimeout(function(){
+      if(lastTap.t!==now)return;
+      var hit=hitTest(pos); if(!hit)return;
+      if(hit.type==="feature")toggleFeature(hit.id);
+      else if(hit.id==="web")toggleFeature("website");
+      else if(hit.id==="ios"){state.ios=!state.ios;render(false);}
+      else if(hit.id==="android"){state.android=!state.android;render(false);}
+    },330);
+  }
+  canvas.addEventListener("pointerup",endPointer);
+  canvas.addEventListener("pointercancel",function(e){delete pointers[e.pointerId];pinchDist=0;});
+  canvas.addEventListener("wheel",function(e){
+    e.preventDefault();
+    var p=localPos(e);
+    zoomAt(p.x,p.y,Math.exp(-e.deltaY*0.0015));
+  },{passive:false});
+  $("panLock").addEventListener("click",function(){
+    viewLocked=!viewLocked;
+    this.setAttribute("aria-pressed",viewLocked?"true":"false");
+    this.setAttribute("aria-label",viewLocked?"Unlock pan and zoom":"Lock pan and zoom");
+    this.title=viewLocked?"Pan & zoom locked — click to unlock":"Lock pan and zoom";
+    $("panLockShackle").setAttribute("d",viewLocked?"M8 11V8a4 4 0 0 1 8 0v3":"M8 11V8a4 4 0 0 1 7.8-1.3");
+    canvas.classList.toggle("view-locked",viewLocked);
+  });
+  var fsBtn=$("fullscreenBtn");
+  var FS_ICON_ENTER='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>';
+  var FS_ICON_EXIT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/></svg>';
+  function fsOn(){return !!document.fullscreenElement||$("rigWrap").classList.contains("expanded");}
+  function syncFsBtn(){
+    var on=fsOn();
+    fsBtn.setAttribute("aria-pressed",on?"true":"false");
+    fsBtn.setAttribute("aria-label",on?"Exit full screen":"Full screen");
+    fsBtn.title=on?"Exit full screen":"Full screen";
+    fsBtn.innerHTML=on?FS_ICON_EXIT:FS_ICON_ENTER;
+    setTimeout(function(){fitView();drawRig(false);},60);
+  }
+  function exitFs(){
+    /* clear BOTH modes: native fullscreen and the iframe fallback class */
+    $("rigWrap").classList.remove("expanded");
+    if(document.fullscreenElement&&document.exitFullscreen){
+      var pr=document.exitFullscreen();
+      if(pr&&pr.catch)pr.catch(function(){});
+    }
+    syncFsBtn();
+  }
+  fsBtn.addEventListener("click",function(){
+    var wrap=$("rigWrap");
+    if(fsOn()){exitFs();return;}
+    if(wrap.requestFullscreen){
+      var pr;
+      try{pr=wrap.requestFullscreen();}catch(err){pr=null;}
+      if(pr&&pr.catch)pr.catch(function(){wrap.classList.add("expanded");syncFsBtn();});
+      else if(!document.fullscreenElement){/* older browsers: no promise, fullscreenchange will sync */}
+    }else{wrap.classList.add("expanded");syncFsBtn();}
+  });
+  $("exitFsBtn").addEventListener("click",exitFs);
+  /* Esc exits the fallback expanded mode (native fullscreen handles Esc itself,
+     and this also covers the both-modes case) */
+  document.addEventListener("keydown",function(e){
+    if((e.key==="Escape"||e.key==="Esc")&&fsOn())exitFs();
+  });
+  document.addEventListener("fullscreenchange",syncFsBtn);
+  window.addEventListener("resize",function(){syncHeaderPadding();if(viewInit){clampView();drawRig(false);}});
+  window.addEventListener("orientationchange",function(){setTimeout(function(){fitView();drawRig(false);},60);});
+
+  function toggleFeature(id){
+    if(state.selected[id]) delete state.selected[id]; else state.selected[id]=true;
+    render(true);
+  }
+
+  $("fixBtn").addEventListener("click",function(){
+    var guard=0;
+    while(missingDeps().ids.length && guard++<20){
+      missingDeps().ids.forEach(function(id){ state.selected[id]=true; });
+    }
+    render(false);
+  });
+  $("footerMoreBtn").addEventListener("click",function(){
+    var bar=$("costbar"), open=bar.classList.toggle("open");
+    this.setAttribute("aria-expanded",open?"true":"false");
+    this.textContent=open?"Less ▾":"More ▴";
+    document.body.style.paddingBottom=open?"calc(46vh + 118px)":"";
+  });
+  $("paramsToggle").addEventListener("click",function(){
+    var p=$("params"), open=p.classList.toggle("open");
+    this.setAttribute("aria-expanded",open);
+    this.textContent=open?"Hide params ▴":"More params ▾"; syncHeaderPadding();
+  });
+  $("mauRange").addEventListener("input",function(){ $("mauNum").value=this.value; render(false); });
+  $("mauNum").addEventListener("input",function(){
+    var v=num("mauNum"); if(v<=100000) $("mauRange").value=Math.max(500,v);
+    render(false);
+  });
+  ["msgRate","maintFlat"].forEach(function(id){
+    $(id).addEventListener("input",function(){ render(false); });
+  });
+
+  render(false);
+})();
+</script>
+</body>
+</html>
