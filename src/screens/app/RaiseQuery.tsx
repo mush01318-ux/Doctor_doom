@@ -4,7 +4,7 @@ import { activeOrderTicket, isUntouchedTicket, loadQueries, newGuidedQuery, peek
 import type { PatientQuery } from '../../utils/queryStore';
 import QueryChat from '../../components/QueryChat';
 
-// Raise Query with Staff: Messaging-app structure (CareFlow palette, not WhatsApp theme): guided chat. Same thread as
+// Help Desk: Messaging-app structure (CareFlow palette, not WhatsApp theme): guided chat. Same thread as
 // website help agent + Staff Inbox via queryStore (same browser demo;
 // backend support module later).
 export default function RaiseQuery({ onNavigate, toast, medicine }: { onNavigate: (s: string) => void; toast: (m: string) => void; medicine?: boolean }) {
@@ -40,6 +40,17 @@ export default function RaiseQuery({ onNavigate, toast, medicine }: { onNavigate
     setOpenId(null);
   };
   const activeOrder = activeOrderTicket(queries);
+  // Order Meds: autofill chat exactly like Medicine > Prescription Order pill.
+  const orderMeds = () => {
+    if (activeOrder) { setDupWarn(true); return; }
+    const base = newGuidedQuery('app', queries);
+    const q: PatientQuery = { ...base, category: 'Prescription Order', subject: 'Prescription Order', kind: 'prescription-order',
+      guided: { step: 'rx-upload', source: 'app' },
+      messages: [...(base.messages || []),
+        { id: 'om1', from: 'patient', text: 'Prescription Order', at: 'Just now' },
+        { id: 'om2', from: 'bot', text: 'Sure. Upload your prescription, or type the medicine names and quantities. Staff will verify it before packing.', at: 'Just now' }] };
+    persist([q, ...queries]); setOpenId(q.id);
+  };
   const [dupWarn, setDupWarn] = useState(false);
   const startNew = () => {
     // Duplicate guard: an active order ticket already exists — warn and
@@ -74,7 +85,7 @@ export default function RaiseQuery({ onNavigate, toast, medicine }: { onNavigate
       <div className="flex-1 overflow-y-auto pb-24">
         <div className="bg-card px-5 py-4 border-b border-border shadow-sm flex items-center gap-3">
           <div>
-            <h1 className="text-base font-heading font-bold text-foreground">Raise Query with Staff</h1>
+            <h1 className="text-base font-heading font-bold text-foreground">Help Desk</h1>
             <p className="text-[10px] text-muted-foreground">Ticket chat — resolved tickets disappear after 7 days</p>
           </div>
         </div>
@@ -87,6 +98,10 @@ export default function RaiseQuery({ onNavigate, toast, medicine }: { onNavigate
               {dupWarn && <p className="text-[11px] font-bold text-amber-900">New ticket not created. View the existing ticket, or resolve it first to place a new order.</p>}
             </div>
           )}
+          <button onClick={orderMeds}
+            className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-bold py-3.5 rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-primary/15 transition-all cursor-pointer">
+            <Icon icon="lucide:pill" className="text-lg" /><span>Order Meds</span>
+          </button>
           <button data-guide="query-form" onClick={startNew}
             className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-bold py-3.5 rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-primary/15 transition-all cursor-pointer">
             <Icon icon="lucide:message-circle" className="text-lg" /><span>New Ticket</span>

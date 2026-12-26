@@ -312,7 +312,7 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
                 <Icon icon="lucide:message-circle" className="text-base" />
               </div>
               <div>
-                <p className="text-xs font-bold text-foreground">Raise Query with Staff</p>
+                <p className="text-xs font-bold text-foreground">Help Desk</p>
                 <p className="text-[10px] text-muted-foreground">Message the clinic support team</p>
               </div>
             </div>

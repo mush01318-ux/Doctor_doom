@@ -73,7 +73,7 @@ export const activeOrderTicket = (qs: PatientQuery[], excludeId?: string) =>
   qs.find(q => q.id !== excludeId && isActiveOrderTicket(q));
 
 // Untouched new ticket: only bot greeting, nothing sent/picked yet.
-// Discarded on leaving Raise Query and pruned on load — never displayed.
+// Discarded on leaving Help Desk and pruned on load — never displayed.
 export const isUntouchedTicket = (q: PatientQuery) =>
   !q.category && !q.subject && !q.orderId && (q.guided?.step ?? 'category') === 'category' &&
   !threadMessages(q).some(m => m.from !== 'bot');

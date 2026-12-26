@@ -319,7 +319,7 @@ export default function Home({ onNavigate, toast }: { onNavigate: (s: string) =>
           <span className="text-[11px] font-semibold text-foreground leading-tight">Live Lecture</span>
         </button>
 
-        {/* Ask Staff / Raise Query */}
+        {/* Ask Staff / Help Desk */}
         <button data-nav="query" className="bg-card hover:bg-muted/50 border border-border rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm transition-all group cursor-pointer">
           <div className="w-10 h-10 rounded-full bg-muted text-foreground flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
             <Icon icon="lucide:message-circle" className="text-lg" />

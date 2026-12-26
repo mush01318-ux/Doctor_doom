@@ -124,9 +124,9 @@ export const HI: Record<string, string> = {
   'Knee Replacement: What to Expect': 'घुटना प्रतिस्थापन: क्या अपेक्षा करें',
   'Physiotherapy for Back & Neck Pain': 'पीठ और गर्दन दर्द के लिए फ़िज़ियोथेरेपी',
   'Understanding Your Bone Density (DEXA) Report': 'अपनी हड्डी घनत्व (DEXA) रिपोर्ट समझें',
-  // Raise Query with Staff
-  'Ask Staff': 'स्टाफ से पूछें', 'Raise Query with Staff': 'स्टाफ से प्रश्न पूछें', 'Message the clinic support team': 'क्लिनिक सहायता टीम को संदेश भेजें',
-  'New Query': 'नया प्रश्न', 'Category': 'श्रेणी', 'Subject': 'विषय', 'Message': 'संदेश',
+  // Help Desk
+  'Ask Staff': 'स्टाफ से पूछें', 'Help Desk': 'हेल्प डेस्क', 'Message the clinic support team': 'क्लिनिक सहायता टीम को संदेश भेजें',
+  'New Query': 'नया प्रश्न', 'New Ticket': 'नया टिकट', 'Order Meds': 'दवा ऑर्डर करें', 'Category': 'श्रेणी', 'Subject': 'विषय', 'Message': 'संदेश',
   'Brief subject': 'संक्षिप्त विषय', 'Describe your query': 'अपना प्रश्न बताएँ',
   'Submit Query': 'प्रश्न भेजें', 'My Queries': 'मेरे प्रश्न', 'Open': 'खुला', 'Replied': 'उत्तर दिया गया',
   'Prescription': 'प्रिस्क्रिप्शन', 'Billing': 'बिलिंग', 'Other': 'अन्य',

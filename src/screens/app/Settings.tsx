@@ -293,7 +293,7 @@ export default function Settings({ onNavigate, toast }: { onNavigate: (s: string
         <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Help &amp; Support</h3>
         <div className="bg-card border border-border rounded-xl divide-y divide-border shadow-sm overflow-hidden">
           
-          {/* Contact Support -> Raise Query with Staff */}
+          {/* Contact Support -> Help Desk */}
           <button data-nav="query" className="w-full text-left p-3.5 flex items-center justify-between hover:bg-muted/10 transition-colors cursor-pointer">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-muted text-muted-foreground flex items-center justify-center">

@@ -12,7 +12,7 @@ import {
   updateTicket, type Ticket, type TicketMsg,
 } from '../utils/ticketStore';
 
-// Raise Query with Staff: native integrated messaging. Every chat is a
+// Help Desk: native integrated messaging. Every chat is a
 // ticket (id / status / expiry shown; resolved tickets disappear after
 // 7 days, inactive ones after 30 days — pruned on load in ticketStore).
 // Prescription Order pill runs the chat-ordering workflow:
@@ -71,6 +71,14 @@ export default function RaiseQuery({ navigate, guideHighlight, medicine }: {
     setOpenId(ticket.id);
   };
 
+  const orderMeds = () => {
+    if (activeOrder) { setDupWarn(true); return; }
+    const ticket = createTicket(m('bot', tr('How can I assist you?')));
+    updateTicket({ ...ticket, category: 'Prescription Order', subject: 'Prescription Order', step: 'rx-upload',
+      messages: [...ticket.messages, m('patient', tr('Prescription Order')),
+        m('bot', tr('Please upload your prescription. Enter the prescription file name, or use the demo attach button.'))] });
+    setRxName(''); setOpenId(ticket.id);
+  };
   const pick = (c: string) => {
     if (!open) return;
     if (c === 'Prescription Order') {
@@ -240,7 +248,7 @@ export default function RaiseQuery({ navigate, guideHighlight, medicine }: {
   );
 
   return <ScrollView style={s.page} contentContainerStyle={s.content}>
-    <Header title="Raise Query with Staff" sub="Message the clinic support team" />
+    <Header title="Help Desk" sub="Message the clinic support team" />
     <Toast msg={toast.msg} />
     <CallAssistButton />
     {activeOrder ? (
@@ -251,8 +259,9 @@ export default function RaiseQuery({ navigate, guideHighlight, medicine }: {
         {dupWarn ? <Text style={[s.small, { fontWeight: '800', color: '#92400e' }]}>{tr('New ticket not created. View the existing ticket, or resolve it first to place a new order.')}</Text> : null}
       </Card>
     ) : null}
+    <Btn label="Order Meds" onPress={orderMeds} />
     <GuideHighlight active={guideHighlight === 'raise-query'}>
-      <Btn label="New Query" onPress={startNew} />
+      <Btn label="New Ticket" onPress={startNew} />
     </GuideHighlight>
     <Text style={s.h2}>{tr('Ticket History')}</Text>
     <Text style={s.small}>{tr('Resolved tickets disappear after 7 days; inactive tickets after 30 days.')}</Text>

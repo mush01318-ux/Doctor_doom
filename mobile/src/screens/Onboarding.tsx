@@ -17,7 +17,7 @@ const FEATURES = [
   { icon: 'calendar', title: 'Appointments', sub: 'Book and manage clinic visits' },
   { icon: 'bag-handle', title: 'My Orders', sub: 'Track prescription orders placed with clinic staff' },
   { icon: 'videocam', title: 'Live Lectures', sub: 'Join live sessions with your clinic team' },
-  { icon: 'chatbubble-ellipses', title: 'Raise Query with Staff', sub: 'Order a prescription or message the clinic support team' },
+  { icon: 'chatbubble-ellipses', title: 'Help Desk', sub: 'Order a prescription or message the clinic support team' },
   { icon: 'call', title: 'Call Assist', sub: 'Call the clinic for help' },
   { icon: 'newspaper', title: 'Feed', sub: 'Health tips and clinic updates' },
 ];

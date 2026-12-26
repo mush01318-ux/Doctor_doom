@@ -44,7 +44,7 @@ export default function PatientSettings({ navigate, onReplayGuide }: {
     <Text style={s.h2}>{tr('Help & Support')}</Text>
     <Card>
       <Pressable style={s.between} onPress={() => navigate('query')}>
-        <View style={{ flex: 1 }}><Text style={[s.body, { fontWeight: '700' }]}>{tr('Raise Query with Staff')}</Text><Text style={s.small}>{tr('Get help with bookings or prescriptions')}</Text></View>
+        <View style={{ flex: 1 }}><Text style={[s.body, { fontWeight: '700' }]}>{tr('Help Desk')}</Text><Text style={s.small}>{tr('Get help with bookings or prescriptions')}</Text></View>
         <Ionicons name="chevron-forward" size={18} color={colors.faint} /></Pressable>
       <View style={st.divider} />
       {link('Terms & Privacy Policy', 'Read CareFlow compliance & usage terms', 'Terms & Privacy Policy — CareFlow compliance document.')}

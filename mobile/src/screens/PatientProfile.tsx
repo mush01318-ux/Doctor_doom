@@ -86,7 +86,7 @@ export default function PatientProfile({ navigate, guideHighlight }: {
     <Card>
       {row('settings', 'Settings & Preferences', 'Notifications, language, DPDP settings', () => navigate('settings'))}
       <View style={st.divider} />
-      {row('chatbubble-ellipses', 'Raise Query with Staff', 'Message the clinic support team', () => navigate('query'))}
+      {row('chatbubble-ellipses', 'Help Desk', 'Message the clinic support team', () => navigate('query'))}
     </Card>
     <Card style={{ backgroundColor: colors.primaryLight }}>
       <Text style={[s.body, { fontWeight: '800' }]}>🔒 Secure DPDP Environment</Text>

@@ -115,8 +115,8 @@ export const HI: Record<string, string> = {
   'Live and upcoming sessions from your clinic team': 'आपकी क्लिनिक टीम के लाइव और आगामी सत्र',
   'LIVE': 'लाइव', 'Join Live': 'लाइव जुड़ें', 'Remind Me': 'मुझे याद दिलाएँ', 'Reminder Set ✓': 'अनुस्मारक सेट ✓',
   'Live now': 'अभी लाइव',
-  // Raise Query with Staff
-  'Ask Staff': 'स्टाफ से पूछें', 'Raise Query with Staff': 'स्टाफ से प्रश्न पूछें', 'Message the clinic support team': 'क्लिनिक सहायता टीम को संदेश भेजें',
+  // Help Desk
+  'Ask Staff': 'स्टाफ से पूछें', 'Help Desk': 'हेल्प डेस्क', 'Message the clinic support team': 'क्लिनिक सहायता टीम को संदेश भेजें',
   'New Query': 'नया प्रश्न', 'Category': 'श्रेणी', 'Subject': 'विषय', 'Message': 'संदेश',
   'Brief subject': 'संक्षिप्त विषय', 'Describe your query': 'अपना प्रश्न बताएँ',
   'Submit Query': 'प्रश्न भेजें', 'My Queries': 'मेरे प्रश्न', 'Open': 'खुला', 'Replied': 'उत्तर दिया गया',
@@ -434,7 +434,7 @@ export const HI: Record<string, string> = {
 
   // Revised chat / refill / tickets
   'How can I assist you?':'मैं आपकी कैसे सहायता कर सकता हूँ?','Prescription Order':'प्रिस्क्रिप्शन ऑर्डर','Call Assist':'कॉल असिस्ट',
-  'Order by chat · Cash on Delivery':'चैट से ऑर्डर · डिलीवरी पर नकद','Ticket History':'टिकट इतिहास','New Ticket':'नया टिकट',
+  'Order by chat · Cash on Delivery':'चैट से ऑर्डर · डिलीवरी पर नकद','Ticket History':'टिकट इतिहास','New Ticket':'नया टिकट','Order Meds':'दवा ऑर्डर करें',
   'Ticket chat — resolved tickets disappear after 7 days':'टिकट चैट — हल किए गए टिकट 7 दिनों बाद गायब हो जाते हैं',
   'You already have an active order ticket':'आपके पास पहले से एक सक्रिय ऑर्डर टिकट है','Active order ticket already exists':'सक्रिय ऑर्डर टिकट पहले से मौजूद है',
   'View existing ticket':'मौजूदा टिकट देखें','New ticket not created. View the existing ticket, or resolve it first to place a new order.':'नया टिकट नहीं बना। मौजूदा टिकट देखें, या नया ऑर्डर करने से पहले उसे हल करें।',
