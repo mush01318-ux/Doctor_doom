@@ -1,0 +1,384 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doctor Draft — Revised — Billing Timeline, Cashflow & Growth</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#f8fafc;color:#0f172a}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 20px 44px}
+h1{font-size:22px;margin:0 0 4px;color:#0369a1}h2{font-size:16px;color:#0369a1;margin:32px 0 8px}
+.sub{color:#64748b;font-size:13px;margin-bottom:10px;line-height:1.6}
+.flag .tag{cursor:pointer}
+.line{display:none}
+.flag .tag{display:block;padding:5px 9px;border-radius:8px;font-size:12px;font-weight:700;white-space:nowrap;border:1px solid rgba(0,0,0,.12);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.red{background:#fecaca;color:#7f1d1d}.yel{background:#fef08a;color:#713f12}.grn{background:#bbf7d0;color:#14532d}.blu{background:#bae6fd;color:#0c4a6e}
+.axis{position:relative;height:20px;margin:0 10px;font-size:12px;color:#64748b}.axis span{position:absolute;transform:translateX(-50%)}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px 20px;margin-top:18px;min-height:110px}
+.panel h3{margin:0 0 8px;font-size:15px}.hint{color:#64748b;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff}
+th{background:#e0f2fe;padding:7px 8px;border:1px solid #cbd5e1;text-align:right}th:first-child{text-align:left}
+td{padding:6px 8px;border:1px solid #e2e8f0;text-align:right}td:first-child{text-align:left;font-weight:600}
+.panel td{border:none;border-bottom:1px solid #f1f5f9;font-weight:400}.panel td:last-child{text-align:right;font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:4px;height:190px;border-bottom:2px solid #cbd5e1;padding-top:12px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.stack{width:100%;max-width:44px;display:flex;flex-direction:column-reverse;border-radius:5px 5px 0 0;overflow:hidden}
+.seg{width:100%}.s-setup{background:#7c3aed}.s-annual{background:#db2777}.s-fixed{background:#f87171}.s-usage{background:#facc15}.s-gw{background:#38bdf8}.s-mac{background:#4ade80}
+.mlab{font-size:10px;color:#64748b;margin-top:5px}.vlab{font-size:9.5px;font-weight:700;margin-bottom:3px;white-space:nowrap}
+.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;color:#475569;margin-top:10px}
+.dot2{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.ldot{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;position:relative}
+.tooltip{position:absolute;pointer-events:none;background:#0f172a;color:#fff;font-size:12px;line-height:1.6;padding:8px 11px;border-radius:8px;opacity:0;transition:opacity .15s;z-index:5;white-space:nowrap}
+canvas{width:100%;height:320px;display:block}
+.controls{display:flex;gap:18px;flex-wrap:wrap;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;font-size:13px}
+.controls label{display:flex;flex-direction:column;gap:4px;font-weight:600}
+.controls input{width:110px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit}
+.funnel{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stage{border-radius:10px;padding:14px}.stage b{font-size:20px;display:block}.stage span{font-size:12px;color:#334155}
+.note{font-size:12px;color:#64748b;line-height:1.7;margin-top:14px}
+</style><style>
+.tlwrap{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:26px 18px 18px;margin-top:18px}
+.tl{position:relative;height:92px;margin:0 26px}
+.tline{position:absolute;left:0;right:0;top:34px;height:6px;border-radius:3px;background:linear-gradient(90deg,#bae6fd,#0284c7,#bae6fd)}
+.mpoint{position:absolute;top:34px;transform:translate(-50%,-50%);cursor:pointer;background:#fff;border:2px solid #0369a1;color:#0369a1;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;font:inherit;white-space:nowrap;z-index:1;transition:left .45s ease,font-size .45s ease,padding .45s ease,opacity .45s ease}
+.mpoint.active{background:#0369a1;color:#fff;z-index:3;box-shadow:0 6px 18px rgba(3,105,161,.4)}
+.mtick{position:absolute;top:52px;transform:translateX(-50%);font-size:10px;color:#94a3b8;transition:left .45s ease}
+.flagbox{max-width:620px;margin:8px auto 0;background:#f8fafc;border:2px solid #0369a1;border-radius:14px;padding:16px 18px}
+.flagbox h3{margin:0 0 12px;font-size:14px;color:#0369a1;text-align:center}
+.flaglist{display:flex;flex-direction:column;gap:8px}
+.flag{display:none;width:100%;text-align:left;cursor:pointer;background:none;border:none;padding:0;font:inherit}
+.flag.show{display:block}
+.flag .tag{display:block;width:100%;padding:10px 14px;border-radius:9px;font-size:13px;font-weight:700;border:1px solid rgba(0,0,0,.12)}
+.flag.active .tag{outline:3px solid #0369a1}
+</style></head><body><div class="wrap">
+<h1>Doctor Draft — Revised Hybrid — Billing Timeline, Cashflow &amp; Growth</h1>
+<div class="sub">Basic/input costs only (no developer cost/hours) · Supabase free tier · custom auth · tap a flag for detailed expenses · graphs at the bottom</div>
+
+<div class="tlwrap"><div class="tl" id="tl"><div class="tline"></div></div><div class="flagbox"><h3 id="flagboxTitle">Month 0 — cost flags</h3><div class="flaglist" id="flagrow"></div></div></div>
+<div class="legend" style="margin-top:14px">
+<span><span class="dot2" style="background:#fecaca"></span>🔴 Absolutely necessary</span>
+<span><span class="dot2" style="background:#fef08a"></span>🟡 Preventive / smooth operations</span>
+<span><span class="dot2" style="background:#bbf7d0"></span>🟢 Ease / scaling</span>
+<span><span class="dot2" style="background:#bae6fd"></span>Per-transaction</span>
+<span>Selected month moves to centre, rest rearrange around it · tap a flag below to explain costs</span>
+</div>
+<div class="panel" id="panel"><div class="hint">Tap any flag on the timeline to list its detailed expenses here.</div></div>
+
+<h2>Cashflow required — month by month (₹, growth-weighted by logarithmic MAU)</h2>
+<div class="bars" id="bars"></div>
+<div class="legend">
+<span><span class="dot2" style="background:#7c3aed"></span>Fixed setup (Month 0)</span>
+<span><span class="dot2" style="background:#db2777"></span>Annual Apple/domain</span>
+<span><span class="dot2" style="background:#f87171"></span>Monthly fixed</span>
+<span><span class="dot2" style="background:#facc15"></span>Usage messaging</span>
+<span><span class="dot2" style="background:#38bdf8"></span>Gateway — none</span>
+<span><span class="dot2" style="background:#4ade80"></span>Cloud Mac (iOS cycle)</span>
+</div>
+<div id="cftable" style="margin-top:16px"></div>
+<div class="note"></div>
+
+<h2>Growth model — assumptions (editable)</h2>
+<div class="controls">
+<label>MAU ceiling<input id="ceil" type="number" value="50000" step="5000"></label>
+<label>MAU seed (Month 0 base)<input id="start" type="number" value="800" step="100"></label>
+<label>Medicine buyers % of MAU<input id="buyerpct" type="number" value="25" step="5"></label>
+<label>Revenue ₹/buyer/month<input id="rev" type="number" value="150" step="10"></label>
+<label>Online sales ₹/MAU/month<input id="sales" type="number" value="60" step="10"></label>
+</div>
+
+<h2>MAU growth — logarithmic model</h2>
+<div class="card"><canvas id="mauChart"></canvas>
+<div class="legend"><span><span class="ldot" style="background:#0284c7"></span>Monthly active users — dampened logarithmic growth, stagnating well below ceiling</span></div></div>
+
+<h2>Revenue vs required cashflow — per project month (₹/month, M0–M24)</h2>
+<div class="card"><canvas id="cfChart"></canvas>
+<div class="legend">
+<span><span class="ldot" style="background:#16a34a"></span>Revenue</span>
+<span><span class="ldot" style="background:#dc2626"></span>Required cashflow per month (purple dot = bump month: setup, renewals, Cloud Mac, compute step-up)</span>
+</div></div>
+
+<h2>Semi-annual paired histogram — revenue vs cost, cumulative net</h2>
+<div class="card"><canvas id="semiChart"></canvas>
+<div class="legend">
+<span><span class="dot2" style="background:#16a34a"></span>Revenue (6-month total)</span>
+<span><span class="dot2" style="background:#dc2626"></span>Cost / required cashflow (6-month total)</span>
+<span>Cumulative net labelled at each half-year end (M6, M12, M18, M24) — revenue minus basic/input cashflow only, not profit (excludes developer, staff, medicine COGS, rent)</span>
+</div></div>
+
+<h2>User migration pattern — typical active-patient funnel (Month 24)</h2>
+<div class="funnel" id="funnel"></div>
+<div class="note" id="funnelNote"></div>
+
+<h2>Growth table — month by month</h2>
+<div id="gtbl"></div>
+<div class="note">Growth cost model: WhatsApp OTP + order confirmation ~₹0.182/MAU/mo; no gateway; fixed ₹500/mo WhatsApp platform, Supabase free tier ₹0, scheduled dump/SQLite snapshot ₹0; setup/annual/Cloud Mac as above. Revenue counts only the medicine-buyer fraction of MAU (default 25% × ₹150/buyer/month ≈ ₹37.5 effective per MAU); consultation revenue excluded unless added to ₹/buyer. Editable planning assumption, not measured data. Funnel percentages are typical clinic-app planning values.</div>
+</div>
+<script>
+var FLAGS=[
+
+ {x:4,dir:"down",cls:"red",month:1,label:"Month 1 · Annual",title:"🔴 Annual fixed — ₹9,500–10,400/yr",rows:[["Apple Developer Program (M1, M13)","₹8,900/yr"],["Domain renewal (M12, M24)","₹600–1,500/yr"]]},
+ {x:14,dir:"up",cls:"red",month:2,label:"Monthly fixed",title:"🔴🟡 Monthly fixed (BaaS) — ₹8,400–9,200/mo",rows:[["Supabase free tier 🔴","₹0"],["WhatsApp platform fee 🔴","₹500"],["Scheduled dump / SQLite snapshot 🟡","₹0"],["Snapshot restore only 🟡","₹0"],["Daily backups","Included"],["Point-in-time recovery 🟡 optional","₹9,000/mo flat"]]},
+
+ {x:40,dir:"up",cls:"blu",month:4,label:"Gateway — none",title:"🔴 Payment gateway — per transaction",rows:[["Rate","No gateway — pay at clinic / COD"],["Per ₹1,000 order","₹23.60"],["At ₹5,00,000/mo sales","₹11,800/mo"],["COD","₹0"]]},
+ {x:53,dir:"down",cls:"yel",month:6,label:"Cloud Mac · iOS cycle",title:"🟡 Cloud Mac testing — periodic, iOS update/patch cycle",rows:[["Quarterly minor/patch: 1 day","~₹400"],["Annual major iOS release: 2 days","~₹800"],["Total","~6 days/yr ≈ ₹2,400/yr"],["Real-device checks","Physical iPhone + TestFlight"]]},
+ {x:68,dir:"up",cls:"grn",month:12,label:"Scale 15k→50k",title:"🟢 Scaling 15k → 50k MAU (logarithmic, see graphs)",rows:[["DB disk","Auto-expands ~₹11/GB"],["Compute","Manual Medium→Large ₹0→₹11,250"],["MAU included in Pro","100,000"],["Messaging @50k","~₹20,200/mo (model midpoint)"]]},
+
+ {x:100,dir:"up",cls:"red",month:24,label:"Month 24 · Renewal",title:"🔴 Month 24 — renewals due",rows:[["Domain renewal","₹600–1,500"],["Apple renewal","Month 25 (₹8,900)"],["Setup cost","Does not repeat"]]}
+];
+var tl=document.getElementById('flagrow'),panel=document.getElementById('panel');
+var flagEls=[],selectedMonth=0,activeFlag=-1;
+FLAGS.forEach(function(f,fi){
+ var b=document.createElement('button');b.className='flag '+f.dir;b.style.left=f.x+'%';
+ b.innerHTML='<span class="tag '+f.cls+'">'+f.label+'</span>';
+ b.onclick=function(){
+  flagEls.forEach(function(e){e.classList.remove('active')});
+  b.classList.add('active');activeFlag=fi;
+  var m=selectedMonth;
+  var ceil=+document.getElementById('ceil').value,start=+document.getElementById('start').value;
+  var sales=+document.getElementById('sales').value;
+  var mau=mauAt(m,ceil,start);
+  var dyn={
+   'Monthly fixed':[['Month', 'M'+m],['BaaS hosting+backend+database',fmt(0)],['WhatsApp platform fee','₹500'],['Staging + monitoring/backup','₹1,600'],['Total this month',fmt(500)]],
+   'Usage: messaging':[['Month','M'+m],['MAU',mau.toLocaleString('en-IN')],['WhatsApp OTP + order confirmation (~₹0.182/MAU)',fmt(Math.round(mau*0.182))]],
+   'Gateway — none':[['Month','M'+m],['MAU',mau.toLocaleString('en-IN')],['Online sales (₹'+sales+'/MAU)',fmt(mau*sales)],['Gateway (none)',fmt(Math.round(0))],['COD','₹0']],
+   'Cloud Mac · iOS cycle':[['Month','M'+m],['This month',fmt(macM[m]||0)],['Cycle','Quarterly patch 1 day; major iOS release 2 days']],
+   'Month 1 · Annual':[['Month','M'+m],['Charged this month',fmt((m===1||m===13)?8900:1050)],['Apple Developer Program (M1, M13)','₹8,900/yr'],['Domain renewal (M12, M24)','₹600–1,500/yr (model uses ₹1,050)']],
+   'Scale 15k→50k':[['Month','M'+m],['MAU this month',mau.toLocaleString('en-IN')],['Compute step-up','Charged only above ~30,000 MAU: ₹8,400 → ₹13,350/mo'],['Messaging this month',fmt(Math.round(mau*0.182))],['DB disk','Auto-expands ~₹11/GB'],['MAU included in Pro','100,000']],
+
+  };
+  var rows=dyn[f.label]||f.rows;
+  panel.innerHTML='<h3>'+f.title+' — Month '+m+'</h3><table>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('')+'</table>';
+ };
+ tl.appendChild(b);flagEls.push(b);
+});
+var MONTHS=[];for(var _m=0;_m<=24;_m++)MONTHS.push(_m);
+var tlEl=document.getElementById('tl');
+var mEls=MONTHS.map(function(m){
+ var b=document.createElement('button');b.className='mpoint';b.textContent='M'+m;
+ b.onclick=function(){selectMonth(m);};
+ tlEl.appendChild(b);
+ var tick=document.createElement('span');tick.className='mtick';tick.textContent='|';tlEl.appendChild(tick);b._tick=tick;
+ return b;
+});
+function selectMonth(m){selectedMonth=m;
+ var sel=MONTHS.indexOf(m);
+ MONTHS.forEach(function(mm,i){
+  var el=mEls[i],dist=i-sel;
+  // fixed overall length: selected entity at centre (50%),
+  // spacing compresses with distance so all entities stay on the line
+  var x=50+Math.sign(dist)*(1-Math.exp(-Math.abs(dist)*0.42))*47;
+  el.style.left=x+'%';if(el._tick)el._tick.style.left=x+'%';
+  el.classList.toggle('active',dist===0);
+  el.style.fontSize=dist===0?'19px':(Math.abs(dist)===1?'13px':(Math.abs(dist)<=3?'11px':'9px'));
+  el.style.padding=dist===0?'13px 24px':(Math.abs(dist)===1?'7px 13px':(Math.abs(dist)<=3?'5px 9px':'3px 6px'));
+  el.style.opacity=dist===0?1:Math.max(0.4,1-Math.abs(dist)*0.1);
+  el.style.zIndex=dist===0?3:2-Math.min(1,Math.abs(dist));
+ });
+ var shown=0;
+ FLAGS.forEach(function(f,i){
+  // every expense component charged that month gets its flag
+  var macMonths=[3,6,9,12,15,18,21,24];
+  var show={
+   'Month 0 · Setup': m===0,
+   'Month 1 · Annual': [1,12,13,24].indexOf(m)>=0,
+   'Monthly fixed': m>=1,
+   'Usage: messaging': m>=1,
+   'Gateway — none': m>=1,
+   'Cloud Mac · iOS cycle': macMonths.indexOf(m)>=0,
+   'Scale 15k→50k': m>=12,
+   'Year 2 · Usage grows': m>=13,
+   'Month 24 · Renewal': m===24
+  };
+  var near=!!show[f.label];
+  flagEls[i].classList.toggle('show',near);if(near)shown++;
+ });
+ document.getElementById('flagboxTitle').textContent='Month '+m+' — cost flags ('+shown+')';activeFlag=-1;flagEls.forEach(function(e){e.classList.remove('active')});
+ panel.innerHTML='<div class="hint">Tap a flag in the box above to explain its costs.</div>';
+}
+selectMonth(0);
+function fmt(n){return '₹'+n.toLocaleString('en-IN')}
+// --- Cashflow (growth-weighted) ---
+var macM={3:400,6:400,9:1200,12:400,15:400,18:400,21:1200,24:400};
+function mauAt(m,ceil,start){
+ if(m<1)return 0;
+ // dampened saturation: approaches ~62% of ceiling, growth stagnates
+ return Math.round(start+(ceil*0.62-start)*(1-Math.exp(-m/14)));
+}
+function renderCashflow(){
+ var ceil=+document.getElementById('ceil').value,start=+document.getElementById('start').value;
+ var sales=+document.getElementById('sales').value;
+ var months=[],cum=0;
+ for(var m=0;m<=24;m++){
+  var mau=mauAt(m,ceil,start);
+  var setup=m===0?5800:0;
+  var annual=(m===1||m===13)?8900:((m===12||m===24)?1050:0);
+  var fixed=m===0?0:(500);
+  var usage=Math.round(mau*0.182), gw=Math.round(0), mac=macM[m]||0;
+  var total=setup+annual+fixed+usage+gw+mac; cum+=total;
+  months.push({m:m,mau:mau,setup:setup,annual:annual,fixed:fixed,usage:usage,gw:gw,mac:mac,total:total,cum:cum});
+ }
+ var maxT=Math.max.apply(null,months.map(function(d){return d.total}));
+ var bars=document.getElementById('bars');bars.innerHTML='';
+ months.forEach(function(d){
+  var col=document.createElement('div');col.className='col';
+  function seg(v,c){return v?'<div class="seg '+c+'" style="height:'+(v/maxT*150)+'px"></div>':''}
+  col.innerHTML='<div class="vlab">₹'+(d.total/1000).toFixed(1)+'k</div><div class="stack">'
+   +seg(d.setup,'s-setup')+seg(d.annual,'s-annual')+seg(d.fixed,'s-fixed')+seg(d.usage,'s-usage')+seg(d.gw,'s-gw')+seg(d.mac,'s-mac')
+   +'</div><div class="mlab">M'+d.m+'</div>';
+  bars.appendChild(col);
+ });
+ document.getElementById('cftable').innerHTML='<table><tr><th>Month</th><th>MAU</th><th>Fixed setup</th><th>Annual</th><th>Monthly fixed</th><th>Usage (scales)</th><th>Gateway (scales)</th><th>Cloud Mac</th><th>Total</th><th>Cumulative</th></tr>'
+  +months.map(function(d){return '<tr><td>Month '+d.m+'</td><td>'+d.mau.toLocaleString('en-IN')+'</td><td>'+(d.setup?fmt(d.setup):'—')+'</td><td>'+(d.annual?fmt(d.annual):'—')+'</td><td>'+(d.fixed?fmt(d.fixed):'—')+'</td><td>'+(d.usage?fmt(d.usage):'—')+'</td><td>'+(d.gw?fmt(d.gw):'—')+'</td><td>'+(d.mac?fmt(d.mac):'—')+'</td><td><b>'+fmt(d.total)+'</b></td><td>'+fmt(d.cum)+'</td></tr>'}).join('')
+  +'<tr><td>2 years</td><td colspan="7"></td><td><b>'+fmt(cum)+'</b></td><td></td></tr></table>';
+}
+// --- Growth model ---
+function model(){
+ var ceil=+document.getElementById('ceil').value,start=+document.getElementById('start').value;
+ var rev=+document.getElementById('rev').value*(+document.getElementById('buyerpct').value/100),sales=+document.getElementById('sales').value;
+ var rows=[],cumNet=0;
+ for(var m=0;m<=24;m++){
+  var mau=mauAt(m,ceil,start);
+  var revenue=mau*rev,messaging=Math.round(mau*0.182),gateway=Math.round(0);
+  var fixed=m===0?0:(500);
+  var setup=m===0?5800:0;
+  var annual=(m===1||m===13)?8900:((m===12||m===24)?1050:0);
+  var mac=macM[m]||0;
+  var cash=setup+annual+fixed+messaging+gateway+mac;
+  var net=revenue-cash;cumNet+=net;
+  rows.push({m:m,mau:mau,revenue:revenue,fixed:fixed,messaging:messaging,gateway:gateway,extra:setup+annual+mac,cash:cash,net:net,cumNet:cumNet,bump:!!(setup||annual||mac>=1200)});
+ }
+ return rows;
+}
+function chart(id,series,fmtFn){
+ var c=document.getElementById(id),dpr=window.devicePixelRatio||1;
+ var W=c.clientWidth,H=320;c.width=W*dpr;c.height=H*dpr;
+ var x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+ var pad={l:66,r:14,t:14,b:30},iw=W-pad.l-pad.r,ih=H-pad.t-pad.b;
+ var max=0,min=0;
+ series.forEach(function(s){s.data.forEach(function(v){if(v>max)max=v;if(v<min)min=v;})});
+ max*=1.12;if(min<0)min*=1.12;
+ function X(i){return pad.l+iw*i/24} function Y(v){return pad.t+ih*(max-v)/(max-min)}
+ x.strokeStyle='#e2e8f0';x.fillStyle='#64748b';x.font='11px system-ui';x.lineWidth=1;
+ for(var g=0;g<=4;g++){var v=min+(max-min)*g/4,y=Y(v);
+  x.beginPath();x.moveTo(pad.l,y);x.lineTo(W-pad.r,y);x.stroke();
+  x.textAlign='right';x.fillText(fmtFn(v),pad.l-6,y+4);}
+ x.textAlign='center';
+ for(var m=0;m<=24;m++){x.save();x.translate(X(m),H-16);x.rotate(-0.6);x.textAlign='right';x.fillText('M'+m,0,0);x.restore();}
+ if(min<0){x.strokeStyle='#94a3b8';x.beginPath();x.moveTo(pad.l,Y(0));x.lineTo(W-pad.r,Y(0));x.stroke();}
+ series.forEach(function(s){
+  x.strokeStyle=s.color;x.lineWidth=2.4;x.beginPath();
+  s.data.forEach(function(v,i){if(i)x.lineTo(X(i),Y(v));else x.moveTo(X(i),Y(v));});
+  x.stroke();x.fillStyle=s.color;
+  // marker flag on every project month
+  s.data.forEach(function(v,i){x.beginPath();x.arc(X(i),Y(v),3,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=1;x.stroke();x.strokeStyle=s.color;});
+  if(s.bumps)s.data.forEach(function(v,i){if(s.bumps[i]){
+   x.beginPath();x.arc(X(i),Y(v),5,0,7);x.fill();
+   x.strokeStyle='#fff';x.lineWidth=1.5;x.stroke();
+  }});
+ });
+}
+function fmtK(v){return Math.abs(v)>=10000000?'₹'+(v/10000000).toFixed(2)+' Cr':Math.abs(v)>=100000?'₹'+(v/100000).toFixed(1)+'L':'₹'+Math.round(v/1000)+'k'}
+function semiChart(r){
+ var c=document.getElementById('semiChart'),dpr=window.devicePixelRatio||1;
+ var W=c.clientWidth,H=320;c.width=W*dpr;c.height=H*dpr;
+ var x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+ var periods=[[1,6,'Months 1–6'],[7,12,'Months 7–12'],[13,18,'Months 13–18'],[19,24,'Months 19–24']];
+ var data=periods.map(function(pr){
+  var rev=0,cost=0;
+  r.forEach(function(d){if(d.m>=pr[0]&&d.m<=pr[1]){rev+=d.revenue;cost+=d.cash;}});
+  if(pr[0]===1)cost+=r[0].cash; // Month 0 setup in first half
+  return {label:pr[2],rev:rev,cost:cost,cum:r[pr[1]].cumNet};
+ });
+ var pad={l:70,r:14,t:42,b:34},iw=W-pad.l-pad.r,ih=H-pad.t-pad.b;
+ var max=0;data.forEach(function(d){max=Math.max(max,d.rev,d.cost);});max*=1.18;
+ function Y(v){return pad.t+ih*(1-v/max)}
+ x.strokeStyle='#e2e8f0';x.fillStyle='#64748b';x.font='11px system-ui';x.lineWidth=1;
+ for(var g=0;g<=4;g++){var v=max*g/4,y=Y(v);
+  x.beginPath();x.moveTo(pad.l,y);x.lineTo(W-pad.r,y);x.stroke();
+  x.textAlign='right';x.fillText(fmtK(v),pad.l-6,y+4);}
+ var groupW=iw/4,barW=Math.min(64,groupW*0.32);
+ data.forEach(function(d,i){
+  var cx=pad.l+groupW*i+groupW/2;
+  x.fillStyle='#16a34a';x.fillRect(cx-barW-3,Y(d.rev),barW,pad.t+ih-Y(d.rev));
+  x.fillStyle='#dc2626';x.fillRect(cx+3,Y(d.cost),barW,pad.t+ih-Y(d.cost));
+  x.fillStyle='#0f172a';x.font='bold 11px system-ui';x.textAlign='center';
+  x.fillText(fmtK(d.rev),cx-barW/2-3,Y(d.rev)-5);
+  x.fillText(fmtK(d.cost),cx+barW/2+3,Y(d.cost)-5);
+  x.fillStyle='#475569';x.font='12px system-ui';
+  x.fillText(d.label,cx,H-18);
+  x.fillStyle='#7c3aed';x.font='bold 10px system-ui';
+  x.fillText('Half net '+fmtK(d.rev-d.cost),cx,14);
+  x.fillText('Cum. net '+fmtK(d.cum),cx,27);
+ });
+}
+function monthlyBars(r){
+ var c=document.getElementById('cfChart'),dpr=window.devicePixelRatio||1;
+ var W=c.clientWidth,H=320;c.width=W*dpr;c.height=H*dpr;
+ var x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+ var pad={l:66,r:10,t:16,b:36},iw=W-pad.l-pad.r,ih=H-pad.t-pad.b;
+ var max=0;r.forEach(function(d){max=Math.max(max,d.revenue,d.cash);});max*=1.15;
+ function Y(v){return pad.t+ih*(1-v/max)}
+ x.strokeStyle='#e2e8f0';x.fillStyle='#64748b';x.font='11px system-ui';x.lineWidth=1;
+ for(var g=0;g<=4;g++){var v=max*g/4,y=Y(v);
+  x.beginPath();x.moveTo(pad.l,y);x.lineTo(W-pad.r,y);x.stroke();
+  x.textAlign='right';x.fillText(fmtK(v),pad.l-6,y+4);}
+ var gw=iw/25,bw=Math.max(3,gw*0.36);
+ r.forEach(function(d,i){
+  var cx=pad.l+gw*i+gw/2;
+  x.fillStyle='#16a34a';x.fillRect(cx-bw-1,Y(d.revenue),bw,pad.t+ih-Y(d.revenue));
+  x.fillStyle='#dc2626';x.fillRect(cx+1,Y(d.cash),bw,pad.t+ih-Y(d.cash));
+  if(d.bump){x.fillStyle='#7c3aed';x.beginPath();x.arc(cx+1+bw/2,Y(d.cash)-5,3.5,0,7);x.fill();}
+  x.fillStyle='#475569';x.font='10px system-ui';x.textAlign='center';
+  x.save();x.translate(cx,H-22);x.rotate(-0.6);x.fillText('M'+d.m,0,0);x.restore();
+ });
+}
+var lastRows=null;
+function render(){
+ renderCashflow();
+ if(activeFlag>=0&&flagEls[activeFlag])flagEls[activeFlag].onclick();
+ var r=model();lastRows=r;
+ chart('mauChart',[{color:'#0284c7',data:r.map(function(d){return d.mau})}],function(v){return Math.round(v).toLocaleString('en-IN')});
+ chart('cfChart',[
+  {color:'#16a34a',data:r.map(function(d){return d.revenue})},
+  {color:'#dc2626',data:r.map(function(d){return d.cash}),bumps:r.map(function(d){return d.bump})}
+ ],fmtK);
+ semiChart(r);
+ var mau=r[24].mau;
+ var buyerPct=+document.getElementById('buyerpct').value;
+ var stages=[
+  ['Registered users',Math.round(mau/0.55),'#e0f2fe','~55% stay monthly-active'],
+  ['Monthly active (MAU)',mau,'#bae6fd','log in / open app in month'],
+  ['Active patients',Math.round(mau*0.42),'#fef08a','~42% of MAU book/consult monthly'],
+  ['Appointment bookers',Math.round(mau*0.36),'#fde68a','~36% of MAU'],
+  ['Medicine orderers',Math.round(mau*buyerPct/100),'#bbf7d0',buyerPct+'% of MAU order monthly (editable buyer %)'],
+  ['Repeat / chronic care',Math.round(mau*buyerPct/100*0.72),'#86efac','~72% of medicine orderers, recurring Rx/follow-up']];
+ document.getElementById('funnel').innerHTML=stages.map(function(s){
+  return '<div class="stage" style="background:'+s[2]+'"><b>'+s[1].toLocaleString('en-IN')+'</b>'+s[0]+'<br><span>'+s[3]+'</span></div>'}).join('');
+ document.getElementById('funnelNote').textContent='At Month 24 ('+mau.toLocaleString('en-IN')+' MAU): registered → active → patient → booker/orderer → repeat chronic care. Repeat cohort drives predictable revenue; convert MAU→active patients (first booking) and orderers→repeat.';
+ document.getElementById('gtbl').innerHTML='<table><tr><th>Month</th><th>MAU</th><th>Revenue</th><th>Fixed</th><th>Messaging</th><th>Gateway</th><th>Setup/annual/Mac</th><th>Cashflow req.</th><th>Net</th><th>Cumulative net (semi-annual)</th></tr>'
+  +r.map(function(d){return '<tr><td>M'+d.m+'</td><td>'+d.mau.toLocaleString('en-IN')+'</td><td>'+fmt(d.revenue)+'</td><td>'+(d.fixed?fmt(d.fixed):'—')+'</td><td>'+(d.messaging?fmt(d.messaging):'—')+'</td><td>'+(d.gateway?fmt(d.gateway):'—')+'</td><td>'+(d.extra?fmt(d.extra):'—')+'</td><td><b>'+fmt(d.cash)+'</b></td><td>'+fmt(d.net)+'</td><td>'+([6,12,18,24].indexOf(d.m)>=0?'<b>'+fmt(d.cumNet)+'</b>':'—')+'</td></tr>'}).join('')+'</table>';
+}
+['ceil','start','rev','sales','buyerpct'].forEach(function(id){document.getElementById(id).addEventListener('input',render);});
+window.addEventListener('resize',render);
+(function(){
+ var tip=document.createElement('div');tip.className='tooltip';document.body.appendChild(tip);
+ ['mauChart','cfChart'].forEach(function(id){
+  var c=document.getElementById(id);
+  c.addEventListener('mousemove',function(e){
+   if(!lastRows)return;
+   var rect=c.getBoundingClientRect();
+   var padL=66,iw=rect.width-padL-14;
+   var i=Math.round((e.clientX-rect.left-padL)/iw*24);
+   i=Math.max(0,Math.min(24,i));
+   var d=lastRows[i];
+   tip.innerHTML='<b>Month '+d.m+'</b><br>MAU: '+d.mau.toLocaleString('en-IN')
+    +'<br>Revenue: '+fmt(d.revenue)
+    +'<br>Required cashflow: '+fmt(d.cash)
+    +'<br>&nbsp;&nbsp;Fixed '+fmt(d.fixed)+' · Usage '+fmt(d.messaging)+' · Gateway '+fmt(d.gateway)
+    +(d.extra?'<br>&nbsp;&nbsp;Setup/annual/Mac '+fmt(d.extra):'')
+    +'<br>Net: '+fmt(d.net);
+   tip.style.left=(e.pageX+14)+'px';tip.style.top=(e.pageY+14)+'px';tip.style.opacity=1;
+  });
+  c.addEventListener('mouseleave',function(){tip.style.opacity=0;});
+ });
+})();
+render();
+</script></body></html>
