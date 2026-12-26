@@ -121,7 +121,7 @@ export default function Splash({ onNavigate, toast }: { onNavigate: (s: string) 
     const aria = btn.getAttribute('aria-label') || '';
     if (btn.dataset.nav) { onNavigate(btn.dataset.nav); return; }
     if (/Order Refill|रिफ़िल ऑर्डर करें/.test(text)) { toast('Refill added to your orders'); onNavigate('orders'); return; }
-    if (/Sign in with Email|ईमेल से साइन इन करें/.test(text)) { onNavigate('otp'); return; }
+    if (/Sign in with WhatsApp OTP|WhatsApp OTP से साइन इन करें/.test(text)) { onNavigate('otp'); return; }
     if (/Continue as Guest|अतिथि के रूप में जारी रखें/.test(text)) { toast('Continuing as guest'); onNavigate('home'); return; }
     if (/Sign Out|साइन आउट/.test(text)) { toast('Signed out'); onNavigate('login'); return; }
     if (aria === 'Notifications') { toast('No new notifications. Appointment today at 2:30 PM.'); return; }

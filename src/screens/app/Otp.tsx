@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@iconify/react';
 
-// OTP verification step after "Sign in with Email" (demo: any 6 digits).
+// OTP verification step after "Sign in with WhatsApp OTP" (demo: any 6 digits).
+// Custom auth: OTP is issued/verified and the session/token pair is minted by
+// our own backend — not Supabase Auth.
 // 6-box entry with auto-advance, backspace-to-previous, paste support and
 // a 30-second resend countdown. Completing the code signs in to Home.
 export default function Otp({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
@@ -65,7 +67,7 @@ export default function Otp({ onNavigate, toast }: { onNavigate: (s: string) => 
           <Icon icon="lucide:shield-check" className="text-3xl" />
         </div>
         <h1 className="text-2xl font-heading font-bold text-foreground mb-2">Verify OTP</h1>
-        <p className="text-sm text-muted-foreground mb-6">We sent a 6-digit verification code to your email. Enter it below to sign in securely.</p>
+        <p className="text-sm text-muted-foreground mb-6">We sent a 6-digit verification code on WhatsApp to your mobile number. Enter it below to sign in securely.</p>
         <div className="flex gap-2 justify-between">
           {digits.map((d, i) => (
             <input key={i} ref={(el) => { refs.current[i] = el; }} value={d} inputMode="numeric" autoComplete={i === 0 ? 'one-time-code' : 'off'}
@@ -85,7 +87,7 @@ export default function Otp({ onNavigate, toast }: { onNavigate: (s: string) => 
             ? <>Resend code in <span className="font-bold text-foreground">{seconds}s</span></>
             : <button onClick={resend} className="font-bold text-primary cursor-pointer">Resend OTP</button>}
         </div>
-        <p className="mt-8 text-[11px] text-muted-foreground text-center">Demo build — any 6-digit code works. WhatsApp OTP only. Real delivery connects with the backend.</p>
+        <p className="mt-8 text-[11px] text-muted-foreground text-center">Demo build — any 6-digit code works. WhatsApp OTP only, custom auth with our own session/token handling. Real delivery connects with the backend.</p>
       </div>
     </div>
   );

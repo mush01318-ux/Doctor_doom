@@ -35,17 +35,23 @@ Rules that do not bend:
   at checkout (never browse), slot uniqueness in the database, payment
   confirmed only by verified webhook.
 - Current UI is mock/local state, not wired to the `alp` backend yet.
-  Real auth = Supabase email+password+MFA (staff/admin, invited only),
-  phone OTP on WhatsApp only (patients); notifications app push only
-except WhatsApp OTP and WhatsApp order confirmation; enforcement = backend RBAC/RLS,
-  never UI hiding alone.
+  Real auth is **custom, not Supabase Auth**: patients sign in with phone
+  OTP on WhatsApp only (no SMS, no email login); staff/admin are
+  invited-only email+password+MFA verified by our own backend. Our backend
+  issues, rotates and revokes our own session/token pair (short-lived
+  access token in memory; rotating refresh token in Keychain/Keystore on
+  mobile; server-side revocation on logout/compromise). Supabase is the
+  **free tier** and provides Postgres/Storage/Edge Functions only — no
+  paid Supabase plan. Notifications app push only except WhatsApp OTP and
+  WhatsApp order confirmation; enforcement = backend RBAC/RLS, never UI
+  hiding alone.
 
 ## 2. Branches and publishing
 
 | Branch | Holds | Rules |
 |---|---|---|
 | `main` | Frontend (web + RN), `docs/` Pages build, project docs | Push directly; no extra branches/PRs unless explicitly directed |
-| `alp` | Supabase-only DB/backend prototype (`project-temp-db-prototype/`) | Throwaway-project only, not production; changes via directed pushes/PRs |
+| `alp` | Supabase free-tier DB/backend prototype (`project-temp-db-prototype/`) — Postgres/Storage/Edge only, custom auth (not Supabase Auth) | Throwaway-project only, not production; changes via directed pushes/PRs |
 | `demonstration` | Frozen demo snapshot of `main` | Push only when directed; keep identical to `main` when both are pushed |
 
 - GitHub Pages serves **`main`/`docs`** — not `demonstration`. The demo
@@ -97,7 +103,31 @@ a year**, not per iOS release:
    check selector + one screen per surface before release.
 5. Ruby/CocoaPods is iOS build-machine tooling only; it never ships.
 
-## 5. Supabase operations (`alp` prototype → production)
+## 5. Supabase free-tier operations (`alp` prototype → production)
+
+- **Plan: free tier only, no paid Supabase plan.** Supabase provides
+  Postgres / Storage / Edge Functions only; auth is custom (WhatsApp OTP
+  for patients, invited email+password+MFA for staff/admin, own
+  session/token issuance/rotation/revocation) — Supabase Auth is not used,
+  so its user/session tables and settings stay untouched.
+- **Free-tier limits (as of 2026-12-27, re-verify before launch):**
+  2 active projects; 500 MB database per project (shared CPU, 500 MB RAM);
+  1 GB file storage, 50 MB max upload; 5 GB egress + 5 GB cached egress;
+  500k Edge Function invocations/mo; API/DB logs kept 1 day.
+- **Pausing:** free projects are paused after ~1 week of low activity.
+  Watch for the pause-warning emails, keep real daily database activity,
+  and resume from the dashboard if paused — never assume the project is
+  simply always up. A paused project is an outage for the clinic.
+- **No PITR, no daily/automatic backups** on the free tier. Recovery
+  depends entirely on our own scheduled exports (DB dump + Storage copy
+  held off Supabase) and the local SQLite snapshot below — if the export
+  job is broken, there is no provider backup to fall back on.
+- **Upgrade trigger:** move to a paid tier or a VPS (and re-price) before
+  any of — approaching the 500 MB DB / 1 GB storage / egress / Edge
+  invocation limits, needing a third active project, pausing risk
+  becoming unacceptable for a live clinic, or needing automatic
+  backups/PITR or log retention beyond 1 day. Do not wait for a limit to
+  be hit in production.
 
 - Migrations apply in order **0001→0009** (0009 carries screening
   authorisation/grant fixes — never stop at 0008). Apply to a
@@ -110,16 +140,23 @@ a year**, not per iOS release:
   on `(slot_start::date)` is not immutable and fails on Supabase —
   verified fix `((slot_start at time zone 'Asia/Kolkata')::date)`
   prepared locally. Both tracked by daily screening, not re-reported.
-- Backups: daily backups only + **local SQLite snapshot** of the operational core
+- Backups: **our own scheduled exports** (DB dump + Storage copy held off
+  Supabase, on a cadence the clinic can afford to lose data back to; the
+  free tier has no PITR and no daily/automatic backups) + **local SQLite
+  snapshot** of the operational core
   (appointments first), timestamped `sync_meta`, "Data as of … IST"
   staleness banner, audit logs in snapshot with **2-day** local
   retention. Snapshot is a read-only outage fallback, not failover:
   no concurrent writes, no slot/stock locking during outage.
-- Restore drill: rehearse DB + Auth + Storage restore before launch
-  and after major schema change; a backup never restored is a hope.
+- Restore drill: rehearse restore from our own export — DB + custom-auth
+  data (user/session tables, token signing keys from secrets) + Storage —
+  before launch and after major schema change; there is no provider
+  backup to restore from, and a backup never restored is a hope.
 - Secrets: names only in repo (`.env.example`); values in Edge Function
   secrets / Vault / dashboard per `SECRETS.md`. Service-role key is
-  server-only. Rotate on staff exit, suspected leak, and at least
+  server-only. Custom-auth token signing keys and WhatsApp OTP provider
+  keys live in the same secret store; rotating a signing key invalidates
+  outstanding sessions by design. Rotate on staff exit, suspected leak, and at least
   annually; rotation steps in `SECRETS.md`.
 - Kill switches (owner-only, audited): `pharmacy_enabled`,
   `checkout_freeze`, `cod_enabled`, consultation online-payment
@@ -137,6 +174,10 @@ a year**, not per iOS release:
 - OTP abuse monitoring: rate limits, cooldowns, message-pumping spend
   alerts (WhatsApp OTP only, no SMS fallback; all other notifications
   app push only, except WhatsApp order confirmation).
+- Custom-auth upkeep (we own it, no provider does it for us): OTP expiry
+  and attempt caps, password hashing server-side (argon2/bcrypt), MFA
+  secrets encrypted at rest, session/token rotation + revocation lists
+  tested, and auth-table access locked to the backend role only.
 - Audit log review weekly; append-only hash chain verified; exports
   owner-approved and logged.
 - Stock integrity: append-only ledger, nightly projection
@@ -173,10 +214,12 @@ i18n beyond current Home-label translation.
   force OTP re-login, check audit log for exports/refunds.
 - **Secret leak:** rotate the secret first, then investigate; service
   role, webhook secret and provider keys per `SECRETS.md`.
-- **Supabase outage:** switch staff to SQLite snapshot read-only mode,
-  show staleness banner, record outage bookings on paper/in-app queue,
-  conflict-check slots/stock when service returns. Restore from
-  the latest daily backup only for data corruption/loss.
+- **Supabase outage or paused free-tier project:** if paused for
+  inactivity, resume it from the dashboard first; switch staff to SQLite
+  snapshot read-only mode, show staleness banner, record outage bookings
+  on paper/in-app queue, conflict-check slots/stock when service returns.
+  For data corruption/loss, restore from our latest own export (the free
+  tier has no PITR and no daily/automatic backups to restore from).
 - **Bad deploy:** revert the commit on `main`, rebuild `docs/`,
   hard-refresh check; app fixes ship via store release (no OTA by
   design).

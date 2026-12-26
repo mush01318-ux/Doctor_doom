@@ -7,7 +7,9 @@ import type { Navigate } from '../navigation';
 import { tr, useLang } from '../i18n';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-// OTP verification step after "Sign in with Email" (demo: any 6 digits).
+// OTP verification step after "Sign in with WhatsApp OTP" (demo: any 6 digits).
+// Custom auth: OTP is issued/verified and the session/token pair is minted by
+// our own backend — not Supabase Auth.
 // 6 boxes, auto-advance, paste fills all boxes, resend after 30s.
 export default function PatientOtp({ navigate }: { navigate: Navigate }) {
   useLang();
@@ -47,7 +49,7 @@ export default function PatientOtp({ navigate }: { navigate: Navigate }) {
     <Card>
       <View style={st.icon}><Ionicons name="shield-checkmark" size={30} color={colors.primary} /></View>
       <Text style={st.title}>{tr('Verify OTP')}</Text>
-      <Text style={s.muted}>We sent a 6-digit verification code to your email. Enter it below to sign in securely.</Text>
+      <Text style={s.muted}>We sent a 6-digit verification code on WhatsApp to your mobile number. Enter it below to sign in securely.</Text>
       <View style={st.otpRow}>{digits.map((d, i) => <TextInput key={i}
         ref={el => { refs.current[i] = el; }} value={d} keyboardType="number-pad"
         textContentType={i === 0 ? 'oneTimeCode' : 'none'} autoComplete={i === 0 ? 'one-time-code' : 'off'}
@@ -60,7 +62,7 @@ export default function PatientOtp({ navigate }: { navigate: Navigate }) {
         ? <Text style={[s.muted, { textAlign: 'center' }]}>Resend code in {seconds}s</Text>
         : <Pressable onPress={() => { setSeconds(30); setDigits(Array(6).fill('')); refs.current[0]?.focus(); }}>
             <Text style={{ color: colors.primary, fontWeight: '700', textAlign: 'center' }}>{tr('Resend OTP')}</Text></Pressable>}
-      <Text style={[s.small, { textAlign: 'center' }]}>Demo build — any 6-digit code works. WhatsApp OTP only. Real delivery connects with the backend.</Text>
+      <Text style={[s.small, { textAlign: 'center' }]}>Demo build — any 6-digit code works. WhatsApp OTP only, custom auth with our own session/token handling. Real delivery connects with the backend.</Text>
     </Card>
   </ScrollView>;
 }

@@ -227,9 +227,9 @@ flowchart LR
     Staff([Staff web portal<br/>task-scoped, no financials]) --> API
     Web([Website sync<br/>bookings & orders]) --> API
     API --> DB[(Central database<br/>single source of truth)]
-    API --> EXT[External services<br/>SMS/OTP DLT, payments, YouTube Live, maps/weather]
+    API --> EXT[External services<br/>WhatsApp OTP, payments, YouTube Live, maps/weather]
     Patient -. Health Connect / HealthKit .-> HEALTH[On-device health data<br/>non-diagnostic]
-    API -. deployed on .-> HOST[Hosting TBD<br/>Cloud VPS vs BaaS]
+    API -. deployed on .-> HOST[Supabase free tier<br/>Postgres/Storage/Edge only]
 ```
 
 **Stack decisions from the deck**
@@ -242,11 +242,25 @@ flowchart LR
   quoted at 4 weeks accelerated). Hybrid: decoupled, tiered SQL + blob,
   isolated scaling/vaults, unified API gateway, multi-branch capable,
   offline local cache + sync.
-- Backend hosting: **Cloud VPS** (DigitalOcean/AWS Lightsail, flat
-  ~₹2,500–₹3,500/mo, full control of PostgreSQL/Redis locks, manual patching
-  and security) vs **BaaS** (Supabase/Firebase, managed auth/real-time,
-  rigid logic for 7-stage orders and granular RBAC, usage-cost spikes and
-  lock-in) — undecided.
+- Backend hosting (decided on `revised_demonstration_stack`, superseding the
+  deck's Cloud VPS vs BaaS comparison): **Supabase free tier** for
+  **Postgres / Storage / Edge Functions only** — no paid Supabase plan.
+  **Auth is custom, not Supabase Auth:** patients sign in with **WhatsApp OTP
+  only** (no SMS, no email login); staff/admin are invited-only
+  email+password+MFA verified by our own backend; we issue, rotate and
+  revoke our own session/token pair (short-lived access token in memory,
+  rotating refresh token in Keychain/Keystore on mobile, server-side
+  revocation). Free-tier limits (as of 2026-12-27, re-verify before launch):
+  2 active projects, 500 MB database per project (shared CPU, 500 MB RAM),
+  1 GB file storage (50 MB max upload), 5 GB egress + 5 GB cached egress,
+  500k Edge Function invocations/mo, 1-day log retention. Free projects are
+  **paused after ~1 week of low activity**, and there are **no PITR and no
+  daily/automatic backups** — backups are our own scheduled exports
+  (DB dump + Storage copy held off Supabase) plus the local SQLite snapshot.
+  **Upgrade trigger:** move to a paid tier or a VPS (and re-price) before any
+  of — approaching the 500 MB DB / 1 GB storage / egress / Edge limits,
+  needing a third active project, pausing risk becoming unacceptable for a
+  live clinic, or needing automatic backups/PITR or longer log retention.
 - Sign-off still open (deck Section 09): selected architecture, backend
   hosting, QR scanner & document locker in sprint 1, stakeholder opt-out
   features, feedback, sign-off name/date.
@@ -350,12 +364,12 @@ New update entry (Section 9, newest at the top):
 | Item | Details |
 | --- | --- |
 | Environment | production / staging (TBD) |
-| Platform | TBD — Cloud VPS (DigitalOcean/AWS Lightsail) vs BaaS (Supabase/Firebase) |
+| Platform | Supabase free tier (Postgres/Storage/Edge Functions only, no paid plan) + custom auth backend (WhatsApp OTP patients; invited email+password+MFA staff/admin; own session/token handling — not Supabase Auth) |
 | Live URL | TBD |
 | Branch deployed | `main` |
 | Build command | `TBD` |
 | Deploy trigger | TBD |
-| Environment variables (names only) | e.g. `DATABASE_URL`, SMS/OTP provider keys, payment keys — never the values |
+| Environment variables (names only) | e.g. `DATABASE_URL`, WhatsApp OTP provider keys, custom-auth token signing keys, payment keys — never the values |
 | Rollback steps | TBD once hosting is chosen |
 | Store publishing | Google Play Console + Apple Developer Program; store approval risk noted in deck (HealthKit scrutiny) |
 | Pre-launch setup | DLT SMS registration, SSL, server setup (₹17,100 one-time in deck) |
@@ -491,11 +505,14 @@ Blocked/ambiguous work is never pushed; report it instead.
 **To be implemented later, when the backend is wired — do not implement
 against mock data now.** Fetch locations, team data etc. from
 database/backend entries instead of hardcoded frontend content, once the
-`alp` Supabase backend is connected. Data to source from the backend:
+`alp` Supabase free-tier backend is connected (Postgres/Storage/Edge
+Functions only; auth stays custom — WhatsApp OTP + own session/token
+handling, not Supabase Auth). Data to source from the backend:
 clinic/location details, medical team / doctors, services, pricing,
 medicine catalogue, and website/app content (digest posts, promotions).
 Until then these remain mock/local in the frontend. When implementing:
-read via Supabase (RLS-scoped, public views for website data), keep
+read via our own API/Edge Functions against Supabase Postgres
+(RLS-scoped, public views for website data; files in Supabase Storage), keep
 initials avatars (no external portrait photos), and remove the hardcoded
 copies so admin edits reflect everywhere.
 **Also scheduled (2026-12-21):** replace placeholder app-store URLs
@@ -523,9 +540,10 @@ persists and translates key labels only.
   rewrites were reviewed 2026-12-21 and **not adopted** — cost without
   proportional gain at this scope; Ruby/CocoaPods remains build-machine
   only and never ships in the app.
-- No conflict with the `alp` backend/DB design (Supabase Auth/RLS/RPCs
-  are client-agnostic) or the auth design (refresh token in
-  Keychain/Keystore + biometric gate + device key). Current UI is
+- No conflict with the `alp` backend/DB design (Postgres RLS/RPCs on the
+  Supabase free tier are client-agnostic; Supabase Auth is not used) or the
+  custom auth design (our own backend issues/rotates/revokes the
+  session/token pair; refresh token in Keychain/Keystore + device key). Current UI is
   mock/pre-wiring; extract the shared logic package when wiring the
   backend.
 
@@ -626,7 +644,9 @@ Tier 2 (booking, order intent, query) may arrive from the offline queue.
 Tier 3 reads are not logged. Payload hash only, never PHI payload.
 **Retention 1 day:** entries older than 1 day are cleared (batched
 cleanup, hourly pg_cron); the hash-chained audit log remains the
-long-term record. Daily backups only. **Excluded from SQLite snapshot sync** — sync stays
+long-term record. No PITR and no daily/automatic backups on the Supabase
+free tier — recovery relies on our own scheduled exports (DB dump + Storage
+copy held off Supabase) and the local SQLite snapshot. **Excluded from SQLite snapshot sync** — sync stays
 operational-core only, never import the entire database each cycle.
 **Batch hydration:** dashboards/queues read via cursor pagination
 (`list_app_requests`, limit hard-capped 50, status/action filters) —
@@ -663,3 +683,4 @@ responsive tablet/desktop as before.
 - 2026-12-25 app version/updates (dev/testing): bottom of Profile (web+RN, EN/HI) shows version `careflow-0.1.0-alp`, build/channel `dev-testing`, Check for updates, simulate None/Optional/Forced toggle; update popup flags forced (blocking, Update now only) vs optional (Later dismiss). Mock manifest in `src/config/features.ts` / `mobile/src/config/appVersion.ts` (`UPDATE_MANIFEST`, latest `careflow-0.1.1-alp`); real manifest from backend app_settings/store release when alp wired. For testing & debugging.
 - 2026-12-27 notifications rule (`revised_demonstration_stack`): except OTP and order confirmation (both WhatsApp), all notifications are app push only — appointment/medication reminders, order status updates, alerts and summaries are never sent by WhatsApp, SMS or email. Patient Settings (web+RN) push-only copy, Email Summaries removed; Admin System Configuration: WhatsApp OTP + WhatsApp Order Confirmation toggles, reminders/order-status push-only; Staff config alerts in-portal/app-push, notifications read-only row; order-placed chat copy (web+RN) states WhatsApp confirmation + push for all other updates.
 - 2026-12-27 removals (`revised_demonstration_stack`): Ask Staff button removed from Article detail (web+RN; Ask Staff elsewhere kept); Reports & Scans feature removed entirely — Reports/Scans screens deleted, routes/nav/Profile entries and i18n removed (web+RN), feature-claim copy scrubbed from web home/pricing/services and onboarding.
+- 2026-12-27 custom auth + Supabase free tier (`revised_demonstration_stack`): no paid Supabase plan; Supabase is Postgres/Storage/Edge Functions only on the free tier (2 active projects, 500 MB DB/project, 1 GB storage, 5 GB + 5 GB cached egress, 500k Edge invocations/mo, 1-day logs; projects pause after ~1 week of low activity; no PITR, no daily/automatic backups — own scheduled exports + SQLite snapshot instead; upgrade trigger recorded in §4/MAINTENANCE §5). Auth is custom, not Supabase Auth: patients WhatsApp OTP only (login copy web+RN changed from email to WhatsApp OTP/mobile number, OTP screens state WhatsApp delivery), staff/admin invited email+password+MFA verified by our own backend, own session/token issuance/rotation/revocation. `docs/` rebuilt, old hashed assets kept.

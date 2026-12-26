@@ -133,7 +133,7 @@ export default function SystemConfiguration({ onNavigate, toast, portal = 'admin
               </Row>
             </Card>
             <Card title="Notifications & Authentication">
-              <Row icon="lucide:message-circle" title="WhatsApp OTP Login" sub="Only patient login channel — WhatsApp OTP only">
+              <Row icon="lucide:message-circle" title="WhatsApp OTP Login" sub="Only patient login channel — custom auth, WhatsApp OTP only">
                 <Toggle on={t.whatsappOtp} onClick={flip('whatsappOtp', 'WhatsApp OTP')} />
               </Row>
               <Row icon="lucide:bell" title="Appointment Reminders" sub="App push notifications only — no WhatsApp/SMS">

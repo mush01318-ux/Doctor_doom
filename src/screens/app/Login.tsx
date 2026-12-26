@@ -121,7 +121,7 @@ export default function Login({ onNavigate, toast }: { onNavigate: (s: string) =
     const aria = btn.getAttribute('aria-label') || '';
     if (btn.dataset.nav) { onNavigate(btn.dataset.nav); return; }
     if (/Order Refill|रिफ़िल ऑर्डर करें/.test(text)) { toast('Refill added to your orders'); onNavigate('orders'); return; }
-    if (/Sign in with Email|ईमेल से साइन इन करें/.test(text)) { onNavigate('otp'); return; }
+    if (/Sign in with WhatsApp OTP|WhatsApp OTP से साइन इन करें/.test(text)) { onNavigate('otp'); return; }
     if (/Continue as Guest|अतिथि के रूप में जारी रखें/.test(text)) { toast('Continuing as guest'); onNavigate('home'); return; }
     if (/Sign Out|साइन आउट/.test(text)) { toast('Signed out'); onNavigate('login'); return; }
     if (aria === 'Notifications') { toast('No new notifications. Appointment today at 2:30 PM.'); return; }
@@ -232,7 +232,7 @@ export default function Login({ onNavigate, toast }: { onNavigate: (s: string) =
       Patient App Access
     </h2>
     <p className="text-xs text-muted-foreground font-sans leading-relaxed max-w-[260px] text-pretty mb-8">
-      Sign in securely to view your joint and bone records, schedule specialist appointments, and request prescriptions.
+      Sign in with a WhatsApp OTP sent to your mobile number to view your joint and bone records, schedule specialist appointments, and request prescriptions.
     </p>
 
     {/* Interactive Login Action Buttons */}
@@ -240,8 +240,8 @@ export default function Login({ onNavigate, toast }: { onNavigate: (s: string) =
       {/* 1. Primary Sign In */}
       <button data-uxm-link="Patient Mobile Home Dashboard" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-sans font-semibold py-3 px-5 rounded-xl shadow-md transition-all duration-200 flex items-center justify-between text-sm active:scale-[0.98]">
         <div className="flex items-center gap-2.5">
-          <Icon icon="lucide:mail" className="text-lg" />
-          <span>Sign in with Email</span>
+          <Icon icon="lucide:message-circle" className="text-lg" />
+          <span>Sign in with WhatsApp OTP</span>
         </div>
         <Icon icon="lucide:arrow-right" className="text-base opacity-80" />
       </button>

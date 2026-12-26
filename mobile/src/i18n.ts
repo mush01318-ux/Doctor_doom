@@ -49,7 +49,7 @@ export const HI: Record<string, string> = {
   'Prescriptions': 'प्रिस्क्रिप्शन',   'Updated Daily': 'प्रतिदिन अपडेट',
   'Keep Joints Moving Daily': 'जोड़ों को रोज़ गतिशील रखें', 'Read Full Guide': 'पूरी गाइड पढ़ें',
   // Login / OTP / splash
-  'Sign in with Email': 'ईमेल से साइन इन करें',
+  'Sign in with WhatsApp OTP': 'WhatsApp OTP से साइन इन करें',
   'Continue as Guest / Walk-in': 'अतिथि के रूप में जारी रखें', 'Get Started': 'शुरू करें',
   'Verify OTP': 'OTP सत्यापित करें', 'Resend OTP': 'OTP फिर भेजें', 'Enter OTP': 'OTP दर्ज करें',
   // Appointments

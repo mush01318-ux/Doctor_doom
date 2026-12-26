@@ -10,11 +10,13 @@ import { privacyShieldImage } from '../assets/userImages';
 export default function PatientLogin({ navigate }: { navigate: Navigate }) {
   useLang();
   const toast = useToast();
-  const [emailMode, setEmailMode] = useState(false);
-  const [email, setEmail] = useState('');
+  const [phoneMode, setPhoneMode] = useState(false);
+  const [phone, setPhone] = useState('');
   const [error, setError] = useState('');
   const signIn = () => {
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError('Enter a valid email address to continue.'); return; }
+    // Custom auth: WhatsApp OTP to the patient's mobile number; our own
+    // backend issues/verifies the OTP and mints the session/token pair.
+    if (!/^[6-9]\d{9}$/.test(phone.replace(/[\s-]/g, '').replace(/^\+91/, ''))) { setError('Enter a valid 10-digit WhatsApp mobile number to continue.'); return; }
     setError(''); navigate('otp');
   };
   return <ScrollView style={s.page} contentContainerStyle={[s.content, { paddingBottom: 32 }]}>
@@ -22,15 +24,15 @@ export default function PatientLogin({ navigate }: { navigate: Navigate }) {
     <View style={{ alignItems: 'center', gap: 14, marginVertical: 12 }}><Brand />
       <Image source={{ uri: privacyShieldImage }} style={{ width: 150, height: 150 }} resizeMode="contain" accessibilityLabel="Secure lock with clinical cross icon" />
       <Text style={st.title}>Patient App Access</Text>
-      <Text style={[s.muted, { textAlign: 'center', lineHeight: 20 }]}>Sign in securely to view your joint & bone records, schedule appointments, and request prescriptions.</Text></View>
+      <Text style={[s.muted, { textAlign: 'center', lineHeight: 20 }]}>Sign in with a WhatsApp OTP sent to your mobile number to view your joint & bone records, schedule appointments, and request prescriptions.</Text></View>
     <Toast msg={toast.msg} />
-    {emailMode ? <Card>
-      <Text style={s.label}>Email address</Text>
-      <TextInput style={s.input} value={email} onChangeText={setEmail} placeholder="you@example.com" keyboardType="email-address" autoCapitalize="none" />
+    {phoneMode ? <Card>
+      <Text style={s.label}>WhatsApp mobile number</Text>
+      <TextInput style={s.input} value={phone} onChangeText={setPhone} placeholder="+91 98765 43210" keyboardType="phone-pad" autoCapitalize="none" />
       {error ? <Text style={{ color: colors.red, fontSize: 13 }}>{error}</Text> : null}
-      <View style={s.row}><Btn label="Sign In" onPress={signIn} /><Btn label="Cancel" outline onPress={() => setEmailMode(false)} /></View>
+      <View style={s.row}><Btn label="Send WhatsApp OTP" onPress={signIn} /><Btn label="Cancel" outline onPress={() => setPhoneMode(false)} /></View>
     </Card> : <>
-      <Btn label="✉  Sign in with Email" onPress={() => setEmailMode(true)} />
+      <Btn label="💬  Sign in with WhatsApp OTP" onPress={() => setPhoneMode(true)} />
       <Btn label="Continue as Guest / Walk-in  ·  Quick Access" outline onPress={() => navigate('home')} />
     </>}
     <Text style={[s.h2, { marginTop: 10 }]}>Quick Access</Text>

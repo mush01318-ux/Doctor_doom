@@ -1,6 +1,8 @@
-// Portal authentication entry (mock). Real auth: Supabase email+password+MFA,
-// staff/admin accounts are admin-invited only — no public sign-up. Separate
-// session keys per portal; demo accepts any valid-format credentials.
+// Portal authentication entry (mock). Real auth is custom: email+password+MFA
+// verified by our own backend, which mints/rotates/revokes our own
+// session/token pair — not Supabase Auth. Staff/admin accounts are
+// admin-invited only — no public sign-up. Separate session keys per portal;
+// demo accepts any valid-format credentials.
 import { useState } from 'react';
 import { Icon } from '@iconify/react';
 
@@ -39,7 +41,7 @@ export default function PortalLogin({ portal, onNavigate }: {
         <p className="text-xs text-muted-foreground mb-5">
           {isAdmin ? 'Full-privilege access: dashboard, catalogue, system configuration.'
                    : 'Reception & support access: queue, fulfillment, inbox, patient directory (limited).'}
-          {' '}Invited accounts only.
+          {' '}Invited accounts only — custom clinic auth.
         </p>
         <label className="block text-xs font-semibold mb-1">Email</label>
         <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder={isAdmin ? 'admin@clinic.example' : 'staff@clinic.example'}
@@ -60,7 +62,7 @@ export default function PortalLogin({ portal, onNavigate }: {
         <button onClick={() => onNavigate('selector')} className="w-full mt-3 py-2 min-h-10 text-xs font-semibold text-muted-foreground hover:text-foreground cursor-pointer">
           ← Back to portal selection
         </button>
-        <p className="text-[11px] text-muted-foreground text-center mt-4">Secured by CareFlow Clinical Systems</p>
+        <p className="text-[11px] text-muted-foreground text-center mt-4">Custom auth · Secured by CareFlow Clinical Systems</p>
       </div>
     </div>
   );
