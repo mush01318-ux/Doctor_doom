@@ -122,7 +122,6 @@ export default function Login({ onNavigate, toast }: { onNavigate: (s: string) =
     if (btn.dataset.nav) { onNavigate(btn.dataset.nav); return; }
     if (/Order Refill|रिफ़िल ऑर्डर करें/.test(text)) { toast('Refill added to your orders'); onNavigate('orders'); return; }
     if (/Sign in with Email|ईमेल से साइन इन करें/.test(text)) { onNavigate('otp'); return; }
-    if (/Face ID|Biometric/.test(text)) { toast('Biometric sign-in (demo)'); onNavigate('home'); return; }
     if (/Continue as Guest|अतिथि के रूप में जारी रखें/.test(text)) { toast('Continuing as guest'); onNavigate('home'); return; }
     if (/Sign Out|साइन आउट/.test(text)) { toast('Signed out'); onNavigate('login'); return; }
     if (aria === 'Notifications') { toast('No new notifications. Appointment today at 2:30 PM.'); return; }
@@ -247,16 +246,7 @@ export default function Login({ onNavigate, toast }: { onNavigate: (s: string) =
         <Icon icon="lucide:arrow-right" className="text-base opacity-80" />
       </button>
 
-      {/* 2. Biometric Sign In Option */}
-      <button data-uxm-link="Patient Mobile Home Dashboard" className="w-full bg-card hover:bg-muted border border-border text-foreground font-sans font-semibold py-3 px-5 rounded-xl shadow-sm transition-all duration-200 flex items-center justify-between text-sm active:scale-[0.98]">
-        <div className="flex items-center gap-2.5">
-          <Icon icon="lucide:smartphone" className="text-lg text-primary" />
-          <span>Use Face ID / Biometrics</span>
-        </div>
-        <Icon icon="lucide:zap" className="text-base text-secondary" />
-      </button>
-
-      {/* 3. Walk-in Register/Check-in Option */}
+      {/* 2. Walk-in Register/Check-in Option */}
       <button data-uxm-link="Patient Mobile Home Dashboard" className="w-full bg-muted/50 hover:bg-muted text-muted-foreground font-sans font-medium py-3 px-5 rounded-xl transition-all duration-200 flex items-center justify-between text-xs active:scale-[0.98]">
         <div className="flex items-center gap-2">
           <Icon icon="lucide:user" className="text-base" />

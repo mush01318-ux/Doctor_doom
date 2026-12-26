@@ -31,7 +31,6 @@ export default function PatientLogin({ navigate }: { navigate: Navigate }) {
       <View style={s.row}><Btn label="Sign In" onPress={signIn} /><Btn label="Cancel" outline onPress={() => setEmailMode(false)} /></View>
     </Card> : <>
       <Btn label="✉  Sign in with Email" onPress={() => setEmailMode(true)} />
-      <Btn label="◎  Use Face ID / Biometrics" outline onPress={() => navigate('home')} />
       <Btn label="Continue as Guest / Walk-in  ·  Quick Access" outline onPress={() => navigate('home')} />
     </>}
     <Text style={[s.h2, { marginTop: 10 }]}>Quick Access</Text>

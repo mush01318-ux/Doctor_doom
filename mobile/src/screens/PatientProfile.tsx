@@ -89,7 +89,7 @@ export default function PatientProfile({ navigate, guideHighlight }: {
     </Card>
     <Text style={s.h2}>{tr('Account Settings')}</Text>
     <Card>
-      {row('settings', 'Settings & Preferences', 'Notifications, biometrics, language, DPDP settings', () => navigate('settings'))}
+      {row('settings', 'Settings & Preferences', 'Notifications, language, DPDP settings', () => navigate('settings'))}
       <View style={st.divider} />
       {row('chatbubble-ellipses', 'Raise Query with Staff', 'Message the clinic support team', () => navigate('query'))}
     </Card>

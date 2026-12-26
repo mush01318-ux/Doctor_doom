@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { colors } from '../theme';
@@ -7,8 +7,7 @@ import { Btn, Card, Toast, s, useToast } from '../components/common';
 import { setLang, tr, useLang, type Lang } from '../i18n';
 import type { Navigate } from '../navigation';
 
-// First-login onboarding guide: feature intro, profile capture, language and
-// biometric choices. Local-state mock — profile persists in AsyncStorage and
+// First-login onboarding guide: feature intro, profile capture, language choices. Local-state mock — profile persists in AsyncStorage and
 // is reflected in Profile; backend profile sync later. Shown once after
 // first OTP login; replayable from Settings.
 export const ONBOARDED_KEY = 'careflow_onboarded';
@@ -39,7 +38,6 @@ export default function Onboarding({ navigate, onComplete }: {
   const [blood, setBlood] = useState('O-Positive');
   const [emergencyName, setEmergencyName] = useState('');
   const [emergencyPhone, setEmergencyPhone] = useState('');
-  const [biometric, setBiometric] = useState(true);
   const steps = 4;
 
   const finish = async (save: boolean) => {
@@ -48,7 +46,6 @@ export default function Onboarding({ navigate, onComplete }: {
         await AsyncStorage.setItem(PROFILE_KEY, JSON.stringify({
           name: name.trim() || 'Alex Carter', dob, gender, bloodGroup: blood,
           emergencyName: emergencyName.trim(), emergencyPhone: emergencyPhone.trim(),
-          biometric,
         }));
       }
       await AsyncStorage.setItem(ONBOARDED_KEY, '1');
@@ -98,7 +95,7 @@ export default function Onboarding({ navigate, onComplete }: {
 
     {step === 1 && (<>
       <Text style={st.title}>{tr('Your Preferences')}</Text>
-      <Text style={s.muted}>{tr('Choose your language and how you unlock the app.')}</Text>
+      <Text style={s.muted}>{tr('Choose your language.')}</Text>
       <Card>
         <Text style={s.label}>{tr('App Language')}</Text>
         <View style={s.row}>
@@ -107,14 +104,6 @@ export default function Onboarding({ navigate, onComplete }: {
               <Text style={[st.chipText, lang === n && { color: '#fff' }]}>{n === 'EN' ? 'English' : 'हिन्दी'}</Text>
             </Pressable>
           ))}
-        </View>
-        <View style={s.between}>
-          <View style={{ flex: 1 }}>
-            <Text style={[s.body, { fontWeight: '700' }]}>{tr('Face ID / Fingerprint')}</Text>
-            <Text style={s.small}>{tr(biometric ? 'Use biometrics to unlock the app' : 'Off: opens with existing session, no biometric gate')}</Text>
-          </View>
-          <Switch value={biometric} onValueChange={setBiometric}
-            trackColor={{ true: colors.teal, false: colors.border }} thumbColor="#fff" />
         </View>
       </Card>
     </>)}

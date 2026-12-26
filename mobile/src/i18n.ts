@@ -49,7 +49,7 @@ export const HI: Record<string, string> = {
   'Prescriptions': 'प्रिस्क्रिप्शन',   'Updated Daily': 'प्रतिदिन अपडेट',
   'Keep Joints Moving Daily': 'जोड़ों को रोज़ गतिशील रखें', 'Read Full Guide': 'पूरी गाइड पढ़ें',
   // Login / OTP / splash
-  'Sign in with Email': 'ईमेल से साइन इन करें', 'Use Face ID / Biometrics': 'Face ID / बायोमेट्रिक्स का उपयोग करें',
+  'Sign in with Email': 'ईमेल से साइन इन करें',
   'Continue as Guest / Walk-in': 'अतिथि के रूप में जारी रखें', 'Get Started': 'शुरू करें',
   'Verify OTP': 'OTP सत्यापित करें', 'Resend OTP': 'OTP फिर भेजें', 'Enter OTP': 'OTP दर्ज करें',
   // Appointments
@@ -101,16 +101,13 @@ export const HI: Record<string, string> = {
   'Add': 'जोड़ें',
   'Mild': 'हल्की', 'Moderate': 'मध्यम', 'Severe': 'गंभीर',
   'Account Settings': 'खाता सेटिंग्स', 'Settings & Preferences': 'सेटिंग्स और प्राथमिकताएँ',
-  'Notifications, biometrics, language, DPDP settings': 'सूचनाएँ, बायोमेट्रिक्स, भाषा, DPDP सेटिंग्स',
+  'Notifications, language, DPDP settings': 'सूचनाएँ, भाषा, DPDP सेटिंग्स',
   'Secure DPDP Environment': 'सुरक्षित DPDP वातावरण',
   // Settings
   'Manage your notifications, security, and data preferences': 'अपनी सूचनाएँ, सुरक्षा और डेटा प्राथमिकताएँ प्रबंधित करें',
   'App Preferences': 'ऐप प्राथमिकताएँ', 'Push Notifications': 'पुश सूचनाएँ',
   'Reminders for appointments & orders': 'अपॉइंटमेंट और ऑर्डर के लिए अनुस्मारक',
   'Email Summaries': 'ईमेल सारांश', 'Weekly health reports & clinic newsletters': 'साप्ताहिक स्वास्थ्य रिपोर्ट और क्लिनिक न्यूज़लेटर',
-  'Face ID / Fingerprint': 'Face ID / फ़िंगरप्रिंट',
-  'Use biometrics to unlock the app': 'ऐप अनलॉक करने के लिए बायोमेट्रिक्स का उपयोग करें',
-  'Off: opens with existing session, no biometric gate': 'बंद: मौजूदा सत्र से खुलेगा, बायोमेट्रिक गेट नहीं',
   'App Language': 'ऐप भाषा', 'Change default medical terminology': 'डिफ़ॉल्ट चिकित्सा शब्दावली बदलें',
   'English': 'हिन्दी', 'Security & Privacy': 'सुरक्षा और गोपनीयता',
   'Data Sharing & DPDP': 'डेटा साझाकरण और DPDP', 'Manage clinician access to your PHI': 'अपने PHI तक चिकित्सक पहुँच प्रबंधित करें',

@@ -15,12 +15,6 @@ export default function PatientSettings({ navigate, onReplayGuide }: {
   const toast = useToast();
   const [push, setPush] = useState(true);
   const [email, setEmail] = useState(true);
-  // Face ID / Fingerprint unlock gate, default ON. Off = app opens with the
-  // existing session without a biometric gate; the refresh token still lives
-  // in Keychain/Keystore and OTP remains first-login / step-up only.
-  // Persistence: in-memory for now — when secure storage is wired, the
-  // Keychain/Keystore gate reads this flag before prompting biometrics.
-  const [biometric, setBiometric] = useState(true);
   const lang = useLang(); const language = lang === 'HI' ? 'हिन्दी' : 'English';
   const toggle = (label: string, value: boolean, set: (v: boolean) => void, sub: string) => (
     <View style={s.between}><View style={{ flex: 1 }}><Text style={[s.body, { fontWeight: '700' }]}>{tr(label)}</Text><Text style={s.small}>{tr(sub)}</Text></View>
@@ -39,8 +33,6 @@ export default function PatientSettings({ navigate, onReplayGuide }: {
       {toggle('Push Notifications', push, setPush, 'Reminders for appointments & orders')}
       <View style={st.divider} />
       {toggle('Email Summaries', email, setEmail, 'Weekly health reports & clinic newsletters')}
-      <View style={st.divider} />
-      {toggle('Face ID / Fingerprint', biometric, setBiometric, biometric ? 'Use biometrics to unlock the app' : 'Off: opens with existing session, no biometric gate')}
       <View style={st.divider} />
       <Pressable style={s.between} onPress={() => { const next = lang === 'EN' ? 'HI' : 'EN'; setLang(next); toast.show(next === 'HI' ? 'भाषा: हिन्दी' : 'Language: English'); }}>
         <View><Text style={[s.body, { fontWeight: '700' }]}>{tr('App Language')}</Text><Text style={s.small}>{tr('Change default medical terminology')}</Text></View>

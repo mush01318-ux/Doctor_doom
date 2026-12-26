@@ -2,8 +2,7 @@ import { useState } from 'react';
 import { Icon } from '@iconify/react';
 import { GUIDE_PENDING_KEY } from '../../components/CoachGuide';
 
-// First-login onboarding guide: feature intro, profile capture, language and
-// biometric choices. Local-state mock — profile data persists in
+// First-login onboarding guide: feature intro, profile capture, language choices. Local-state mock — profile data persists in
 // localStorage and is reflected in Profile; backend profile sync later.
 // Shown once after first OTP login (flag below); replayable from Settings.
 export const ONBOARDED_KEY = 'careflow_onboarded';
@@ -29,7 +28,6 @@ export default function Onboarding({ onNavigate, toast }: { onNavigate: (s: stri
   const [emergencyName, setEmergencyName] = useState('');
   const [emergencyPhone, setEmergencyPhone] = useState('');
   const [lang, setLang] = useState<'EN' | 'HI'>(() => localStorage.getItem('careflow_web_lang') === 'HI' ? 'HI' : 'EN');
-  const [biometric, setBiometric] = useState(() => localStorage.getItem('careflow_biometric_enabled') !== 'false');
   const steps = 4;
 
   const chooseLang = (n: 'EN' | 'HI') => {
@@ -43,7 +41,6 @@ export default function Onboarding({ onNavigate, toast }: { onNavigate: (s: stri
         name: name.trim() || 'Alex Carter', dob, gender, bloodGroup: blood,
         emergencyName: emergencyName.trim(), emergencyPhone: emergencyPhone.trim(),
       }));
-      localStorage.setItem('careflow_biometric_enabled', String(biometric));
     }
     localStorage.setItem(ONBOARDED_KEY, '1');
     // Profile-fill wizard done -> visual coach-mark guide over the real screens.
@@ -88,7 +85,7 @@ export default function Onboarding({ onNavigate, toast }: { onNavigate: (s: stri
         {step === 1 && (
           <div>
             <h1 className="text-2xl font-heading font-bold text-foreground">Your Preferences</h1>
-            <p className="text-sm text-muted-foreground mt-2">Choose your language and how you unlock the app.</p>
+            <p className="text-sm text-muted-foreground mt-2">Choose your language.</p>
             <div className="mt-5 space-y-4">
               <div>
                 <p className={labelCls}>App Language</p>
@@ -100,17 +97,6 @@ export default function Onboarding({ onNavigate, toast }: { onNavigate: (s: stri
                     </button>
                   ))}
                 </div>
-              </div>
-              <div className="bg-card border border-border rounded-xl p-3.5 shadow-sm flex items-center justify-between">
-                <div>
-                  <p className="text-xs font-bold text-foreground">Face ID / Fingerprint</p>
-                  <p className="text-[10px] text-muted-foreground">{biometric ? 'Use biometrics to unlock the app' : 'Off: opens with existing session, no biometric gate'}</p>
-                </div>
-                <button type="button" role="switch" aria-checked={biometric} aria-label="Face ID / Fingerprint"
-                  onClick={() => setBiometric(!biometric)}
-                  className={`w-9 h-5.5 ${biometric ? 'bg-primary justify-end' : 'bg-muted justify-start'} rounded-full relative p-0.5 cursor-pointer flex items-center transition-all shrink-0`}>
-                  <div className="w-4.5 h-4.5 bg-card rounded-full shadow-sm"></div>
-                </button>
               </div>
             </div>
           </div>

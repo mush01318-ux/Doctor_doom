@@ -128,7 +128,6 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
     if (btn.dataset.nav) { onNavigate(btn.dataset.nav); return; }
     if (/Order Refill|रिफ़िल ऑर्डर करें/.test(text)) { toast('Refill added to your orders'); onNavigate('orders'); return; }
     if (/Sign in with Email|ईमेल से साइन इन करें/.test(text)) { onNavigate('otp'); return; }
-    if (/Face ID|Biometric/.test(text)) { toast('Biometric sign-in (demo)'); onNavigate('home'); return; }
     if (/Continue as Guest|अतिथि के रूप में जारी रखें/.test(text)) { toast('Continuing as guest'); onNavigate('home'); return; }
     if (/Sign Out|साइन आउट/.test(text)) { toast('Signed out'); onNavigate('login'); return; }
     if (aria === 'Notifications') { toast('No new notifications. Appointment today at 2:30 PM.'); return; }
@@ -340,7 +339,7 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
               </div>
               <div>
                 <p className="text-xs font-bold text-foreground">Settings &amp; Preferences</p>
-                <p className="text-[10px] text-muted-foreground">Notifications, biometrics, language, DPDP settings</p>
+                <p className="text-[10px] text-muted-foreground">Notifications, language, DPDP settings</p>
               </div>
             </div>
             <Icon icon="lucide:chevron-right" className="text-sm text-muted-foreground" />

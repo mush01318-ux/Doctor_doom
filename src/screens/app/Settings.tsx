@@ -1,21 +1,9 @@
-import { useState, type FormEvent, type MouseEvent } from 'react';
+import { type FormEvent, type MouseEvent } from 'react';
 import { Icon } from '@iconify/react';
 import { GUIDE_EVENT } from '../../components/CoachGuide';
 
 // Converted faithfully from the supplied sample UI (9.html); persistent header/bottom-nav/status-bar chrome stripped for the parent shell, screen title/controls kept.
 export default function Settings({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
-  // Face ID / Fingerprint unlock gate, default ON, persisted. Off = app
-  // opens with the existing session without a biometric gate; OTP remains
-  // first-login / step-up only.
-  const [biometricEnabled, setBiometricEnabled] = useState(
-    () => localStorage.getItem('careflow_biometric_enabled') !== 'false',
-  );
-  const toggleBiometric = () => {
-    const next = !biometricEnabled;
-    setBiometricEnabled(next);
-    localStorage.setItem('careflow_biometric_enabled', String(next));
-    toast(`Face ID / Fingerprint ${next ? 'on' : 'off'}`);
-  };
 
   // Generic local wiring for the converted sample markup: navigation via
   // data-uxm-link / data-nav, toggles, tabs/selection groups, search
@@ -135,7 +123,6 @@ export default function Settings({ onNavigate, toast }: { onNavigate: (s: string
     if (btn.dataset.nav) { onNavigate(btn.dataset.nav); return; }
     if (/Order Refill|रिफ़िल ऑर्डर करें/.test(text)) { toast('Refill added to your orders'); onNavigate('orders'); return; }
     if (/Sign in with Email|ईमेल से साइन इन करें/.test(text)) { onNavigate('otp'); return; }
-    if (/Face ID|Biometric/.test(text)) { toast('Biometric sign-in (demo)'); onNavigate('home'); return; }
     if (/Continue as Guest|अतिथि के रूप में जारी रखें/.test(text)) { toast('Continuing as guest'); onNavigate('home'); return; }
     if (/Sign Out|साइन आउट/.test(text)) { toast('Signed out'); onNavigate('login'); return; }
     if (aria === 'Notifications') { toast('No new notifications. Appointment today at 2:30 PM.'); return; }
@@ -262,22 +249,6 @@ export default function Settings({ onNavigate, toast }: { onNavigate: (s: string
           </div>
 
           {/* App Language */}
-          {/* Face ID / Fingerprint (moved from Security & Privacy per prior user direction; single control) */}
-          <div className="p-3.5 flex items-center justify-between hover:bg-muted/10 transition-colors">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center">
-                <Icon icon="lucide:fingerprint" className="text-base" />
-              </div>
-              <div>
-                <p className="text-xs font-bold text-foreground">Face ID / Fingerprint</p>
-                <p className="text-[10px] text-muted-foreground">{biometricEnabled ? 'Use biometrics to unlock the app' : 'Off: opens with existing session, no biometric gate'}</p>
-              </div>
-            </div>
-            <button type="button" role="switch" aria-checked={biometricEnabled} aria-label="Face ID / Fingerprint" onClick={(e) => { e.stopPropagation(); toggleBiometric(); }} className={`w-9 h-5.5 ${biometricEnabled ? 'bg-primary justify-end' : 'bg-muted justify-start'} rounded-full relative p-0.5 cursor-pointer flex items-center transition-all`}>
-              <div className="w-4.5 h-4.5 bg-card rounded-full shadow-sm"></div>
-            </button>
-          </div>
-
           <div className="p-3.5 flex items-center justify-between hover:bg-muted/10 transition-colors">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-tertiary/10 text-tertiary flex items-center justify-center">
