@@ -39,7 +39,7 @@ export type PatientQuery = {
   phone?: string;
   kind?: 'query' | 'prescription-order';
   createdAt?: number; updatedAt?: number; resolvedAt?: number;
-  orderId?: string; prescription?: string;
+  orderId?: string; prescription?: string; prescriptionId?: string;
 };
 
 export const nowTime = () =>
@@ -75,6 +75,25 @@ export function newGuidedQuery(source: 'app' | 'website', existing: PatientQuery
     source, guided: { step: 'category', source },
     createdAt: Date.now(), updatedAt: Date.now(), kind: 'query',
     messages: [msg('bot', 'How can I assist you?')],
+  };
+}
+
+export type RefillRx = { id: string; name: string; dose: string; doctor: string; issued: string; refills: string };
+// Order Refill: autofilled chat template carrying the prescription ID,
+// sent as the patient's first message in a new prescription-order ticket.
+export const refillTemplate = (rx: RefillRx) =>
+  `Order refill request\nPrescription ID: ${rx.id}\nMedicine: ${rx.name}\nDosage: ${rx.dose}\nPrescribed by: ${rx.doctor}\n${rx.issued} · ${rx.refills}\nPlease refill this prescription. Cash on Delivery.`;
+export function newRefillQuery(rx: RefillRx, existing: PatientQuery[]): PatientQuery {
+  const template = refillTemplate(rx);
+  return {
+    id: `Q-${1043 + existing.length}`,
+    category: 'Prescription Order', subject: `Refill · ${rx.id} · ${rx.name}`,
+    message: template, status: 'Open', when: 'Just now', source: 'app',
+    guided: { step: 'rx-confirm', source: 'app' },
+    createdAt: Date.now(), updatedAt: Date.now(), kind: 'prescription-order',
+    prescription: `${rx.id} · ${rx.name}`, prescriptionId: rx.id,
+    messages: [msg('bot', 'How can I assist you?'), msg('patient', template),
+      msg('bot', `Prescription ${rx.id} received. Confirm to place the refill order? Staff will verify it before packing; Cash on Delivery only.`)],
   };
 }
 

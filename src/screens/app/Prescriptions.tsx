@@ -1,5 +1,6 @@
 import type { FormEvent, MouseEvent } from 'react';
 import { Icon } from '@iconify/react';
+import { loadQueries, newRefillQuery, saveQueries, setPendingOpenQuery } from '../../utils/queryStore';
 
 // Converted faithfully from the supplied sample UI (10.html); persistent header/bottom-nav/status-bar chrome stripped for the parent shell, screen title/controls kept.
 export default function Prescriptions({ onNavigate, toast }: { onNavigate: (s: string) => void; toast: (m: string) => void }) {
@@ -119,7 +120,17 @@ export default function Prescriptions({ onNavigate, toast }: { onNavigate: (s: s
     const text = btn.innerText.replace(/\s+/g, ' ').trim();
     const aria = btn.getAttribute('aria-label') || '';
     if (btn.dataset.nav) { onNavigate(btn.dataset.nav); return; }
-    if (/Order Refill|रिफ़िल ऑर्डर करें/.test(text)) { toast('Refill added to your orders'); onNavigate('orders'); return; }
+    if (/Order Refill|रिफ़िल ऑर्डर करें/.test(text)) {
+      const d = btn.dataset;
+      const rx = { id: d.rxId || 'RX-UNKNOWN', name: d.rxName || 'Prescription', dose: d.rxDose || '', doctor: d.rxDoctor || '', issued: d.rxIssued || '', refills: d.rxRefills || '' };
+      const queries = loadQueries();
+      const ticket = newRefillQuery(rx, queries);
+      saveQueries([ticket, ...queries]);
+      setPendingOpenQuery(ticket.id);
+      toast(`Refill request sent in chat · ${rx.id}`);
+      onNavigate('medicine');
+      return;
+    }
     if (/Sign in with WhatsApp OTP|WhatsApp OTP से साइन इन करें/.test(text)) { onNavigate('otp'); return; }
     if (/Continue as Guest|अतिथि के रूप में जारी रखें/.test(text)) { toast('Continuing as guest'); onNavigate('home'); return; }
     if (/Sign Out|साइन आउट/.test(text)) { toast('Signed out'); onNavigate('login'); return; }
@@ -226,6 +237,7 @@ export default function Prescriptions({ onNavigate, toast }: { onNavigate: (s: s
       <div className="flex justify-between items-start">
         <div>
           <h3 className="text-sm font-bold text-foreground">Methotrexate 15mg</h3>
+          <p className="text-[10px] font-bold text-primary mt-0.5">Prescription ID: RX-2024-1042</p>
           <p className="text-xs text-muted-foreground mt-0.5">DMARD • Oral Tablet</p>
         </div>
         <span className="bg-secondary/10 text-secondary-foreground text-[10px] font-bold px-2 py-0.5 rounded-full">Active</span>
@@ -247,7 +259,7 @@ export default function Prescriptions({ onNavigate, toast }: { onNavigate: (s: s
       </div>
       
       <div className="mt-4 flex gap-2">
-        <button data-uxm-link="Patient Mobile My Orders" className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold py-2 rounded-lg transition-colors flex items-center justify-center gap-1.5">
+        <button data-rx-id="RX-2024-1042" data-rx-name="Methotrexate 15mg" data-rx-dose="1 tablet once weekly, with folic acid as advised" data-rx-doctor="Dr. Sarah Jenkins" data-rx-issued="Issued Oct 12, 2024" data-rx-refills="2 refills left" className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold py-2 rounded-lg transition-colors flex items-center justify-center gap-1.5">
           <Icon icon="lucide:shopping-cart" className="text-sm" />
           Order Refill
         </button>
@@ -262,6 +274,7 @@ export default function Prescriptions({ onNavigate, toast }: { onNavigate: (s: s
       <div className="flex justify-between items-start">
         <div>
           <h3 className="text-sm font-bold text-foreground">Calcium + Vitamin D3</h3>
+          <p className="text-[10px] font-bold text-primary mt-0.5">Prescription ID: RX-2024-0977</p>
           <p className="text-xs text-muted-foreground mt-0.5">Bone Health • Oral Tablet</p>
         </div>
         <span className="bg-secondary/10 text-secondary-foreground text-[10px] font-bold px-2 py-0.5 rounded-full">Active</span>
@@ -283,7 +296,7 @@ export default function Prescriptions({ onNavigate, toast }: { onNavigate: (s: s
       </div>
       
       <div className="mt-4 flex gap-2">
-        <button data-uxm-link="Patient Mobile My Orders" className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold py-2 rounded-lg transition-colors flex items-center justify-center gap-1.5">
+        <button data-rx-id="RX-2024-0977" data-rx-name="Calcium + Vitamin D3" data-rx-dose="1 tablet daily after breakfast" data-rx-doctor="Dr. Alexander Mercer" data-rx-issued="Issued Sep 05, 2024" data-rx-refills="1 refill left" className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold py-2 rounded-lg transition-colors flex items-center justify-center gap-1.5">
           <Icon icon="lucide:shopping-cart" className="text-sm" />
           Order Refill
         </button>

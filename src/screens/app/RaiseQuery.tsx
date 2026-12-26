@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@iconify/react';
-import { loadQueries, newGuidedQuery, saveQueries, threadMessages, ticketExpiryLabel } from '../../utils/queryStore';
+import { loadQueries, newGuidedQuery, peekPendingOpenQuery, saveQueries, setPendingOpenQuery, threadMessages, ticketExpiryLabel } from '../../utils/queryStore';
 import type { PatientQuery } from '../../utils/queryStore';
 import QueryChat from '../../components/QueryChat';
 
@@ -20,6 +20,8 @@ export default function RaiseQuery({ onNavigate, toast, medicine }: { onNavigate
   useEffect(() => {
     if (!medicine || started.current) return;
     started.current = true;
+    const pending = peekPendingOpenQuery(queries);
+    if (pending) { setOpenId(pending); setPendingOpenQuery(null); return; }
     const existing = queries.find(q => q.status !== 'Resolved');
     if (existing) setOpenId(existing.id);
     else { const q = newGuidedQuery('app', queries); persist([q, ...queries]); setOpenId(q.id); }

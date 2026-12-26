@@ -8,7 +8,7 @@ import { tr, useLang } from '../i18n';
 import type { Navigate } from '../navigation';
 import { addChatOrder } from '../utils/orderStore';
 import {
-  createTicket, loadTickets, readTickets, subscribeTickets, ticketExpiry,
+  createTicket, loadTickets, readTickets, subscribeTickets, takePendingOpenTicket, ticketExpiry,
   updateTicket, type Ticket, type TicketMsg,
 } from '../utils/ticketStore';
 
@@ -43,6 +43,8 @@ export default function RaiseQuery({ navigate, guideHighlight, medicine }: {
   useEffect(() => {
     if (!medicine || startedRef.current) return;
     startedRef.current = true;
+    const pending = takePendingOpenTicket();
+    if (pending && readTickets().some(t => t.id === pending)) { setOpenId(pending); return; }
     const existing = readTickets().find(t => t.status !== 'Resolved');
     if (existing) setOpenId(existing.id);
     else { const ticket = createTicket(m('bot', tr('How can I assist you?'))); setOpenId(ticket.id); }

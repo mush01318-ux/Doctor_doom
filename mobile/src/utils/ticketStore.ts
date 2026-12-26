@@ -23,6 +23,7 @@ export type Ticket = {
   lastActivityAt: number;
   resolvedAt?: number;
   prescriptionName?: string;
+  prescriptionId?: string;
   orderId?: string;
 };
 
@@ -127,6 +128,29 @@ export function createTicket(firstMessage: TicketMsg): Ticket {
   tickets = [ticket, ...tickets];
   persist();
   emit();
+  return ticket;
+}
+
+export type RefillRx = { id: string; name: string; dose: string; doctor: string; issued: string; refills: string };
+// Order Refill: autofilled chat template carrying the prescription ID,
+// sent as the patient's first message in a new prescription-order ticket.
+export const refillTemplate = (rx: RefillRx) =>
+  `Order refill request\nPrescription ID: ${rx.id}\nMedicine: ${rx.name}\nDosage: ${rx.dose}\nPrescribed by: ${rx.doctor}\n${rx.issued} · ${rx.refills}\nPlease refill this prescription. Cash on Delivery.`;
+let pendingOpenTicketId: string | null = null;
+export const takePendingOpenTicket = () => { const id = pendingOpenTicketId; pendingOpenTicketId = null; return id; };
+export function createRefillTicket(rx: RefillRx, greeting: TicketMsg, patientMsg: TicketMsg, botMsg: TicketMsg): Ticket {
+  const now = Date.now();
+  const ticket: Ticket = {
+    id: nextTicketId(), category: 'Prescription Order',
+    subject: `Refill · ${rx.id} · ${rx.name}`, status: 'Open', step: 'rx-confirm',
+    messages: [greeting, patientMsg, botMsg],
+    createdAt: now, lastActivityAt: now,
+    prescriptionName: `${rx.id} · ${rx.name}`, prescriptionId: rx.id,
+  };
+  if (!loaded) dirtyBeforeLoad = true;
+  tickets = [ticket, ...tickets];
+  pendingOpenTicketId = ticket.id;
+  persist(); emit();
   return ticket;
 }
 

@@ -5,12 +5,13 @@ import { colors, radius } from '../theme';
 import { Btn, Card, Header, Pill, Toast, s, useToast } from '../components/common';
 import type { Navigate } from '../navigation';
 import { tr, useLang } from '../i18n';
+import { createRefillTicket, refillTemplate } from '../utils/ticketStore';
 
-type Rx = { name: string; kind: string; status: 'Active' | 'Expired'; dose: string; doctor: string; issued: string; refills: string; instructions: string };
+type Rx = { id: string; name: string; kind: string; status: 'Active' | 'Expired'; dose: string; doctor: string; issued: string; refills: string; instructions: string };
 const RX: Rx[] = [
-  { name: 'Methotrexate 7.5mg', kind: 'DMARD • Weekly Tablet', status: 'Active', dose: '1 tablet once weekly, same day each week', doctor: 'Dr. Sarah Jenkins', issued: 'Issued Oct 12, 2024', refills: '2 refills left', instructions: 'Take once a week only — never daily. Take folic acid as prescribed and attend regular blood tests.' },
-  { name: 'Calcium + Vitamin D3', kind: 'Bone Health • Oral Tablet', status: 'Active', dose: '1 tablet daily after lunch', doctor: 'Dr. Alexander Mercer', issued: 'Issued Sep 05, 2024', refills: '1 refill left', instructions: 'Take after lunch for bone strength. Keep up weight-bearing exercise and sunlight exposure as advised.' },
-  { name: 'Prednisolone 5mg', kind: 'Corticosteroid • Oral Tablet', status: 'Expired', dose: '2 tablets daily with food for 5 days', doctor: 'Dr. Sarah Jenkins', issued: 'Issued Jun 15, 2024', refills: '0 refills left', instructions: 'Take 2 tablets daily with food for 5 days. Do not stop abruptly without consulting your clinician.' },
+  { id: 'RX-2024-1042', name: 'Methotrexate 7.5mg', kind: 'DMARD • Weekly Tablet', status: 'Active', dose: '1 tablet once weekly, same day each week', doctor: 'Dr. Sarah Jenkins', issued: 'Issued Oct 12, 2024', refills: '2 refills left', instructions: 'Take once a week only — never daily. Take folic acid as prescribed and attend regular blood tests.' },
+  { id: 'RX-2024-0977', name: 'Calcium + Vitamin D3', kind: 'Bone Health • Oral Tablet', status: 'Active', dose: '1 tablet daily after lunch', doctor: 'Dr. Alexander Mercer', issued: 'Issued Sep 05, 2024', refills: '1 refill left', instructions: 'Take after lunch for bone strength. Keep up weight-bearing exercise and sunlight exposure as advised.' },
+  { id: 'RX-2024-0618', name: 'Prednisolone 5mg', kind: 'Corticosteroid • Oral Tablet', status: 'Expired', dose: '2 tablets daily with food for 5 days', doctor: 'Dr. Sarah Jenkins', issued: 'Issued Jun 15, 2024', refills: '0 refills left', instructions: 'Take 2 tablets daily with food for 5 days. Do not stop abruptly without consulting your clinician.' },
 ];
 
 export default function PrescriptionHistory({ navigate }: { navigate: Navigate }) {
@@ -31,7 +32,8 @@ export default function PrescriptionHistory({ navigate }: { navigate: Navigate }
     {list.map(r => <Card key={r.name}>
       <View style={s.between}><View style={{ flex: 1 }}>
         <Text style={[s.body, { fontWeight: '800', fontSize: 16 }]}>{r.name}</Text>
-        <Text style={s.muted}>{r.kind}</Text></View>
+        <Text style={s.muted}>{r.kind}</Text>
+        <Text style={{ color: colors.primary, fontWeight: '700', fontSize: 11 }}>Prescription ID: {r.id}</Text></View>
         <Pill label={r.status} tone={r.status === 'Active' ? 'green' : 'red'} /></View>
       <View style={s.row}><Ionicons name="time-outline" size={16} color={colors.muted} /><Text style={s.body}>{r.dose}</Text></View>
       <View style={s.row}><Ionicons name="person-outline" size={16} color={colors.muted} />
@@ -41,7 +43,15 @@ export default function PrescriptionHistory({ navigate }: { navigate: Navigate }
       {open === r.name ? <Text style={s.muted}>{r.instructions}</Text> : null}
       <View style={s.row}>
         {r.status === 'Active'
-          ? <Btn label={ordered.includes(r.name) ? 'Refill Ordered ✓' : 'Order Refill'} onPress={() => { setOrdered(o => o.includes(r.name) ? o : [...o, r.name]); toast.show(`Refill ordered for ${r.name} — track it in My Orders.`); }} />
+          ? <Btn label={ordered.includes(r.id) ? 'Refill Sent ✓' : 'Order Refill'} onPress={() => {
+              const at = new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
+              const mm = (from: 'patient' | 'bot', text: string) => ({ id: Math.random().toString(36).slice(2, 9), from, text, at });
+              createRefillTicket(r, mm('bot', tr('How can I assist you?')), mm('patient', refillTemplate(r)),
+                mm('bot', `Prescription ${r.id} received. Confirm to place the refill order? Staff will verify it before packing; Cash on Delivery only.`));
+              setOrdered(o => o.includes(r.id) ? o : [...o, r.id]);
+              toast.show(`Refill request sent in chat · ${r.id}`);
+              navigate('medicine');
+            }} />
           : <Btn label="Refill Expired" outline onPress={() => toast.show(`${r.name} has expired — book an appointment to renew it.`)} />}
         <Btn label={open === r.name ? 'Hide Instructions' : 'Instructions'} outline onPress={() => setOpen(open === r.name ? null : r.name)} />
       </View>
