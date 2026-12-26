@@ -109,8 +109,7 @@ a year**, not per iOS release:
   on `(slot_start::date)` is not immutable and fails on Supabase —
   verified fix `((slot_start at time zone 'Asia/Kolkata')::date)`
   prepared locally. Both tracked by daily screening, not re-reported.
-- Backups: **PITR** preferred (~2 min WAL archive; DB only, not
-  Storage) + **local SQLite snapshot** of the operational core
+- Backups: daily backups only + **local SQLite snapshot** of the operational core
   (appointments first), timestamped `sync_meta`, "Data as of … IST"
   staleness banner, audit logs in snapshot with **2-day** local
   retention. Snapshot is a read-only outage fallback, not failover:
@@ -174,8 +173,8 @@ i18n beyond current Home-label translation.
   role, webhook secret and provider keys per `SECRETS.md`.
 - **Supabase outage:** switch staff to SQLite snapshot read-only mode,
   show staleness banner, record outage bookings on paper/in-app queue,
-  conflict-check slots/stock when service returns. PITR restore only
-  for data corruption/loss, to just before the bad change.
+  conflict-check slots/stock when service returns. Restore from
+  the latest daily backup only for data corruption/loss.
 - **Bad deploy:** revert the commit on `main`, rebuild `docs/`,
   hard-refresh check; app fixes ship via store release (no OTA by
   design).

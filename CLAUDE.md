@@ -625,8 +625,8 @@ config, role changes) always log+decide synchronously, online only.
 Tier 2 (booking, order intent, query) may arrive from the offline queue.
 Tier 3 reads are not logged. Payload hash only, never PHI payload.
 **Retention 1 day:** entries older than 1 day are cleared (batched
-cleanup, hourly pg_cron); the hash-chained audit log + PITR remain the
-long-term record. **Excluded from SQLite snapshot sync** — sync stays
+cleanup, hourly pg_cron); the hash-chained audit log remains the
+long-term record. Daily backups only. **Excluded from SQLite snapshot sync** — sync stays
 operational-core only, never import the entire database each cycle.
 **Batch hydration:** dashboards/queues read via cursor pagination
 (`list_app_requests`, limit hard-capped 50, status/action filters) —
