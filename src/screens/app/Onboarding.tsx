@@ -65,7 +65,7 @@ export default function Onboarding({ onNavigate, toast }: { onNavigate: (s: stri
         {step === 0 && (
           <div>
             <h1 className="text-2xl font-heading font-bold text-foreground">Welcome to CareFlow</h1>
-            <p className="text-sm text-muted-foreground mt-2">Your rheumatology and orthopaedics care, joint medicines, X-ray reports and rehab plan in one place. Here is what you can do:</p>
+            <p className="text-sm text-muted-foreground mt-2">Your rheumatology and orthopaedics care, joint medicines and rehab plan in one place. Here is what you can do:</p>
             <div className="mt-5 space-y-3">
               {FEATURES.map(f => (
                 <div key={f.title} className="bg-card border border-border rounded-xl p-3.5 shadow-sm flex items-center gap-3">

@@ -82,11 +82,6 @@ export default function PatientProfile({ navigate, guideHighlight }: {
         </View>
       </Card>
     ) : null}
-    <Text style={s.h2}>{tr('Clinical Records')}</Text>
-    <Card>
-      {row('flask', 'Reports & Lab Test Results', 'Rheumatology Panel (CRP/ESR) • Completed Oct 10', () => navigate('reports'))}
-      {row('scan', 'X-Ray & Scan Reports', 'Knee X-Ray • Completed Oct 10', () => navigate('scans'))}
-    </Card>
     <Text style={s.h2}>{tr('Account Settings')}</Text>
     <Card>
       {row('settings', 'Settings & Preferences', 'Notifications, language, DPDP settings', () => navigate('settings'))}

@@ -71,7 +71,7 @@ const TABS: { key: ScreenKey; label: string; icon: string }[] = [
 export function BottomNav({ active, navigate }: { active: ScreenKey; navigate: Navigate }) {
   useLang();
   return <View style={s.nav}>{TABS.map(t => {
-    const on = active === t.key || (t.key === 'digest' && ['articles','article'].includes(active)) || (t.key === 'profile' && ['settings','reports','scans','prescriptions'].includes(active)) || (t.key === 'home' && (active === 'lecture')) || (t.key === 'medicine' && ['orders','order-detail','query'].includes(active));
+    const on = active === t.key || (t.key === 'digest' && ['articles','article'].includes(active)) || (t.key === 'profile' && ['settings','prescriptions'].includes(active)) || (t.key === 'home' && (active === 'lecture')) || (t.key === 'medicine' && ['orders','order-detail','query'].includes(active));
     return <Pressable key={t.key} onPress={() => navigate(t.key)} accessibilityState={{ selected: on }} style={[s.navItem, on && s.navItemActive]}>
       <Ionicons name={t.icon} size={22} color={on ? colors.primary : colors.faint} />
       <Text style={[s.navLabel, on && { color: colors.primary, fontWeight: '700' }]}>{tr(t.label)}</Text></Pressable>;

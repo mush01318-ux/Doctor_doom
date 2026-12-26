@@ -40,9 +40,6 @@ export default function ArticleDetail({ onNavigate, toast }: { onNavigate: (s: s
           ))}
           <div className="flex items-center justify-between border-t border-border pt-3">
             <LikeButton id={'article-' + a.id} count={a.likes} toast={toast} />
-            <button onClick={() => onNavigate('query')} className="text-primary text-[11px] font-bold flex items-center gap-1 hover:underline cursor-pointer">
-              <span>{hi ? 'स्टाफ़ से पूछें' : 'Ask Staff'}</span><Icon icon="lucide:message-circle" className="text-xs" />
-            </button>
           </div>
           <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground pt-2">{hi ? 'और लेख' : 'More Articles'}</h3>
           {related.map(r => (

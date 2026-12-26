@@ -38,7 +38,7 @@ export default function WebPricing({ onNavigate, toast }: { onNavigate: (s: stri
               <ul className="space-y-4 font-sans text-sm text-muted-foreground border-t border-border/60 pt-6">
                 <li className="flex items-center gap-3"><Icon icon="lucide:check" className="text-primary text-lg" /> App &amp; Rehab Plan Access</li>
                 <li className="flex items-center gap-3"><Icon icon="lucide:check" className="text-primary text-lg" /> Pay-per-visit Teleconsultation (₹499/visit)</li>
-                <li className="flex items-center gap-3"><Icon icon="lucide:check" className="text-primary text-lg" /> Secure Reports &amp; Prescriptions</li>
+                <li className="flex items-center gap-3"><Icon icon="lucide:check" className="text-primary text-lg" /> Secure Prescriptions</li>
               </ul>
               <button className="w-full py-3.5 rounded-xl border border-border font-sans font-bold text-foreground hover:bg-muted hover:border-muted-foreground/30 transition-all mt-auto" data-uxm-link="Patient Mobile Login Options" onClick={() => onNavigate('app')}>Register Free Account</button>
             </div>
@@ -118,7 +118,7 @@ export default function WebPricing({ onNavigate, toast }: { onNavigate: (s: stri
             {/* FAQ 2 (Replaced Prescription with Data Protection) */}
             <div className="p-6 bg-card rounded-2xl border border-border shadow-sm">
               <h4 className="font-heading font-bold text-foreground text-base mb-2">How does CareFlow protect my health data?</h4>
-              <p className="font-sans text-sm text-muted-foreground leading-relaxed">Data security is our highest priority. Your records, X-ray and lab reports, prescriptions and rehab plans are encrypted in transit and at rest, and access is limited to your treating team.</p>
+              <p className="font-sans text-sm text-muted-foreground leading-relaxed">Data security is our highest priority. Your records, prescriptions and rehab plans are encrypted in transit and at rest, and access is limited to your treating team.</p>
             </div>
             {/* FAQ 3 */}
             <div className="p-6 bg-card rounded-2xl border border-border shadow-sm">

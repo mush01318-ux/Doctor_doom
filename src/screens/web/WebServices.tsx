@@ -91,7 +91,7 @@ export default function WebServices({ onNavigate, toast }: { onNavigate: (s: str
           {/* Left Content */}
           <div className="lg:col-span-6 flex flex-col gap-6">
             <h2 className="web-h2-sm font-heading font-extrabold text-foreground leading-tight text-balance">Your Joint Health Record, In One Place</h2>
-            <p className="font-sans text-muted-foreground text-lg leading-relaxed text-pretty">Your X-rays, lab reports, prescriptions and physio plan stay together in the CareFlow app. When you log pain scores or rehab exercises, our rheumatologists, surgeons and physiotherapists see the same record and can adjust your treatment.</p>
+            <p className="font-sans text-muted-foreground text-lg leading-relaxed text-pretty">Your prescriptions and physio plan stay together in the CareFlow app. When you log pain scores or rehab exercises, our rheumatologists, surgeons and physiotherapists see the same record and can adjust your treatment.</p>
             <div className="grid grid-cols-2 gap-6 pt-2">
               <div className="p-5 bg-card rounded-xl border border-border shadow-sm">
                 <span className="text-3xl font-heading font-extrabold text-primary">100%</span>

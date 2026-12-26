@@ -77,7 +77,6 @@ export function ArticleDetail({ navigate }: { navigate: Navigate }) {
       <Pressable onPress={() => setLiked(v => !v)} style={s.row} accessibilityLabel={tr('Like')}>
         <Ionicons name={liked ? 'heart' : 'heart-outline'} size={20} color={colors.red} />
         <Text style={s.muted}>{a.likes + (liked ? 1 : 0)}</Text></Pressable>
-      <Pressable onPress={() => navigate('query')}><Text style={{ color: colors.primary, fontWeight: '700' }}>{hi ? 'स्टाफ़ से पूछें' : 'Ask Staff'}</Text></Pressable>
     </View>
     <Text style={s.h2}>{hi ? 'और लेख' : 'More Articles'}</Text>
     {related.map(r => <Card key={r.id}>

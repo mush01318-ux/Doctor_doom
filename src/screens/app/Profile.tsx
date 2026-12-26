@@ -288,44 +288,6 @@ export default function Profile({ onNavigate, toast }: { onNavigate: (s: string)
 
     {/* Account, Clinical & App Settings List */}
     <div className="px-5 mt-6 space-y-5">
-      {/* Section 1: Clinical Documents */}
-      <div className="space-y-2.5">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Clinical Records</h3>
-        <div className="bg-card border border-border rounded-xl divide-y divide-border shadow-sm">
-          {/* Item 1 */}
-          <div data-nav="reports" className="p-3.5 flex items-center justify-between hover:bg-muted/30 transition-all cursor-pointer">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded bg-primary/10 text-primary flex items-center justify-center">
-                <Icon icon="lucide:file-text" className="text-base" />
-              </div>
-              <div>
-                <p className="text-xs font-bold text-foreground">Lab Test Results</p>
-                <p className="text-[10px] text-muted-foreground">Cardiology Panel • Completed Oct 10</p>
-              </div>
-            </div>
-            <Icon icon="lucide:download" className="text-sm text-muted-foreground hover:text-primary" />
-          </div>
-        </div>
-      </div>
-
-      <button type="button" data-nav="scans" aria-label="X-Ray and Scan Reports"
-        className="w-full text-left bg-card border border-border rounded-xl p-3.5 flex items-center justify-between shadow-sm hover:bg-muted/10 transition-colors cursor-pointer">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center"><Icon icon="lucide:scan" className="text-base" /></div>
-          <div><p className="text-xs font-bold text-foreground">X-Ray &amp; Scan Reports</p>
-          <p className="text-[10px] text-muted-foreground">Chest X-Ray • Pending review</p></div>
-        </div>
-        <Icon icon="lucide:chevron-right" className="text-sm text-muted-foreground" />
-      </button>
-      <button type="button" data-nav="reports" aria-label="Reports and Lab Test Results"
-        className="w-full text-left bg-card border border-border rounded-xl p-3.5 flex items-center justify-between shadow-sm hover:bg-muted/10 transition-colors cursor-pointer">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><Icon icon="lucide:flask-conical" className="text-base" /></div>
-          <div><p className="text-xs font-bold text-foreground">Reports &amp; Lab Test Results</p>
-          <p className="text-[10px] text-muted-foreground">View and download your reports</p></div>
-        </div>
-        <Icon icon="lucide:chevron-right" className="text-sm text-muted-foreground" />
-      </button>
       {/* Section 2: Unified App Settings & Preferences Link */}
       <div className="space-y-2.5">
         <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Account Settings</h3>

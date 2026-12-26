@@ -9,8 +9,6 @@ import PatientMobileAppointments from './src/screens/PatientMobileAppointments';
 import PatientOrders from './src/screens/PatientOrders';
 import PatientOtp from './src/screens/PatientOtp';
 import PrescriptionHistory from './src/screens/PrescriptionHistory';
-import Reports from './src/screens/Reports';
-import Scans from './src/screens/Scans';
 import PatientProfile from './src/screens/PatientProfile';
 import PatientSettings from './src/screens/PatientSettings';
 import LiveLecture from './src/screens/LiveLecture';
@@ -66,8 +64,6 @@ export default function App() {
         {screen === 'medicine' && <RaiseQuery navigate={setScreen} medicine />}
         {screen === 'orders' && <PatientOrders navigate={setScreen} guideHighlight={guideHighlight} />}
         {screen === 'prescriptions' && <PrescriptionHistory navigate={setScreen} />}
-        {screen === 'reports' && <Reports navigate={setScreen} />}
-        {screen === 'scans' && <Scans navigate={setScreen} />}
         {screen === 'profile' && <PatientProfile navigate={setScreen} guideHighlight={guideHighlight} />}
         {screen === 'settings' && <PatientSettings navigate={setScreen} onReplayGuide={startGuide} />}
         {screen === 'lecture' && <LiveLecture navigate={setScreen} guideHighlight={guideHighlight} />}

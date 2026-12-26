@@ -103,13 +103,13 @@ export default function WebHome({ onNavigate, toast }: { onNavigate: (s: string)
           {/* Core Copy */}
           <div className="lg:col-span-6 flex flex-col gap-8 text-left">
             <h2 className="web-h2-sm font-heading font-extrabold text-foreground tracking-tight">Meet the CareFlow App</h2>
-            <p className="font-sans text-muted-foreground text-lg leading-relaxed text-pretty">Patients use the CareFlow app — there is no patient web portal. Book rheumatology and orthopaedics appointments, order medicines, view prescriptions, X-ray and lab reports, join live lectures on arthritis and joint health, follow your physio exercises, and raise queries with clinic staff, all from your phone in English or Hindi.</p>
+            <p className="font-sans text-muted-foreground text-lg leading-relaxed text-pretty">Patients use the CareFlow app — there is no patient web portal. Book rheumatology and orthopaedics appointments, order medicines, view prescriptions, join live lectures on arthritis and joint health, follow your physio exercises, and raise queries with clinic staff, all from your phone in English or Hindi.</p>
             <div className="space-y-5">
               <div className="flex items-start gap-4">
                 <div className="w-7 h-7 rounded-full bg-accent flex items-center justify-center text-primary mt-1 shrink-0 shadow-sm"><Icon icon="lucide:check" className="text-sm" /></div>
                 <div>
                   <h4 className="font-heading font-bold text-foreground text-base">Appointments, Medicines &amp; Prescriptions</h4>
-                  <p className="font-sans text-sm text-muted-foreground mt-0.5">Book and reschedule visits, order medicines with prescription upload, and keep your prescriptions, X-ray and lab reports in one place.</p>
+                  <p className="font-sans text-sm text-muted-foreground mt-0.5">Book and reschedule visits, order medicines with prescription upload, and keep your prescriptions in one place.</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
